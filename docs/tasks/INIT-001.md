@@ -26,7 +26,9 @@
 | 独立代码审查 | 发现并修复明确证据链、固定参数和显式冲突的约束缺口；见 [L-002](../lessons/L-002-validation-boundaries.md)。 |
 | 独立技能试用 | 对 `pqc-review-evidence` 执行一次只读审核任务，保留来源边界和未知状态；见 [检查记录](../reviews/skill-initialization.md)。 |
 
-上述是本地实际验证。仓库设置了 GitHub Actions 检查；首次远程执行结果以对应提交的 Actions 状态为准，不把配置存在当作运行成功。
+远程初始化提交为 [5f11b48](https://github.com/tower1229/pqc-risk-db/commit/5f11b48d3613645d448566fa2158c7e8fb2e3ab435739b128062afa135b2f90b)。回读 Git tree 后，56 个文件的路径、字节数和 Git blob 内容哈希均与本地验收版本一致；方案全文也完成远程字节比较。
+
+首次 [GitHub Actions 运行](https://github.com/tower1229/pqc-risk-db/actions/runs/47838523152) 已完成且为 `success`；安装依赖与 `Validate data, behavior, and repository guidance` 步骤均成功。该记录针对这一提交；后续状态以各提交对应运行结果为准。
 
 ## 交付边界
 
