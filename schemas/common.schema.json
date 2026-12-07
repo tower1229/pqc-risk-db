@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pqc-risk-db:schema:common:0.1.0",
+  "title": "PQC Risk DB common draft definitions 0.1.0",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullable_datetime": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "partial_date": {
+      "type": "string",
+      "pattern": "^\\d{4}(?:-Q[1-4]|-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$"
+    },
+    "review_status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "needs_review",
+        "withdrawn"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "collected_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence": {
+          "enum": [
+            "independent",
+            "same_actor_second_pass"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "collected_by",
+        "reviewed_by",
+        "independence",
+        "scope",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/parameter"
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "usages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "security_properties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "parameters": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/parameters"
+        },
+        "attack_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lifecycle_stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "enum": [
+            "source_statement",
+            "classification_mapping"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "source_claim_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/scope"
+        },
+        "review_status": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review_status"
+        },
+        "reviewed_at": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/nullable_datetime"
+        },
+        "review": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+        },
+        "claim_changed_at": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+        },
+        "rule_id": {
+          "enum": [
+            "M-WEAK-001",
+            "M-QV-001",
+            "M-QS-001"
+          ]
+        },
+        "methodology_version": {
+          "const": "0.1.0"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_level": {
+          "enum": [
+            "weak",
+            "quantum-vulnerable",
+            "quantum-safe"
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "claim_id",
+        "statement",
+        "basis",
+        "evidence_ids",
+        "scope",
+        "review_status",
+        "reviewed_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "reviewed"
+              }
+            },
+            "required": [
+              "review_status"
+            ],
+            "type": "object"
+          },
+          "then": {
+            "required": [
+              "reviewed_at",
+              "review"
+            ],
+            "properties": {
+              "reviewed_at": {
+                "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+              },
+              "review": {
+                "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "reviewed"
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "classification_mapping"
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "required": [
+              "rule_id",
+              "methodology_version",
+              "rationale",
+              "risk_level",
+              "source_claim_ids"
+            ],
+            "properties": {
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "scope": {
+                "required": [
+                  "security_properties"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "rule_id": false,
+              "methodology_version": false,
+              "risk_level": false,
+              "source_claim_ids": false
+            },
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "parameter": {
+          "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "in"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "parameter",
+        "operator",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "enum": [
+                  "lt",
+                  "lte",
+                  "gt",
+                  "gte"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "const": "in"
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        }
+      ]
+    }
+  }
+}

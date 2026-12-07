@@ -1,0 +1,4 @@
+interface:
+  display_name: "PQC 权威来源采集"
+  short_description: "从适用的一手资料采集逐项证据，保留参数边界、来源版本与待核实缺口"
+  default_prompt: "使用 $pqc-collect-sources 为当前对象建立有出处的候选主张与证据记录。"

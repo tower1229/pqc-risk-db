@@ -1,0 +1,149 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "record_type": {
+      "const": "evidence"
+    },
+    "id": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "document_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "document_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessed_at": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+    },
+    "reviewed_at": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/nullable_datetime"
+    },
+    "review_status": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review_status"
+    },
+    "review": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+    },
+    "source_published_at": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/partial_date"
+    },
+    "source_updated_at": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/partial_date"
+    },
+    "specification_status": {
+      "enum": [
+        "unknown",
+        "draft",
+        "final",
+        "deprecated",
+        "withdrawn",
+        "not_applicable"
+      ]
+    },
+    "excerpt": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "archive_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "license_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "id",
+    "publisher",
+    "title",
+    "url",
+    "document_id",
+    "document_version",
+    "locator",
+    "accessed_at",
+    "reviewed_at",
+    "review_status",
+    "specification_status",
+    "license_note"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pqc-risk-db:schema:evidence:0.1.0",
+  "title": "PQC Risk DB evidence draft 0.1.0",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "reviewed"
+          }
+        },
+        "required": [
+          "review_status"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "required": [
+          "reviewed_at",
+          "review"
+        ],
+        "properties": {
+          "reviewed_at": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+          },
+          "review": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

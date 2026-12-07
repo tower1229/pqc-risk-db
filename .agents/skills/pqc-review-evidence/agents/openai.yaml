@@ -1,0 +1,4 @@
+interface:
+  display_name: "PQC 文献与分类核对"
+  short_description: "独立核对原文与逐项主张，检查条件、分类映射、冲突和审核记录"
+  default_prompt: "使用 $pqc-review-evidence 核对这批候选数据，给出逐项证据与审核结论。"
