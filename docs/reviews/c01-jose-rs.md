@@ -11,7 +11,7 @@
 | `jose-rs256-registration`、`jose-rs256-implementation-requirement` | 两方都将登记与实现要求拆开。A 对登记同时引用 IANA 与 RFC 7518，B 只引用 IANA。两方对实现要求都只引用 IANA。 | IANA 的 RS256 行给出原值、`alg` 栏及实现要求 Recommended。RFC 7518 §3.3 给出其 JWS 签名用途。保留 A 双引以覆盖登记主张的两个前提，保留实现要求的独立主张。IANA 2026-11-16 为注册表组更新时间。[IANA 登记表](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
 | `jose-rs256-settings`（B 的 `binding`） | A、B 均以 `iana.jose.alg` 的 RS256 直接匹配注册实体，使用同一通用目标 ID 与同一固定散列。RFC 证据 ID 的 RS 后缀粒度不同。 | §3.3 首段、标识表及签名和验签段明确规定 RSASSA-PKCS1-v1_5、SHA-256。其目标与基线中的 RSASSA-PSS 和 FIPS 186 范围 RSA 签名各有不同定义。新建一个共用方案。保留源主张、目标与参数之间的引用。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
 | `jose-rs256-key-requirement`（B 的 `minimum-modulus`） | 值、单位、作用域和违规后果一致。 | §3.3 第二段给出 2048 位下限；§6.3.1.1 解释 RSA 公钥模数 n 并举 2048 位例。限制只适用于本次 JWS 签名用法。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) · [§6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) |
-| `jose-rs256-key-unknown`（B 的 `actual-modulus`） | 两方均保留 `needs_parameters/null` 及实际公钥模长缺口。A 用既有 `rfc9864-rsa-signing`，其封存 YAML 没有扩展原证据的 PS* 核对范围。B 新增 `rfc9864-rs256-key-size`，其 locator 另有 §1 术语示例。 | §6.1 第一段直接讨论多种模长。保留既有证据 ID，扩充 locator 和审核范围，同时保留 PS*。实际密钥合规性取决于部署的公钥。§1 的算法术语示例不构成此缺口所需的额外前提。[RFC 9864 §1](https://www.rfc-editor.org/rfc/rfc9864.html#section-1) · [§6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
+| `jose-rs256-key-unknown`（B 的 `actual-modulus`） | 两方均保留 `needs_parameters/null` 及实际公钥模长缺口。A 用既有 `rfc9864-rsa-signing`；交接明确要求扩展其 PS* 核对范围，封存提交缺少对应的正式记录补丁。B 新增 `rfc9864-rs256-key-size`，其 locator 另有 §1 术语示例。 | §6.1 第一段直接讨论多种模长。保留既有证据 ID，扩充 locator 和审核范围，同时保留 PS*。实际密钥合规性取决于部署的公钥。§1 的算法术语示例不构成此缺口所需的额外前提。[RFC 9864 §1](https://www.rfc-editor.org/rfc/rfc9864.html#section-1) · [§6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
 | `rsassa-pkcs1-v1-5-definition` | A 记录构造与散列选择，另指附录 A.2.4。B 在同一主张增加 §8.2 的经典安全猜想，并保留前提。 | §8.2 定义两项 RSA 原语和签名编码，附录列有不同散列。B 对猜想的表述有原文依据，但会在完整查询中额外返回经典判断。本次采纳 A 的构造主张，已足以确定身份和 RSA 族归属。[RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) · [A.2.4](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.2.4) |
 | `rsassa-pkcs1-v1-5-rsa-family-quantum`、`rsassa-pkcs1-v1-5-qv` | 双方在来源层级、模型、性质、目标及规则上等义，族级主张的 ID 后缀不同。 | NIST IR 8105 §1、表 1 评估 RSA 族的签名用途。RFC 8017 §8.2 支持方案归属。本库以 M-QV-001、方法论 0.1.0 映射到通用签名方案，前提是有足以对相应模数运行 Shor 算法的大规模量子计算机。该映射属于关联方案。[NIST IR 8105](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7) · [RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) |
 
@@ -35,3 +35,10 @@ RFC 7518 原引 RFC 3447 §8.2，后继 RFC 8017 §8.2 保留同一构造。RFC 
 - 实跑 `npm run --silent lookup -- RS256 iana.jose.alg`，唯一直接命中为 `jose-rs256`，完整结果含实现要求、SHA-256、2048 bits 下限，以及唯一关联方案 `rsassa-pkcs1-v1-5`。
 - 同一查询加 `--view risk` 返回注册项的 `needs_parameters/null` 与方案的 `assessed/quantum-vulnerable`。加 `--view policy` 返回注册项的空机构立场，没有关联方案的机构立场。
 - 实跑 `npm run --silent export:data`，确认原有 RFC 9864 证据可反查三个 PS 主张和一个 RS256 主张。检查限于登记、文献主张与读取行为。
+
+
+### §6.3.1.1 的既有定位
+
+独立审计对照基线发现，两个候选及首次整理均把解释公钥模数 n 的 §6.3.1.1 重新并入 RS 证据；旧证据 `rfc7518-jose-ps` 已收录同一段。复开 §6.3.1.1 首段及其 2048 位示例后，保留 `rfc7518-jose-rs` 专指 §3.3。RS256 的密钥下限主张从该 ID 取得规范门槛，从 `rfc7518-jose-ps` 的 §6.3.1.1 取得模数含义。实际模长主张从 `rfc9864-rsa-signing` 取得多个可用长度，从 `rfc7518-jose-ps` 取得 JWK 成员 n 的出处。此处引用的旧 ID 后缀来自原 PS 批次，RS256 不依赖该证据所含的 PSS 条款 §3.5。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1)
+
+修正后重新导出。`rfc7518-jose-ps` 可反查此前三个 PS 记录的全部九项引用，并新增 `jose-rs256-key-requirement` 和 `jose-rs256-key-unknown`。`rfc7518-jose-rs` 反查登记、签名设置及密钥下限；`rfc9864-rsa-signing` 的原有四项命中全部保留。

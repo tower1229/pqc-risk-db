@@ -3,7 +3,7 @@ record_type: entity
 id: jose-rs256
 name: RS256
 review_status: reviewed
-reviewed_at: 2026-12-08T10:26:22Z
+reviewed_at: 2026-12-08T10:30:43Z
 specification_status: final
 entity_type: registry_mapping
 identifiers:
@@ -111,8 +111,9 @@ claims:
           unit: bits
     evidence_ids:
       - rfc7518-jose-rs
+      - rfc7518-jose-ps
     review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
+    reviewed_at: 2026-12-08T10:30:43Z
     review:
       collected_by: Codex /root/collect_a
       reviewed_by: Codex /root/c01_judge
@@ -127,9 +128,9 @@ claims:
         - jws-signature
     evidence_ids:
       - rfc9864-rsa-signing
-      - rfc7518-jose-rs
+      - rfc7518-jose-ps
     review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
+    reviewed_at: 2026-12-08T10:30:43Z
     review:
       collected_by: Codex /root/collect_a
       reviewed_by: Codex /root/c01_judge
