@@ -1,0 +1,142 @@
+schema_version: 0.2.0
+record_type: entity
+id: jose-ps512
+name: PS512
+review_status: reviewed
+reviewed_at: '2026-12-08T05:22:22Z'
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+- namespace: iana.jose.alg
+  value: PS512
+  claim_ids:
+  - jose-ps512-registration
+parameters:
+  signature_hash:
+    value: SHA-512
+  mask_generation_function:
+    value: MGF1
+  mask_generation_hash:
+    value: SHA-512
+  salt_length:
+    value: 64
+    unit: bytes
+  minimum_rsa_modulus_length:
+    value: 2048
+    unit: bits
+parameter_claim_ids:
+- jose-ps512-settings
+- jose-ps512-key-requirement
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: 'JOSE Implementation Requirements: Optional'
+  claim_ids:
+  - jose-ps512-registration
+targets:
+- entity_ref: rsassa-pss
+  claim_ids:
+  - jose-ps512-settings
+operational_assumptions:
+- statement: RSA 模数至少为 2048 比特。
+  violation_effect: 未满足 RFC 7518 §3.5 的最低密钥长度要求。
+  claim_ids:
+  - jose-ps512-key-requirement
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - jws-signature
+    conditions:
+    - 核对实际密钥是否满足 JOSE 最低模数长度要求。
+  missing_information:
+  - 实际使用的 RSA 公钥模数位长度。
+  claim_ids:
+  - jose-ps512-key-requirement
+  - jose-ps512-key-unknown
+claims:
+- claim_id: jose-ps512-registration
+  statement: IANA 登记 PS512 用于 JOSE 的 alg 字段，JOSE Implementation Requirements 为 Optional。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - iana-jose-ps-algorithms
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: IANA 登记 PS512 用于 JOSE 的 alg 字段，JOSE Implementation Requirements 为 Optional。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+- claim_id: jose-ps512-settings
+  statement: PS512 指定 RSASSA-PSS，签名散列和 MGF1 散列均为 SHA-512；盐长等于该散列输出长度，即 64 字节。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+    parameters:
+      signature_hash:
+        value: SHA-512
+      mask_generation_function:
+        value: MGF1
+      mask_generation_hash:
+        value: SHA-512
+      salt_length:
+        value: 64
+        unit: bytes
+  evidence_ids:
+  - rfc7518-jose-ps
+  - fips180-4-sha2-digest-sizes
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: PS512 指定 RSASSA-PSS，签名散列和 MGF1 散列均为 SHA-512；盐长等于该散列输出长度，即 64 字节。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+- claim_id: jose-ps512-key-requirement
+  statement: RFC 7518 §3.5 对 PS512 要求至少 2048 比特的 RSA 密钥；该下限由实际 RSA 模数的位长度判断。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+    parameters:
+      minimum_rsa_modulus_length:
+        value: 2048
+        unit: bits
+  evidence_ids:
+  - rfc7518-jose-ps
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: RFC 7518 §3.5 对 PS512 要求至少 2048 比特的 RSA 密钥；该下限由实际 RSA 模数的位长度判断。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+- claim_id: jose-ps512-key-unknown
+  statement: PS512 可用于不同长度的 RSA 密钥，单凭该标识无法确定实际密钥的模数位长度。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - rfc9864-rsa-signing
+  - rfc7518-jose-ps
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: PS512 可用于不同长度的 RSA 密钥，单凭该标识无法确定实际密钥的模数位长度。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: JOSE 注册信息、参数与最低密钥长度、通用方案目标及实际密钥信息缺口。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。

@@ -89,3 +89,43 @@ test('ML-DSA-44 keeps both conditional categories visible in the risk view', () 
     assert.ok(row.claim_ids.every((id) => entity.claims.some((claim) => claim.claim_id === id)));
   }
 });
+
+test('JOSE PS identifiers expose independent scheme risk and keep observed RSA size unknown', () => {
+  const data = buildDataset(repo);
+  const namespace = 'iana.jose.alg';
+  for (const [name, hash, saltBytes] of [
+    ['PS256', 'SHA-256', 32], ['PS384', 'SHA-384', 48], ['PS512', 'SHA-512', 64],
+  ]) {
+    const full = lookup(data, name, namespace);
+    const risk = lookup(data, name, namespace, 'risk');
+    assert.equal(full.status, 'matched');
+    assert.equal(full.entities.length, 1);
+    const [entry] = full.entities;
+    assert.equal(entry.parameters.signature_hash.value, hash);
+    assert.equal(entry.parameters.mask_generation_function.value, 'MGF1');
+    assert.equal(entry.parameters.mask_generation_hash.value, hash);
+    assert.deepEqual(entry.parameters.salt_length, { value: saltBytes, unit: 'bytes' });
+    assert.deepEqual(entry.parameters.minimum_rsa_modulus_length, { value: 2048, unit: 'bits' });
+    assert.ok(!Object.hasOwn(entry.parameters, 'rsa_modulus_length'));
+
+    for (const result of [full, risk]) {
+      const [match] = result.entities;
+      assert.deepEqual(match.targets.map((item) => item.entity_ref), ['rsassa-pss']);
+      assert.ok(match.assessments.some((item) => item.assessment_status === 'needs_parameters'));
+      assert.ok(match.assessments.every((item) => item.risk_level === null));
+      assert.deepEqual(result.linked_entities.map((item) => item.id), ['rsassa-pss']);
+      const [scheme] = result.linked_entities;
+      assert.ok(scheme.assessments.some((item) => item.risk_level === 'quantum-vulnerable'
+        && item.scope.attack_model && item.scope.security_properties.includes('signature-authenticity')));
+      assert.ok(match.targets[0].claim_ids.every((id) => match.claims.some((claim) => claim.claim_id === id)));
+      const used = [...match.claims, ...scheme.claims].flatMap((claim) => claim.evidence_ids);
+      assert.deepEqual(new Set(result.evidence.map((source) => source.id)), new Set(used));
+    }
+    const policy = lookup(data, name, namespace, 'policy');
+    assert.deepEqual(policy.entities[0].institutional_stances, []);
+    assert.ok(!Object.hasOwn(policy, 'linked_entities'));
+    assert.deepEqual(policy.evidence, []);
+  }
+  assert.equal(lookup(data, 'ps256', namespace).status, 'unrecognized');
+  assert.equal(lookup(data, 'PS256', 'iana.tls-cipher-suites').status, 'unrecognized');
+});

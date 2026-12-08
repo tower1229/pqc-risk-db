@@ -1,0 +1,21 @@
+schema_version: 0.2.0
+record_type: evidence
+id: rfc7518-jose-ps
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5
+document_id: RFC 7518
+document_version: May 2015
+locator: §3.5 前两段、跨页的 alg 对照表及签名/验证说明；§6.3.1.1 指定 RSA 公钥的模数成员 n。
+accessed_at: '2026-12-08T05:20:45Z'
+review_status: reviewed
+reviewed_at: '2026-12-08T05:22:22Z'
+specification_status: final
+license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+source_published_at: 2015-05
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: §3.5 前两段、跨页的 alg 对照表及签名/验证说明；§6.3.1.1 指定 RSA 公钥的模数成员 n。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
