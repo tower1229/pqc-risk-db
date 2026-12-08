@@ -23,4 +23,4 @@ review:
   reviewed_by: 复核者 B，调度模型 claude-opus-5-5-high
   independence: independent
   scope: jose.xml 算法表 PS256、PS384、PS512 三行的身份、实现要求与行级日期。三行 date 与 updated 相同。
-  notes: 复审接受。B 在 docs/reviews/jose-rowdates-b-rereview.md 核对三行日期、说明、用途、实现要求与引用后接受。这一对日期只在三行属性相同时共用。
+  notes: B 已在 docs/reviews/jose-rowdates-b-rereview.md 复审接受，原文快照 SHA-256 为 c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f。裁定提交 569da81650e9768d9e167d55da5a796523247b1645848161b87dfe10948c2252。这一对日期只在三行属性相同时共用。

@@ -21,4 +21,4 @@ review:
   reviewed_by: 复核者 B，调度模型 claude-opus-5-5-high
   independence: independent
   scope: jose.xml 算法表 Ed25519 与 Ed448 两行的身份、实现要求与行级日期。两行都没有 updated 属性。
-  notes: 复审接受。B 在 docs/reviews/jose-rowdates-b-rereview.md 核对两行均无 updated 属性后接受。EdDSA 行因为日期不同（2016-08-22 / 2025-05-12）已改由 iana-jose-eddsa 承担。
+  notes: B 已在 docs/reviews/jose-rowdates-b-rereview.md 复审接受，原文快照 SHA-256 为 c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f。裁定提交 569da81650e9768d9e167d55da5a796523247b1645848161b87dfe10948c2252。EdDSA 行因为日期不同（2016-08-22 / 2025-05-12）已改由 iana-jose-eddsa 承担。
