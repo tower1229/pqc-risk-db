@@ -1,9 +1,9 @@
-schema_version: 0.2.0
+schema_version: 0.2.1
 record_type: entity
 id: eddsa-signature-fips186
 name: EdDSA（FIPS 186 范围）
 review_status: reviewed
-reviewed_at: '2026-12-08T04:50:08Z'
+reviewed_at: '2026-12-08T05:00:51Z'
 specification_status: final
 entity_type: scheme
 identifiers: []
@@ -57,9 +57,175 @@ claims:
     independence: independent
     scope: EdDSA（FIPS 186 范围），M-QV-001 及其依赖的来源主张、用途和攻击模型。
     notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+- claim_id: eddsa-signature-nist-deprecated
+  statement: NIST 计划在 2030 年之后弃用表 2 所列的 EdDSA 数字签名；过渡期间，数据所有者须审视风险并决定是否继续使用。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
+    - 表 2 中 EdDSA 行要求参数提供至少 128 比特经典安全强度。
+    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-signature-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:51Z'
+  review:
+    collected_by: Codex /root/policy
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST 计划在 2030 年之后弃用表 2 所列的 EdDSA 数字签名；过渡期间，数据所有者须审视风险并决定是否继续使用。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: eddsa-signature-nist-disallowed
+  statement: NIST 计划在 2035 年之后禁止在所列用途中使用表 2 的 EdDSA 数字签名。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
+    - 表 2 中 EdDSA 行要求参数提供至少 128 比特经典安全强度。
+    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-signature-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:51Z'
+  review:
+    collected_by: Codex /root/policy
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST 计划在 2035 年之后禁止在所列用途中使用表 2 的 EdDSA 数字签名。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: eddsa-signature-priority-hva-deadline
+  statement: 与 EdDSA 签名迁移有关的优先期限：EO 14412 指示 OMB 发布指南，要求联邦机构的全部高价值资产和高影响系统在 2031-12-31 前（含当日）转用后量子数字签名。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - 美国联邦机构的高价值资产或高影响系统；所引 OMB 实施备忘录排除国家安全系统。
+    - 系统迁移里程碑，限数字签名用途。
+  evidence_ids:
+  - eo14412-priority-signatures
+  - omb-m2615-signature-phase
+  - nist-ir8547-signature-transition
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:51Z'
+  review:
+    collected_by: Codex /root/policy
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 与 EdDSA 签名迁移有关的优先期限：EO 14412 指示 OMB 发布指南，要求联邦机构的全部高价值资产和高影响系统在 2031-12-31 前（含当日）转用后量子数字签名。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: eddsa-signature-priority-plan-phase
+  statement: 与 EdDSA 签名迁移有关的联邦计划：OMB 指出，在 2031 年数字签名迁移阶段，机构计划应将高价值资产、高影响系统、含高度敏感数据的系统及机构认定特别易受 CRQC 攻击的系统迁至后量子数字签名。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - 美国联邦机构 PQC 迁移计划，排除国家安全系统。
+    - Phase 4 的规划用语为 should migrate，年份精度为 2031。
+  evidence_ids:
+  - omb-m2615-signature-phase
+  - nist-ir8547-signature-transition
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:51Z'
+  review:
+    collected_by: Codex /root/policy
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 与 EdDSA 签名迁移有关的联邦计划：OMB 指出，在 2031 年数字签名迁移阶段，机构计划应将高价值资产、高影响系统、含高度敏感数据的系统及机构认定特别易受 CRQC 攻击的系统迁至后量子数字签名。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: eddsa-signature-legacy-verification-scope
+  statement: NIST 给出的 legacy use 定义可涵盖验证此前已经生成的签名；表 2 对 EdDSA 的状态列仅给出弃用和禁用两项。
+  basis: source_statement
+  scope:
+    usages:
+    - historical-signature-verification
+    conditions:
+    - 术语定义与表 2 的列值。
+  evidence_ids:
+  - nist-ir8547-transition-status
+  - nist-ir8547-signature-transition
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:51Z'
+  review:
+    collected_by: Codex /root/policy
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST 给出的 legacy use 定义可涵盖验证此前已经生成的签名；表 2 对 EdDSA 的状态列仅给出弃用和禁用两项。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+institutional_stances:
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
+    - 表 2 中 EdDSA 行要求参数提供至少 128 比特经典安全强度。
+    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    lifecycle_stages:
+    - applying-protection
+  original_status: Deprecated after 2030
+  claim_ids:
+  - eddsa-signature-nist-deprecated
+  applies_from: '2031'
+  applies_until: '2035'
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
+    - 表 2 中 EdDSA 行要求参数提供至少 128 比特经典安全强度。
+    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    lifecycle_stages:
+    - applying-protection
+  original_status: Disallowed after 2035
+  claim_ids:
+  - eddsa-signature-nist-disallowed
+  - eddsa-signature-legacy-verification-scope
+  applies_from: '2036'
+- institution: Executive Office of the President of the United States
+  document_version: EO 14412, 2026-06-22
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - 美国联邦机构的高价值资产或高影响系统；所引 OMB 实施备忘录排除国家安全系统。
+    - 系统迁移里程碑，限数字签名用途。
+  original_status: PQC for digital signatures by December 31, 2031
+  claim_ids:
+  - eddsa-signature-priority-hva-deadline
+  deadline: '2031-12-31'
+- institution: Office of Management and Budget
+  document_version: M-26-15, 2026-06-24
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - 美国联邦机构 PQC 迁移计划，排除国家安全系统。
+    - Phase 4 的规划用语为 should migrate，年份精度为 2031。
+  original_status: Phase 4 (Signature Migration – 2031)
+  claim_ids:
+  - eddsa-signature-priority-plan-phase
+  applies_from: '2031'
+  applies_until: '2031'
+gaps:
+- §4.1.1 表 2 未单列 EdDSA 在 2035 年之后验证历史签名的授权。判断特定验证场景需补充适用规范。
 review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/review
+  collected_by: Codex /root/policy
+  reviewed_by: Codex /root/audit
   independence: independent
-  scope: EdDSA（FIPS 186 范围） 的签名用途、CRQC 条件及 M-QV-001 映射。
-  notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+  scope: 仅复核本次新增的机构立场、时间、经典强度、提前迁移安排和历史验证限制；原风险主张保留各自的审核记录。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

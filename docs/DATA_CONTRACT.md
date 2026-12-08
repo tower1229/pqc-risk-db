@@ -1,4 +1,4 @@
-# 数据契约 0.2.0
+# 数据契约 0.2.1
 
 2026-12-08。适用于维护 YAML 和当前 JSON 快照。方法论版本为 0.1.0。字段全集、枚举与必填条件见 [common](../schemas/common.schema.json)、[entity](../schemas/entity.schema.json) 和 [evidence](../schemas/evidence.schema.json)。
 
@@ -16,6 +16,10 @@ scheme 的固定状态可为 true、false、null。configuration 有方案引用
 - 原文发布日期和修订日期保留原有精度；成功访问、最近复核与本库结论变更分别记录。规范成熟度与本库审核状态独立。审核元数据保留实际采集者、复核者、独立性、核对范围和说明。
 - 参数要求与声明式条件可整理类型、单位和运算符。当前读取按对象与标识匹配，条件以原范围返回；通用规则求值留到真实查询需要时实施。
 
+## 机构立场
+
+`institutional_stances[]` 记录发布机构、文档版本、原始状态、作用域及相关主张。其 `claim_ids` 引用本实体的来源陈述。可选 deadline 表示须完成迁移的最后期限，applies_from / applies_until 表示机构状态适用的期间。分别记录原文能够确定的年、季度、月或日。经典安全强度门槛、系统类别、用途、例外等限定条件须随记录返回。机构要求单独展示，风险映射始终沿自己的证据链计算。
+
 ## 分类视图
 
 录入者只维护已核对的映射和需要明示的 `assessment_gaps[]`。每个缺口含 `scope`、`assessment_status`、原因列表 `missing_information` 和相关 `claim_ids`。导出时为每个实体生成 `assessments[]`：
@@ -32,6 +36,8 @@ scheme 的固定状态可为 true、false、null。configuration 有方案引用
 `npm run check` 检查数据结构、引用、测试和仓库指引。`npm run --silent export:data` 输出经校验的 reviewed 数据，包含 entities、evidence、schema_version、methodology_version 和 evidence_usage。evidence_usage 列出引用各证据的实体和主张，含通过 source_claim_ids 间接依赖的映射。每次构建使用固定排序，无运行时时间戳；同一输入可重复构建。
 
 `npm run --silent lookup -- <名称或标识> [命名空间]` 返回 matched、ambiguous 或 unrecognized、实体记录及相关证据。名称/实体 ID/同义名忽略大小写，标识使用原值精确匹配，指定命名空间后仅在该空间匹配标识。仓库版本中生成的快照可供本地读取，正式开放发布的元数据和许可见 [计划](PLAN.md)。
+
+精简查询使用 `--view risk` 或 `--view policy`。两种结果保留同样的名称/命名空间匹配语义。每个命中项带稳定 ID、名称、对应的 `assessments` 或 `institutional_stances`、所引用的主张和支持映射的来源主张。风险视图同时保留 cryptographic_analysis 与 operational_assumptions 中的评价条件。响应顶层的 evidence 仅含该视图引用的证据。政策视图中的空数组表示该匹配对象尚无已收录的机构立场；完整记录仍可用默认查询读取。0.2.1 校验器仍接受原有 0.2.0 记录；写入新增 deadline 字段的实体使用 0.2.1。发布快照声明当前契约，内部记录保留各自的版本。
 
 ## 从 0.1.0 迁移
 

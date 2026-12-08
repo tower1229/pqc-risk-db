@@ -76,7 +76,7 @@ export function buildDataset(root) {
       for (const source of sources) evidence_usage[source].push({ entity_id: entity.id, claim_id: claim.claim_id });
     }
   }
-  return { schema_version: '0.2.0', methodology_version: '0.1.0', entities, evidence, evidence_usage };
+  return { schema_version: '0.2.1', methodology_version: '0.1.0', entities, evidence, evidence_usage };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

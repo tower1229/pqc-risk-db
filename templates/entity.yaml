@@ -1,5 +1,5 @@
 # 编辑为真实对象后放入 data/candidates/；模板不是文献条目。
-schema_version: "0.2.0"
+schema_version: "0.2.1"
 record_type: entity
 entity_type: scheme
 id: replace-with-stable-entity-id

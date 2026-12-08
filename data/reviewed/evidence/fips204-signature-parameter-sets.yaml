@@ -1,0 +1,21 @@
+schema_version: 0.2.0
+record_type: evidence
+id: fips204-signature-parameter-sets
+publisher: National Institute of Standards and Technology
+title: Module-Lattice-Based Digital Signature Standard
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26
+document_id: FIPS 204
+document_version: 2024-08-13 Final
+locator: §4 表 1、表 2 对应参数集行及额定类别说明，§3.6.1 密钥生成 RBG，§5.2 与 §5.4 关于直接签署及预哈希，摘要关于量子对手。
+accessed_at: '2026-12-08T04:57:16Z'
+reviewed_at: '2026-12-08T05:00:47Z'
+review_status: reviewed
+specification_status: final
+license_note: 保留原文出处，记录参数值与自行归纳的适用范围。
+source_published_at: '2024-08-13'
+review:
+  collected_by: Codex /root/signatures
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: §4 表 1、表 2 对应参数集行及额定类别说明，§3.6.1 密钥生成 RBG，§5.2 与 §5.4 关于直接签署及预哈希，摘要关于量子对手。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

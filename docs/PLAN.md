@@ -46,6 +46,8 @@
 | 来源 | 发现变化 | 复核时看什么 |
 | --- | --- | --- |
 | [FIPS 203 出版页](https://csrc.nist.gov/pubs/fips/203/final) | Document History、Planning Note、Errata 附件 | 对照原表或条款、附件版本与哈希。工作簿变化后先确认影响行。 |
+| [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)、[FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | 出版历史、勘误、附件修订 | 按参数集定位表格行，复核数值、类别和签署条件。 |
+| [EO 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)、[OMB M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf) | 后继行政令与实施备忘录 | 核对优先系统范围、目标日期精度、规范措辞和排除项；分别追溯到原发布者。 |
 | [NIST IR 8547 出版页](https://csrc.nist.gov/pubs/ir/8547/final) | Draft/Final 和后续修订 | 区分算法分析、机构过渡要求与适用制度。 |
 | [RFC 9846 状态](https://www.rfc-editor.org/info/rfc9846/) | 更新、取代关系及勘误 | 对比具体条款。RFC 8446 是本批 TLS 历史对照。 |
 | [IANA TLS 注册表](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4) | 目标代码点的字段、行引用与状态 | 区分整表更新时间、目标行实际变化和规范变化。 |
