@@ -7,15 +7,15 @@ url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3
 document_id: RFC 7518
 document_version: May 2015
 source_published_at: 2015-05
-locator: §3.3 第 1、2 段给出方案和最低密钥长度。alg 表的 RS256、RS384 行及表后签名与验签段指定各自散列。
-accessed_at: 2026-12-08T10:31:30Z
+locator: §3.3 第 1、2 段给出签名方案和最低密钥长度。alg 表的 RS256、RS384、RS512 三行，以及表前和表后的签名与验证段，指定相应的散列。
+accessed_at: 2026-12-08T10:37:05Z
 review_status: reviewed
-reviewed_at: 2026-12-08T10:31:30Z
+reviewed_at: 2026-12-08T10:37:05Z
 specification_status: final
 license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
 review:
-  collected_by: Codex /root/collect_a；Codex /root/retest_b（RS384）
+  collected_by: Codex /root/collect_a；Codex /root/retest_b（RS384）；Codex /root/final_a（RS512）
   reviewed_by: Codex /root/c01_judge
   independence: independent
-  scope: §3.3 RS256 和 RS384 的原值、算法、签名与验签散列及共同的最低密钥长度。
-  notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+  scope: §3.3 第 1、2 段给出签名方案和最低密钥长度。alg 表的 RS256、RS384、RS512 三行，以及表前和表后的签名与验证段，指定相应的散列。
+  notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
