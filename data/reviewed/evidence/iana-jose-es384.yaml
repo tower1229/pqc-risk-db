@@ -3,10 +3,10 @@ record_type: evidence
 id: iana-jose-es384
 publisher: Internet Assigned Numbers Authority (IANA)
 title: JSON Object Signing and Encryption (JOSE)
-url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: jose.xml 的 registry id web-signature-encryption-algorithms 中 ES384 记录。该记录 date="2015-01-23"、updated="2015-01-30"，值为 ES384，说明为 ECDSA using P-384 and SHA-384，用途为 alg，JOSE Implementation Requirements 为 Optional，引用 RFC 7518 §3.4，分析文档为 n/a。注册表根元素 updated="2026-11-16" 是整组日期，不是这一行的修订日。
+locator: https://www.iana.org/assignments/jose/jose.xml 中 id 为 web-signature-encryption-algorithms 的 registry。ES384 的 record 带属性 date="2015-01-23" 与 updated="2015-01-30"。子元素 value 为 ES384，description 为 ECDSA using P-384 and SHA-384，usage 为 alg，requirements 为 Optional，xref 指向 RFC 7518 section 3.4，analysis 为 n/a。整组日期是文档根下的子元素 updated，文本为 2026-11-16；它不是根元素的属性，也不是该 record 的 updated 属性。
 accessed_at: 2026-12-08T11:32:35Z
 reviewed_at: 2026-12-08T11:32:35Z
 review_status: reviewed

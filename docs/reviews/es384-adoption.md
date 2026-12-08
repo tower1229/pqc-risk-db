@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- |
 | `jose-es384-registration` | jose.xml，ES384，`date="2015-01-23"`，`updated="2015-01-30"` | JOSE `alg` | 值、说明和用途与 XML 一致。说明不是别名。 | 接受 |
 | `jose-es384-implementation-requirement` | 同一行 `requirements` 为 Optional | JOSE 实现要求 | 与登记身份分开。 | 接受 |
-| `iana-jose-es384` 日期 | 行级 `updated="2015-01-30"`；根元素 `updated="2026-11-16"` 是组日期 | 仅这一行 | A、B 都写了行日期未知，与 XML 不符。 | 退回该项；入库时写入行日期 |
+| `iana-jose-es384` 日期 | [jose.xml](https://www.iana.org/assignments/jose/jose.xml) 中 ES384 `record` 的属性 `date="2015-01-23"`、`updated="2015-01-30"`。组日期是根下子元素 `<updated>2026-11-16</updated>` | 仅这一行 | A、B 都写了行日期未知，与 XML 不符。 | 退回该项；入库时写入行日期 |
 | `jose-es384-binding` | RFC 7518 §3.4 定义段、alg 表、[DSS]=FIPS PUB 186-4（2013 年 7 月） | P-384 与 SHA-384 | `targets` 只引用本主张。 | 接受 |
 | `jose-es384-signature-encoding` | RFC 7518 §3.4：R 与 S 各 384 比特，签名 96 八位字节 | JWS 签名长度 | 这是标识的固定参数，不支持“指向 ECDSA 方案”这一关系。 | 接受；从 `targets` 移出，保留参数和运行条件 |
 | `jose-es384-fully-specified` | RFC 9864 §2.1 括注 | RFC 7518 的 JOSE ECDSA 注册，举例是 COSE ES256 | 该段没有点名 ES384，复数陈述可以覆盖。 | 接受 |

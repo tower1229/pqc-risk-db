@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseDocument } from 'yaml';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
 
@@ -332,30 +333,53 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
   assert.equal(dataset.evidence_usage['rfc9864-cose-es384-deprecated'], undefined);
   assert.ok(dataset.evidence_usage['nist-ir8547-signatures'].every((use) => use.entity_id !== 'jose-es384'));
   const iana = full.evidence.find((source) => source.id === 'iana-jose-es384');
+  assert.equal(iana.url, 'https://www.iana.org/assignments/jose/jose.xml');
   assert.equal(iana.source_published_at, '2015-01-23');
   assert.equal(iana.source_updated_at, '2015-01-30');
-  assert.match(iana.locator, /2015-01-30/);
+  assert.match(iana.locator, /date="2015-01-23"/);
+  assert.match(iana.locator, /updated="2015-01-30"/);
+  assert.match(iana.locator, /子元素 updated/);
+  assert.doesNotMatch(iana.locator, /根元素的属性 updated|根元素 updated=/);
   assert.equal((iana.gaps ?? []).some((gap) => gap.includes('未给出该行')), false);
   const rfc = full.evidence.find((source) => source.id === 'rfc7518-jose-es384');
-  assert.match(rfc.locator, /§3\.4/);
-  assert.doesNotMatch(rfc.locator, /§3\.1|§7\.1/);
+  assert.match(rfc.locator, /alg 表/);
+  assert.match(rfc.locator, /96/);
+  assert.match(rfc.locator, /\[DSS\]/);
+  assert.doesNotMatch(rfc.locator, /§3\.1|§7\.1|ES256|步骤 2/);
+  const fullySpecified = full.evidence.find((source) => source.id === 'rfc9864-jose-ecdsa-fully-specified');
+  assert.match(fullySpecified.locator, /§2\.1/);
+  assert.doesNotMatch(fullySpecified.locator, /§4\.2\.2|Updates/);
+  const registration = entry.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
+  const requirement = entry.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
+  assert.equal(requirement.claim_id, entry.registry.claim_ids[0]);
+  assert.match(registration.statement, /IANA 将 ES384 登记为 JOSE 的 alg 值/);
+  assert.match(requirement.statement, /为 Optional。$/);
 
   const root = mkdtempSync(join(tmpdir(), 'pqc-es384-status-'));
   try {
     cpSync(join(repo, 'data'), join(root, 'data'), { recursive: true });
     const path = join(root, 'data/reviewed/entity/jose-es384.yaml');
-    const original = readFileSync(path, 'utf8');
-    const changed = original
-      .replaceAll('JOSE Implementation Requirements: Optional', 'JOSE Implementation Requirements: Deprecated')
-      .replaceAll('给出的 JOSE Implementation Requirements 为 Optional。', '给出的 JOSE Implementation Requirements 为 Deprecated。');
-    assert.notEqual(changed, original);
-    writeFileSync(path, changed);
+    // Query isolation only. This copy does not record previous_statuses.
+    const record = parseDocument(readFileSync(path, 'utf8')).toJS();
+    const oldRegistration = record.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
+    const oldRequirement = record.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
+    const oldBinding = record.claims.find((claim) => claim.claim_id === 'jose-es384-binding');
+    assert.equal(oldRequirement.statement, requirement.statement);
+    oldRequirement.statement = 'IANA 在 ES384 行给出的 JOSE Implementation Requirements 为 Deprecated。';
+    record.registry.original_status = 'JOSE Implementation Requirements: Deprecated';
+    writeFileSync(path, JSON.stringify(record));
     const after = buildDataset(root);
     const updated = lookup(after, 'ES384', 'iana.jose.alg').entities[0];
     assert.equal(updated.registry.original_status, 'JOSE Implementation Requirements: Deprecated');
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldRequirement.claim_id).statement,
+      oldRequirement.statement);
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldRegistration.claim_id).statement,
+      oldRegistration.statement);
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldBinding.claim_id).statement,
+      oldBinding.statement);
+    assert.deepEqual(updated.identifiers, entry.identifiers);
     assert.deepEqual(updated.parameters, entry.parameters);
     assert.deepEqual(updated.targets, entry.targets);
-    assert.deepEqual(updated.identifiers[0].claim_ids, identifier.claim_ids);
     assert.deepEqual(lookup(after, 'ES384', 'iana.jose.alg', 'risk'), risk);
     assert.deepEqual(lookup(after, 'ES384', 'iana.jose.alg', 'policy'), policy);
     assert.deepEqual(after.evidence_usage['rfc7518-jose-es384'], dataset.evidence_usage['rfc7518-jose-es384']);

@@ -6,7 +6,7 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-2.1
 document_id: RFC 9864
 document_version: October 2025
-locator: §2.1 说明 COSE 的 ECDSA 注册未指定曲线，并以 COSE 的 ES256 为例；括注写明 RFC 7518 中对应的 JOSE 注册是完全指定的。文首 Updates 包含 RFC 7518。
+locator: §2.1 说明 COSE 的 ECDSA 注册未指定曲线，并以 COSE 的 ES256 为例；括注写明 RFC 7518 中对应的 JOSE 注册是完全指定的。
 accessed_at: 2026-12-08T11:32:35Z
 reviewed_at: 2026-12-08T11:32:35Z
 review_status: reviewed
@@ -16,6 +16,7 @@ source_published_at: 2025-10
 excerpt: "The COSE algorithm registrations for ECDSA are polymorphic, since they do not specify the curve used. (The corresponding JOSE registrations in [RFC7518] are fully specified.)"
 gaps:
   - 该段没有点名 ES384。同一官方勘误 JSON 中 RFC 9864 的条目数为 0。
+  - 文首 Updates 包含 RFC 7518。本主张只依赖 §2.1 的括注，定位不收录文首或 §4.2.2。
 review:
   collected_by: Grok 4.7 (grok-4.7-high), collector B
   reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
