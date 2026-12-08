@@ -1,0 +1,23 @@
+schema_version: 0.3.0
+record_type: evidence
+id: iana-jose-eddsa
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+locator: https://www.iana.org/assignments/jose/jose.xml 中 id 为 web-signature-encryption-algorithms 的 registry。EdDSA 的 record 带属性 date="2016-08-22" 与 updated="2025-05-12"。子元素 value 为 EdDSA，description 为 EdDSA signature algorithms，usage 为 alg，requirements 为 Deprecated，xref 指向 RFC 9864 section 2.2，analysis 指向 RFC 8032。整组日期是文档根下的子元素 updated，文本为 2026-11-16；它不是根元素的属性，也不是该 record 的 updated 属性。
+accessed_at: 2026-12-08T12:06:48Z
+reviewed_at: 2026-12-08T12:12:18Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: 仅保留事实摘要与定位；第三方材料许可依原发布者说明。
+source_published_at: 2016-08-22
+source_updated_at: 2025-05-12
+excerpt: "EdDSA; EdDSA signature algorithms; alg; Deprecated; date 2016-08-22; updated 2025-05-12."
+review:
+  collected_by: "Grok 4.7（调度模型 grok-4.7-high），行日期修订者 A"
+  reviewed_by: PENDING-INDEPENDENT-REVIEW
+  independence: independent
+  scope: jose.xml 中 EdDSA 行的身份、实现要求与行级日期。
+  notes: 独立文献复核尚未写入，合入前必须替换。本证据由 iana-jose-eddsa-algorithms 拆出，只覆盖 EdDSA 这一行；实体主张语句未改。updated 只表示该行修订日。

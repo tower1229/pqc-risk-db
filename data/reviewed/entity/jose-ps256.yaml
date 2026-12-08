@@ -61,7 +61,7 @@ claims:
     usages:
     - jws-signature
   evidence_ids:
-  - iana-jose-ps-algorithms
+  - iana-jose-ps256
   review_status: reviewed
   reviewed_at: '2026-12-08T05:22:22Z'
   review:

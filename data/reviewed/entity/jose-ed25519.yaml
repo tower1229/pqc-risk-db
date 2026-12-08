@@ -33,7 +33,7 @@ claims:
     usages:
     - jws-signature
   evidence_ids:
-  - iana-jose-eddsa-algorithms
+  - iana-jose-ed25519
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
