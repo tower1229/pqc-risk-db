@@ -130,6 +130,19 @@ test('JOSE PS identifiers expose independent scheme risk and keep observed RSA s
   assert.equal(lookup(data, 'PS256', 'iana.tls-cipher-suites').status, 'unrecognized');
 });
 
+test('a revision to RFC 9864 section 6.1 reaches the JOSE RSA key-size claims', () => {
+  const dataset = buildDataset(repo);
+  const sourceId = 'rfc9864-rsa-signing';
+  const uses = dataset.evidence_usage[sourceId];
+  for (const name of ['PS256', 'PS384', 'PS512', 'RS256']) {
+    const entry = lookup(dataset, name, 'iana.jose.alg').entities[0];
+    const gaps = entry.assessment_gaps.filter((gap) => gap.assessment_status === 'needs_parameters');
+    const cited = entry.claims.filter((claim) => claim.evidence_ids.includes(sourceId));
+    assert.ok(cited.some((claim) => gaps.some((gap) => gap.claim_ids.includes(claim.claim_id))
+      && uses.some((use) => use.entity_id === entry.id && use.claim_id === claim.claim_id)), name);
+  }
+});
+
 test('JOSE EdDSA preserves historical evidence and conditional replacements without selecting a curve', () => {
   const data = buildDataset(repo);
   const namespace = 'iana.jose.alg';
