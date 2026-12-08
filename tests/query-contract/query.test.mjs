@@ -130,6 +130,59 @@ test('JOSE PS identifiers expose independent scheme risk and keep observed RSA s
   assert.equal(lookup(data, 'PS256', 'iana.tls-cipher-suites').status, 'unrecognized');
 });
 
+test('a revision to RFC 9864 section 6.1 reaches the JOSE RSA key-size claims', () => {
+  const dataset = buildDataset(repo);
+  const sourceId = 'rfc9864-rsa-signing';
+  const uses = dataset.evidence_usage[sourceId];
+  for (const name of ['PS256', 'PS384', 'PS512', 'RS256', 'RS384', 'RS512']) {
+    const entry = lookup(dataset, name, 'iana.jose.alg').entities[0];
+    const gaps = entry.assessment_gaps.filter((gap) => gap.assessment_status === 'needs_parameters');
+    const cited = entry.claims.filter((claim) => claim.evidence_ids.includes(sourceId));
+    assert.ok(cited.some((claim) => gaps.some((gap) => gap.claim_ids.includes(claim.claim_id))
+      && uses.some((use) => use.entity_id === entry.id && use.claim_id === claim.claim_id)), name);
+  }
+});
+
+test('JOSE RS source changes identify the affected fact and keep the scheme separate', () => {
+  const dataset = buildDataset(repo);
+  for (const [name, hash, requirement] of [
+    ['RS256', 'SHA-256', 'Recommended'],
+    ['RS384', 'SHA-384', 'Optional'],
+    ['RS512', 'SHA-512', 'Optional'],
+  ]) {
+    const full = lookup(dataset, name, 'iana.jose.alg');
+    assert.equal(full.status, 'matched');
+    assert.equal(full.entities.length, 1);
+    const [entry] = full.entities;
+    assert.equal(entry.parameters.signature_hash.value, hash);
+    assert.deepEqual(entry.parameters.minimum_rsa_modulus_length, { value: 2048, unit: 'bits' });
+    assert.equal(entry.registry.original_status, 'JOSE Implementation Requirements: ' + requirement);
+    const gap = entry.assessment_gaps.find((item) => item.assessment_status === 'needs_parameters');
+    const gapClaims = entry.claims.filter((claim) => gap.claim_ids.includes(claim.claim_id));
+    for (const source of ['rfc7518-jose-rs', 'rfc9864-rsa-signing', 'rfc7518-jose-ps']) {
+      const supported = gapClaims.filter((claim) => claim.evidence_ids.includes(source));
+      assert.equal(supported.length, 1, source);
+      assert.deepEqual(supported[0].evidence_ids, [source]);
+      assert.ok(dataset.evidence_usage[source].some((use) => use.claim_id === supported[0].claim_id));
+      if (source === 'rfc7518-jose-rs') {
+        assert.ok(entry.parameter_claim_ids.includes(supported[0].claim_id));
+      }
+    }
+    const identifier = entry.identifiers.find((item) => item.namespace === 'iana.jose.alg');
+    assert.ok(identifier.claim_ids.every((id) => !entry.registry.claim_ids.includes(id)));
+    const risk = lookup(dataset, name, 'iana.jose.alg', 'risk');
+    const bindingIds = risk.entities[0].targets[0].claim_ids;
+    assert.ok(risk.entities[0].claims.some((claim) => bindingIds.includes(claim.claim_id)
+      && claim.scope.parameters?.signature_hash?.value === hash));
+    assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
+    assert.deepEqual(risk.linked_entities.map((item) => item.id), ['rsassa-pkcs1-v1-5']);
+    assert.ok(risk.linked_entities[0].assessments.some((item) =>
+      item.risk_level === 'quantum-vulnerable' && item.scope.attack_model));
+    const policy = lookup(dataset, name, 'iana.jose.alg', 'policy');
+    assert.deepEqual(policy.entities[0].institutional_stances, []);
+  }
+});
+
 test('JOSE EdDSA preserves historical evidence and conditional replacements without selecting a curve', () => {
   const data = buildDataset(repo);
   const namespace = 'iana.jose.alg';

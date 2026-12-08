@@ -6,16 +6,16 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1
 document_id: RFC 9864
 document_version: October 2025
-locator: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
-accessed_at: '2026-12-08T05:20:45Z'
+locator: §6.1 第一段点名 RS256、RS384、RS512 和 PS* 可用不同大小的密钥，并举出 2048 与 4096 位。第二段说明未提出新的 RSA 注册项。文首 Updates 包含 RFC 7518。
+accessed_at: 2026-12-08T10:37:05Z
 review_status: reviewed
-reviewed_at: '2026-12-08T05:22:22Z'
+reviewed_at: 2026-12-08T10:37:05Z
 specification_status: final
 license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
 source_published_at: 2025-10
 review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/audit
+  collected_by: Codex /root/collection（原证据）；Codex /root/collect_a（本次扩展）；Codex /root/retest_b（RS384）；Codex /root/final_a（RS512）
+  reviewed_by: Codex /root/c01_judge
   independence: independent
-  scope: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
-  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+  scope: §6.1 第一、二段，PS* 与 RS256、RS384、RS512 的可用密钥大小及未新增 RSA 标识的说明。
+  notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
