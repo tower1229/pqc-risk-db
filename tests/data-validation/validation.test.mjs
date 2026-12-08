@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { assessments } from '../../scripts/export-data.mjs';
 import { stringify } from 'yaml';
 import { parseYaml, validateDocuments, validateRepository } from '../../scripts/validate-data.mjs';
 import { evidence, entity, classifiedEntity, doc } from './fixtures.mjs';
@@ -67,37 +68,34 @@ test('reviewed records need audit metadata and cannot mislabel the same actor as
   assert.deepEqual(check(dishonest).errors, []);
 });
 
-test('nonassessed states cannot carry a risk label and missing-context states must explain gaps', () => {
+test('gaps need an explanation and cannot carry an authored risk label', () => {
   const record = entity();
-  record.dataset_classification.risk_level = 'quantum-safe';
-  rejects([evidence(), record], /must be null/);
-  record.dataset_classification.risk_level = null;
-  record.dataset_classification.assessment_status = 'needs_context';
-  record.dataset_classification.missing_information = [];
+  record.assessment_gaps = [{ scope: {}, assessment_status: 'needs_context', claim_ids: [], missing_information: [] }];
   rejects([evidence(), record], /fewer than 1 items/);
+  record.assessment_gaps[0].missing_information.push('Missing usage.');
+  record.assessment_gaps[0].risk_level = 'quantum-safe';
+  rejects([evidence(), record], /additional properties/);
 });
 
-test('classification requires a sourced mapping with matching rule, label and explicit scope', () => {
-  assert.deepEqual(check(evidence(), classifiedEntity()).errors, []);
-  const noSource = classifiedEntity();
-  noSource.claims[1].evidence_ids = [];
-  rejects([evidence(), noSource], /fewer than 1 items/);
-  const wrongClaim = classifiedEntity();
-  wrongClaim.dataset_classification.claim_ids = ['fixture-identity'];
-  rejects([evidence(), wrongClaim], /requires classification_mapping/);
-  const wrongRule = classifiedEntity();
-  wrongRule.claims[1].rule_id = 'M-QS-001';
-  rejects([evidence(), wrongRule], /rule does not match/);
-  const broad = classifiedEntity();
-  broad.dataset_classification.scope.usages = ['ALL USES'];
-  rejects([evidence(), broad], /scope differs/);
+test('the assessed view inherits the label and entire scope of a reviewed mapping', () => {
+  const record = classifiedEntity();
+  assert.deepEqual(check(evidence(), record).errors, []);
+  assert.deepEqual(assessments(record), [{ scope: record.claims[1].scope, assessment_status: 'assessed',
+    risk_level: 'quantum-vulnerable', claim_ids: ['fixture-classification'], missing_information: [] }]);
+  record.claims[1].evidence_ids = [];
+  rejects([evidence(), record], /fewer than 1 items/);
+  record.claims[1].evidence_ids = ['fixture-evidence'];
+  record.claims[1].rule_id = 'M-QS-001';
+  rejects([evidence(), record], /rule does not match/);
+  record.claims[1].review_status = 'candidate';
+  assert.equal(assessments(record)[0].risk_level, null);
 });
 
 test('fixed parameter sets do not supply an assessment; parameter type and unit are checked', () => {
   const record = entity();
   record.parameter_set_fixed = true;
   assert.deepEqual(check(evidence(), record).errors, []);
-  assert.equal(record.dataset_classification.risk_level, null);
+  assert.equal(assessments(record)[0].risk_level, null);
   record.parameter_requirements = [{ name: 'size', type: 'integer', unit: 'bits', required: true, claim_ids: ['fixture-identity'] }];
   record.parameters = { size: { value: '42', unit: 'bytes' } };
   rejects([evidence(), record], /wrong parameter type/);
@@ -108,6 +106,7 @@ test('source-defined parameter names are not mistaken for repository metadata', 
   const record = entity();
   for (const name of ['claim_ids', 'evidence_ids', 'source_claim_ids', 'entity_ref', 'review_status']) {
     record.parameters = { [name]: { value: 'FIXTURE source-defined value' } };
+    record.parameter_claim_ids = ['fixture-identity'];
     record.claims[0].scope.parameters = structuredClone(record.parameters);
     assert.deepEqual(check(evidence(), record).errors, []);
   }
@@ -135,26 +134,51 @@ test('classification scope cannot contradict its fixed entity parameters', () =>
   record.parameter_set_fixed = true;
   record.parameters = { size: { value: 256, unit: 'bits' } };
   record.claims[1].scope.parameters = { size: { value: 128, unit: 'bits' } };
-  record.dataset_classification.scope = structuredClone(record.claims[1].scope);
+  record.parameter_claim_ids = ['fixture-identity'];
+  record.claims[0].scope.parameters = structuredClone(record.parameters);
   rejects([evidence(), record], /classification conflicts with fixed entity parameter/);
   record.claims[1].scope.parameters = structuredClone(record.parameters);
-  record.dataset_classification.scope = structuredClone(record.claims[1].scope);
   assert.deepEqual(check(evidence(), record).errors, []);
 });
 
-test('opposing reviewed quantum mappings with identical scopes remain disputed', () => {
+test('published parameter values require an explicit local source with matching value and unit', () => {
   const record = classifiedEntity();
+  record.parameter_set_fixed = true;
+  record.parameters = { size: { value: 256, unit: 'bits' } };
+  rejects([evidence(), record], /no reviewed source statement/);
+  record.parameter_claim_ids = ['fixture-classification'];
+  rejects([evidence(), record], /must be a source_statement/);
+  record.parameter_claim_ids = ['fixture-identity'];
+  record.claims[0].scope.parameters = { size: { value: 256, unit: 'bytes' } };
+  rejects([evidence(), record], /no reviewed source statement/);
+  record.claims[0].scope.parameters.size.unit = 'bits';
+  assert.deepEqual(check(evidence(), record).errors, []);
+});
+
+test('opposing quantum mappings stay disputed across set order; other properties remain visible', () => {
+  const record = classifiedEntity();
+  record.claims[1].scope.usages = ['a', 'b'];
   const opposed = structuredClone(record.claims[1]);
+  opposed.scope.usages.reverse();
   opposed.claim_id = 'fixture-opposed';
   opposed.rule_id = 'M-QS-001';
   opposed.risk_level = 'quantum-safe';
   record.claims.push(opposed);
-  rejects([evidence(), record], /opposing reviewed quantum mappings/);
-  record.dataset_classification.assessment_status = 'disputed';
-  record.dataset_classification.risk_level = null;
-  record.dataset_classification.claim_ids.push('fixture-opposed');
-  record.dataset_classification.missing_information = ['FIXTURE disagreement requires review.'];
+  const weak = structuredClone(opposed);
+  weak.claim_id = 'fixture-classical';
+  weak.rule_id = 'M-WEAK-001';
+  weak.risk_level = 'weak';
+  record.claims.push(weak);
   assert.deepEqual(check(evidence(), record).errors, []);
+  const views = assessments(record);
+  assert.deepEqual(views.map((v) => v.risk_level), [null, 'weak']);
+  assert.equal(views[0].assessment_status, 'disputed');
+  assert.deepEqual(views[0].claim_ids.sort(), ['fixture-classification', 'fixture-opposed']);
+  opposed.scope.usages = ['c'];
+  assert.equal(assessments(record).length, 3);
+  record.assessment_gaps = [{ scope: { ...opposed.scope }, assessment_status: 'needs_context',
+    missing_information: ['Need deployment context.'], claim_ids: [] }];
+  assert.equal(assessments(record).find((v) => v.scope.usages.includes('c')).risk_level, null);
 });
 
 test('configurations cannot contradict fixed scheme parameters', () => {
@@ -190,10 +214,13 @@ test('composite and registry identities are supported without inheriting compone
   registry.identifiers[0].claim_ids = ['fixture-registry-identity'];
   registry.registry = { name: 'FIXTURE registry', original_status: 'FIXTURE status', claim_ids: ['fixture-registry-identity'] };
   registry.targets = [{ entity_ref: scheme.id, claim_ids: ['fixture-registry-identity'] }];
-  registry.dataset_classification.assessment_status = 'not_applicable';
   assert.deepEqual(check(evidence(), scheme, profile, registry).errors, []);
-  registry.dataset_classification = classifiedEntity().dataset_classification;
-  rejects([evidence(), scheme, registry], /constant|must be null/);
+  registry.targets = [];
+  rejects([evidence(), scheme, registry], /required property 'gaps'/);
+  registry.gaps = ['Fixture target identity pending.'];
+  assert.deepEqual(check(evidence(), scheme, registry).errors, []);
+  registry.claims.push(classifiedEntity().claims[1]);
+  rejects([evidence(), scheme, registry], /constant/);
 });
 
 test('partial dates retain precision while invalid calendar dates are rejected', () => {

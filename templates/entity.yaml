@@ -1,5 +1,5 @@
 # 编辑为真实对象后放入 data/candidates/；模板不是文献条目。
-schema_version: "0.1.0"
+schema_version: "0.2.0"
 record_type: entity
 entity_type: scheme
 id: replace-with-stable-entity-id
@@ -11,12 +11,10 @@ specification_status: unknown
 parameter_set_fixed: null
 identifiers: []
 claims: []
-dataset_classification:
-  risk_level: null
-  assessment_status: unassessed
-  claim_ids: []
-  scope: {}
-  missing_information:
-    - "补齐本对象的权威定义、原文位置、用途和性质。"
+assessment_gaps:
+  - assessment_status: unassessed
+    claim_ids: []
+    scope: {}
+    missing_information: ["补齐本对象的权威定义、原文位置、用途和性质。"]
 gaps:
   - "这是录入起点；尚未核对任何来源，不得直接转入 reviewed。"

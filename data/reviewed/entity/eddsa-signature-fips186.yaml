@@ -1,0 +1,65 @@
+schema_version: 0.2.0
+record_type: entity
+id: eddsa-signature-fips186
+name: EdDSA（FIPS 186 范围）
+review_status: reviewed
+reviewed_at: '2026-12-08T04:50:08Z'
+specification_status: final
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: false
+claims:
+- claim_id: eddsa-signature-crqc
+  statement: NIST 将 FIPS 186 采用的 RFC 8032 EdDSA 列入在 CRQC 上易受 Shor 算法影响的数字签名算法。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-authenticity
+    attack_model: Shor 算法运行于具备密码分析能力的量子计算机（CRQC）。
+    conditions:
+    - 适用于 NIST IR 8547 §2.1.1 讨论的 FIPS 186 采用的 RFC 8032 EdDSA。
+  evidence_ids:
+  - nist-ir8547-signatures
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: EdDSA（FIPS 186 范围），§2.1.1 的签名族、用途及 Shor/CRQC 前提。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+- claim_id: eddsa-signature-qv
+  statement: 在所述 CRQC 模型下，FIPS 186 范围的 EdDSA 签名具有量子脆弱性。
+  basis: classification_mapping
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-authenticity
+    attack_model: Shor 算法运行于具备密码分析能力的量子计算机（CRQC）。
+    conditions:
+    - 适用于 NIST IR 8547 §2.1.1 讨论的 FIPS 186 采用的 RFC 8032 EdDSA。
+  evidence_ids:
+  - nist-ir8547-signatures
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  source_claim_ids:
+  - eddsa-signature-crqc
+  rule_id: M-QV-001
+  methodology_version: 0.1.0
+  risk_level: quantum-vulnerable
+  rationale: NIST 指明该签名算法与 Shor 算法所需的量子计算能力。
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: EdDSA（FIPS 186 范围），M-QV-001 及其依赖的来源主张、用途和攻击模型。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/review
+  independence: independent
+  scope: EdDSA（FIPS 186 范围） 的签名用途、CRQC 条件及 M-QV-001 映射。
+  notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
