@@ -1,0 +1,21 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-jose-rs
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3
+document_id: RFC 7518
+document_version: May 2015
+source_published_at: 2015-05
+locator: §3.3 首段的签名方案、第二段的 RSA 密钥下限、alg 表 RS256 行及相邻的签名与验签说明。§6.3.1.1 首段及下一段的尺寸示例说明 JWK 公钥模数 n。
+accessed_at: 2026-12-08T10:23:28Z
+review_status: reviewed
+reviewed_at: 2026-12-08T10:26:22Z
+specification_status: final
+license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
+review:
+  collected_by: Codex /root/collect_a
+  reviewed_by: Codex /root/c01_judge
+  independence: independent
+  scope: §3.3 首段的签名方案、第二段的 RSA 密钥下限、alg 表 RS256 行及相邻的签名与验签说明。§6.3.1.1 首段及下一段的尺寸示例说明 JWK 公钥模数 n。
+  notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。

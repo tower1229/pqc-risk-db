@@ -1,0 +1,37 @@
+# C-01 文献复核 · RS256
+
+**裁定。** RS256 的登记、参数和关联方案可入库。首轮试录未通过放量门槛。两份候选对算法和密钥下限的回答一致，但用已有证据 ID 反查时会返回不同的 RS256 主张。暂停同类分派，修订规则后在新样本上复测。
+
+2026-12-08 UTC，Codex Agent `/root/collect_a`、`/root/collect_b` 从同一基线 `69f709b` 分别在隔离工作区采集，A 的封存版本为 `1896a645`，B 为 `c24385ce`。Codex Agent `/root/c01_judge` 先独立打开规范和注册表，再读取两份封存 YAML 与交接。10:26 UTC 完成本轮内容核对。正式记录以 A 为底稿，补齐已存在证据的原文定位和审核范围。B 仅作对照。
+
+## 两份候选与原文逐项对照
+
+| 主张或字段（正式记录） | A 与 B 的实际差异 | 原文及裁定 |
+| --- | --- | --- |
+| `jose-rs256-registration`、`jose-rs256-implementation-requirement` | 两方都将登记与实现要求拆开。A 对登记同时引用 IANA 与 RFC 7518，B 只引用 IANA。两方对实现要求都只引用 IANA。 | IANA 的 RS256 行给出原值、`alg` 栏及实现要求 Recommended。RFC 7518 §3.3 给出其 JWS 签名用途。保留 A 双引以覆盖登记主张的两个前提，保留实现要求的独立主张。IANA 2026-11-16 为注册表组更新时间。[IANA 登记表](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
+| `jose-rs256-settings`（B 的 `binding`） | A、B 均以 `iana.jose.alg` 的 RS256 直接匹配注册实体，使用同一通用目标 ID 与同一固定散列。RFC 证据 ID 的 RS 后缀粒度不同。 | §3.3 首段、标识表及签名和验签段明确规定 RSASSA-PKCS1-v1_5、SHA-256。其目标与基线中的 RSASSA-PSS 和 FIPS 186 范围 RSA 签名各有不同定义。新建一个共用方案。保留源主张、目标与参数之间的引用。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
+| `jose-rs256-key-requirement`（B 的 `minimum-modulus`） | 值、单位、作用域和违规后果一致。 | §3.3 第二段给出 2048 位下限；§6.3.1.1 解释 RSA 公钥模数 n 并举 2048 位例。限制只适用于本次 JWS 签名用法。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) · [§6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) |
+| `jose-rs256-key-unknown`（B 的 `actual-modulus`） | 两方均保留 `needs_parameters/null` 及实际公钥模长缺口。A 用既有 `rfc9864-rsa-signing`，其封存 YAML 没有扩展原证据的 PS* 核对范围。B 新增 `rfc9864-rs256-key-size`，其 locator 另有 §1 术语示例。 | §6.1 第一段直接讨论多种模长。保留既有证据 ID，扩充 locator 和审核范围，同时保留 PS*。实际密钥合规性取决于部署的公钥。§1 的算法术语示例不构成此缺口所需的额外前提。[RFC 9864 §1](https://www.rfc-editor.org/rfc/rfc9864.html#section-1) · [§6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
+| `rsassa-pkcs1-v1-5-definition` | A 记录构造与散列选择，另指附录 A.2.4。B 在同一主张增加 §8.2 的经典安全猜想，并保留前提。 | §8.2 定义两项 RSA 原语和签名编码，附录列有不同散列。B 对猜想的表述有原文依据，但会在完整查询中额外返回经典判断。本次采纳 A 的构造主张，已足以确定身份和 RSA 族归属。[RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) · [A.2.4](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.2.4) |
+| `rsassa-pkcs1-v1-5-rsa-family-quantum`、`rsassa-pkcs1-v1-5-qv` | 双方在来源层级、模型、性质、目标及规则上等义，族级主张的 ID 后缀不同。 | NIST IR 8105 §1、表 1 评估 RSA 族的签名用途。RFC 8017 §8.2 支持方案归属。本库以 M-QV-001、方法论 0.1.0 映射到通用签名方案，前提是有足以对相应模数运行 Shor 算法的大规模量子计算机。该映射属于关联方案。[NIST IR 8105](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7) · [RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) |
+
+## 触发暂停的反例
+
+输入为基线已有的 `evidence_usage["rfc9864-rsa-signing"]`。基线返回三个 PS 系列的实际模长主张。按封存 YAML 的 `evidence_ids` 对照导出实现，若分别采纳 A、B，各自会得到以下结果。两份候选本身未进入正式导出。
+
+| 版本 | 原证据 ID 能找到的 RS256 主张 | 从 RS256 的实际模长缺口正向回溯 |
+| --- | --- | --- |
+| A | `jose-rs256-key-unknown` | 指向原有 RFC 9864 §6.1 记录；封存时该记录的已核范围只写 PS*。 |
+| B | 无 | `jose-rs256-actual-modulus` 指向新证据，含 RFC 9864 §1、§6.1。 |
+| 正式记录 | `jose-rs256-key-unknown` | 继续使用原证据 ID，已独立重新核对同版本同段中的 RS256 与 PS*，也能保留三个既有 PS 引用。 |
+
+两个正向答案都把实际模长保留为未知，所据的核心原文也同为 §6.1。若该段更新，沿原证据 ID 处理上游变更的人会在 B 漏掉 RS256。另一个可见差异是按 RFC 7518 的证据反查登记主张，A 列入，B 仅从 IANA 可达。两处差异均涉及出处。适用任务门槛已触发，选择一份候选正式入库仅完成本行文献复核。
+
+## 修订、勘误与实际检查
+
+RFC 7518 原引 RFC 3447 §8.2，后继 RFC 8017 §8.2 保留同一构造。RFC 9864 §6.1 讨论 RS 系列密钥长度与术语分歧，并说明未登记新的 RSA 标识。RFC Editor 全量勘误快照的 SHA-256 为 `a5dbf34d56faec3f783647d22fe0589d66d82b4fcc5f27ec4f85220b88fce4c0`。RFC 7518 的 6612、8526、8568、8747 均未更改 §3.3 或 §6.3.1.1。RFC 8017 的 5154 更正 A.2.4 的 SHA-224 标识，另五项对本行主张无影响。RFC 3447 勘误 594 更正 §8.2.2 的验证变量，使用现行 RFC 8017 的 §8.2 构造。快照内没有 RFC 9864 勘误。[RFC 7518 出版记录](https://www.rfc-editor.org/info/rfc7518/) · [RFC 3447 §8.2](https://www.rfc-editor.org/rfc/rfc3447.html#section-8.2) · [RFC 8017](https://www.rfc-editor.org/info/rfc8017/) · [官方勘误快照入口](https://www.rfc-editor.org/api/v1/errata.json)
+
+- A、B 的采集交接分别记录 `npm run validate` 通过，59/60 条记录、各 148 条主张。正式版本运行同一命令，59 条记录、148 条主张通过。
+- 实跑 `npm run --silent lookup -- RS256 iana.jose.alg`，唯一直接命中为 `jose-rs256`，完整结果含实现要求、SHA-256、2048 bits 下限，以及唯一关联方案 `rsassa-pkcs1-v1-5`。
+- 同一查询加 `--view risk` 返回注册项的 `needs_parameters/null` 与方案的 `assessed/quantum-vulnerable`。加 `--view policy` 返回注册项的空机构立场，没有关联方案的机构立场。
+- 实跑 `npm run --silent export:data`，确认原有 RFC 9864 证据可反查三个 PS 主张和一个 RS256 主张。检查限于登记、文献主张与读取行为。

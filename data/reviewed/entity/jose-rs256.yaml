@@ -1,0 +1,144 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-rs256
+name: RS256
+review_status: reviewed
+reviewed_at: 2026-12-08T10:26:22Z
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+  - namespace: iana.jose.alg
+    value: RS256
+    claim_ids:
+      - jose-rs256-registration
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: "JOSE Implementation Requirements: Recommended"
+  claim_ids:
+    - jose-rs256-implementation-requirement
+parameters:
+  signature_hash:
+    value: SHA-256
+  minimum_rsa_modulus_length:
+    value: 2048
+    unit: bits
+parameter_claim_ids:
+  - jose-rs256-settings
+  - jose-rs256-key-requirement
+targets:
+  - entity_ref: rsassa-pkcs1-v1-5
+    claim_ids:
+      - jose-rs256-settings
+operational_assumptions:
+  - statement: 所用 RSA 密钥的模数位长至少为 2048。
+    violation_effect: 低于此下限的密钥不满足 RFC 7518 §3.3 对 RS256 的要求。
+    claim_ids:
+      - jose-rs256-key-requirement
+assessment_gaps:
+  - assessment_status: needs_parameters
+    scope:
+      usages:
+        - jws-signature
+      conditions:
+        - 核对某把 RSA 密钥是否达到 JOSE 的最低模数位长要求。
+    missing_information:
+      - 实际 RSA 公钥模数的位长度。
+    claim_ids:
+      - jose-rs256-key-requirement
+      - jose-rs256-key-unknown
+claims:
+  - claim_id: jose-rs256-registration
+    statement: IANA 在 JSON Web Signature and Encryption Algorithms 表的 alg 位置登记 RS256，用于标识 JWS 的签名算法。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-rs256
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:26:22Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: IANA 登记行的 alg 原值，以及 RFC 7518 §3.3 的 JWS 签名用途。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs256-implementation-requirement
+    statement: IANA 将 RS256 的 JOSE 实现要求列为 Recommended。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-rs256
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:26:22Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RS256 行的当前 JOSE 实现要求。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs256-settings
+    statement: RS256 以 RSASSA-PKCS1-v1_5 对 JWS Signing Input 签名和验签，使用 SHA-256。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        signature_hash:
+          value: SHA-256
+    evidence_ids:
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:26:22Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RS256 的签名方案、签名及验签散列。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs256-key-requirement
+    statement: RFC 7518 §3.3 要求用于 RS256 的 RSA 密钥至少为 2048 比特，按 RSA 模数位长核对。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        minimum_rsa_modulus_length:
+          value: 2048
+          unit: bits
+    evidence_ids:
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:26:22Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: JWS 中 RSA 密钥的规范模长下限及单位。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs256-key-unknown
+    statement: RS256 可配不同长度的 RSA 密钥。核对具体密钥的模长需取得公钥模数，例如 RSA JWK 的 n。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - rfc9864-rsa-signing
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:26:22Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: 实际公钥模长无法从 RS256 原值确定。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+review:
+  collected_by: Codex /root/collect_a
+  reviewed_by: Codex /root/c01_judge
+  independence: independent
+  scope: 注册行、JWS 参数与下限、实际密钥缺口及通用方案绑定。
+  notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
