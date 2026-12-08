@@ -134,12 +134,46 @@ test('a revision to RFC 9864 section 6.1 reaches the JOSE RSA key-size claims', 
   const dataset = buildDataset(repo);
   const sourceId = 'rfc9864-rsa-signing';
   const uses = dataset.evidence_usage[sourceId];
-  for (const name of ['PS256', 'PS384', 'PS512', 'RS256']) {
+  for (const name of ['PS256', 'PS384', 'PS512', 'RS256', 'RS384']) {
     const entry = lookup(dataset, name, 'iana.jose.alg').entities[0];
     const gaps = entry.assessment_gaps.filter((gap) => gap.assessment_status === 'needs_parameters');
     const cited = entry.claims.filter((claim) => claim.evidence_ids.includes(sourceId));
     assert.ok(cited.some((claim) => gaps.some((gap) => gap.claim_ids.includes(claim.claim_id))
       && uses.some((use) => use.entity_id === entry.id && use.claim_id === claim.claim_id)), name);
+  }
+});
+
+test('JOSE RS source changes identify the affected fact and keep the scheme separate', () => {
+  const dataset = buildDataset(repo);
+  for (const [name, hash, requirement] of [
+    ['RS256', 'SHA-256', 'Recommended'],
+    ['RS384', 'SHA-384', 'Optional'],
+  ]) {
+    const full = lookup(dataset, name, 'iana.jose.alg');
+    assert.equal(full.status, 'matched');
+    assert.equal(full.entities.length, 1);
+    const [entry] = full.entities;
+    assert.equal(entry.parameters.signature_hash.value, hash);
+    assert.deepEqual(entry.parameters.minimum_rsa_modulus_length, { value: 2048, unit: 'bits' });
+    assert.equal(entry.registry.original_status, 'JOSE Implementation Requirements: ' + requirement);
+    const facts = [
+      ['key-requirement', 'rfc7518-jose-rs'],
+      ['key-unknown', 'rfc9864-rsa-signing'],
+      ['jwk-modulus', 'rfc7518-jose-ps'],
+    ];
+    for (const [suffix, source] of facts) {
+      const claimId = entry.id + '-' + suffix;
+      const claim = entry.claims.find((item) => item.claim_id === claimId);
+      assert.deepEqual(claim?.evidence_ids, [source], claimId);
+      assert.ok(dataset.evidence_usage[source].some((use) => use.claim_id === claimId));
+    }
+    const risk = lookup(dataset, name, 'iana.jose.alg', 'risk');
+    assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
+    assert.deepEqual(risk.linked_entities.map((item) => item.id), ['rsassa-pkcs1-v1-5']);
+    assert.ok(risk.linked_entities[0].assessments.some((item) =>
+      item.risk_level === 'quantum-vulnerable' && item.scope.attack_model));
+    const policy = lookup(dataset, name, 'iana.jose.alg', 'policy');
+    assert.deepEqual(policy.entities[0].institutional_stances, []);
   }
 });
 
