@@ -2,6 +2,8 @@ schema_version: 0.2.1
 record_type: entity
 id: eddsa-signature-fips186
 name: EdDSA（FIPS 186 范围）
+synonyms:
+- EdDSA
 review_status: reviewed
 reviewed_at: '2026-12-08T05:00:51Z'
 specification_status: final

@@ -2,6 +2,8 @@
 
 从标准、官方注册表和原始安全评估整理密码对象的量子风险。每项判断保留原文定位、用途、参数、攻击模型和复核记录。主要交付物为数据、数据契约及可重复生成的 JSON。
 
+首次接手的 Agent 从 [AGENTS.md](AGENTS.md) 和[接续队列](docs/STATUS.md) 开始。任务 ID 与角色已足够定位资料、产出路径、检查命令和下一位接手者。
+
 ## 读取数据
 
 使用 Node.js 24，在仓库根目录执行：
@@ -12,6 +14,7 @@ npm run check
 npm run --silent lookup -- ML-KEM-768
 npm run --silent lookup -- --view risk rsa-signature-fips186
 npm run --silent lookup -- --view policy rsa-signature-fips186
+npm run --silent lookup -- EdDSA iana.jose.alg
 npm run --silent lookup -- PS256 iana.jose.alg
 npm run --silent lookup -- '0x13,0x01' iana.tls-cipher-suites
 npm run --silent export:data > /tmp/pqc-risk-db.json
@@ -23,7 +26,7 @@ npm run --silent export:data > /tmp/pqc-risk-db.json
 
 ## 当前范围
 
-当前覆盖 FIPS 203 的三个 ML-KEM 参数集、FIPS 204 的三个 ML-DSA 参数集、FIPS 205 的十二个 SLH-DSA 参数集、RFC 7518 §3.5 的三个 JOSE 签名标识及其通用方案，以及一个 TLS 1.3 注册项。NIST IR 8547 中 RSA、ECDSA 和 EdDSA 三个传统签名族同时具备量子风险与机构迁移资料。各批的分母、未覆盖项与下一批范围见[项目状态](docs/STATUS.md)，逐项来源见[已审核数据](data/reviewed/)和[签名复核回执](docs/reviews/m1-signature-transition.md)。
+当前覆盖 FIPS 203 的三个 ML-KEM 参数集、FIPS 204 的三个 ML-DSA 参数集、FIPS 205 的十二个 SLH-DSA 参数集、RFC 7518 §3.5 的三个 JOSE 签名标识及其通用方案、RFC 9864 修订或新增的三个 JOSE EdDSA 标识，以及一个 TLS 1.3 注册项。NIST IR 8547 中 RSA、ECDSA 和 EdDSA 三个传统签名族同时具备量子风险与机构迁移资料。各批的分母、未覆盖项与下一批范围见[项目状态](docs/STATUS.md)，逐项来源见[已审核数据](data/reviewed/)和[签名复核回执](docs/reviews/m1-signature-transition.md)。
 
 | 读取入口 | 内容 |
 | --- | --- |

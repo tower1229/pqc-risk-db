@@ -129,3 +129,46 @@ test('JOSE PS identifiers expose independent scheme risk and keep observed RSA s
   assert.equal(lookup(data, 'ps256', namespace).status, 'unrecognized');
   assert.equal(lookup(data, 'PS256', 'iana.tls-cipher-suites').status, 'unrecognized');
 });
+
+test('JOSE EdDSA preserves historical evidence and conditional replacements without selecting a curve', () => {
+  const data = buildDataset(repo);
+  const namespace = 'iana.jose.alg';
+  const family = 'eddsa-signature-fips186';
+  const bare = lookup(data, 'EdDSA');
+  assert.equal(bare.status, 'ambiguous');
+  assert.deepEqual(new Set(bare.entities.map((entity) => entity.id)), new Set([family, 'jose-eddsa']));
+  const specific = lookup(data, 'EdDSA', namespace);
+  assert.equal(specific.status, 'matched');
+  const [legacy] = specific.entities;
+  assert.equal(legacy.id, 'jose-eddsa');
+  assert.equal(legacy.parameters?.edwards_parameter_set, undefined);
+  assert.ok(legacy.assessments.some((a) => a.assessment_status === 'needs_parameters' && a.risk_level === null));
+  const [previous] = legacy.registry.previous_statuses;
+  assert.match(previous.original_status, /Optional$/);
+  assert.match(legacy.registry.original_status, /Deprecated$/);
+
+  function supportingDocs(status) {
+    const evidenceIds = legacy.claims.filter((claim) => status.claim_ids.includes(claim.claim_id))
+      .flatMap((claim) => claim.evidence_ids);
+    return specific.evidence.filter((evidence) => evidenceIds.includes(evidence.id)).map((evidence) => evidence.document_id);
+  }
+  assert.ok(supportingDocs(previous).includes('RFC 8037'));
+  assert.ok(supportingDocs(legacy.registry).includes('RFC 9864'));
+  assert.deepEqual(specific.linked_entities.map((entity) => entity.id), [family]);
+  assert.deepEqual(lookup(data, 'EdDSA', namespace, 'policy').entities[0].institutional_stances, []);
+  assert.ok(specific.linked_entities[0].assessments.some((a) => a.risk_level === 'quantum-vulnerable' && a.scope.attack_model));
+
+  const replacements = legacy.migration_candidates;
+  assert.equal(replacements.length, 2);
+  for (const value of ['Ed25519', 'Ed448']) {
+    const [replacement] = lookup(data, value, namespace).entities;
+    assert.equal(replacement.parameters.edwards_parameter_set.value, value);
+    assert.match(replacement.registry.original_status, /Optional$/);
+    const choice = replacements.find((item) => item.target_ref === replacement.id);
+    assert.ok(choice.limitations.some((condition) => condition.includes(value)));
+    assert.ok(choice.claim_ids.every((id) => legacy.claims.some((claim) => claim.claim_id === id)));
+  }
+  const impacted = data.evidence_usage['rfc9864-jose-eddsa-deprecation'];
+  assert.ok(impacted.some((use) => use.entity_id === legacy.id && legacy.registry.claim_ids.includes(use.claim_id)));
+  assert.ok(impacted.every((use) => use.entity_id !== family && !previous.claim_ids.includes(use.claim_id)));
+});

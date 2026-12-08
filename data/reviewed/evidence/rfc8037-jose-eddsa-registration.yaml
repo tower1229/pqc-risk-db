@@ -1,0 +1,21 @@
+schema_version: 0.2.1
+record_type: evidence
+id: rfc8037-jose-eddsa-registration
+publisher: Internet Engineering Task Force (IETF)
+title: CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE)
+url: https://www.rfc-editor.org/rfc/rfc8037.html#section-5
+document_id: RFC 8037
+document_version: January 2017
+locator: §5，第 7 页，JSON Web Signature and Encryption Algorithms 的 EdDSA 登记块，含 alg 用途与初始 JOSE Implementation Requirements。
+source_published_at: 2017-01
+accessed_at: '2026-12-08T05:29:58Z'
+review_status: reviewed
+reviewed_at: '2026-12-08T05:31:57Z'
+specification_status: final
+license_note: 采用自行整理的摘要与定位。原文的 Copyright Notice 指向 IETF Trust 和 BCP 78。
+review:
+  collected_by: Codex /root/collect_cold
+  reviewed_by: Codex /root/review_cold
+  independence: independent
+  scope: §5 正文第 7 页算法注册块的 EdDSA、alg 与 Optional。
+  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。

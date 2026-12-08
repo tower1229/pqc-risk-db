@@ -272,3 +272,23 @@ test('a migration deadline is versioned separately from its policy interval', ()
   record.institutional_stances[0].deadline = '2031-02-29';
   rejects([evidence(), record], /invalid calendar date/);
 });
+
+test('historical registry status requires a local source claim and a compatible schema version', () => {
+  const record = entity();
+  record.schema_version = '0.2.2';
+  record.entity_type = 'registry_mapping';
+  delete record.parameter_set_fixed;
+  record.targets = [];
+  record.gaps = ['Fixture has no target.'];
+  const previous = { original_status: 'Fixture previous', claim_ids: ['fixture-identity'] };
+  record.registry = { name: 'Fixture registry', original_status: 'Fixture current',
+    claim_ids: ['fixture-identity'], previous_statuses: [previous] };
+  assert.deepEqual(check(evidence(), record).errors, []);
+  record.schema_version = '0.2.1';
+  rejects([evidence(), record], /previous_statuses/);
+  record.schema_version = '0.2.2';
+  previous.claim_ids = [];
+  rejects([evidence(), record], /previous_statuses.*claim_ids/);
+  previous.claim_ids = ['fixture-missing-history'];
+  rejects([evidence(), record], /missing claim reference fixture-missing-history/);
+});
