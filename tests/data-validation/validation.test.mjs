@@ -262,20 +262,17 @@ test('institutional stances reference the original source statement', () => {
   rejects([evidence(), record], /institutional stance .* must cite a source_statement/);
 });
 
-test('a migration deadline is versioned separately from its policy interval', () => {
+test('a migration deadline is validated separately from its policy interval', () => {
   const record = entity();
   record.institutional_stances = [{ institution: 'FIXTURE authority', document_version: 'v1',
     original_status: 'Migration deadline', scope: {}, claim_ids: ['fixture-identity'], deadline: '2031-12-31' }];
-  rejects([evidence(), record], /deadline/);
-  record.schema_version = '0.2.1';
   assert.deepEqual(check(evidence(), record).errors, []);
   record.institutional_stances[0].deadline = '2031-02-29';
   rejects([evidence(), record], /invalid calendar date/);
 });
 
-test('historical registry status requires a local source claim and a compatible schema version', () => {
+test('historical registry status requires a local source claim', () => {
   const record = entity();
-  record.schema_version = '0.2.2';
   record.entity_type = 'registry_mapping';
   delete record.parameter_set_fixed;
   record.targets = [];
@@ -284,11 +281,15 @@ test('historical registry status requires a local source claim and a compatible 
   record.registry = { name: 'Fixture registry', original_status: 'Fixture current',
     claim_ids: ['fixture-identity'], previous_statuses: [previous] };
   assert.deepEqual(check(evidence(), record).errors, []);
-  record.schema_version = '0.2.1';
-  rejects([evidence(), record], /previous_statuses/);
-  record.schema_version = '0.2.2';
   previous.claim_ids = [];
   rejects([evidence(), record], /previous_statuses.*claim_ids/);
   previous.claim_ids = ['fixture-missing-history'];
   rejects([evidence(), record], /missing claim reference fixture-missing-history/);
+});
+
+test('only the current contract is accepted for both record types', () => {
+  for (const oldVersion of ['0.2.0', '0.2.1', '0.2.2']) {
+    rejects([{ ...evidence(), schema_version: oldVersion }, entity()], /schema_version/);
+    rejects([evidence(), { ...entity(), schema_version: oldVersion }], /schema_version/);
+  }
 });

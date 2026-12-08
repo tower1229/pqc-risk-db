@@ -1,6 +1,6 @@
 # 替换全部占位内容；记录实际成功访问时间后放入 data/candidates/。
 # 原样复制会被校验拒绝。不要为了通过校验编造时间或来源。
-schema_version: "0.2.2"
+schema_version: "0.3.0"
 record_type: evidence
 id: replace-with-stable-evidence-id
 publisher: "替换为原发布者"

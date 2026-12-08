@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -171,4 +171,48 @@ test('JOSE EdDSA preserves historical evidence and conditional replacements with
   const impacted = data.evidence_usage['rfc9864-jose-eddsa-deprecation'];
   assert.ok(impacted.some((use) => use.entity_id === legacy.id && legacy.registry.claim_ids.includes(use.claim_id)));
   assert.ok(impacted.every((use) => use.entity_id !== family && !previous.claim_ids.includes(use.claim_id)));
+});
+
+test('replaying the JOSE registration update preserves the linked family and unrelated output', () => {
+  const root = mkdtempSync(join(tmpdir(), 'pqc-registration-update-'));
+  try {
+    cpSync(join(repo, 'data'), join(root, 'data'), { recursive: true });
+    const path = join(root, 'data/reviewed/entity/jose-eddsa.yaml');
+    const currentYaml = readFileSync(path, 'utf8');
+    const current = lookup(buildDataset(root), 'EdDSA', 'iana.jose.alg').entities[0];
+    // Reconstruct just the old registration from a reviewed historical assertion.
+    // The control records are fixed to today's snapshot for this software replay.
+    const historical = current.registry.previous_statuses[0];
+    const old = {
+      ...current,
+      registry: { name: current.registry.name, ...historical },
+      identifiers: current.identifiers.map(id => ({ ...id, claim_ids: historical.claim_ids })),
+      claims: current.claims.filter(claim => historical.claim_ids.includes(claim.claim_id)),
+      targets: [],
+      gaps: ['This replay isolates the RFC 8037 registration.'],
+    };
+    delete old.assessments;
+    delete old.assessment_gaps;
+    delete old.migration_candidates;
+    writeFileSync(path, JSON.stringify(old));
+    const before = buildDataset(root);
+    const original = lookup(before, 'EdDSA', 'iana.jose.alg').entities[0];
+    assert.match(original.registry.original_status, /Optional$/);
+    assert.deepEqual(before.evidence_usage['rfc8037-jose-eddsa-registration'],
+      [{ entity_id: old.id, claim_id: historical.claim_ids[0] }]);
+
+    writeFileSync(path, currentYaml);
+    const after = buildDataset(root);
+    const updated = lookup(after, 'EdDSA', 'iana.jose.alg').entities[0];
+    assert.match(updated.registry.original_status, /Deprecated$/);
+    assert.deepEqual(updated.registry.previous_statuses[0].claim_ids, original.registry.claim_ids);
+    assert.deepEqual(after.evidence_usage['rfc9864-jose-eddsa-deprecation'],
+      [{ entity_id: old.id, claim_id: 'jose-eddsa-registration' }]);
+    assert.deepEqual(after.entities.filter(record => record.id !== old.id),
+      before.entities.filter(record => record.id !== old.id));
+    for (const view of ['risk', 'policy']) {
+      assert.deepEqual(lookup(after, 'eddsa-signature-fips186', undefined, view),
+        lookup(before, 'eddsa-signature-fips186', undefined, view));
+    }
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });

@@ -1,4 +1,4 @@
-schema_version: 0.2.0
+schema_version: 0.3.0
 record_type: entity
 id: slh-dsa-sha2-128f
 name: SLH-DSA-SHA2-128f

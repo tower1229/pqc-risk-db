@@ -1,4 +1,4 @@
-schema_version: 0.2.1
+schema_version: 0.3.0
 record_type: evidence
 id: rfc9864-jose-eddsa-deprecation
 publisher: Internet Engineering Task Force (IETF)
