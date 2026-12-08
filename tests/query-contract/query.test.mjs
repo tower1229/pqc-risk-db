@@ -342,10 +342,12 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
   assert.doesNotMatch(iana.locator, /根元素的属性 updated|根元素 updated=/);
   assert.equal((iana.gaps ?? []).some((gap) => gap.includes('未给出该行')), false);
   const rfc = full.evidence.find((source) => source.id === 'rfc7518-jose-es384');
+  assert.equal(rfc.url, 'https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4');
+  assert.match(rfc.locator, /§3\.4/);
   assert.match(rfc.locator, /alg 表/);
   assert.match(rfc.locator, /96/);
   assert.match(rfc.locator, /\[DSS\]/);
-  assert.doesNotMatch(rfc.locator, /§3\.1|§7\.1|ES256|步骤 2/);
+  assert.doesNotMatch(rfc.locator, /§3\.1|§3\.5|§7\.1|ES256|步骤 2/);
   const fullySpecified = full.evidence.find((source) => source.id === 'rfc9864-jose-ecdsa-fully-specified');
   assert.match(fullySpecified.locator, /§2\.1/);
   assert.doesNotMatch(fullySpecified.locator, /§4\.2\.2|Updates/);
