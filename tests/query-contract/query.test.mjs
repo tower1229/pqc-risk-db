@@ -134,7 +134,7 @@ test('a revision to RFC 9864 section 6.1 reaches the JOSE RSA key-size claims', 
   const dataset = buildDataset(repo);
   const sourceId = 'rfc9864-rsa-signing';
   const uses = dataset.evidence_usage[sourceId];
-  for (const name of ['PS256', 'PS384', 'PS512', 'RS256', 'RS384']) {
+  for (const name of ['PS256', 'PS384', 'PS512', 'RS256', 'RS384', 'RS512']) {
     const entry = lookup(dataset, name, 'iana.jose.alg').entities[0];
     const gaps = entry.assessment_gaps.filter((gap) => gap.assessment_status === 'needs_parameters');
     const cited = entry.claims.filter((claim) => claim.evidence_ids.includes(sourceId));
@@ -148,6 +148,7 @@ test('JOSE RS source changes identify the affected fact and keep the scheme sepa
   for (const [name, hash, requirement] of [
     ['RS256', 'SHA-256', 'Recommended'],
     ['RS384', 'SHA-384', 'Optional'],
+    ['RS512', 'SHA-512', 'Optional'],
   ]) {
     const full = lookup(dataset, name, 'iana.jose.alg');
     assert.equal(full.status, 'matched');
