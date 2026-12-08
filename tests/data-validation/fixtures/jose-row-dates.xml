@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+来源: https://www.iana.org/assignments/jose/jose.xml
+获取时间: 2026-12-08T12:06:48Z
+全文 SHA-256: c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f
+本夹具只保留复现行级日期所需的官方 record 片段、组级 updated，以及同名值在另一子表的对照行。不是注册表全文。
+-->
+<registry xmlns="http://www.iana.org/assignments" id="jose">
+  <updated>2026-11-16</updated>
+  <registry id="web-signature-encryption-algorithms">
+<record date="2015-01-23" updated="2015-05-06">
+      <value>RS256</value>
+      <description>RSASSA-PKCS1-v1_5 using SHA-256</description>
+      <usage>alg</usage>
+      <requirements>Recommended</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.3"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-05-06">
+      <value>RS384</value>
+      <description>RSASSA-PKCS1-v1_5 using SHA-384</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.3"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-05-06">
+      <value>RS512</value>
+      <description>RSASSA-PKCS1-v1_5 using SHA-512</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.3"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-01-30">
+      <value>ES384</value>
+      <description>ECDSA using P-384 and SHA-384</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.4"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-01-30">
+      <value>PS256</value>
+      <description>RSASSA-PSS using SHA-256 and MGF1 with SHA-256</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.5"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-01-30">
+      <value>PS384</value>
+      <description>RSASSA-PSS using SHA-384 and MGF1 with SHA-384</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.5"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2015-01-23" updated="2015-01-30">
+      <value>PS512</value>
+      <description>RSASSA-PSS using SHA-512 and MGF1 with SHA-512</description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc7518" section="3.5"/>
+      <analysis>n/a</analysis>
+    </record>
+<record date="2016-08-22" updated="2025-05-12">
+      <value>EdDSA</value>
+      <description>EdDSA signature algorithms</description>
+      <usage>alg</usage>
+      <requirements>Deprecated</requirements>
+      <controller><xref type="person" data="IETF"/></controller>
+      <xref type="rfc" data="rfc9864" section="2.2"/>
+      <analysis><xref type="rfc" data="rfc8032"/></analysis>
+    </record>
+<record date="2025-05-12">
+      <value>Ed25519</value>
+      <description>EdDSA using the Ed25519 parameter set in <xref type="rfc" data="rfc8032" section="5.1" label-format="of"/></description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IETF"/></controller>
+      <xref type="rfc" data="rfc9864" section="2.2"/>
+      <analysis><xref type="rfc" data="rfc8032"/></analysis>
+    </record>
+<record date="2025-05-12">
+      <value>Ed448</value>
+      <description>EdDSA using the Ed448 parameter set in <xref type="rfc" data="rfc8032" section="5.2" label-format="of"/></description>
+      <usage>alg</usage>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IETF"/></controller>
+      <xref type="rfc" data="rfc9864" section="2.2"/>
+      <analysis><xref type="rfc" data="rfc8032"/></analysis>
+    </record>
+  </registry>
+  <registry id="web-key-elliptic-curve">
+<record date="2016-08-22" updated="2017-02-23">
+      <value>Ed25519</value>
+      <description>Ed25519 signature algorithm key pairs</description>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc8037" section="3.1"/>
+    </record>
+<record date="2016-08-22" updated="2017-02-23">
+      <value>Ed448</value>
+      <description>Ed448 signature algorithm key pairs</description>
+      <requirements>Optional</requirements>
+      <controller><xref type="person" data="IESG"/></controller>
+      <xref type="rfc" data="rfc8037" section="3.1"/>
+    </record>
+  </registry>
+</registry>
