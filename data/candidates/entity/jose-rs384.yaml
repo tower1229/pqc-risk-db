@@ -1,0 +1,78 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-rs384
+name: RS384
+review_status: candidate
+reviewed_at: null
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+- namespace: iana.jose.alg
+  value: RS384
+  claim_ids: [jose-rs384-registration]
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: 'JOSE Implementation Requirements: Optional'
+  claim_ids: [jose-rs384-registration]
+targets:
+- entity_ref: rsassa-pkcs1-v1-5
+  claim_ids: [jose-rs384-binding]
+parameters:
+  signature_hash: {value: SHA-384}
+  minimum_rsa_modulus_length: {value: 2048, unit: bits}
+parameter_claim_ids: [jose-rs384-binding, jose-rs384-key-requirement]
+operational_assumptions:
+- statement: 用于 RS384 的 RSA 密钥模数至少 2048 比特。
+  violation_effect: 小于该下限的密钥不满足 RFC 7518 §3.3 对 JWS 签名的强制要求。
+  claim_ids: [jose-rs384-key-requirement]
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages: [jws-signature]
+    conditions: [判断某次 RS384 部署所用密钥是否满足 RFC 7518 §3.3 的最低模数位长。]
+  missing_information: [实际使用的 RSA 密钥的模数位长。]
+  claim_ids: [jose-rs384-key-requirement, jose-rs384-key-unknown, jose-rs384-jwk-modulus]
+claims:
+- claim_id: jose-rs384-registration
+  statement: IANA 的 JSON Web Signature and Encryption Algorithms 表登记 RS384，使用位置为 alg，JOSE 实现要求为 Optional。
+  basis: source_statement
+  evidence_ids: [iana-jose-rs384]
+  scope: {usages: [jws-signature]}
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs384-binding
+  statement: RS384 为 JWS 签名和验证选定 RSASSA-PKCS1-v1_5 和 SHA-384。
+  basis: source_statement
+  evidence_ids: [rfc7518-jose-rs]
+  scope:
+    usages: [jws-signature]
+    parameters:
+      signature_hash: {value: SHA-384}
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs384-key-requirement
+  statement: RFC 7518 §3.3 要求 RS384 使用至少 2048 位的 RSA 密钥。
+  basis: source_statement
+  scope:
+    usages: [jws-signature]
+    parameters:
+      minimum_rsa_modulus_length: {value: 2048, unit: bits}
+  evidence_ids: [rfc7518-jose-rs]
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs384-key-unknown
+  statement: 同一 RS384 标识可用于不同长度的 RSA 密钥，RFC 9864 以 2048 位和 4096 位为例，实际模长需从密钥确定。
+  basis: source_statement
+  scope: {usages: [jws-signature]}
+  evidence_ids: [rfc9864-rsa-signing]
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs384-jwk-modulus
+  statement: 当实际 RSA 公钥以 JWK 表示时，n 成员给出模数值，可由该整数确定实际模长。
+  basis: source_statement
+  scope:
+    usages: [jws-signature]
+    conditions: [RSA 公钥以 JWK 表示。]
+  evidence_ids: [rfc7518-jose-ps]
+  review_status: candidate
+  reviewed_at: null

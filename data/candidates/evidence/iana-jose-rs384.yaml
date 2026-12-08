@@ -1,0 +1,17 @@
+schema_version: 0.3.0
+record_type: evidence
+id: iana-jose-rs384
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+locator: 表中 RS384 行，算法名称、算法描述、使用位置、JOSE Implementation Requirements 与 Reference 列。
+accessed_at: '2026-12-08T10:29:00Z'
+review_status: candidate
+reviewed_at: null
+specification_status: not_applicable
+license_note: 收录事实摘要和定位，原文权利依发布者条款。
+source_updated_at: '2026-11-16'
+gaps:
+- 更新时间适用于整组注册表，未公布 RS384 行的独立版本或生效日。

@@ -1,0 +1,15 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-jose-rs
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3
+document_id: RFC 7518
+document_version: May 2015
+locator: §3.3 首两段的签名族和 RSA 密钥下限、算法对照表 RS384 行及表后 SHA-384 签名与验证说明。
+accessed_at: '2026-12-08T10:29:00Z'
+review_status: candidate
+reviewed_at: null
+specification_status: final
+license_note: 收录事实摘要和定位，原文权利依发布者条款。
+source_published_at: 2015-05
