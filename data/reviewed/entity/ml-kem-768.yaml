@@ -1,0 +1,152 @@
+schema_version: 0.2.0
+record_type: entity
+id: ml-kem-768
+name: ML-KEM-768
+review_status: reviewed
+reviewed_at: '2026-12-08T04:47:30Z'
+specification_status: final
+entity_type: scheme
+parameter_set_fixed: true
+parameter_claim_ids:
+- ml-kem-768-parameters
+parameters:
+  n:
+    value: 256
+  q:
+    value: 3329
+  k:
+    value: 3
+  eta1:
+    value: 2
+  eta2:
+    value: 2
+  du:
+    value: 10
+  dv:
+    value: 4
+identifiers: []
+operational_assumptions:
+- statement: 随机比特发生器的安全强度至少为 192 比特。
+  violation_effect: 不满足 FIPS 203 对本参数集的随机性生成要求。
+  claim_ids:
+  - ml-kem-768-rbg
+claims:
+- claim_id: ml-kem-768-parameters
+  statement: FIPS 203 §8 表 2 给出 ML-KEM-768 的五个参数 k、η1、η2、du、dv 的固定取值，以及各参数集共用的两个常数 n、q。
+  basis: source_statement
+  scope:
+    parameters:
+      n:
+        value: 256
+      q:
+        value: 3329
+      k:
+        value: 3
+      eta1:
+        value: 2
+      eta2:
+        value: 2
+      du:
+        value: 10
+      dv:
+        value: 4
+  evidence_ids:
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:47:30Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: §8 表 2 的七个固定参数及其与实体参数的对应。
+    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+- claim_id: ml-kem-768-rbg
+  statement: FIPS 203 对 ML-KEM-768 要求随机比特发生器的安全强度至少为 192 比特。
+  basis: source_statement
+  scope:
+    usages:
+    - randomness-generation
+  evidence_ids:
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:47:30Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: §3.3 与表 2 对本参数集随机生成所需的最低强度。
+    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+- claim_id: ml-kem-768-assumption
+  statement: NIST 将 ML-KEM-768 列为 ML-KEM 的三个标准化参数集之一，并说明目前认为 ML-KEM 在量子对手模型下仍安全；该判断与 Module-LWE 问题的计算困难性有关。
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - shared-secret-confidentiality
+    attack_model: 拥有量子计算机的攻击者。
+    conditions:
+    - 按 FIPS 203 的 ML-KEM-768 参数集和运行要求使用，安全评估依赖 Module-LWE 等密码假设。
+  evidence_ids:
+  - fips203-csrc-abstract
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:47:30Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: NIST 对标准 KEM 的量子对手评估、用途和密码假设。
+    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+- claim_id: ml-kem-768-qs
+  statement: 按所列假设和使用条件，NIST 的评估支持 ML-KEM-768 用于抗量子密钥建立。
+  basis: classification_mapping
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - shared-secret-confidentiality
+    attack_model: 拥有量子计算机的攻击者。
+    conditions:
+    - 按 FIPS 203 的 ML-KEM-768 参数集和运行要求使用，安全评估依赖 Module-LWE 等密码假设。
+  evidence_ids:
+  - fips203-csrc-abstract
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:47:30Z'
+  source_claim_ids:
+  - ml-kem-768-assumption
+  - ml-kem-768-parameters
+  rule_id: M-QS-001
+  methodology_version: 0.1.0
+  risk_level: quantum-safe
+  rationale: FIPS 203 对 ML-KEM 给出有条件的量子安全评估，且明确规定 ML-KEM-768 的参数范围。
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: M-QS-001 与本实体引用的来源主张和作用域。
+    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+- claim_id: ml-kem-768-errata
+  statement: 在本次核对的潜在更新表中，两项拟修订分别位于附录 A 与 §5.3 算法 15 的注释，表中未列 §8 表 2 的参数变更。
+  basis: source_statement
+  scope:
+    conditions:
+    - 仅适用于证据中哈希标识的勘误工作簿。
+  evidence_ids:
+  - fips203-potential-updates
+  - fips203-csrc-abstract
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:47:30Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: NIST 公告及指定哈希的工作簿，两条拟更正的位置。
+    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/review
+  independence: independent
+  scope: 参数身份、随机数要求与密钥建立量子评估。
+  notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。

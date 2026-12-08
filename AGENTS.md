@@ -29,7 +29,7 @@
 
 ## 3. 实施与协作
 
-- 当前可运行命令是 `npm ci --ignore-scripts`、`npm run validate`、`npm test`、`npm run check`。以 `package.json` 和任务记录为准；尚无查询器、发布器、网站或 E2E 命令时，明确记为未实现。
+- 当前可运行命令是 `npm ci --ignore-scripts`、`npm run validate`、`npm test`、`npm run check`。以 `package.json` 和任务记录为准；数据读取使用 `npm run --silent lookup -- <名称或标识>` 和 `npm run --silent export:data`。网页不在数据验收路径。
 - 用最小可复查变更推进；先完成已授权工作，不因可逆实现细节反复索要确认。新增重大目标、许可授权、对外发布或不可逆操作仍按用户授权与环境权限处理。
 - 可以并行分派独立工作。每项委派写清输入、输出文件、边界和验收；同一文件由一个执行者整合。子任务完成后必须回读产物，不能将“子 agent 说完成”当成整个任务已验收。
 - 数据源、审核记录、Schema、方法论、生成视图各有职责。未来 JSON/索引/CSV/页面统一从维护数据构建；不手改派生产物或在 UI 里另写风险逻辑。

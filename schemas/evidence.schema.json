@@ -2,13 +2,13 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "record_type": {
       "const": "evidence"
     },
     "id": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/id"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/id"
     },
     "publisher": {
       "type": "string",
@@ -42,22 +42,22 @@
       "minLength": 1
     },
     "accessed_at": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/datetime"
     },
     "reviewed_at": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/nullable_datetime"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/nullable_datetime"
     },
     "review_status": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review_status"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/review_status"
     },
     "review": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/review"
     },
     "source_published_at": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/partial_date"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/partial_date"
     },
     "source_updated_at": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/partial_date"
+      "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/partial_date"
     },
     "specification_status": {
       "enum": [
@@ -114,8 +114,8 @@
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:evidence:0.1.0",
-  "title": "PQC Risk DB evidence draft 0.1.0",
+  "$id": "urn:pqc-risk-db:schema:evidence:0.2.0",
+  "title": "PQC Risk DB evidence draft 0.2.0",
   "allOf": [
     {
       "if": {
@@ -136,10 +136,10 @@
         ],
         "properties": {
           "reviewed_at": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/datetime"
+            "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/datetime"
           },
           "review": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.1.0#/$defs/review"
+            "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/review"
           }
         },
         "type": "object"

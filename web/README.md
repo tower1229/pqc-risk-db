@@ -1,6 +1,6 @@
 # 查询网站交付入口
 
-当前没有应用代码、开发服务器或 E2E 命令。本目录记录 M3 的最小需求；框架和部署目标待 [D-005](../docs/DECISIONS.md) 的条件满足后确定。使用 [pqc-web-delivery](../.agents/skills/pqc-web-delivery/SKILL.md) 开展设计和实现。
+当前没有应用代码、开发服务器或 E2E 命令。本目录保留可选消费者的设计备忘。数据发布可独立完成，明确需要网站时再选择框架与部署目标。使用 [pqc-web-delivery](../.agents/skills/pqc-web-delivery/SKILL.md) 开展设计和实现。
 
 ## 首版用户流程
 

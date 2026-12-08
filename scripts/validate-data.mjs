@@ -12,20 +12,12 @@ for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.1.0`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.2.0`),
 ]));
 const riskForRule = {
   'M-WEAK-001': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
 };
 
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
-  }
-  return value;
-}
-const same = (a, b) => JSON.stringify(stable(a)) === JSON.stringify(stable(b));
 const sameParameter = (a, b) => a?.value === b?.value && (a?.unit ?? null) === (b?.unit ?? null);
 
 export function parseYaml(text, file = '<input>') {
@@ -105,12 +97,12 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
       if (key === 'parameters') continue;
       if (key === 'evidence_ids') {
         for (const id of item) reference(doc, id, 'evidence', `${path}/${key}`, doc.collection === 'reviewed' || value.review_status === 'reviewed');
-      } else if (key === 'claim_ids' || key === 'source_claim_ids') {
+      } else if (key === 'claim_ids' || key === 'source_claim_ids' || key === 'parameter_claim_ids') {
         for (const id of item) {
           const entry = claims.get(id);
           if (!entry) fail(doc, `${path}/${key}: missing claim reference ${id}`);
           else if (entry.doc.record.id !== doc.record.id) fail(doc, `${path}/${key}: claim ${id} belongs to another entity`);
-          else if (key === 'source_claim_ids') {
+          else if (key === 'source_claim_ids' || key === 'parameter_claim_ids') {
             if (entry.claim.basis !== 'source_statement') fail(doc, `${path}/${key}: ${id} must be a source_statement`);
             if (value.review_status === 'reviewed' && entry.claim.review_status !== 'reviewed') {
               fail(doc, `${path}/${key}: reviewed mapping depends on unreviewed source claim ${id}`);
@@ -146,21 +138,12 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
         }
       }
     }
-    const classification = record.dataset_classification;
-    if (classification.assessment_status === 'assessed') {
-      for (const id of classification.claim_ids) {
-        const entry = claims.get(id);
-        if (!entry) continue;
-        const claim = entry.claim;
-        if (claim.basis !== 'classification_mapping') fail(doc, `classification ${id}: requires classification_mapping claim`);
-        if (claim.risk_level !== classification.risk_level) fail(doc, `classification ${id}: risk_level differs from mapping claim`);
-        if (!same(claim.scope, classification.scope)) fail(doc, `classification ${id}: scope differs from mapping claim; do not broaden a conclusion`);
-      }
-      const sameScopeLabels = new Set(record.claims.filter((claim) =>
-        claim.basis === 'classification_mapping' && claim.review_status === 'reviewed'
-        && same(claim.scope, classification.scope)).map((claim) => claim.risk_level));
-      if (sameScopeLabels.has('quantum-safe') && sameScopeLabels.has('quantum-vulnerable')) {
-        fail(doc, 'opposing reviewed quantum mappings share the same scope; classification must retain the dispute');
+    if (doc.collection === 'reviewed') {
+      const definitions = (record.parameter_claim_ids ?? []).map((id) => claims.get(id)?.claim).filter(Boolean);
+      for (const [name, parameter] of Object.entries(record.parameters ?? {})) {
+        if (!definitions.some((claim) => sameParameter(claim.scope.parameters?.[name], parameter))) {
+          fail(doc, `parameter ${name} has no reviewed source statement with matching value and unit`);
+        }
       }
     }
     if (record.entity_type === 'configuration') {
@@ -203,7 +186,7 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
   return { errors, recordCount: valid.length, claimCount: claims.size };
 }
 
-export function validateRepository(root = projectRoot) {
+export function readRepository(root = projectRoot) {
   const documents = [];
   const parseErrors = [];
   for (const collection of ['reviewed', 'candidates']) {
@@ -225,6 +208,11 @@ export function validateRepository(root = projectRoot) {
     }
     visit(directory);
   }
+  return { documents, parseErrors };
+}
+
+export function validateRepository(root = projectRoot) {
+  const { documents, parseErrors } = readRepository(root);
   const result = validateDocuments(documents);
   result.errors.unshift(...parseErrors);
   return result;

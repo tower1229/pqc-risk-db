@@ -1,71 +1,31 @@
 # PQC Risk DB
 
-从权威公开资料整理密码算法与构造的安全性质、量子风险、标识符、参数和机构要求，形成可追溯、可版本化的公开知识数据库。
+从标准、官方注册表和原始安全评估整理密码对象的量子风险。每项判断保留原文定位、用途、参数、攻击模型和复核记录。主要交付物为数据、数据契约及可重复生成的 JSON。
 
-项目以**来源收集 → 文献核对 → 结构化整理 → 有依据的分类映射 → 发布与查询**为工作主线。所有结论都应回答：原文说了什么、适用于什么、本库做了什么映射、还缺什么。
+## 读取数据
 
-## 当前状态
+使用 Node.js 24，在仓库根目录执行：
 
-仓库已完成初始化，执行基线为 [实施方案 v2.3](docs/PLAN.md)。当前处于 **M0 准备阶段**：有初版数据契约、校验程序、Agent 工作规则与任务入口；正式审核数据为空，查询引擎、发布包和网站尚未实现。软件测试通过不代表完成文献审核或验证密码安全性。
-
-下一步从 [项目状态](docs/STATUS.md) 中的 `M0-01` 接续。不要将目录或 Schema 的存在当成里程碑验收完成。
-
-## 三级标签与未知状态
-
-| 对外标签 | 含义 |
-| --- | --- |
-| `weak` | 适用来源支持：特定参数、用途或性质下存在经典安全问题，或安全强度不足。 |
-| `quantum-vulnerable` | 适用来源支持：所述量子攻击模型下存在有效攻击。 |
-| `quantum-safe` | 适用来源支持：在明确参数、用途与假设下抵抗已知量子攻击的评估。 |
-
-`risk_level: null` 表示当前不能给出三级分类。缺参数、缺上下文、未评估、争议等通过 `assessment_status` 表达；来源审核、规范成熟度和风险分类分别记录。标签表达有条件、有时间范围的资料整理结论。完整规则见 [METHODOLOGY.md](METHODOLOGY.md)。
-
-## 快速开始
-
-要求 Node.js 24，使用仓库中的 npm 锁文件。
-
-```bash
+```sh
 npm ci --ignore-scripts
 npm run check
+npm run --silent lookup -- ML-KEM-768
+npm run --silent lookup -- '0x13,0x01' iana.tls-cipher-suites
+npm run --silent export:data > /tmp/pqc-risk-db.json
 ```
 
-单独运行数据结构与引用检查：
+查询返回匹配的实体和证据。以 TLS 套件为例，注册行能确定名称和代码点，规范能确定记录保护与 HKDF 散列；判断某次连接的密钥建立风险还需握手信息。实体中的 `assessments` 给出各作用域的分类或缺口，`claim_ids` 可以追到具体陈述与文献位置。快照中的 `evidence_usage` 可以从发生变化的文献反查主张。
 
-```bash
-npm run validate
-npm test
-```
+## 当前范围
 
-校验程序不联网、不执行密码算法，不会因为真实数据目录为空而生成演示安全结论。测试中的合成条目只用于检查软件行为，不是公开数据库记录。当前支持范围和限制见 [数据契约](docs/DATA_CONTRACT.md)。
+当前覆盖 FIPS 203 表 2 全部三个 ML-KEM 参数集，NIST IR 8547 §2.1.1 讨论的 RSA、ECDSA 和 EdDSA 传统签名族，以及一个 TLS_AES_128_GCM_SHA256 注册项。分别可查到参数、带攻击模型的判断和握手缺口。分批覆盖情况见 [项目状态](docs/STATUS.md)，证据与文献复核见 [已审核数据](data/reviewed/) 和 [首批回执](docs/reviews/m0-first-batch.md)。
 
-## 从哪里开始
-
-| 工作 | 入口 |
+| 读取入口 | 内容 |
 | --- | --- |
-| 理解目标、范围和路线 | [最新方案](docs/PLAN.md)、[项目状态](docs/STATUS.md) |
-| Agent 接手任务 | [AGENTS.md](AGENTS.md)、[协作与规则迭代](docs/WORKFLOW.md) |
-| 采集与核对公开资料 | [来源政策](SOURCE_POLICY.md)、[贡献指南](CONTRIBUTING.md) |
-| 理解分类方法 | [方法论](METHODOLOGY.md) |
-| 修改 Schema、数据和软件 | [数据契约](docs/DATA_CONTRACT.md)、[工程决策](docs/DECISIONS.md) |
-| 设计和实现网站 | [网站交付要求](web/README.md) |
-| 处理一次失败与防复发 | [经验记录](docs/LESSONS.md)、[经验模板](templates/lesson.md) |
+| [实施方案](docs/PLAN.md) | 数据覆盖、更新、开放发布与验收 |
+| [数据契约](docs/DATA_CONTRACT.md) | YAML、实体与证据、按作用域导出的分类、缺口与迁移 |
+| [来源政策](SOURCE_POLICY.md) · [方法论](METHODOLOGY.md) | 权威来源适用范围、独立复核和映射规则 |
+| [贡献指南](CONTRIBUTING.md) · [Agent 入口](AGENTS.md) | 采集、复核、测试和接续工作 |
+| [许可状态](LICENSE_POLICY.md) | 代码和整理数据的开放授权尚待负责人确定，第三方材料保留其原有条件 |
 
-## 仓库结构
-
-| 路径 | 职责 |
-| --- | --- |
-| `docs/PLAN.md` | 已确认方案的完整正文；变更需明确版本和原因。 |
-| `docs/STATUS.md`、`docs/tasks/` | 阶段、当前任务、阻塞、验收证据与接续点。 |
-| `AGENTS.md`、`.agents/skills/` | 通用工作约定和按需读取的项目技能。 |
-| `schemas/` | 版本化 JSON Schema；初版随真实文献样例修正。 |
-| `data/candidates/`、`data/reviewed/` | 候选资料和完成规定核对的数据。 |
-| `templates/` | 数据、任务、审核和规则改进模板。 |
-| `scripts/`、`tests/` | 数据处理校验与软件行为测试。 |
-| `web/` | 数据驱动查询网站的交付入口。 |
-| `adapters/` | 未来外部格式适配；不得另行维护一套安全事实。 |
-
-## 范围与复用
-
-项目进行公开资料核对及软件、数据契约测试；项目范围不包含端点扫描、抓包、密码实验、攻击复现、自主安全证明或公司内部资产评估。机构弃用要求、注册表状态和密码学攻击结论分别记录。
-
-代码与项目整理数据将分别声明许可证，当前尚未选定，见 [许可证状态](LICENSE_POLICY.md)。第三方材料保留其来源与许可边界。项目没有发布稳定数据版本，也没有声明全算法覆盖率。
+公开标签为 weak、quantum-vulnerable 和 quantum-safe，其含义随主张的作用域返回。缺参数、缺上下文、证据不足或来源争议保留空标签。仓库当前提供已审核数据及本地构建，尚未发布带开放许可的稳定版本。

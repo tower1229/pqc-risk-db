@@ -5,12 +5,16 @@
   "description": "Source-backed public cryptographic risk knowledge data",
   "license": "UNLICENSED",
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "validate": "node scripts/validate-data.mjs",
-    "test": "node --test tests/data-validation/*.test.mjs",
+    "test": "node --test tests/data-validation/*.test.mjs tests/query-contract/*.test.mjs",
     "check:repo": "node scripts/check-repo.mjs",
-    "check": "npm run validate && npm test && npm run check:repo"
+    "check": "npm run validate && npm test && npm run check:repo",
+    "export:data": "node scripts/export-data.mjs",
+    "lookup": "node scripts/lookup.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

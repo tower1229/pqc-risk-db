@@ -1,0 +1,135 @@
+schema_version: 0.2.0
+record_type: entity
+id: ml-kem-1024
+name: ML-KEM-1024
+review_status: reviewed
+reviewed_at: '2026-12-08T04:50:08Z'
+specification_status: final
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: true
+parameter_claim_ids:
+- ml-kem-1024-parameters
+parameters:
+  n:
+    value: 256
+  q:
+    value: 3329
+  k:
+    value: 4
+  eta1:
+    value: 2
+  eta2:
+    value: 2
+  du:
+    value: 11
+  dv:
+    value: 5
+operational_assumptions:
+- statement: ML-KEM-1024 的 KeyGen 和 Encaps 在生成随机性时应使用获准的随机比特发生器，其安全强度至少为 256 比特。
+  violation_effect: 不满足 FIPS 203 对本参数集的随机性生成要求。
+  claim_ids:
+  - ml-kem-1024-rbg
+claims:
+- claim_id: ml-kem-1024-parameters
+  statement: FIPS 203 §8 表 2 的 ML-KEM-1024 行列出五个参数 k、η1、η2、du、dv 的固定取值，以及各参数集共用的两个常数 n、q。
+  basis: source_statement
+  scope:
+    parameters:
+      n:
+        value: 256
+      q:
+        value: 3329
+      k:
+        value: 4
+      eta1:
+        value: 2
+      eta2:
+        value: 2
+      du:
+        value: 11
+      dv:
+        value: 5
+  evidence_ids:
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: ML-KEM-1024，表 2 同名行的七个固定数值。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+- claim_id: ml-kem-1024-rbg
+  statement: ML-KEM-1024 的 KeyGen 和 Encaps 在生成随机性时应使用获准的随机比特发生器，其安全强度至少为 256 比特。
+  basis: source_statement
+  scope:
+    usages:
+    - randomness-generation
+  evidence_ids:
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: ML-KEM-1024，表 2 与 §3.3 的 KeyGen/Encaps 随机性要求。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+- claim_id: ml-kem-1024-assumption
+  statement: NIST 将 ML-KEM-1024 列为 ML-KEM 的三个标准化参数集之一，并说明目前认为 ML-KEM 在量子对手模型下仍安全；该判断与 Module-LWE 问题的计算困难性有关。
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - shared-secret-confidentiality
+    attack_model: 拥有量子计算机的攻击者。
+    conditions:
+    - 按 FIPS 203 的 ML-KEM-1024 参数集和运行要求使用，安全评估依赖 Module-LWE 等密码假设。
+  evidence_ids:
+  - fips203-csrc-abstract
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: ML-KEM-1024，标准 KEM 与特定参数集的对应和量子安全假设。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+- claim_id: ml-kem-1024-qs
+  statement: 按所列假设和使用条件，NIST 的评估支持 ML-KEM-1024 用于抗量子密钥建立。
+  basis: classification_mapping
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - shared-secret-confidentiality
+    attack_model: 拥有量子计算机的攻击者。
+    conditions:
+    - 按 FIPS 203 的 ML-KEM-1024 参数集和运行要求使用，安全评估依赖 Module-LWE 等密码假设。
+  evidence_ids:
+  - fips203-csrc-abstract
+  - fips203-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T04:50:08Z'
+  source_claim_ids:
+  - ml-kem-1024-assumption
+  - ml-kem-1024-parameters
+  rule_id: M-QS-001
+  methodology_version: 0.1.0
+  risk_level: quantum-safe
+  rationale: FIPS 203 的 ML-KEM 评估及其 §8 同名参数行共同确定了 ML-KEM-1024 的适用范围。
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/review
+    independence: independent
+    scope: ML-KEM-1024，M-QS-001 及其引用的来源主张、用途、条件。
+    notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/review
+  independence: independent
+  scope: ML-KEM-1024 的七项固定数值、RBG 要求、KEM 评估和分类。
+  notes: 逐项核对原文及限定条件，见 docs/reviews/nist-first-scopes.md。
