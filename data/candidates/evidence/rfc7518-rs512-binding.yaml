@@ -1,0 +1,15 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-rs512-binding
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3
+document_id: RFC 7518
+document_version: May 2015
+locator: §3.3 的 alg 对照表 RS512 行及表后 SHA-512 签名和验证说明。
+accessed_at: '2026-12-08T10:34:53Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+source_published_at: '2015-05'
+license_note: 仅保存事实摘要与原文定位，第三方材料许可由原发布者说明。

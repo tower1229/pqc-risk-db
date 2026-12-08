@@ -6,8 +6,8 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1
 document_id: RFC 9864
 document_version: October 2025
-locator: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
-accessed_at: '2026-12-08T05:20:45Z'
+locator: §6.1 首段明确列出 RS512 和 PS*，说明密钥长度可变；第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
+accessed_at: '2026-12-08T10:34:53Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:22:22Z'
 specification_status: final
@@ -18,4 +18,4 @@ review:
   reviewed_by: Codex /root/audit
   independence: independent
   scope: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
-  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。本次待复核扩展为首段关于 RS512 的实际模长说明，采集者 Codex Agent /root/final_a。

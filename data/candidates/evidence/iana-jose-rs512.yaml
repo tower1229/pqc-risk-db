@@ -1,0 +1,15 @@
+schema_version: 0.3.0
+record_type: evidence
+id: iana-jose-rs512
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+locator: JSON Web Signature and Encryption Algorithms 表 RS512 行的名称、说明、使用位置、实现要求和引用栏。更新日期为整个 JOSE 注册表组的日期。
+accessed_at: '2026-12-08T10:34:53Z'
+reviewed_at: null
+review_status: candidate
+specification_status: not_applicable
+source_updated_at: '2026-11-16'
+license_note: 仅保存事实摘要与原文定位，第三方材料许可由原发布者说明。

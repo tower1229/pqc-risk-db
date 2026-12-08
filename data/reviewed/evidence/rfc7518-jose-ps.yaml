@@ -6,8 +6,8 @@ title: JSON Web Algorithms (JWA)
 url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5
 document_id: RFC 7518
 document_version: May 2015
-locator: §3.5 前两段、跨页的 alg 对照表及签名/验证说明；§6.3.1.1 指定 RSA 公钥的模数成员 n。
-accessed_at: '2026-12-08T05:20:45Z'
+locator: §3.5 前两段、跨页的 alg 对照表及签名/验证说明；§6.3.1.1 首段说明 RSA 公钥 JWK 的 n 表示实际模数，编码为 Base64urlUInt。
+accessed_at: '2026-12-08T10:34:53Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:22:22Z'
 specification_status: final
@@ -18,4 +18,4 @@ review:
   reviewed_by: Codex /root/audit
   independence: independent
   scope: §3.5 前两段、跨页的 alg 对照表及签名/验证说明；§6.3.1.1 指定 RSA 公钥的模数成员 n。
-  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。本次待复核扩展为 §6.3.1.1 的模数表示与编码在 RS512 的 RSA 公钥 JWK 场景中的适用性，采集者 Codex Agent /root/final_a。
