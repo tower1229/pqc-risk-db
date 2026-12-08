@@ -1,0 +1,18 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc9864-cose-es384-deprecated
+publisher: Internet Engineering Task Force (IETF)
+title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
+url: https://www.rfc-editor.org/rfc/rfc9864.html#section-4.2.2
+document_id: RFC 9864
+document_version: October 2025
+locator: §4.2.2 Deprecated Polymorphic COSE Algorithm Registrations 中 Name 为 ES384 的登记：Value -35，Description 为 ECDSA w/ SHA-384，Recommended 为 Deprecated。
+accessed_at: '2026-12-08T11:13:34Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
+source_published_at: '2025-10'
+excerpt: 'Name: ES384. Value: -35. Description: ECDSA w/ SHA-384. Recommended: Deprecated.'
+gaps:
+  - 这是 COSE 算法注册，不是 IANA JOSE 的 alg 行。

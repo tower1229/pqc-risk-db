@@ -1,0 +1,19 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-jose-es384
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4
+document_id: RFC 7518
+document_version: May 2015
+locator: §3.4 第二段将 ECDSA 与 P-384、SHA-384 一起定义，并指向 [DSS]。同节 alg 表的 ES384 行写明 ECDSA using P-384 and SHA-384。其后说明 P-384 SHA-384 的 R 与 S 各为 384 比特，JWS 签名为 96 个八位字节。参考文献 [DSS] 为 FIPS PUB 186-4，2013 年 7 月。
+accessed_at: '2026-12-08T11:13:34Z'
+reviewed_at: null
+review_status: candidate
+specification_status: final
+license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
+source_published_at: '2015-05'
+excerpt: 'ES384 | ECDSA using P-384 and SHA-384. For ECDSA P-384 SHA-384, R and S will be 384 bits each, resulting in a 96-octet sequence.'
+gaps:
+  - 已核对的官方勘误 JSON 共四条 RFC 7518 记录，SHA-256 为 a5dbf34d56faec3f783647d22fe0589d66d82b4fcc5f27ec4f85220b88fce4c0。6612 只把 §3.4 中 P-256 步骤的 “being be” 改为 “being”，不改 ES384 的 384 比特或 96 八位字节。8526 的节号写成 3.4.5，原文是 RTCP 压缩，不在已读的 §3.4。8568 属于 §3.2，8747 属于 §7.1.1 的模板用词。
+  - §3.1 的算法表和 §7.1.2 的初始登记也把 ES384 写成 Optional，且说明同为 ECDSA using P-384 and SHA-384。这与现行 IANA 行一致，本证据不单独承担登记状态。
