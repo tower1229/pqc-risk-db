@@ -39,6 +39,8 @@ scheme 的固定状态可为 true、false、null。configuration 有方案引用
 
 精简查询使用 `--view risk` 或 `--view policy`。两种结果保留同样的名称/命名空间匹配语义。每个命中项带稳定 ID、名称、对应的 `assessments` 或 `institutional_stances`、所引用的主张和支持映射的来源主张。风险视图同时保留 cryptographic_analysis 与 operational_assumptions 中的评价条件。响应顶层的 evidence 仅含该视图引用的证据。政策视图中的空数组表示该匹配对象尚无已收录的机构立场；完整记录仍可用默认查询读取。0.2.1 校验器仍接受原有 0.2.0 记录；写入新增 deadline 字段的实体使用 0.2.1。发布快照声明当前契约，内部记录保留各自的版本。
 
+完整视图与风险视图通过 `targets[].entity_ref` 返回一层直接引用的已审核实体。匹配项放在 `entities`；仅由引用找到的实体去重后放在可选的 `linked_entities`。匹配状态只计直接命中项。两组实体各自保留主张和评估，顶层 `evidence` 包含两组所用的全部证据。政策视图仅返回命中对象自身的机构立场。以 JOSE 的 PS 系列为例，标识确定的参数、规范给出的密钥下限与具体密钥待补的模长分别记录；签名方案的量子判断可沿引用读取。
+
 ## 从 0.1.0 迁移
 
 0.1.0 没有正式数据版本。迁移已有工作草稿时更新 schema_version，取出手写 dataset_classification：保留其依赖的映射及完整作用域，将尚未解决的判断写入 assessment_gaps。复核参数的定义主张并填 parameter_claim_ids，完成现有检查后对照新生成的 assessments。历史提交保留原契约。

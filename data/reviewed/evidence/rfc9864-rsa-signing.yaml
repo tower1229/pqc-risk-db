@@ -1,0 +1,21 @@
+schema_version: 0.2.0
+record_type: evidence
+id: rfc9864-rsa-signing
+publisher: Internet Engineering Task Force (IETF)
+title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
+url: https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1
+document_id: RFC 9864
+document_version: October 2025
+locator: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
+accessed_at: '2026-12-08T05:20:45Z'
+review_status: reviewed
+reviewed_at: '2026-12-08T05:22:22Z'
+specification_status: final
+license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+source_published_at: 2025-10
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: §6.1 RSA Signing Algorithms，首段 PS* 的密钥大小说明、第二段未提出新 RSA 注册项。文首 Updates 包含 RFC 7518。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。

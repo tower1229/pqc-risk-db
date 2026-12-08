@@ -14,6 +14,7 @@ function projectEntity(entity, view) {
         cryptographic_analysis: entity.cryptographic_analysis ?? [],
         operational_assumptions: entity.operational_assumptions ?? [],
       };
+  if (view === 'risk' && entity.targets?.length) fields.targets = entity.targets;
   const ids = new Set(Object.values(fields).flat().flatMap((entry) => entry.claim_ids));
   // A mapping can only reference local source statements, so one expansion suffices.
   for (const claim of entity.claims) {
@@ -33,12 +34,21 @@ export function lookup(dataset, value, namespace, view = 'full') {
     return [entity.id, entity.name, ...(entity.synonyms ?? [])].some((name) => name.toLowerCase() === value.toLowerCase());
   });
   const entities = matches.map((entity) => projectEntity(entity, view));
-  const evidenceIds = new Set(entities.flatMap((entity) => entity.claims.flatMap((claim) => claim.evidence_ids)));
+  // Return directly linked schemes separately; they do not contribute assessments to the match.
+  const targetIds = new Set(entities.flatMap((entity) => (entity.targets ?? []).map((target) => target.entity_ref)));
+  for (const entity of entities) targetIds.delete(entity.id);
+  const linked = targetIds.size
+    ? dataset.entities.filter((entity) => targetIds.has(entity.id)).map((entity) => projectEntity(entity, view))
+    : [];
+  const evidenceIds = new Set([...entities, ...linked].flatMap((entity) =>
+    entity.claims.flatMap((claim) => claim.evidence_ids)));
   const evidence = dataset.evidence.filter((source) => evidenceIds.has(source.id));
   let status = 'matched';
   if (!entities.length) status = 'unrecognized';
   if (entities.length > 1) status = 'ambiguous';
-  return { status, entities, evidence };
+  const result = { status, entities, evidence };
+  if (linked.length) result.linked_entities = linked;
+  return result;
 }
 
 function runLookup() {

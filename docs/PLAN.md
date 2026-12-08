@@ -50,6 +50,7 @@
 | [EO 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)、[OMB M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf) | 后继行政令与实施备忘录 | 核对优先系统范围、目标日期精度、规范措辞和排除项；分别追溯到原发布者。 |
 | [NIST IR 8547 出版页](https://csrc.nist.gov/pubs/ir/8547/final) | Draft/Final 和后续修订 | 区分算法分析、机构过渡要求与适用制度。 |
 | [RFC 9846 状态](https://www.rfc-editor.org/info/rfc9846/) | 更新、取代关系及勘误 | 对比具体条款。RFC 8446 是本批 TLS 历史对照。 |
+| [IANA JOSE 注册表](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms)、[RFC 7518 状态](https://www.rfc-editor.org/info/rfc7518/)、[RFC 8017 状态](https://www.rfc-editor.org/info/rfc8017/) | 注册行、更新文档、勘误 | 分别核对实现要求、参数绑定和签名方案。整表更新时间只作重新检查的线索。 |
 | [IANA TLS 注册表](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4) | 目标代码点的字段、行引用与状态 | 区分整表更新时间、目标行实际变化和规范变化。 |
 
 首期在每批采集和正式发布前核对相关入口，有上游变更线索时提前核对。用导出中的 `evidence_usage` 查出直接来源主张及其依赖映射；涉及实体关系时再检查引用实体。保存实际核对时间、变化差异、未受影响项、需重审或撤回项。访问失败保留最近成功复核时间。自动化订阅的投入以漏检、时延或人工重复成本为依据。

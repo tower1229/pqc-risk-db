@@ -1,0 +1,81 @@
+schema_version: 0.2.0
+record_type: entity
+id: rsassa-pss
+name: RSASSA-PSS
+review_status: reviewed
+reviewed_at: '2026-12-08T05:22:22Z'
+specification_status: final
+entity_type: scheme
+parameter_set_fixed: false
+identifiers: []
+claims:
+- claim_id: rsassa-pss-definition
+  statement: RFC 8017 定义的 RSASSA-PSS 以 RSA 签名与验证原语配合 EMSA-PSS 编码构成，其签名安全论证依赖 RSA 求逆的困难性及文中列出的散列、掩码函数假设。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+  evidence_ids:
+  - rfc8017-rsassa-pss
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: RFC 8017 定义的 RSASSA-PSS 以 RSA 签名与验证原语配合 EMSA-PSS 编码构成，其签名安全论证依赖 RSA 求逆的困难性及文中列出的散列、掩码函数假设。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+- claim_id: rsassa-pss-rsa-family-quantum
+  statement: NIST IR 8105 表 1 对 RSA 公钥算法的签名用途给出在大规模量子计算机条件下失去安全性的判断；§1 说明相应整数分解假设受 Shor 算法影响。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-authenticity
+    attack_model: 攻击者可使用能够对相应 RSA 模数运行 Shor 算法的大规模量子计算机。
+    conditions:
+    - 原文评估对象为 RSA 签名族。
+  evidence_ids:
+  - nist-ir8105-rsa-signatures
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST IR 8105 表 1 对 RSA 公钥算法的签名用途给出在大规模量子计算机条件下失去安全性的判断；§1 说明相应整数分解假设受 Shor 算法影响。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+- claim_id: rsassa-pss-qv
+  statement: 在所述大规模量子计算机条件下，本库将 RSA 签名族的量子脆弱性映射到采用 RSA 签名原语的 RSASSA-PSS。
+  basis: classification_mapping
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-authenticity
+    attack_model: 攻击者可使用能够对相应 RSA 模数运行 Shor 算法的大规模量子计算机。
+  evidence_ids:
+  - rfc8017-rsassa-pss
+  - nist-ir8105-rsa-signatures
+  source_claim_ids:
+  - rsassa-pss-definition
+  - rsassa-pss-rsa-family-quantum
+  rule_id: M-QV-001
+  methodology_version: 0.1.0
+  risk_level: quantum-vulnerable
+  rationale: RFC 8017 确定该方案属于 RSA 签名及其安全依赖；NIST IR 8105 在 RSA 族层级评估大规模量子攻击。这里把族结论限定到该签名方案。
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:22:22Z'
+  review:
+    collected_by: Codex /root/collection
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 在所述大规模量子计算机条件下，本库将 RSA 签名族的量子脆弱性映射到采用 RSA 签名原语的 RSASSA-PSS。
+    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+review:
+  collected_by: Codex /root/collection
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: RSA 签名构造、RSA 家族来源及其量子风险适用范围。
+  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
