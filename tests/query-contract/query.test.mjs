@@ -157,18 +157,23 @@ test('JOSE RS source changes identify the affected fact and keep the scheme sepa
     assert.equal(entry.parameters.signature_hash.value, hash);
     assert.deepEqual(entry.parameters.minimum_rsa_modulus_length, { value: 2048, unit: 'bits' });
     assert.equal(entry.registry.original_status, 'JOSE Implementation Requirements: ' + requirement);
-    const facts = [
-      ['key-requirement', 'rfc7518-jose-rs'],
-      ['key-unknown', 'rfc9864-rsa-signing'],
-      ['jwk-modulus', 'rfc7518-jose-ps'],
-    ];
-    for (const [suffix, source] of facts) {
-      const claimId = entry.id + '-' + suffix;
-      const claim = entry.claims.find((item) => item.claim_id === claimId);
-      assert.deepEqual(claim?.evidence_ids, [source], claimId);
-      assert.ok(dataset.evidence_usage[source].some((use) => use.claim_id === claimId));
+    const gap = entry.assessment_gaps.find((item) => item.assessment_status === 'needs_parameters');
+    const gapClaims = entry.claims.filter((claim) => gap.claim_ids.includes(claim.claim_id));
+    for (const source of ['rfc7518-jose-rs', 'rfc9864-rsa-signing', 'rfc7518-jose-ps']) {
+      const supported = gapClaims.filter((claim) => claim.evidence_ids.includes(source));
+      assert.equal(supported.length, 1, source);
+      assert.deepEqual(supported[0].evidence_ids, [source]);
+      assert.ok(dataset.evidence_usage[source].some((use) => use.claim_id === supported[0].claim_id));
+      if (source === 'rfc7518-jose-rs') {
+        assert.ok(entry.parameter_claim_ids.includes(supported[0].claim_id));
+      }
     }
+    const identifier = entry.identifiers.find((item) => item.namespace === 'iana.jose.alg');
+    assert.ok(identifier.claim_ids.every((id) => !entry.registry.claim_ids.includes(id)));
     const risk = lookup(dataset, name, 'iana.jose.alg', 'risk');
+    const bindingIds = risk.entities[0].targets[0].claim_ids;
+    assert.ok(risk.entities[0].claims.some((claim) => bindingIds.includes(claim.claim_id)
+      && claim.scope.parameters?.signature_hash?.value === hash));
     assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
     assert.deepEqual(risk.linked_entities.map((item) => item.id), ['rsassa-pkcs1-v1-5']);
     assert.ok(risk.linked_entities[0].assessments.some((item) =>
