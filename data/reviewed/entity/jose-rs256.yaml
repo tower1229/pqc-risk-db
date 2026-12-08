@@ -3,7 +3,7 @@ record_type: entity
 id: jose-rs256
 name: RS256
 review_status: reviewed
-reviewed_at: 2026-12-08T10:30:43Z
+reviewed_at: 2026-12-08T10:32:56Z
 specification_status: final
 entity_type: registry_mapping
 identifiers:
@@ -46,23 +46,23 @@ assessment_gaps:
     claim_ids:
       - jose-rs256-key-requirement
       - jose-rs256-key-unknown
+      - jose-rs256-jwk-modulus
 claims:
   - claim_id: jose-rs256-registration
-    statement: IANA 在 JSON Web Signature and Encryption Algorithms 表的 alg 位置登记 RS256，用于标识 JWS 的签名算法。
+    statement: IANA 将 RS256 登记为 JOSE 的 alg 值。
     basis: source_statement
     scope:
       usages:
         - jws-signature
     evidence_ids:
       - iana-jose-rs256
-      - rfc7518-jose-rs
     review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
+    reviewed_at: 2026-12-08T10:32:56Z
     review:
       collected_by: Codex /root/collect_a
       reviewed_by: Codex /root/c01_judge
       independence: independent
-      scope: IANA 登记行的 alg 原值，以及 RFC 7518 §3.3 的 JWS 签名用途。
+      scope: IANA 的 alg 栏与 RS256 原值。
       notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs256-implementation-requirement
     statement: IANA 将 RS256 的 JOSE 实现要求列为 Recommended。
@@ -100,7 +100,7 @@ claims:
       scope: RS256 的签名方案、签名及验签散列。
       notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs256-key-requirement
-    statement: RFC 7518 §3.3 要求用于 RS256 的 RSA 密钥至少为 2048 比特，按 RSA 模数位长核对。
+    statement: RFC 7518 §3.3 要求 RS256 使用至少 2048 位的 RSA 密钥。
     basis: source_statement
     scope:
       usages:
@@ -111,31 +111,47 @@ claims:
           unit: bits
     evidence_ids:
       - rfc7518-jose-rs
-      - rfc7518-jose-ps
     review_status: reviewed
-    reviewed_at: 2026-12-08T10:30:43Z
+    reviewed_at: 2026-12-08T10:32:56Z
     review:
       collected_by: Codex /root/collect_a
       reviewed_by: Codex /root/c01_judge
       independence: independent
-      scope: JWS 中 RSA 密钥的规范模长下限及单位。
+      scope: JWS 操作的 RSA 密钥最低长度要求。
       notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs256-key-unknown
-    statement: RS256 可配不同长度的 RSA 密钥。核对具体密钥的模长需取得公钥模数，例如 RSA JWK 的 n。
+    statement: RS256 可用于不同长度的 RSA 密钥，实际位长度无法从标识得出。
     basis: source_statement
     scope:
       usages:
         - jws-signature
     evidence_ids:
       - rfc9864-rsa-signing
-      - rfc7518-jose-ps
     review_status: reviewed
-    reviewed_at: 2026-12-08T10:30:43Z
+    reviewed_at: 2026-12-08T10:32:56Z
     review:
       collected_by: Codex /root/collect_a
       reviewed_by: Codex /root/c01_judge
       independence: independent
-      scope: 实际公钥模长无法从 RS256 原值确定。
+      scope: RFC 9864 §6.1 中同一标识可用多种大小的密钥。
+      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs256-jwk-modulus
+    statement: RSA 公钥 JWK 的 n 成员给出模数值，可由该整数的位长度取得实际模长。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      conditions:
+        - 实际 RSA 公钥以 JWK 表示。
+    evidence_ids:
+      - rfc7518-jose-ps
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:32:56Z
+    review:
+      collected_by: Codex /root/collect_a
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RFC 7518 §6.3.1.1 对公钥 JWK 的模数成员 n 的定义与尺寸示例。
       notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
 review:
   collected_by: Codex /root/collect_a

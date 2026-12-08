@@ -10,7 +10,7 @@
 
 | 主张或字段（正式记录） | A 与 B 的实际差异 | 原文及裁定 |
 | --- | --- | --- |
-| `jose-rs256-registration`、`jose-rs256-implementation-requirement` | 两方都将登记与实现要求拆开。A 对登记同时引用 IANA 与 RFC 7518，B 只引用 IANA。两方对实现要求都只引用 IANA。 | IANA 的 RS256 行给出原值、`alg` 栏及实现要求 Recommended。RFC 7518 §3.3 给出其 JWS 签名用途。保留 A 双引以覆盖登记主张的两个前提，保留实现要求的独立主张。IANA 2026-11-16 为注册表组更新时间。[IANA 登记表](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
+| `jose-rs256-registration`、`jose-rs256-implementation-requirement` | 两方都将登记与实现要求拆开。A 对登记同时引用 IANA 与 RFC 7518，B 只引用 IANA。两方对实现要求都只引用 IANA。 | IANA 的 RS256 行给出原值、`alg` 栏及实现要求 Recommended。RFC 7518 §3.3 给出其 JWS 签名用途。最终将注册主张限定为 IANA 登记的原值和字段，JWS 用途由 §3.3 的绑定主张解释，实现要求由 IANA 单独立证。IANA 2026-11-16 为注册表组更新时间。[IANA 登记表](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
 | `jose-rs256-settings`（B 的 `binding`） | A、B 均以 `iana.jose.alg` 的 RS256 直接匹配注册实体，使用同一通用目标 ID 与同一固定散列。RFC 证据 ID 的 RS 后缀粒度不同。 | §3.3 首段、标识表及签名和验签段明确规定 RSASSA-PKCS1-v1_5、SHA-256。其目标与基线中的 RSASSA-PSS 和 FIPS 186 范围 RSA 签名各有不同定义。新建一个共用方案。保留源主张、目标与参数之间的引用。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
 | `jose-rs256-key-requirement`（B 的 `minimum-modulus`） | 值、单位、作用域和违规后果一致。 | §3.3 第二段给出 2048 位下限；§6.3.1.1 解释 RSA 公钥模数 n 并举 2048 位例。限制只适用于本次 JWS 签名用法。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) · [§6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) |
 | `jose-rs256-key-unknown`（B 的 `actual-modulus`） | 两方均保留 `needs_parameters/null` 及实际公钥模长缺口。A 用既有 `rfc9864-rsa-signing`；交接明确要求扩展其 PS* 核对范围，封存提交缺少对应的正式记录补丁。B 新增 `rfc9864-rs256-key-size`，其 locator 另有 §1 术语示例。 | §6.1 第一段直接讨论多种模长。保留既有证据 ID，扩充 locator 和审核范围，同时保留 PS*。实际密钥合规性取决于部署的公钥。§1 的算法术语示例不构成此缺口所需的额外前提。[RFC 9864 §1](https://www.rfc-editor.org/rfc/rfc9864.html#section-1) · [§6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
@@ -41,9 +41,7 @@ RFC 7518 原引 RFC 3447 §8.2，后继 RFC 8017 §8.2 保留同一构造。RFC 
 
 ### §6.3.1.1 的既有定位
 
-独立审计对照基线发现，两个候选及首次整理均把解释公钥模数 n 的 §6.3.1.1 重新并入 RS 证据；旧证据 `rfc7518-jose-ps` 已收录同一段。复开 §6.3.1.1 首段及其 2048 位示例后，保留 `rfc7518-jose-rs` 专指 §3.3。RS256 的密钥下限主张从该 ID 取得规范门槛，从 `rfc7518-jose-ps` 的 §6.3.1.1 取得模数含义。实际模长主张从 `rfc9864-rsa-signing` 取得多个可用长度，从 `rfc7518-jose-ps` 取得 JWK 成员 n 的出处。此处引用的旧 ID 后缀来自原 PS 批次，RS256 不依赖该证据所含的 PSS 条款 §3.5。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1)
-
-修正后重新导出。`rfc7518-jose-ps` 可反查此前三个 PS 记录的全部九项引用，并新增 `jose-rs256-key-requirement` 和 `jose-rs256-key-unknown`。`rfc7518-jose-rs` 反查登记、签名设置及密钥下限；`rfc9864-rsa-signing` 的原有四项命中全部保留。
+独立审计对照基线发现，两个候选及首次整理均把解释公钥模数 n 的 §6.3.1.1 重新并入 RS 证据。既有 `rfc7518-jose-ps` 的定位已含此段，后缀来自原 PS 批次。审计修正首先让两项含 n 的主张引用原 ID；修订后的来源规则进一步将 n 拆为独立主张。当前 RS 证据只覆盖 §3.3，RS 注册项使用 `rfc7518-jose-ps` 时仅引用 §6.3.1.1。最终反查结果见下表。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1)
 
 ## RS384 独立复测
 
@@ -53,8 +51,8 @@ Codex Agent `/root/retest_a`（`a917225e`）及 `/root/retest_b`（`ff375ec7`）
 
 | 对象 | A 与 B 的值、范围与来源 | 正式采用 |
 | --- | --- | --- |
-| 注册与绑定 | 两方一致。`iana.jose.alg` 原值 RS384，IANA 的 JOSE 实现要求为 Optional；JWS 签名和验签使用 RSASSA-PKCS1-v1_5、SHA-384。两方都把可独立修订的注册身份与实现要求合进单一主张。 | 采用 B 的注册行并拆出 `jose-rs384-implementation-requirement`。IANA 支持 `alg` 登记和状态。另在登记主张引用 RFC 7518 的 JWS 用途；`jose-rs384-binding` 独立支持目标和散列。组更新时间为 2026-11-16。[IANA 登记行](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
-| 密钥下限、实值缺口、模数出处 | 两方都记录 `minimum_rsa_modulus_length=2048 bits` 与 `needs_parameters/null`。A 将 JWK 的 n 单列为 `jose-rs384-jwk-modulus`，并把它和其他两项都引入缺口。B 的 `key-requirement` 解释按模长核对下限，`key-unknown` 同时解释从实际 RSA JWK 取得 n。 | 采用 B 的两项主张。§3.3 第二段给出下限；§6.3.1.1 解释 n；RFC 9864 §6.1 以两个长度说明不能从标识取得实值。对既有 RFC 9864 证据，两方均提交了定位扩展补丁，正确保留原核对人的范围，待独立复核后扩大。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) · [RFC 9864 §6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
+| 注册与绑定 | 两方一致。`iana.jose.alg` 原值 RS384，IANA 的 JOSE 实现要求为 Optional；JWS 签名和验签使用 RSASSA-PKCS1-v1_5、SHA-384。两方都把可独立修订的注册身份与实现要求合进单一主张。 | 采用 B 的注册行并拆出 `jose-rs384-implementation-requirement`。IANA 支持 `alg` 登记和状态。RFC 7518 的 JWS 用途列在绑定主张；`jose-rs384-binding` 独立支持目标和散列。组更新时间为 2026-11-16。[IANA 登记行](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
+| 密钥下限、实值缺口、模数出处 | 两方都记录 `minimum_rsa_modulus_length=2048 bits` 与 `needs_parameters/null`。A 将 JWK 的 n 单列为 `jose-rs384-jwk-modulus`，并把它和其他两项都引入缺口。B 的 `key-requirement` 解释按模长核对下限，`key-unknown` 同时解释从实际 RSA JWK 取得 n。 | 以 B 为底稿，将独立变化的三项事实分开建主张，第三项为 `jose-rs384-jwk-modulus`。§3.3 第二段给出下限；§6.3.1.1 解释 n；RFC 9864 §6.1 以两个长度说明不能从标识取得实值。对既有 RFC 9864 证据，两方均提交了定位扩展补丁，正确保留原核对人的范围，待独立复核后扩大。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) · [RFC 9864 §6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
 | 通用方案的来源主张 | 两方选择同一方案 ID 和签名用法。A 的 `definition` 写入构造与可选散列，另引 §9.2；B 在 §8.2 的构造主张中加入依赖求根困难及散列性质的经典安全猜想。后者会使完整查询多返回一项条件性判断。两方的 NIST 族级陈述及方案级 M-QV-001 的模型、性质、依赖和标签一致。 | 整合基线已有核过的 `rsassa-pkcs1-v1-5` 及其全部依赖。引用该目标，保留原审核记录。此次加入两份新正式记录，即注册实体和 IANA 行；共享 RFC 7518 §3.3 和 RFC 9864 §6.1 定位与审核范围均已扩展。[RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) · [RFC 8017 §9.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-9.2) · [NIST IR 8105 §1 表 1](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7) |
 
 逐条读取两份封存 YAML 中的直接与映射依赖，按盲测基线已有证据 ID 比较反查。表中仅列新增主张，原有引用均保留。
@@ -62,11 +60,23 @@ Codex Agent `/root/retest_a`（`a917225e`）及 `/root/retest_b`（`ff375ec7`）
 | 盲测基线证据与旧引用数 | A 的反查增量 | B 的反查增量 | 整合后正式快照 |
 | --- | --- | --- | --- |
 | `rfc9864-rsa-signing`，3 | `jose-rs384-key-unknown` | 同 A | 5 项，含 PS 三行、RS256、RS384 的实际模长缺口。 |
-| `rfc7518-jose-ps`，9 | `jose-rs384-jwk-modulus` | `jose-rs384-key-requirement`、`jose-rs384-key-unknown` | 13 项，保留九项 PS 及两项 RS256，加 B 的两项 RS384。 |
+| `rfc7518-jose-ps`，9 | `jose-rs384-jwk-modulus` | `jose-rs384-key-requirement`、`jose-rs384-key-unknown` | 11 项，九项 PS、`jose-rs256-jwk-modulus` 和 `jose-rs384-jwk-modulus`。 |
 | `nist-ir8105-rsa-signatures`，2 | `rsassa-pkcs1-v1-5-rsa-family-quantum`、`rsassa-pkcs1-v1-5-qv` | 同 A | 4 项；RS256 已引入这两个共有方案主张，无重复增量。 |
 
-反例为 RFC 7518 §6.3.1.1 的解释未来发生修订。A 的反查将 JWK 表示主张交给审核者，B 的反查将密钥下限与部署缺口主张交给审核者。两项表示方式均能追到正确章节，两个待审核清单不同。最终采用 B 只解决单行入库，不能消去复测差异。
+反例为 RFC 7518 §6.3.1.1 的解释未来发生修订。A 的反查将 JWK 表示主张交给审核者，B 的反查将密钥下限与部署缺口主张交给审核者。两项表示方式均能追到正确章节，两个待审核清单不同。单行经复核、按修订规则拆分后可以采用。两份原提交的复测差异保留。
 
 **勘误和软件。** A 已查 RFC 8017 共六项，如实报告 RFC 7518、RFC 9864 的单篇勘误页访问失败，留下两项待核。B 读取官方 JSON 总表；复核者在同一 UTC 日独立取得相同 SHA-256（见上文）并按文档核对。RFC 7518 四项均不改 §3.3 或 §6.3.1.1；RFC 9864 无条目；RFC 8017 六项均未改变这里的方案或散列选择。RFC 3447 的 594 属于 §8.2.2 验签变量。在 RS384 入库前已关闭 A 的来源缺口。[官方勘误总表](https://www.rfc-editor.org/api/v1/errata.json)
 
-A 的 `npm run validate` 为 59 条记录、148 项主张；B 为 59 条、147 项。合入正式工作区后，独立执行同一命令，61 条记录、153 项主张通过。实跑 `npm run --silent lookup -- --view full RS384 iana.jose.alg`、同一查询的 `risk` 与 `policy` 视图以及 `npm run --silent export:data`。唯一直接命中为 `jose-rs384`，风险视图中注册项返回实际模长缺口，关联方案单独返回带条件的量子脆弱判断；政策视图中注册项的机构立场为空。正式导出的三个反查结果见上表。
+A 的 `npm run validate` 为 59 条记录、148 项主张；B 为 59 条、147 项。合入正式工作区后，独立执行同一命令，最终两行按独立事实整理后为 61 条记录、155 项主张通过。实跑 `npm run --silent lookup -- --view full RS384 iana.jose.alg`、同一查询的 `risk` 与 `policy` 视图以及 `npm run --silent export:data`。唯一直接命中为 `jose-rs384`，风险视图中注册项返回实际模长缺口，关联方案单独返回带条件的量子脆弱判断；政策视图中注册项的机构立场为空。正式导出的三个反查结果见上表。
+
+### 两行正式主张与反查
+
+将修订后的来源政策应用于 RS256 和 RS384。部署缺口同时引用下列三条主张。两行只引用同一份已审核的通用方案及其有条件的量子评估。
+
+| 独立事实 | 原文与稳定证据 ID | 实查 RS256、RS384 在该证据下的相关引用 |
+| --- | --- | --- |
+| 本规范要求至少 2048 位的 RSA 密钥 | RFC 7518 §3.3 第二段，`rfc7518-jose-rs` | 两行各自的 `key-requirement`。同节的对照表与签名/验签段另外支持两行的 `settings` 或 `binding`。 |
+| 原值可配多种长度，实际密钥位长未知 | RFC 9864 §6.1 第一段，`rfc9864-rsa-signing` | 两行各自的 `key-unknown`，另保留三个 PS 引用。 |
+| 当公钥用 JWK 表示时，n 给出模数 | RFC 7518 §6.3.1.1，`rfc7518-jose-ps` | 两行各自的 `jwk-modulus`，另保留九个 PS 引用。 |
+
+如果只有 JWK 的编码规范更正，两行各自只需重新核对 `jwk-modulus`。两条 JOSE 注册主张均缩至 IANA 的 alg 原值，JWS 用途和算法参数由绑定主张引用 §3.3；实现要求保留独立的 IANA 引用。
