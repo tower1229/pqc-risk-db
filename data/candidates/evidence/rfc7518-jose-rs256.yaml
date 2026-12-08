@@ -1,0 +1,15 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-jose-rs256
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3
+document_id: RFC 7518
+document_version: May 2015
+locator: §3.3 第 1 至 3 段、alg 表的 RS256 行、随后验证段。§6.3.1.1 定义 RSA 公钥模数成员 n。
+accessed_at: '2026-12-08T10:24:06Z'
+review_status: candidate
+reviewed_at: null
+specification_status: final
+license_note: 仅录入事实摘要和原文定位。原文使用条款以发布者声明为准。
+source_published_at: 2015-05

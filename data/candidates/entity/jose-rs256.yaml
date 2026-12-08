@@ -1,0 +1,107 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-rs256
+name: RS256
+review_status: candidate
+reviewed_at: null
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+- namespace: iana.jose.alg
+  value: RS256
+  claim_ids:
+  - jose-rs256-registration
+parameters:
+  signature_hash:
+    value: SHA-256
+  minimum_rsa_modulus_length:
+    value: 2048
+    unit: bits
+parameter_claim_ids:
+- jose-rs256-binding
+- jose-rs256-minimum-modulus
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: 'JOSE Implementation Requirements: Recommended'
+  claim_ids:
+  - jose-rs256-implementation-requirement
+targets:
+- entity_ref: rsassa-pkcs1-v1-5
+  claim_ids:
+  - jose-rs256-binding
+operational_assumptions:
+- statement: 实际 RSA 模数至少为 2048 位。
+  violation_effect: 短于 2048 位的密钥不满足 RFC 7518 §3.3 的要求。
+  claim_ids:
+  - jose-rs256-minimum-modulus
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - jws-signature
+    conditions:
+    - 判定实际 RSA 密钥是否达到 JWS 最低模长。
+  missing_information:
+  - 本次部署的 RSA 公钥模数位长度。
+  claim_ids:
+  - jose-rs256-minimum-modulus
+  - jose-rs256-actual-modulus
+claims:
+- claim_id: jose-rs256-registration
+  statement: IANA 将 RS256 登记在 JOSE 的 alg 字段，用于 JWS 签名。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - iana-jose-rs256
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs256-implementation-requirement
+  statement: IANA 在 RS256 行给出的 JOSE 实现要求为 Recommended。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - iana-jose-rs256
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs256-binding
+  statement: RS256 指定以 RSASSA-PKCS1-v1_5 和 SHA-256 对 JWS Signing Input 签名和验签。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+    parameters:
+      signature_hash:
+        value: SHA-256
+  evidence_ids:
+  - rfc7518-jose-rs256
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs256-minimum-modulus
+  statement: RFC 7518 §3.3 要求 RS256 使用至少 2048 位的 RSA 密钥，以 RSA 模数 n 的位长度衡量。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+    parameters:
+      minimum_rsa_modulus_length:
+        value: 2048
+        unit: bits
+  evidence_ids:
+  - rfc7518-jose-rs256
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs256-actual-modulus
+  statement: RS256 可使用不同模长的 RSA 密钥，具体模长须从实际密钥取得。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - rfc9864-rs256-key-size
+  - rfc7518-jose-rs256
+  review_status: candidate
+  reviewed_at: null

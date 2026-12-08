@@ -1,0 +1,18 @@
+schema_version: 0.3.0
+record_type: evidence
+id: iana-jose-rs256
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+locator: RS256 行的 Algorithm Name、Algorithm Description、Algorithm Usage Location(s)、JOSE Implementation Requirements 和 Reference
+  栏。
+accessed_at: '2026-12-08T10:24:06Z'
+review_status: candidate
+reviewed_at: null
+specification_status: not_applicable
+license_note: 仅录入事实摘要和原文定位。原文使用条款以发布者声明为准。
+source_updated_at: '2026-11-16'
+gaps:
+- 更新时间属于 JOSE 注册表组，未提供 RS256 行独立版本。
