@@ -8,7 +8,7 @@ document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
 locator: https://www.iana.org/assignments/jose/jose.xml 中 id 为 web-signature-encryption-algorithms 的 registry。Ed25519 的 record 带属性 date="2025-05-12"，没有 updated 属性，原文未提供。子元素 value 为 Ed25519，description 为 EdDSA using the Ed25519 parameter set in RFC 8032 section 5.1，usage 为 alg，requirements 为 Optional，xref 指向 RFC 9864 section 2.2，analysis 指向 RFC 8032。Ed448 的 record 带属性 date="2025-05-12"，没有 updated 属性，原文未提供。子元素 value 为 Ed448，description 为 EdDSA using the Ed448 parameter set in RFC 8032 section 5.2，usage 为 alg，requirements 为 Optional，xref 指向 RFC 9864 section 2.2，analysis 指向 RFC 8032。不得使用 web-key-elliptic-curve 同名行的 date="2016-08-22" 与 updated="2017-02-23"。整组日期是文档根下的子元素 updated，文本为 2026-11-16；它只标明组级日期，不写入 source_updated_at。
 accessed_at: 2026-12-08T12:06:48Z
-reviewed_at: 2026-12-08T12:33:09Z
+reviewed_at: 2026-12-08T12:42:44Z
 review_status: reviewed
 specification_status: not_applicable
 license_note: 仅保留事实摘要与定位；第三方材料许可依原发布者说明。
@@ -18,7 +18,7 @@ gaps:
   - 原文未提供 Ed25519 与 Ed448 这两行 record 的 updated 属性。
 review:
   collected_by: "Grok 4.7（调度模型 grok-4.7-high），行日期修订者 A"
-  reviewed_by: PENDING-INDEPENDENT-REVIEW
+  reviewed_by: 复核者 B，调度模型 claude-opus-5-5-high
   independence: independent
   scope: jose.xml 算法表 Ed25519 与 Ed448 两行的身份、实现要求与行级日期。两行都没有 updated 属性。
-  notes: 结构已按裁定改回，等待 B 复审。EdDSA 行因为日期不同（2016-08-22 / 2025-05-12）已改由 iana-jose-eddsa 承担。
+  notes: 复审接受。B 在 docs/reviews/jose-rowdates-b-rereview.md 核对两行均无 updated 属性后接受。EdDSA 行因为日期不同（2016-08-22 / 2025-05-12）已改由 iana-jose-eddsa 承担。
