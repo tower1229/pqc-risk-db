@@ -1,0 +1,20 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc7518-jose-es
+publisher: Internet Engineering Task Force (IETF)
+title: JSON Web Algorithms (JWA)
+url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4
+document_id: RFC 7518
+document_version: May 2015
+source_published_at: 2015-05
+locator: §3.1 表的 ES384 行。§3.4 中定义 P-384 与 SHA-384 的段落、alg 表的 ES384 行，以及 R 与 S 各为 384 位、结果为 96 八位组的段落；P-256 生成步骤第 2 步的大端序和不缩短前导零，因同节写明 P-384 按相同步骤执行而沿用。§7.1 初始登记块的 ES384 项。参考文献 [DSS] 为 FIPS PUB 186-4，2013 年 7 月。ES256 与 ES512 行只在同表中读到，本次没有为它们建主张。
+excerpt: "ES384 is ECDSA using P-384 and SHA-384, with Implementation Requirements Optional in the section 3.1 table. Section 3.4 defines ECDSA with the P-384 curve and the SHA-384 hash function and says those curves are defined in [DSS]. For ECDSA P-384 SHA-384, R and S will be 384 bits each, resulting in a 96-octet sequence."
+accessed_at: 2026-12-08T11:05:34Z
+reviewed_at: null
+review_status: candidate
+specification_status: final
+license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
+gaps:
+  - 勘误报告页 https://www.rfc-editor.org/errata/rfc7518 于 2026-12-08T11:05:38Z 列出 4 条 Verified，页面上没有其他状态分组。EID 6612（2021-06-25 核实，编辑性）把 §3.4 P-256 步骤里的 being be 改为 being，不改变 ES384 的曲线、散列或 96 八位组。EID 8526（2026-05-07 核实，技术性）所引 Section 3.4.5 的 RTCP 压缩文句不在同日取得的 RFC 7518 正文中，该 RFC 也没有 §3.4.5。EID 8568 在 §3.2，EID 8747 在 §7.1.1 的模板拼写，其说明写明 IANA 注册表没有该拼写。四条都不改变 ES384 的参数或 JOSE 实现要求。
+  - 未打开 FIPS PUB 186-4 的 PDF，也未打开 SEC1。曲线方程和 Integer-to-OctetString 的细节不在本证据已读原文内。
+  - 未打开 RFC 7515 附录 A.3 与 A.4 的示例。

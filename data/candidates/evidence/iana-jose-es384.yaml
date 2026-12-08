@@ -1,0 +1,18 @@
+schema_version: 0.3.0
+record_type: evidence
+id: iana-jose-es384
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+source_updated_at: 2026-11-16
+locator: JSON Web Signature and Encryption Algorithms 表，ES384 行的 Algorithm Name、Algorithm Description、Algorithm Usage Location(s)、JOSE Implementation Requirements、Change Controller、Reference 与 Algorithm Analysis Document(s)。页面 Last Updated 属于整个 JOSE 注册表组。
+accessed_at: 2026-12-08T11:05:39Z
+reviewed_at: null
+review_status: candidate
+specification_status: not_applicable
+license_note: 保留登记事实摘要与官方定位，依原发布者条款使用。
+gaps:
+  - 注册表未给出该行单独的修订日或版本号。
+  - 同一页面的 JSON Web Key Elliptic Curve 表有 P-384 行，JOSE Implementation Requirements 为 Optional，引用 RFC 7518 Section 6.2.1.1。那是另一注册表，本证据不把它记成 alg ES384 的状态。

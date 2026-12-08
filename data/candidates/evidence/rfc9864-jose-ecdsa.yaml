@@ -1,0 +1,20 @@
+schema_version: 0.3.0
+record_type: evidence
+id: rfc9864-jose-ecdsa
+publisher: Internet Engineering Task Force (IETF)
+title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
+url: https://www.rfc-editor.org/rfc/rfc9864.html#section-2.1
+document_id: RFC 9864
+document_version: October 2025
+source_published_at: 2025-10
+locator: 文首 Updates 包含 RFC 7518。§2.1 首段：COSE 的 ECDSA 注册因不指定曲线而是多态的，括号中写明 RFC 7518 相应的 JOSE 注册是 fully specified。§4.2.2 中 Name 为 ES384、Value 为 -35、Description 为 ECDSA w/ SHA-384、Recommended 为 Deprecated 的 COSE 登记块。
+excerpt: "The corresponding JOSE registrations in [RFC7518] are fully specified. Section 4.2.2 deprecates the COSE registration named ES384 with value -35 and description ECDSA w/ SHA-384."
+accessed_at: 2026-12-08T11:05:35Z
+reviewed_at: null
+review_status: candidate
+specification_status: final
+license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+gaps:
+  - §4.4 已读。Deprecated 与 Prohibited 的定义同既有 JOSE 与 COSE 注册一致，既有注册不必因此改变；JOSE Implementation Requirements 的术语集合不变。该节主语不是单独的 ES384 行，故不单列主张。
+  - https://www.rfc-editor.org/errata/rfc9864 于 2026-12-08T11:11:41Z 显示 No matching errata found。
+  - §7 举例 “ES384 in COSE might be used with three different keys, each with a different curve” 指 COSE。不据此把 JOSE alg ES384 的曲线记为未知。

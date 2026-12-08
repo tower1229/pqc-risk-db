@@ -1,0 +1,135 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-es384
+name: ES384
+entity_type: registry_mapping
+review_status: candidate
+reviewed_at: null
+specification_status: final
+synonyms:
+  - ECDSA using P-384 and SHA-384
+search_keywords:
+  - ECDSA
+  - P-384
+  - SHA-384
+identifiers:
+  - namespace: iana.jose.alg
+    value: ES384
+    claim_ids:
+      - jose-es384-registration
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: "JOSE Implementation Requirements: Optional"
+  claim_ids:
+    - jose-es384-implementation-requirement
+parameters:
+  signature_hash:
+    value: SHA-384
+  elliptic_curve:
+    value: P-384
+  ecdsa_rs_component_bit_length:
+    value: 384
+    unit: bits
+  jws_signature_length:
+    value: 96
+    unit: octets
+parameter_claim_ids:
+  - jose-es384-binding
+  - jose-es384-signature-encoding
+targets:
+  - entity_ref: ecdsa-signature-fips186
+    claim_ids:
+      - jose-es384-binding
+      - jose-es384-signature-encoding
+operational_assumptions:
+  - statement: ES384 的 JWS 签名值必须是 96 八位组的 R||S 序列。
+    violation_effect: 长度不符时，不能通过 RFC 7518 §3.4 为 ES384 规定的验证。
+    claim_ids:
+      - jose-es384-signature-encoding
+claims:
+  - claim_id: jose-es384-registration
+    statement: IANA 将 ES384 登记在 JSON Web Signature and Encryption Algorithms，使用位置为 alg，说明为 ECDSA using P-384 and SHA-384，引用 RFC 7518 Section 3.4。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-es384
+    review_status: candidate
+    reviewed_at: null
+  - claim_id: jose-es384-implementation-requirement
+    statement: IANA 在 ES384 行给出的 JOSE Implementation Requirements 为 Optional。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-es384
+    review_status: candidate
+    reviewed_at: null
+  - claim_id: jose-es384-binding
+    statement: RFC 7518 §3.4 将 JWS 的 ES384 定义为使用 P-384 曲线和 SHA-384 的 ECDSA。该节称 ECDSA 以及 P-256、P-384、P-521 曲线定义于 [DSS]；参考文献 [DSS] 是 FIPS PUB 186-4（2013 年 7 月）。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        signature_hash:
+          value: SHA-384
+        elliptic_curve:
+          value: P-384
+    evidence_ids:
+      - rfc7518-jose-es
+    review_status: candidate
+    reviewed_at: null
+  - claim_id: jose-es384-signature-encoding
+    statement: RFC 7518 §3.4 规定 ES384 的签名和验证与 ECDSA P-256 SHA-256 的步骤相同，但使用 SHA-384；R 与 S 各为 384 位无符号整数，JWS 签名值为 96 八位组。所沿用的步骤以大端序表示 R 与 S，且不得为省略前导零而缩短八位组序列。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        ecdsa_rs_component_bit_length:
+          value: 384
+          unit: bits
+        jws_signature_length:
+          value: 96
+          unit: octets
+    evidence_ids:
+      - rfc7518-jose-es
+    review_status: candidate
+    reviewed_at: null
+  - claim_id: jose-es384-fully-specified
+    statement: RFC 9864 §2.1 说明 COSE 的 ECDSA 注册是多态的，因为标识不指定曲线；括号中写明 RFC 7518 里相应的 JOSE 注册是 fully specified。该段举例是 ES256，没有写出 ES384，也没有改写 JOSE ES384 的曲线或散列。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      conditions:
+        - 主语是 RFC 7518 的 JOSE ECDSA 注册，不是 COSE 的 ES384。
+        - 该段没有点名 ES384。
+    evidence_ids:
+      - rfc9864-jose-ecdsa
+    review_status: candidate
+    reviewed_at: null
+  - claim_id: jose-es384-cose-distinct
+    statement: RFC 9864 §4.2.2 将 COSE 注册项 ES384（值 -35，说明为 ECDSA w/ SHA-384）的 Recommended 标为 Deprecated。该登记块不是 JOSE 的 alg 值 ES384。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      conditions:
+        - COSE Algorithms 注册表中的值 -35。
+        - 不改变 IANA JOSE alg 表中 ES384 的实现要求。
+    evidence_ids:
+      - rfc9864-jose-ecdsa
+    review_status: candidate
+    reviewed_at: null
+gaps:
+  - IANA 该行 Algorithm Analysis Document(s) 为 n/a。本记录不据此写安全结论。
+  - 标识固定曲线 P-384 和散列 SHA-384，不包含具体公钥坐标。同一 IANA 页面的 JSON Web Key Elliptic Curve 表另有 P-384 行，实现要求也是 Optional，引用 RFC 7518 §6.2.1.1。那是另一个注册表，本次不另建实体。
+  - 附录 A.1 把 ES384 对照到 XML DSIG URI、JCA 名 SHA384withECDSA 和 OID 1.2.840.10045.4.3.3。未核对这些标识的编码是否与 JOSE 的 R||S 相同，故不记为别名或 iana.jose.alg 标识。
+  - 未打开 FIPS PUB 186-4 的 PDF，也未核 FIPS 186-5 是否取代该引用。RFC 7518 的规范性引用仍写 FIPS PUB 186-4，已核对的更新文献只有 RFC 9864，它没有改写这条引用。
+  - 未打开 SEC1 与 RFC 7515 附录 A.3、A.4。96 八位组长度取自 RFC 7518 §3.4 的直接陈述。
+  - 量子判断和机构迁移期限留在已审核方案 ecdsa-signature-fips186，本注册项不复制分类或机构立场。没有收录后量子替代项。
+  - RFC 9864 §4.4 写明 Deprecated 与 Prohibited 的定义同既有 JOSE、COSE 注册一致，既有注册不必因此改变，JOSE Implementation Requirements 的术语集合不变。该节主语不是单独的 ES384 行，所以不单列主张。
