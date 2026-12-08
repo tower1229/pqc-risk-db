@@ -77,39 +77,49 @@ function loadJoseEvidence() {
   return jose;
 }
 
-function locatedRow(record) {
-  const match = record.locator.match(/id 为 ([a-z0-9-]+) 的 registry。(\S+) 的 record/);
-  assert.ok(match, `${record.id}: locator 没有子表 id 与注册值，无法登记该证据`);
-  return { registryId: match[1], value: match[2] };
+function placesIn(record) {
+  const registry = record.locator.match(/id 为 ([a-z0-9-]+) 的 registry/);
+  assert.ok(registry, `${record.id}: locator 没有子表 id，无法登记该证据`);
+  const values = [...record.locator.matchAll(/([A-Za-z0-9_.+-]+) 的 record/g)].map((match) => match[1]);
+  assert.ok(values.length > 0, `${record.id}: locator 没有注册值，无法登记该证据`);
+  return values.map((value) => ({ registryId: registry[1], value }));
+}
+
+function rowsFor(record, index) {
+  return placesIn(record).map((place) => {
+    const row = index.rows.get(`${place.registryId}\0${place.value}`);
+    assert.ok(row, `${record.id}: 夹具缺少 ${place.registryId} ${place.value}`);
+    return row;
+  });
 }
 
 function show(value) {
   return value === undefined ? '未提供' : JSON.stringify(value);
 }
 
-const fixture = indexFixture(readFileSync(fixturePath, 'utf8'));
-const evidence = loadJoseEvidence();
-const byId = new Map(evidence.map((record) => [record.id, record]));
-const located = evidence.map((record) => {
-  const place = locatedRow(record);
-  const row = fixture.rows.get(`${place.registryId}\0${place.value}`);
-  assert.ok(row, `${record.id}: 夹具缺少 ${place.registryId} ${place.value}`);
-  return { record, row };
-});
+function rowState(row) {
+  return `${row.date === undefined ? '缺date' : row.date}\0${row.updated === undefined ? '缺updated' : row.updated}`;
+}
 
-function assertMatchesRow(record, row) {
+function assertRowsShareOneDate(record, rows) {
+  if (new Set(rows.map(rowState)).size <= 1) return;
+  const detail = rows.map((row) => `${row.registryId} ${row.value} date=${show(row.date)} updated=${show(row.updated)}`).join('；');
+  assert.fail(`${record.id}: 一份证据无法同时表达 ${detail}`);
+}
+
+function assertMatchesRow(record, row, groupUpdated) {
   const where = `${record.id} ${row.registryId} ${row.value}`;
   assert.equal(typeof record.source_published_at, 'string', `${where}: source_published_at 应为文本`);
   assert.equal(
     record.source_published_at,
     row.date,
-    `${where}: source_published_at=${show(record.source_published_at)}，该行 date=${show(row.date)}，组 updated=${show(fixture.groupUpdated)}`,
+    `${where}: source_published_at=${show(record.source_published_at)}，该行 date=${show(row.date)}，组 updated=${show(groupUpdated)}`,
   );
   if (row.updated === undefined) {
     assert.equal(
       Object.hasOwn(record, 'source_updated_at'),
       false,
-      `${where}: 原文未提供 updated，source_updated_at=${show(record.source_updated_at)}，不能改用组 updated=${show(fixture.groupUpdated)}`,
+      `${where}: 原文未提供 updated，source_updated_at=${show(record.source_updated_at)}，不能改用组 updated=${show(groupUpdated)}`,
     );
     return;
   }
@@ -118,8 +128,24 @@ function assertMatchesRow(record, row) {
   assert.equal(
     record.source_updated_at,
     row.updated,
-    `${where}: source_updated_at=${show(record.source_updated_at)}，该行 updated=${show(row.updated)}，组 updated=${show(fixture.groupUpdated)}`,
+    `${where}: source_updated_at=${show(record.source_updated_at)}，该行 updated=${show(row.updated)}，组 updated=${show(groupUpdated)}`,
   );
+}
+
+const fixture = indexFixture(readFileSync(fixturePath, 'utf8'));
+const evidence = loadJoseEvidence();
+const byId = new Map(evidence.map((record) => [record.id, record]));
+const located = evidence.map((record) => {
+  const rows = rowsFor(record, fixture);
+  assertRowsShareOneDate(record, rows);
+  return { record, rows };
+});
+const flat = located.flatMap(({ record, rows }) => rows.map((row) => ({ record, row })));
+
+function valuesOf(id) {
+  const record = byId.get(id);
+  assert.ok(record, `漏登记 ${id}`);
+  return rowsFor(record, fixture).map((row) => row.value).sort();
 }
 
 test('a missing updated attribute stays absent and an empty one stays empty', () => {
@@ -131,41 +157,42 @@ test('a missing updated attribute stays absent and an empty one stays empty', ()
 });
 
 test('every IANA JOSE evidence uses the parsed row date rather than the registry group date', () => {
-  const keys = new Set();
-  for (const { record, row } of located) {
+  const owners = new Map();
+  for (const { record, row } of flat) {
     const key = `${row.registryId}\0${row.value}`;
-    assert.equal(keys.has(key), false, `重复证据同时指向 ${row.registryId} ${row.value}`);
-    keys.add(key);
-    assertMatchesRow(record, row);
+    const previous = owners.get(key);
+    assert.ok(previous === undefined || previous === record.id, `重复证据 ${previous} 与 ${record.id} 同时指向 ${row.registryId} ${row.value}`);
+    owners.set(key, record.id);
+    assertMatchesRow(record, row, fixture.groupUpdated);
   }
 });
 
 test('a row date that differs from the group update stays on that row', () => {
-  const differed = located.filter(({ row }) => row.updated !== undefined && row.updated !== fixture.groupUpdated);
+  const differed = flat.filter(({ row }) => row.updated !== undefined && row.updated !== fixture.groupUpdated);
   assert.ok(differed.length > 0, '夹具没有行修订日与组更新时间不同的已引用行');
-  for (const { record, row } of differed) assertMatchesRow(record, row);
+  for (const { record, row } of differed) assertMatchesRow(record, row, fixture.groupUpdated);
 });
 
 test('a record without updated does not inherit the group update time', () => {
-  const missing = located.filter(({ row }) => row.updated === undefined);
+  const missing = flat.filter(({ row }) => row.updated === undefined);
   assert.ok(missing.length > 0, '夹具没有被证据引用且缺少 updated 的行');
   for (const { record, row } of missing) {
     assert.equal(Object.hasOwn(record, 'source_updated_at'), false, `${record.id} ${row.registryId} ${row.value}`);
     assert.notEqual(record.source_published_at, fixture.groupUpdated, `${record.id} 把组日期写成了登记日`);
-    assertMatchesRow(record, row);
+    assertMatchesRow(record, row, fixture.groupUpdated);
   }
 });
 
 test('the same registered value in another subtable does not supply this row', () => {
   let collisions = 0;
-  for (const { record, row } of located) {
+  for (const { record, row } of flat) {
     const others = [...fixture.rows.values()].filter((other) => other.value === row.value && other.registryId !== row.registryId);
     if (!others.length) continue;
     collisions += 1;
     for (const other of others) {
       assert.notEqual(
-        `${row.date ?? ''}\0${row.updated ?? ''}`,
-        `${other.date ?? ''}\0${other.updated ?? ''}`,
+        rowState(row),
+        rowState(other),
         `${row.value} 在 ${row.registryId} 与 ${other.registryId} 的行日期相同，对照行无法证明按子表命中`,
       );
       assert.equal(record.source_published_at, row.date, `${record.id} 未使用 ${row.registryId} 的登记日`);
@@ -184,29 +211,31 @@ test('the same registered value in another subtable does not supply this row', (
   assert.ok(collisions > 0, '没有同名值出现在另一子表的已引用行');
 });
 
-test('split multi-row JOSE evidence keeps each successor on its own parsed row', () => {
-  const groups = [
-    ['iana-jose-ps256', 'iana-jose-ps384', 'iana-jose-ps512'],
-    ['iana-jose-eddsa', 'iana-jose-ed25519', 'iana-jose-ed448'],
-  ];
-  assert.equal(byId.has('iana-jose-ps-algorithms'), false);
-  assert.equal(byId.has('iana-jose-eddsa-algorithms'), false);
-  for (const group of groups) {
-    const values = new Set();
-    const states = [];
-    for (const id of group) {
-      const record = byId.get(id);
-      assert.ok(record, `漏登记后继证据 ${id}`);
-      const place = locatedRow(record);
-      const row = fixture.rows.get(`${place.registryId}\0${place.value}`);
-      assert.ok(row, `${id}: 夹具缺少 ${place.registryId} ${place.value}`);
-      values.add(`${row.registryId}\0${row.value}`);
-      states.push(row.updated);
-      assertMatchesRow(record, row);
-    }
-    assert.equal(values.size, group.length, `${group.join(', ')} 没有分别追溯到不同行`);
-    if (group[0] === 'iana-jose-eddsa') {
-      assert.ok(new Set(states.map((state) => state ?? '未提供')).size > 1, 'EdDSA 各行的 updated 应能区分，不能共用一个行修订日');
-    }
+test('shared JOSE evidence covers only rows that already have the same dates', () => {
+  assert.deepEqual(valuesOf('iana-jose-ps-algorithms'), ['PS256', 'PS384', 'PS512']);
+  assert.deepEqual(valuesOf('iana-jose-eddsa'), ['EdDSA']);
+  assert.deepEqual(valuesOf('iana-jose-eddsa-algorithms'), ['Ed25519', 'Ed448']);
+  const owners = new Map();
+  for (const { record, row } of flat) {
+    const key = `${row.registryId}\0${row.value}`;
+    const previous = owners.get(key);
+    assert.equal(previous, undefined, `${previous} 与 ${record.id} 同时覆盖 ${row.registryId} ${row.value}`);
+    owners.set(key, record.id);
   }
+});
+
+test('one evidence cannot express a PS384 row after its updated attribute changes', () => {
+  const index = indexFixture(readFileSync(fixturePath, 'utf8'));
+  const target = index.rows.get('web-signature-encryption-algorithms\0PS384');
+  assert.equal(typeof target.updated, 'string');
+  const replacement = target.updated === '2015-06-01' ? '2015-07-01' : '2015-06-01';
+  target.updated = replacement;
+  const record = byId.get('iana-jose-ps-algorithms');
+  const rows = rowsFor(record, index);
+  assert.throws(() => assertRowsShareOneDate(record, rows), (error) => {
+    assert.match(error.message, /一份证据无法同时表达/);
+    assert.match(error.message, /PS384/);
+    return true;
+  });
+  assert.equal(readFileSync(fixturePath, 'utf8').includes(`<value>PS384</value>`), true);
 });
