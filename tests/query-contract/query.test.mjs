@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseDocument } from 'yaml';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
 
@@ -267,5 +268,125 @@ test('replaying the JOSE registration update preserves the linked family and unr
       assert.deepEqual(lookup(after, 'eddsa-signature-fips186', undefined, view),
         lookup(before, 'eddsa-signature-fips186', undefined, view));
     }
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('JOSE ES384 exposes its binding and encoding without adopting the registry description or a COSE namesake', () => {
+  const dataset = buildDataset(repo);
+  const full = lookup(dataset, 'ES384', 'iana.jose.alg');
+  assert.equal(full.status, 'matched');
+  assert.deepEqual(full.entities.map((entity) => entity.id), ['jose-es384']);
+  const [entry] = full.entities;
+  assert.equal(entry.synonyms, undefined);
+  assert.equal(lookup(dataset, 'ECDSA using P-384 and SHA-384').status, 'unrecognized');
+  assert.deepEqual(entry.parameters, {
+    signature_hash: { value: 'SHA-384' },
+    named_curve: { value: 'P-384' },
+    ecdsa_component_length: { value: 384, unit: 'bits' },
+    jws_signature_length: { value: 96, unit: 'octets' },
+  });
+  for (const entity of dataset.entities) {
+    assert.equal(entity.parameters?.elliptic_curve, undefined);
+    for (const [key, parameter] of Object.entries(entity.parameters ?? {})) {
+      if (parameter.value === 'P-384') assert.equal(key, 'named_curve');
+    }
+  }
+  assert.equal(entry.registry.original_status, 'JOSE Implementation Requirements: Optional');
+  const identifier = entry.identifiers.find((item) => item.namespace === 'iana.jose.alg');
+  assert.deepEqual(identifier.claim_ids, ['jose-es384-registration']);
+  assert.deepEqual(entry.registry.claim_ids, ['jose-es384-implementation-requirement']);
+  assert.deepEqual(entry.targets, [{
+    entity_ref: 'ecdsa-signature-fips186',
+    claim_ids: ['jose-es384-binding'],
+  }]);
+  assert.equal(full.linked_entities[0].id, 'ecdsa-signature-fips186');
+  assert.ok(entry.assessments.every((item) => item.assessment_status === 'not_applicable' && item.risk_level === null));
+
+  const risk = lookup(dataset, 'ES384', 'iana.jose.alg', 'risk');
+  const visible = new Map(risk.entities[0].claims.map((claim) => [claim.claim_id, claim]));
+  assert.equal(visible.get('jose-es384-binding').scope.parameters.named_curve.value, 'P-384');
+  assert.equal(visible.get('jose-es384-binding').scope.parameters.signature_hash.value, 'SHA-384');
+  assert.equal(visible.get('jose-es384-signature-encoding').scope.parameters.ecdsa_component_length.value, 384);
+  assert.equal(visible.get('jose-es384-signature-encoding').scope.parameters.jws_signature_length.value, 96);
+  assert.equal(visible.has('jose-es384-registration'), false);
+  assert.equal(visible.has('jose-es384-fully-specified'), false);
+  assert.deepEqual(risk.linked_entities.map((entity) => entity.id), ['ecdsa-signature-fips186']);
+  assert.ok(risk.linked_entities[0].assessments.some((item) =>
+    item.risk_level === 'quantum-vulnerable' && item.claim_ids.includes('ecdsa-signature-qv')));
+  assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
+  const policy = lookup(dataset, 'ES384', 'iana.jose.alg', 'policy');
+  assert.deepEqual(policy.entities[0].institutional_stances, []);
+  assert.equal(policy.linked_entities, undefined);
+  assert.deepEqual(policy.evidence, []);
+
+  assert.deepEqual(dataset.evidence_usage['iana-jose-es384'], [
+    { entity_id: 'jose-es384', claim_id: 'jose-es384-registration' },
+    { entity_id: 'jose-es384', claim_id: 'jose-es384-implementation-requirement' },
+  ]);
+  assert.deepEqual(dataset.evidence_usage['rfc7518-jose-es384'], [
+    { entity_id: 'jose-es384', claim_id: 'jose-es384-binding' },
+    { entity_id: 'jose-es384', claim_id: 'jose-es384-signature-encoding' },
+  ]);
+  assert.deepEqual(dataset.evidence_usage['rfc9864-jose-ecdsa-fully-specified'], [
+    { entity_id: 'jose-es384', claim_id: 'jose-es384-fully-specified' },
+  ]);
+  assert.equal(dataset.evidence_usage['rfc9864-cose-es384-deprecated'], undefined);
+  assert.ok(dataset.evidence_usage['nist-ir8547-signatures'].every((use) => use.entity_id !== 'jose-es384'));
+  const iana = full.evidence.find((source) => source.id === 'iana-jose-es384');
+  assert.equal(iana.url, 'https://www.iana.org/assignments/jose/jose.xml');
+  assert.equal(iana.source_published_at, '2015-01-23');
+  assert.equal(iana.source_updated_at, '2015-01-30');
+  assert.match(iana.locator, /date="2015-01-23"/);
+  assert.match(iana.locator, /updated="2015-01-30"/);
+  assert.match(iana.locator, /子元素 updated/);
+  assert.doesNotMatch(iana.locator, /根元素的属性 updated|根元素 updated=/);
+  assert.equal((iana.gaps ?? []).some((gap) => gap.includes('未给出该行')), false);
+  const rfc = full.evidence.find((source) => source.id === 'rfc7518-jose-es384');
+  assert.equal(rfc.url, 'https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4');
+  assert.match(rfc.locator, /§3\.4/);
+  assert.match(rfc.locator, /alg 表/);
+  assert.match(rfc.locator, /96/);
+  assert.match(rfc.locator, /\[DSS\]/);
+  assert.doesNotMatch(rfc.locator, /§3\.1|§3\.5|§7\.1|ES256|步骤 2/);
+  const fullySpecified = full.evidence.find((source) => source.id === 'rfc9864-jose-ecdsa-fully-specified');
+  assert.match(fullySpecified.locator, /§2\.1/);
+  assert.doesNotMatch(fullySpecified.locator, /§4\.2\.2|Updates/);
+  const registration = entry.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
+  const requirement = entry.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
+  assert.equal(requirement.claim_id, entry.registry.claim_ids[0]);
+  assert.match(registration.statement, /IANA 将 ES384 登记为 JOSE 的 alg 值/);
+  assert.match(requirement.statement, /为 Optional。$/);
+
+  const root = mkdtempSync(join(tmpdir(), 'pqc-es384-status-'));
+  try {
+    cpSync(join(repo, 'data'), join(root, 'data'), { recursive: true });
+    const path = join(root, 'data/reviewed/entity/jose-es384.yaml');
+    // Query isolation only. This copy does not record previous_statuses.
+    const record = parseDocument(readFileSync(path, 'utf8')).toJS();
+    const oldRegistration = record.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
+    const oldRequirement = record.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
+    const oldBinding = record.claims.find((claim) => claim.claim_id === 'jose-es384-binding');
+    assert.equal(oldRequirement.statement, requirement.statement);
+    oldRequirement.statement = 'IANA 在 ES384 行给出的 JOSE Implementation Requirements 为 Deprecated。';
+    record.registry.original_status = 'JOSE Implementation Requirements: Deprecated';
+    writeFileSync(path, JSON.stringify(record));
+    const after = buildDataset(root);
+    const updated = lookup(after, 'ES384', 'iana.jose.alg').entities[0];
+    assert.equal(updated.registry.original_status, 'JOSE Implementation Requirements: Deprecated');
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldRequirement.claim_id).statement,
+      oldRequirement.statement);
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldRegistration.claim_id).statement,
+      oldRegistration.statement);
+    assert.equal(updated.claims.find((claim) => claim.claim_id === oldBinding.claim_id).statement,
+      oldBinding.statement);
+    assert.deepEqual(updated.identifiers, entry.identifiers);
+    assert.deepEqual(updated.parameters, entry.parameters);
+    assert.deepEqual(updated.targets, entry.targets);
+    assert.deepEqual(lookup(after, 'ES384', 'iana.jose.alg', 'risk'), risk);
+    assert.deepEqual(lookup(after, 'ES384', 'iana.jose.alg', 'policy'), policy);
+    assert.deepEqual(after.evidence_usage['rfc7518-jose-es384'], dataset.evidence_usage['rfc7518-jose-es384']);
+    assert.deepEqual(after.evidence_usage['iana-jose-es384'], dataset.evidence_usage['iana-jose-es384']);
+    assert.deepEqual(lookup(after, 'ecdsa-signature-fips186', undefined, 'risk'),
+      lookup(dataset, 'ecdsa-signature-fips186', undefined, 'risk'));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
