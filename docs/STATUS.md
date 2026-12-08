@@ -21,16 +21,16 @@
 
 | 事项 | 状态 | 验收 |
 | --- | --- | --- |
-| M0-01 首批取证与格式修订 | 首批完成 | [任务回执](tasks/M0-01.md)、[原文复核](reviews/m0-first-batch.md)、可运行的查询和导出 |
-| M0-02 查询边界 | 基础行为已覆盖 | 名称和命名空间标识精确查询、歧义、未知、缺条件、冲突、候选隔离均有回归。需自动按参数或生命周期匹配时，以真实用例立项。 |
-| M1-01 两个 NIST 清单 | 本批范围完成 | [扩充复核记录](reviews/nist-first-scopes.md)。范围限于参数、运行前提及量子评估；机构要求单独采集。 |
-| M1-02 签名与机构立场 | 本批范围完成 | [文献复核](reviews/m1-signature-transition.md)。风险、一般过渡日程、优先资产期限及预哈希条件由各自出处支持。 |
-| M1-03 JOSE 的 PSS 标识 | 本批范围完成 | [独立复核回执](reviews/m1-jose-pss.md)。按三个原始标识查询，保留注册项与通用方案各自的证据和判断。 |
-| [M1-04 JOSE 的 EdDSA 标识变更](tasks/M1-04.md) | 完成（原批次） | 历史及现行措辞可分别追溯；旧值保留曲线缺口与两个条件性替代项，具名参数集和歧义查询通过回归。[文献复核](reviews/m1-jose-eddsa.md)。 |
-| M2-02 权威来源更新演练 | 已用 JOSE 实际修订验收本类样本 | [原审核及前后差异](reviews/m1-jose-eddsa.md)、[可重复的查询与反查断言](../tests/query-contract/query.test.mjs)。范围为注册项更新。 |
+| M0-01 首批取证与格式修订 | 完成 | [任务回执](tasks/M0-01.md)、[原文复核](reviews/m0-first-batch.md)、可运行的查询和导出 |
+| M0-02 查询边界 | 完成 | 名称和命名空间标识精确查询、歧义、未知、缺条件、冲突、候选隔离均有回归。需自动按参数或生命周期匹配时，以真实用例立项。 |
+| M1-01 两个 NIST 清单 | 完成 | [扩充复核记录](reviews/nist-first-scopes.md)。范围限于参数、运行前提及量子评估；机构要求单独采集。 |
+| M1-02 签名与机构立场 | 完成 | [文献复核](reviews/m1-signature-transition.md)。风险、一般过渡日程、优先资产期限及预哈希条件由各自出处支持。 |
+| M1-03 JOSE 的 PSS 标识 | 完成 | [独立复核回执](reviews/m1-jose-pss.md)。按三个原始标识查询，保留注册项与通用方案各自的证据和判断。 |
+| [M1-04 JOSE 的 EdDSA 标识变更](tasks/M1-04.md) | 完成 | 历史及现行措辞可分别追溯；旧值保留曲线缺口与两个条件性替代项，具名参数集和歧义查询通过回归。[文献复核](reviews/m1-jose-eddsa.md)。 |
+| M2-02 权威来源更新演练 | 完成 | [原审核及前后差异](reviews/m1-jose-eddsa.md)、[更新前后回放用例](../tests/query-contract/query.test.mjs)。用已核对的旧登记重建测试输入，再应用真实修订；旧输入是隔离的演练样本，并非仓库曾发布的快照。 |
 | M2-01 稳定发布 | 待开始 | 确定许可，制作可复现包、版本、引用、校验和及覆盖清单。 |
 
-## 下一项 · C-01 同形采集试验（待领取）
+## 下一项 · C-01 同形采集试验（待开始）
 
 **输入。** [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) 中 RS256、RS384、RS512 三个标识、[IANA 注册行](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms)及适用更新与勘误。使用同一契约和[PS256](../data/reviewed/entity/jose-ps256.yaml)了解格式；每项参数与要求须查本批原文。
 
