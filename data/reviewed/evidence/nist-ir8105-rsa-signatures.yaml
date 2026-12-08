@@ -7,7 +7,7 @@ url: https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7
 document_id: NIST IR 8105
 document_version: April 2016 Final
 locator: §1 Shor 算法与整数分解困难假设的段落，Table 1 的 RSA 行（Purpose 含 Signatures）及其 large-scale quantum computer 条件。
-accessed_at: '2026-12-08T05:20:45Z'
+accessed_at: '2026-12-08T10:35:05Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:22:22Z'
 specification_status: final
@@ -17,5 +17,7 @@ review:
   collected_by: Codex /root/collection
   reviewed_by: Codex /root/audit
   independence: independent
-  scope: §1 Shor 算法与整数分解困难假设的段落，Table 1 的 RSA 行（Purpose 含 Signatures）及其 large-scale quantum computer 条件。
+  scope: 原已审核范围为§1 Shor 算法与整数分解困难假设的段落，Table 1 的 RSA 行（Purpose 含 Signatures）及其 large-scale quantum computer 条件。
+    本次待核对范围为表 1 的 RSA 签名族评估对候选方案 RSASSA-PKCS1-v1_5 映射的适用性。
   notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
+    C-01 补丁由 Codex Agent /root/final_b 提交，新增核对范围为该表对 RSA 签名族的判断与 RSASSA-PKCS1-v1_5 方案候选映射的关联。原 reviewed_at 仅对应原回执，本次扩展待独立复核。

@@ -1,0 +1,119 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-rs512
+name: RS512
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+- namespace: iana.jose.alg
+  value: RS512
+  claim_ids:
+  - jose-rs512-registration
+parameters:
+  signature_hash: &id002
+    value: SHA-512
+  minimum_rsa_modulus_length: &id003
+    value: 2048
+    unit: bits
+parameter_claim_ids:
+- jose-rs512-hash
+- jose-rs512-key-requirement
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: 'JOSE Implementation Requirements: Optional'
+  claim_ids:
+  - jose-rs512-implementation-status
+targets:
+- entity_ref: rsassa-pkcs1-v1-5
+  claim_ids:
+  - jose-rs512-scheme
+operational_assumptions:
+- statement: 实际 RSA 模数的位长度至少为 2048。
+  violation_effect: 不满足 RFC 7518 §3.3 的密钥长度要求。
+  claim_ids:
+  - jose-rs512-key-requirement
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages: &id001
+    - jws-signature
+    conditions:
+    - 判断具体密钥是否达到 RFC 7518 §3.3 的长度下限。
+  missing_information:
+  - 实际 RSA 模数的位长度。若使用 RSA 公钥 JWK，可由 n 所表示的整数取得。
+  claim_ids:
+  - jose-rs512-jwk-modulus
+  - jose-rs512-key-unknown
+  - jose-rs512-key-requirement
+claims:
+- claim_id: jose-rs512-registration
+  statement: IANA 将 RS512 登记为 JOSE 的 alg 值，用于 JWS 签名。
+  basis: source_statement
+  scope:
+    usages: *id001
+  evidence_ids:
+  - iana-jose-rs512
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-implementation-status
+  statement: IANA 的 RS512 登记行把 JOSE Implementation Requirements 列为 Optional。
+  basis: source_statement
+  scope:
+    usages: *id001
+  evidence_ids:
+  - iana-jose-rs512
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-scheme
+  statement: JWS 的 RS512 指定 RSASSA-PKCS1-v1_5 签名方案。
+  basis: source_statement
+  scope:
+    usages: *id001
+  evidence_ids:
+  - rfc7518-rs512-binding
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-hash
+  statement: RS512 对 JWS 签名和验签指定 SHA-512。
+  basis: source_statement
+  scope:
+    usages: *id001
+    parameters:
+      signature_hash: *id002
+  evidence_ids:
+  - rfc7518-rs512-binding
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-key-requirement
+  statement: RFC 7518 要求 RS512 使用至少 2048 比特的 RSA 密钥。
+  basis: source_statement
+  scope:
+    usages: *id001
+    parameters:
+      minimum_rsa_modulus_length: *id003
+  evidence_ids:
+  - rfc7518-rs-minimum-key
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-key-unknown
+  statement: RS512 允许不同 RSA 密钥长度，单凭此标识无法确定实际模数位长度。
+  basis: source_statement
+  scope:
+    usages: *id001
+  evidence_ids:
+  - rfc9864-rsa-signing
+  review_status: candidate
+  reviewed_at: null
+- claim_id: jose-rs512-jwk-modulus
+  statement: 在 JWK 中表示 RSA 公钥时，n 成员以 Base64urlUInt 编码给出公钥模数。
+  basis: source_statement
+  scope:
+    usages: *id001
+    conditions:
+    - RSA 公钥采用 JWK 表示。
+  evidence_ids:
+  - rfc7518-jose-ps
+  review_status: candidate
+  reviewed_at: null
+review_status: candidate
+reviewed_at: null
