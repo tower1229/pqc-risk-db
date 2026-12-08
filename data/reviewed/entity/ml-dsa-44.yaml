@@ -1,4 +1,4 @@
-schema_version: 0.3.0
+schema_version: 0.4.0
 record_type: entity
 id: ml-dsa-44
 name: ML-DSA-44
@@ -165,7 +165,7 @@ claims:
   source_claim_ids:
   - ml-dsa-44-assessment
   rule_id: M-QS-001
-  methodology_version: 0.1.0
+  methodology_version: 0.2.0
   risk_level: quantum-safe
   rationale: 依据 NIST 对该方案的后量子签名评估及具体参数集范围。
   review:

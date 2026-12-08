@@ -1,4 +1,4 @@
-schema_version: 0.3.0
+schema_version: 0.4.0
 record_type: entity
 id: rsassa-pss
 name: RSASSA-PSS
@@ -62,7 +62,7 @@ claims:
   - rsassa-pss-definition
   - rsassa-pss-rsa-family-quantum
   rule_id: M-QV-001
-  methodology_version: 0.1.0
+  methodology_version: 0.2.0
   risk_level: quantum-vulnerable
   rationale: RFC 8017 确定该方案属于 RSA 签名及其安全依赖；NIST IR 8105 在 RSA 族层级评估大规模量子攻击。这里把族结论限定到该签名方案。
   review_status: reviewed

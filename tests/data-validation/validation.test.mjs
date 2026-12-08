@@ -88,14 +88,14 @@ test('the assessed view inherits the label and entire scope of a reviewed mappin
   record.claims[1].rule_id = 'M-QS-001';
   rejects([evidence(), record], /rule does not match/);
   record.claims[1].review_status = 'candidate';
-  assert.equal(assessments(record)[0].risk_level, null);
+  assert.equal(assessments(record)[0].risk_level, 'unknown');
 });
 
 test('fixed parameter sets do not supply an assessment; parameter type and unit are checked', () => {
   const record = entity();
   record.parameter_set_fixed = true;
   assert.deepEqual(check(evidence(), record).errors, []);
-  assert.equal(assessments(record)[0].risk_level, null);
+  assert.equal(assessments(record)[0].risk_level, 'unknown');
   record.parameter_requirements = [{ name: 'size', type: 'integer', unit: 'bits', required: true, claim_ids: ['fixture-identity'] }];
   record.parameters = { size: { value: '42', unit: 'bytes' } };
   rejects([evidence(), record], /wrong parameter type/);
@@ -166,19 +166,21 @@ test('opposing quantum mappings stay disputed across set order; other properties
   record.claims.push(opposed);
   const weak = structuredClone(opposed);
   weak.claim_id = 'fixture-classical';
-  weak.rule_id = 'M-WEAK-001';
+  weak.rule_id = 'R16-B';
   weak.risk_level = 'weak';
+  const conflict = assessments(record)[0];
+  assert.equal(conflict.risk_level, 'unknown');
+  assert.equal(conflict.assessment_status, 'disputed');
+  assert.deepEqual(conflict.claim_ids.sort(), ['fixture-classification', 'fixture-opposed']);
   record.claims.push(weak);
   assert.deepEqual(check(evidence(), record).errors, []);
   const views = assessments(record);
-  assert.deepEqual(views.map((v) => v.risk_level), [null, 'weak']);
-  assert.equal(views[0].assessment_status, 'disputed');
-  assert.deepEqual(views[0].claim_ids.sort(), ['fixture-classification', 'fixture-opposed']);
+  assert.deepEqual(views.map((v) => v.risk_level), ['weak']);
   opposed.scope.usages = ['c'];
-  assert.equal(assessments(record).length, 3);
+  assert.equal(assessments(record).length, 2);
   record.assessment_gaps = [{ scope: { ...opposed.scope }, assessment_status: 'needs_context',
     missing_information: ['Need deployment context.'], claim_ids: [] }];
-  assert.equal(assessments(record).find((v) => v.scope.usages.includes('c')).risk_level, null);
+  assert.equal(assessments(record).find((v) => v.scope.usages.includes('c')).risk_level, 'unknown');
 });
 
 test('configurations cannot contradict fixed scheme parameters', () => {
@@ -288,7 +290,7 @@ test('historical registry status requires a local source claim', () => {
 });
 
 test('only the current contract is accepted for both record types', () => {
-  for (const oldVersion of ['0.2.0', '0.2.1', '0.2.2']) {
+  for (const oldVersion of ['0.2.0', '0.2.1', '0.2.2', '0.3.0']) {
     rejects([{ ...evidence(), schema_version: oldVersion }, entity()], /schema_version/);
     rejects([evidence(), { ...entity(), schema_version: oldVersion }], /schema_version/);
   }

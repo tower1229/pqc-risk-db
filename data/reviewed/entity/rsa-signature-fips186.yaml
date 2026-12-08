@@ -1,4 +1,4 @@
-schema_version: 0.3.0
+schema_version: 0.4.0
 record_type: entity
 id: rsa-signature-fips186
 name: RSA 签名（FIPS 186 范围）
@@ -48,7 +48,7 @@ claims:
   source_claim_ids:
   - rsa-signature-crqc
   rule_id: M-QV-001
-  methodology_version: 0.1.0
+  methodology_version: 0.2.0
   risk_level: quantum-vulnerable
   rationale: NIST 明确指出适用的签名算法、量子攻击及其所需的计算能力。
   review:

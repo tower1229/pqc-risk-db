@@ -12,7 +12,8 @@ function scopeKey(value) {
 }
 
 export function assessments(entity) {
-  const gaps = (entity.assessment_gaps ?? []).map((gap) => ({ ...gap, risk_level: null }));
+  const gaps = (entity.assessment_gaps ?? []).map((gap) =>
+    gap.assessment_status === 'not_applicable' ? { ...gap } : { ...gap, risk_level: 'unknown' });
   const byScope = new Map();
   for (const claim of entity.claims) {
     if (claim.basis !== 'classification_mapping' || claim.review_status !== 'reviewed') continue;
@@ -24,21 +25,26 @@ export function assessments(entity) {
   for (const [key, claims] of byScope) {
     const labels = Map.groupBy(claims, (claim) => claim.risk_level);
     const scope = JSON.parse(key);
-    if (labels.has('quantum-safe') && labels.has('quantum-vulnerable')) {
-      const opposed = [...labels.get('quantum-safe'), ...labels.get('quantum-vulnerable')];
-      results.push({
-        scope, assessment_status: 'disputed', risk_level: null,
-        claim_ids: opposed.map((claim) => claim.claim_id), missing_information: ['同范围量子评估相反，需逐项复核。'],
-      });
-      labels.delete('quantum-safe');
-      labels.delete('quantum-vulnerable');
-    }
     const scopedGaps = gaps.filter((gap) => JSON.stringify(scopeKey(gap.scope)) === key);
     if (scopedGaps.length) {
       for (const gap of scopedGaps) {
         gap.claim_ids = [...new Set([...gap.claim_ids, ...claims.map((claim) => claim.claim_id)])];
       }
       continue;
+    }
+    if (labels.has('weak')) {
+      results.push({ scope, assessment_status: 'assessed', risk_level: 'weak',
+        claim_ids: labels.get('weak').map((claim) => claim.claim_id), missing_information: [] });
+      continue;
+    }
+    if (labels.has('quantum-safe') && labels.has('quantum-vulnerable')) {
+      const opposed = [...labels.get('quantum-safe'), ...labels.get('quantum-vulnerable')];
+      results.push({
+        scope, assessment_status: 'disputed', risk_level: 'unknown',
+        claim_ids: opposed.map((claim) => claim.claim_id), missing_information: ['同范围量子评估相反，需逐项复核。'],
+      });
+      labels.delete('quantum-safe');
+      labels.delete('quantum-vulnerable');
     }
     for (const [risk_level, matches] of labels) {
       results.push({ scope, assessment_status: 'assessed', risk_level,
@@ -49,7 +55,8 @@ export function assessments(entity) {
     const registry = entity.entity_type === 'registry_mapping';
     results.push({
       scope: {}, assessment_status: registry ? 'not_applicable' : 'unassessed',
-      risk_level: null, claim_ids: [], missing_information: registry ? [] : ['尚无已审核的适用分类依据。'],
+      claim_ids: [], missing_information: registry ? [] : ['尚无已审核的适用分类依据。'],
+      ...(!registry && { risk_level: 'unknown' }),
     });
   }
   return results;
@@ -76,7 +83,7 @@ export function buildDataset(root) {
       for (const source of sources) evidence_usage[source].push({ entity_id: entity.id, claim_id: claim.claim_id });
     }
   }
-  return { schema_version: '0.3.0', methodology_version: '0.1.0', entities, evidence, evidence_usage };
+  return { schema_version: '0.4.0', methodology_version: '0.2.0', entities, evidence, evidence_usage };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

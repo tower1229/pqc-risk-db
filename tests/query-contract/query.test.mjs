@@ -8,6 +8,8 @@ import { parseDocument } from 'yaml';
 import { buildDataset } from '../../scripts/export-data.mjs';
 import { lookup } from '../../scripts/lookup.mjs';
 
+import { publicDataset } from '../../scripts/export-public.mjs';
+
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 test('reviewed snapshot is deterministic and candidate-only records are excluded', () => {
   const root = mkdtempSync(join(tmpdir(), 'pqc-export-'));
@@ -36,7 +38,7 @@ test('TLS identifier resolves with sources and leaves the handshake assessment o
   assert.equal(result.status, 'matched');
   const [entity] = result.entities;
   assert.equal(entity.name, 'TLS_AES_128_GCM_SHA256');
-  assert.ok(entity.assessments.some((view) => view.risk_level === null && view.assessment_status === 'needs_context'));
+  assert.ok(entity.assessments.some((view) => view.risk_level === 'unknown' && view.assessment_status === 'needs_context'));
   assert.ok(result.evidence.length >= 2);
   assert.deepEqual(lookup(dataset, '0x13,0x01', 'unknown'), { status: 'unrecognized', entities: [], evidence: [] });
   const duplicate = { ...entity, id: 'fixture-alternative', name: 'other' };
@@ -82,7 +84,7 @@ test('ML-DSA-44 keeps both conditional categories visible in the risk view', () 
   const [entity] = result.entities;
   assert.ok(entity.assessments.some((row) => row.risk_level === 'quantum-safe'));
   assert.ok(entity.assessments.some((row) => row.assessment_status === 'needs_context'
-    && row.risk_level === null && row.scope.usages.includes('pre-hash-signature')));
+    && row.risk_level === 'unknown' && row.scope.usages.includes('pre-hash-signature')));
   const branches = entity.cryptographic_analysis;
   assert.deepEqual(branches.map((row) => row.nist_security_category).sort(), [1, 2]);
   assert.notDeepEqual(branches[0].conditions, branches[1].conditions);
@@ -113,7 +115,7 @@ test('JOSE PS identifiers expose independent scheme risk and keep observed RSA s
       const [match] = result.entities;
       assert.deepEqual(match.targets.map((item) => item.entity_ref), ['rsassa-pss']);
       assert.ok(match.assessments.some((item) => item.assessment_status === 'needs_parameters'));
-      assert.ok(match.assessments.every((item) => item.risk_level === null));
+      assert.ok(match.assessments.every((item) => item.risk_level === 'unknown'));
       assert.deepEqual(result.linked_entities.map((item) => item.id), ['rsassa-pss']);
       const [scheme] = result.linked_entities;
       assert.ok(scheme.assessments.some((item) => item.risk_level === 'quantum-vulnerable'
@@ -175,7 +177,7 @@ test('JOSE RS source changes identify the affected fact and keep the scheme sepa
     const bindingIds = risk.entities[0].targets[0].claim_ids;
     assert.ok(risk.entities[0].claims.some((claim) => bindingIds.includes(claim.claim_id)
       && claim.scope.parameters?.signature_hash?.value === hash));
-    assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
+    assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === 'unknown'));
     assert.deepEqual(risk.linked_entities.map((item) => item.id), ['rsassa-pkcs1-v1-5']);
     assert.ok(risk.linked_entities[0].assessments.some((item) =>
       item.risk_level === 'quantum-vulnerable' && item.scope.attack_model));
@@ -196,7 +198,7 @@ test('JOSE EdDSA preserves historical evidence and conditional replacements with
   const [legacy] = specific.entities;
   assert.equal(legacy.id, 'jose-eddsa');
   assert.equal(legacy.parameters?.edwards_parameter_set, undefined);
-  assert.ok(legacy.assessments.some((a) => a.assessment_status === 'needs_parameters' && a.risk_level === null));
+  assert.ok(legacy.assessments.some((a) => a.assessment_status === 'needs_parameters' && a.risk_level === 'unknown'));
   const [previous] = legacy.registry.previous_statuses;
   assert.match(previous.original_status, /Optional$/);
   assert.match(legacy.registry.original_status, /Deprecated$/);
@@ -300,7 +302,7 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
     claim_ids: ['jose-es384-binding'],
   }]);
   assert.equal(full.linked_entities[0].id, 'ecdsa-signature-fips186');
-  assert.ok(entry.assessments.every((item) => item.assessment_status === 'not_applicable' && item.risk_level === null));
+  assert.ok(entry.assessments.every((item) => item.assessment_status === 'not_applicable' && !Object.hasOwn(item, 'risk_level')));
 
   const risk = lookup(dataset, 'ES384', 'iana.jose.alg', 'risk');
   const visible = new Map(risk.entities[0].claims.map((claim) => [claim.claim_id, claim]));
@@ -313,7 +315,7 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
   assert.deepEqual(risk.linked_entities.map((entity) => entity.id), ['ecdsa-signature-fips186']);
   assert.ok(risk.linked_entities[0].assessments.some((item) =>
     item.risk_level === 'quantum-vulnerable' && item.claim_ids.includes('ecdsa-signature-qv')));
-  assert.ok(risk.entities[0].assessments.every((item) => item.risk_level === null));
+  assert.ok(risk.entities[0].assessments.every((item) => item.assessment_status === 'not_applicable' && !Object.hasOwn(item, 'risk_level')));
   const policy = lookup(dataset, 'ES384', 'iana.jose.alg', 'policy');
   assert.deepEqual(policy.entities[0].institutional_stances, []);
   assert.equal(policy.linked_entities, undefined);
@@ -389,4 +391,31 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
     assert.deepEqual(lookup(after, 'ecdsa-signature-fips186', undefined, 'risk'),
       lookup(dataset, 'ecdsa-signature-fips186', undefined, 'risk'));
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('public data retains scoped R16 evidence and excludes maintenance metadata', () => {
+  const maintained = buildDataset(repo);
+  const data = publicDataset(maintained);
+  for (const [id, view, field] of [
+    ['ML-DSA-44', 'risk', 'cryptographic_analysis'],
+    ['rsa-signature-fips186', 'policy', 'institutional_stances'],
+  ]) {
+    const actual = lookup(data, id, undefined, view).entities[0][field];
+    const expected = lookup(maintained, id, undefined, view).entities[0][field];
+    assert.ok(actual.length > 0);
+    assert.deepEqual(actual, expected);
+  }
+  const { entities: [sha1], evidence } = lookup(data, 'sha1-signature-hash');
+  assert.deepEqual(sha1.assessments.map(({ risk_level }) => risk_level), ['weak']);
+  assert.deepEqual(sha1.assessments[0].scope.usages, ['digital-signature']);
+  const mapping = sha1.claims.find((claim) => claim.rule_id === 'R16-A');
+  assert.ok(sha1.assessments[0].claim_ids.includes(mapping.claim_id));
+  assert.ok(evidence.some((item) => mapping.evidence_ids.includes(item.id) && item.locator.includes('Table 3')));
+  assert.equal(lookup(data, 'HMAC-SHA1').status, 'unrecognized');
+  const levels = new Set(data.entities.flatMap((entity) => entity.assessments
+    .filter((row) => row.assessment_status !== 'not_applicable').map((row) => row.risk_level)));
+  assert.deepEqual(levels, new Set(['weak', 'quantum-vulnerable', 'quantum-safe', 'unknown']));
+  for (const item of [...data.entities, ...data.evidence, ...data.entities.flatMap((entry) => entry.claims)]) {
+    assert.equal(Object.hasOwn(item, 'review'), false);
+  }
 });

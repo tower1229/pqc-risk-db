@@ -1,4 +1,4 @@
-schema_version: 0.3.0
+schema_version: 0.4.0
 record_type: entity
 id: rsassa-pkcs1-v1-5
 name: RSASSA-PKCS1-v1_5
@@ -62,7 +62,7 @@ claims:
       - rsassa-pkcs1-v1-5-definition
       - rsassa-pkcs1-v1-5-rsa-family-quantum
     rule_id: M-QV-001
-    methodology_version: 0.1.0
+    methodology_version: 0.2.0
     risk_level: quantum-vulnerable
     rationale: RFC 8017 将该方案定义在 RSA 签名和验证原语之上。NIST IR 8105 对相关量子计算机条件下的 RSA 签名族作出判断，映射仅适用于该方案的签名真实性。
     review_status: reviewed
