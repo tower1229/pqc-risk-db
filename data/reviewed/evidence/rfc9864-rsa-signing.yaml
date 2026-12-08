@@ -7,15 +7,15 @@ url: https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1
 document_id: RFC 9864
 document_version: October 2025
 locator: §6.1 第一段点名 RS256、RS384、RS512 和 PS* 可用不同大小的密钥，并举出 2048 与 4096 位。第二段说明未提出新的 RSA 注册项。文首 Updates 包含 RFC 7518。
-accessed_at: 2026-12-08T10:26:22Z
+accessed_at: 2026-12-08T10:31:30Z
 review_status: reviewed
-reviewed_at: 2026-12-08T10:26:22Z
+reviewed_at: 2026-12-08T10:31:30Z
 specification_status: final
 license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
 source_published_at: 2025-10
 review:
-  collected_by: Codex /root/collection（原证据）；Codex /root/collect_a（本次扩展）
+  collected_by: Codex /root/collection（原证据）；Codex /root/collect_a（本次扩展）；Codex /root/retest_b（RS384）
   reviewed_by: Codex /root/c01_judge
   independence: independent
-  scope: §6.1 第一、二段，包括既有 PS* 与本次登记的 RS256 部署模长缺口，以及未新增 RSA 标识的说明。
-  notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+  scope: §6.1 第一、二段，PS* 与 RS256、RS384 的实际密钥大小缺口及未新增 RSA 注册项。
+  notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。

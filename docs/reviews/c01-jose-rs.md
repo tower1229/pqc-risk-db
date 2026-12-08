@@ -1,4 +1,6 @@
-# C-01 文献复核 · RS256
+# C-01 文献复核 · JOSE 的 RS 系列
+
+## RS256 首次试录
 
 **裁定。** RS256 的登记、参数和关联方案可入库。首轮试录未通过放量门槛。两份候选对算法和密钥下限的回答一致，但用已有证据 ID 反查时会返回不同的 RS256 主张。暂停同类分派，修订规则后在新样本上复测。
 
@@ -42,3 +44,29 @@ RFC 7518 原引 RFC 3447 §8.2，后继 RFC 8017 §8.2 保留同一构造。RFC 
 独立审计对照基线发现，两个候选及首次整理均把解释公钥模数 n 的 §6.3.1.1 重新并入 RS 证据；旧证据 `rfc7518-jose-ps` 已收录同一段。复开 §6.3.1.1 首段及其 2048 位示例后，保留 `rfc7518-jose-rs` 专指 §3.3。RS256 的密钥下限主张从该 ID 取得规范门槛，从 `rfc7518-jose-ps` 的 §6.3.1.1 取得模数含义。实际模长主张从 `rfc9864-rsa-signing` 取得多个可用长度，从 `rfc7518-jose-ps` 取得 JWK 成员 n 的出处。此处引用的旧 ID 后缀来自原 PS 批次，RS256 不依赖该证据所含的 PSS 条款 §3.5。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1)
 
 修正后重新导出。`rfc7518-jose-ps` 可反查此前三个 PS 记录的全部九项引用，并新增 `jose-rs256-key-requirement` 和 `jose-rs256-key-unknown`。`rfc7518-jose-rs` 反查登记、签名设置及密钥下限；`rfc9864-rsa-signing` 的原有四项命中全部保留。
+
+## RS384 独立复测
+
+**裁定。** RS384 单行通过文献复核。两位新采集者都修正了首轮拆分 RFC 9864 证据 ID 的问题，但对另一已有证据的反查仍产生不同的受影响主张，复测未通过整体分派门槛。
+
+Codex Agent `/root/retest_a`（`a917225e`）及 `/root/retest_b`（`ff375ec7`）从同一盲测基线 `fd131e9` 独立采集，基线含修订后的来源规则。两位均未参加该次规则编写。Codex Agent `/root/c01_judge` 在收到两份封存版本前重开 IANA 的 RS384 行、RFC 7518 §3.3 与 RFC 9864 §6.1，收到交卷后再逐项对照 YAML 和交接。以下为 2026-12-08 10:31 UTC 的裁定。
+
+| 对象 | A 与 B 的值、范围与来源 | 正式采用 |
+| --- | --- | --- |
+| 注册与绑定 | 两方一致。`iana.jose.alg` 原值 RS384，IANA 的 JOSE 实现要求为 Optional；JWS 签名和验签使用 RSASSA-PKCS1-v1_5、SHA-384。两方都把可独立修订的注册身份与实现要求合进单一主张。 | 采用 B 的注册行并拆出 `jose-rs384-implementation-requirement`。IANA 支持 `alg` 登记和状态。另在登记主张引用 RFC 7518 的 JWS 用途；`jose-rs384-binding` 独立支持目标和散列。组更新时间为 2026-11-16。[IANA 登记行](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) · [RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
+| 密钥下限、实值缺口、模数出处 | 两方都记录 `minimum_rsa_modulus_length=2048 bits` 与 `needs_parameters/null`。A 将 JWK 的 n 单列为 `jose-rs384-jwk-modulus`，并把它和其他两项都引入缺口。B 的 `key-requirement` 解释按模长核对下限，`key-unknown` 同时解释从实际 RSA JWK 取得 n。 | 采用 B 的两项主张。§3.3 第二段给出下限；§6.3.1.1 解释 n；RFC 9864 §6.1 以两个长度说明不能从标识取得实值。对既有 RFC 9864 证据，两方均提交了定位扩展补丁，正确保留原核对人的范围，待独立复核后扩大。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) · [RFC 9864 §6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
+| 通用方案的来源主张 | 两方选择同一方案 ID 和签名用法。A 的 `definition` 写入构造与可选散列，另引 §9.2；B 在 §8.2 的构造主张中加入依赖求根困难及散列性质的经典安全猜想。后者会使完整查询多返回一项条件性判断。两方的 NIST 族级陈述及方案级 M-QV-001 的模型、性质、依赖和标签一致。 | 整合基线已有核过的 `rsassa-pkcs1-v1-5` 及其全部依赖。引用该目标，保留原审核记录。此次加入两份新正式记录，即注册实体和 IANA 行；共享 RFC 7518 §3.3 和 RFC 9864 §6.1 定位与审核范围均已扩展。[RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) · [RFC 8017 §9.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-9.2) · [NIST IR 8105 §1 表 1](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7) |
+
+逐条读取两份封存 YAML 中的直接与映射依赖，按盲测基线已有证据 ID 比较反查。表中仅列新增主张，原有引用均保留。
+
+| 盲测基线证据与旧引用数 | A 的反查增量 | B 的反查增量 | 整合后正式快照 |
+| --- | --- | --- | --- |
+| `rfc9864-rsa-signing`，3 | `jose-rs384-key-unknown` | 同 A | 5 项，含 PS 三行、RS256、RS384 的实际模长缺口。 |
+| `rfc7518-jose-ps`，9 | `jose-rs384-jwk-modulus` | `jose-rs384-key-requirement`、`jose-rs384-key-unknown` | 13 项，保留九项 PS 及两项 RS256，加 B 的两项 RS384。 |
+| `nist-ir8105-rsa-signatures`，2 | `rsassa-pkcs1-v1-5-rsa-family-quantum`、`rsassa-pkcs1-v1-5-qv` | 同 A | 4 项；RS256 已引入这两个共有方案主张，无重复增量。 |
+
+反例为 RFC 7518 §6.3.1.1 的解释未来发生修订。A 的反查将 JWK 表示主张交给审核者，B 的反查将密钥下限与部署缺口主张交给审核者。两项表示方式均能追到正确章节，两个待审核清单不同。最终采用 B 只解决单行入库，不能消去复测差异。
+
+**勘误和软件。** A 已查 RFC 8017 共六项，如实报告 RFC 7518、RFC 9864 的单篇勘误页访问失败，留下两项待核。B 读取官方 JSON 总表；复核者在同一 UTC 日独立取得相同 SHA-256（见上文）并按文档核对。RFC 7518 四项均不改 §3.3 或 §6.3.1.1；RFC 9864 无条目；RFC 8017 六项均未改变这里的方案或散列选择。RFC 3447 的 594 属于 §8.2.2 验签变量。在 RS384 入库前已关闭 A 的来源缺口。[官方勘误总表](https://www.rfc-editor.org/api/v1/errata.json)
+
+A 的 `npm run validate` 为 59 条记录、148 项主张；B 为 59 条、147 项。合入正式工作区后，独立执行同一命令，61 条记录、153 项主张通过。实跑 `npm run --silent lookup -- --view full RS384 iana.jose.alg`、同一查询的 `risk` 与 `policy` 视图以及 `npm run --silent export:data`。唯一直接命中为 `jose-rs384`，风险视图中注册项返回实际模长缺口，关联方案单独返回带条件的量子脆弱判断；政策视图中注册项的机构立场为空。正式导出的三个反查结果见上表。

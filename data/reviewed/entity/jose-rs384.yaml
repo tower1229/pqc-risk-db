@@ -1,0 +1,145 @@
+schema_version: 0.3.0
+record_type: entity
+id: jose-rs384
+name: RS384
+entity_type: registry_mapping
+review_status: reviewed
+reviewed_at: 2026-12-08T10:31:30Z
+specification_status: final
+identifiers:
+  - namespace: iana.jose.alg
+    value: RS384
+    claim_ids:
+      - jose-rs384-registration
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: "JOSE Implementation Requirements: Optional"
+  claim_ids:
+    - jose-rs384-implementation-requirement
+parameters:
+  signature_hash:
+    value: SHA-384
+  minimum_rsa_modulus_length:
+    value: 2048
+    unit: bits
+parameter_claim_ids:
+  - jose-rs384-binding
+  - jose-rs384-key-requirement
+targets:
+  - entity_ref: rsassa-pkcs1-v1-5
+    claim_ids:
+      - jose-rs384-binding
+operational_assumptions:
+  - statement: JWS 的 RS384 签名须使用模长至少为 2048 位的 RSA 密钥。
+    violation_effect: 短于下限的密钥不符合 RFC 7518 §3.3 的要求。
+    claim_ids:
+      - jose-rs384-key-requirement
+assessment_gaps:
+  - assessment_status: needs_parameters
+    scope:
+      usages:
+        - jws-signature
+      conditions:
+        - 核对实际密钥是否满足 JOSE 的最低模数长度要求。
+    missing_information:
+      - 实际 RSA 公钥的模数位长度。
+    claim_ids:
+      - jose-rs384-key-requirement
+      - jose-rs384-key-unknown
+claims:
+  - claim_id: jose-rs384-registration
+    statement: IANA 在 alg 字段登记 RS384，RFC 7518 将该值用于 JWS 签名。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-rs384
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:31:30Z
+    review:
+      collected_by: Codex /root/retest_b
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: IANA 在 alg 字段登记 RS384，RFC 7518 将该值用于 JWS 签名。
+      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs384-implementation-requirement
+    statement: IANA 在 RS384 行给出的 JOSE 实现要求为 Optional。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - iana-jose-rs384
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:31:30Z
+    review:
+      collected_by: Codex /root/retest_b
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: IANA 在 RS384 行给出的 JOSE 实现要求为 Optional。
+      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs384-binding
+    statement: RFC 7518 将 JWS 的 RS384 绑定到 RSASSA-PKCS1-v1_5，签名和验证均使用 SHA-384。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        signature_hash:
+          value: SHA-384
+    evidence_ids:
+      - rfc7518-jose-rs
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:31:30Z
+    review:
+      collected_by: Codex /root/retest_b
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RFC 7518 将 JWS 的 RS384 绑定到 RSASSA-PKCS1-v1_5，签名和验证均使用 SHA-384。
+      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs384-key-requirement
+    statement: RFC 7518 §3.3 要求至少 2048 位的 RSA 密钥。模数 n 的位长度决定该密钥是否满足下限。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+      parameters:
+        minimum_rsa_modulus_length:
+          value: 2048
+          unit: bits
+    evidence_ids:
+      - rfc7518-jose-rs
+      - rfc7518-jose-ps
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:31:30Z
+    review:
+      collected_by: Codex /root/retest_b
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RFC 7518 §3.3 要求至少 2048 位的 RSA 密钥。模数 n 的位长度决定该密钥是否满足下限。
+      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+  - claim_id: jose-rs384-key-unknown
+    statement: RFC 9864 说明 RS384 适用于不同长度的 RSA 密钥，单凭标识无法确定实际密钥长度。使用 RSA 公钥 JWK 时，成员 n 表示实际模数。
+    basis: source_statement
+    scope:
+      usages:
+        - jws-signature
+    evidence_ids:
+      - rfc9864-rsa-signing
+      - rfc7518-jose-ps
+    review_status: reviewed
+    reviewed_at: 2026-12-08T10:31:30Z
+    review:
+      collected_by: Codex /root/retest_b
+      reviewed_by: Codex /root/c01_judge
+      independence: independent
+      scope: RFC 9864 说明 RS384 适用于不同长度的 RSA 密钥，单凭标识无法确定实际密钥长度。使用 RSA 公钥 JWK 时，成员 n 表示实际模数。
+      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
+review:
+  collected_by: Codex /root/retest_b
+  reviewed_by: Codex /root/c01_judge
+  independence: independent
+  scope: 注册身份与实现要求、指定方案与散列、JWS 密钥长度下限及实际模长缺口。
+  notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
