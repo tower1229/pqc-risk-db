@@ -91,7 +91,7 @@ A 的 `npm run validate` 为 59 条记录、148 项主张；B 为 59 条、147 �
 | --- | --- | --- |
 | 注册与状态 | IANA 的 RS512 行给出 `alg` 和 Optional；2026-11-16 为组级更新时间。A 用 `registration` 同时支持标识及实施要求，B 用两条主张。若将来只调实施要求，A 的标识引用会连带进入复核。 | 以 A 为单一底稿，分出 `jose-rs512-implementation-requirement`；登记与实现要求分别引用同一 IANA 行。[IANA](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) |
 | 方案与签名散列 | 两方对于 RSASSA-PKCS1-v1_5 和 SHA-512 完全一致，且都覆盖签名和验签。A 的 `binding` 同时支持 `targets` 和 `signature_hash`；B 的 `targets` 仅引 `scheme`，参数另引 `hash`。 | 保留 A 的 `jose-rs512-binding`。在正式库既有 `rfc7518-jose-rs` 的 locator 中补入 RS512 行与该节签名/验签段；复用 `rsassa-pkcs1-v1-5` 通用方案。[RFC 7518 §3.3](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.3) |
-| 下限、实值与 JWK | 两方各立三条主张，部署缺口引用三项。§3.3 第二段支持 2048 bits 下限，§6.1 的两个示例支持标识无法确定实际值，§6.3.1.1 支持 RSA 公钥 JWK 的 n 表示模数。两方对前两段的 ID 拼写或局部证据分件略有不同。 | `jose-rs512-key-minimum` 仅引 `rfc7518-jose-rs`，`key-unknown` 仅引 `rfc9864-rsa-signing`，`jwk-modulus` 仅引 `rfc7518-jose-ps`。保留已审核的章节与旧引用，明确 JWK 表示的适用范围。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) · [RFC 9864 §6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
+| 下限、实值与 JWK | 两方各立三条主张，部署缺口引用三项。§3.3 第二段支持 2048 bits 下限，§6.1 的两个示例支持标识无法确定实际值，§6.3.1.1 支持 RSA 公钥 JWK 的 n 表示模数。两方为 §3.3 下限段新拟的证据 ID 后缀不同。 | `jose-rs512-key-minimum` 仅引 `rfc7518-jose-rs`，`key-unknown` 仅引 `rfc9864-rsa-signing`，`jwk-modulus` 仅引 `rfc7518-jose-ps`。保留已审核的章节与旧引用，明确 JWK 表示的适用范围。[RFC 7518 §6.3.1.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1.1) · [RFC 9864 §6.1](https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1) |
 | 量子判断及方案范围 | 两方均只记录方案定义、RSA 族的原始判断和 M-QV-001 映射，无额外经典安全猜想。模型为有能力对相应模数运行 Shor 算法的大规模量子计算机。A 对两条既有 RFC 证据提出补丁，B 另外提出对 NIST 证据元数据的补丁。 | 方案、NIST 来源及风险映射已随 RS256 核过，RS512 仅新增目标引用。共用同一通用方案的 `assessed/quantum-vulnerable` 判断，注册项只返回部署合规所缺的实际模长。[RFC 8017 §8.2](https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2) · [NIST IR 8105 §1 表 1](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7) |
 
 **复现决定分派的查询。** 从每个封存提交读取候选的两个实体，在内存构造 `entities` 输入，分别调用仓库的 `lookup(dataset, 'RS512', 'iana.jose.alg', 'risk')`。此处检查注册实体的来源主张投影，无须更改封存候选状态。对结果的 `entities[0].claims[].scope.parameters.signature_hash.value` 取非空值，A 得 `["SHA-512"]`，B 得 `[]`。风险视图会展开 `targets[].claim_ids` 和运行条件、缺口涉用的主张；B 的 `hash` 仅在完整实体的 `parameter_claim_ids` 中。从精简查询直接读取参数出处时就会遇到这个区别。
@@ -102,7 +102,7 @@ A 的 `npm run validate` 为 59 条记录、148 项主张；B 为 59 条、147 �
 | `rfc7518-jose-ps` | `jose-rs512-jwk-modulus` | 12 项，原九项 PS 引用及三个 RS 的 JWK 模数主张。 |
 | `nist-ir8105-rsa-signatures` | `rsassa-pkcs1-v1-5-rsa-family-quantum`、`rsassa-pkcs1-v1-5-qv` | 4 项，两类方案各有一条来源主张及一条映射。整合基线已包含这些方案引用。 |
 
-两个盲测基线新增 §3.3 定位均可追到绑定与密钥下限。正式整合时同段已有 `rfc7518-jose-rs`，扩充其范围后，该 ID 反查到六项，分别为三行的绑定与规范下限。IANA 的 RS512 行则独立建证。
+两份候选都从同一盲测基线新增 §3.3 定位，均可追到绑定与密钥下限。正式整合时同段已有 `rfc7518-jose-rs`，扩充其范围后，该 ID 反查到六项，分别为三行的绑定与规范下限。IANA 的 RS512 行则独立建证。
 
 A 查到官方全量勘误 JSON，B 取得 8568 核准通知和 RFC 8017 勘误渲染，留下完整勘误清单待核。复核者已核同日官方 JSON 总表（散列见 RS256 段）：RFC 7518 的四项均不更改 §3.3/§6.3.1.1，RFC 9864 无条目，RFC 8017 的更正均未改变本次方案或 SHA-512 绑定。RFC 3447 的 594 与 596 分别涉及验证变量和编码示例，RS512 的 JWS 绑定以 RFC 7518 为据。[官方勘误数据](https://www.rfc-editor.org/api/v1/errata.json)
 
