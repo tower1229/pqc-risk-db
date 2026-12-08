@@ -12,10 +12,14 @@ function projectEntity(entity, view) {
     : {
         assessments: entity.assessments,
         cryptographic_analysis: entity.cryptographic_analysis ?? [],
-        operational_assumptions: entity.operational_assumptions ?? [],
       };
   if (view === 'risk' && entity.targets?.length) fields.targets = entity.targets;
   const ids = new Set(Object.values(fields).flat().flatMap((entry) => entry.claim_ids));
+  if (view === 'risk' && entity.parameters) {
+    fields.parameters = entity.parameters;
+    fields.parameter_claim_ids = entity.parameter_claim_ids;
+    for (const id of entity.parameter_claim_ids ?? []) ids.add(id);
+  }
   // A mapping can only reference local source statements, so one expansion suffices.
   for (const claim of entity.claims) {
     if (ids.has(claim.claim_id)) {

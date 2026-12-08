@@ -1,6 +1,6 @@
-# 数据契约 0.3.0
+# 数据契约 0.4.0
 
-2026-12-08。适用于维护 YAML 和当前 JSON 快照。方法论版本为 0.1.0。字段全集、枚举与必填条件见 [common](../schemas/common.schema.json)、[entity](../schemas/entity.schema.json) 和 [evidence](../schemas/evidence.schema.json)。
+2026-12-08。适用于维护 YAML 和当前 JSON 快照。方法论版本为 0.2.0。字段全集、枚举与必填条件见 [common](../schemas/common.schema.json)、[entity](../schemas/entity.schema.json) 和 [evidence](../schemas/evidence.schema.json)。
 
 ## 记录与身份
 
@@ -20,7 +20,7 @@ scheme 的固定状态可为 true、false、null。configuration 有方案引用
 | 规范固定一组参数或定义带角色的组合 | 按参数集、具名配置或组合的独立定义选择维护单元。组件间的联系只授权读取相应对象；对整体作判断需要直接支持整体与该用途的依据。 |
 | 一个标识有多个替代项 | 在候选项说明替代目的、适用用途与选取条件。消除协议标识歧义和迁移到后量子签名是两个不同目的。 |
 
-RFC 7518 §3.3 的三个 JOSE RS 注册项和 §3.4 的 ES384 使用同一结构。登记身份与可单独修订的实现要求分别使用主张：`identifiers[].claim_ids` 定位原值，`registry.claim_ids` 定位登记状态。协议绑定同时确定方案和该方案的固定参数时，`targets[].claim_ids` 只引用支持这一绑定的主张，风险视图从这些主张读取参数及出处。标识另外固定、但不属于该绑定的参数，不放入 `targets`；它们仍由 `parameter_claim_ids` 发布，并由风险视图会展开的字段引用。ES384 的曲线与散列属于绑定，R 与 S 的长度属于后一种参数。仅由实际部署确定的值仍通过缺口表示。§3.4 没有最低密钥长度，不套用 §3.3 的密钥长度缺口。其他注册类型仍待各自样本检验。
+RFC 7518 §3.3 的三个 JOSE RS 注册项和 §3.4 的 ES384 使用同一结构。登记身份与可单独修订的实现要求分别使用主张：`identifiers[].claim_ids` 定位原值，`registry.claim_ids` 定位登记状态。协议绑定同时确定方案和该方案的固定参数时，`targets[].claim_ids` 只引用支持这一绑定的主张，风险视图从这些主张读取参数及出处。标识另外固定、但不属于该绑定的参数，不放入 `targets`；它们仍由 `parameter_claim_ids` 发布，并由风险视图直接展开参数及其来源主张。ES384 的曲线与散列属于绑定，R 与 S 的长度属于后一种参数。仅由实际部署确定的值仍通过缺口表示。§3.4 没有最低密钥长度，不套用 §3.3 的密钥长度缺口。其他注册类型仍待各自样本检验。
 
 确定参数时先问“参数出现在哪里”。材料没给出值、规范允许整个字段缺席、成员省略时采用规范默认值、应出现的字段缺失而不合规范，需分别在来源主张、适用条件或缺口中说明。只有满足默认规则的上下文才能记录默认解释。当前契约不执行报文解析。若文字说明仍无法让查询者分辨，提交最小反例再修订字段。
 
@@ -41,9 +41,9 @@ RFC 7518 §3.3 的三个 JOSE RS 注册项和 §3.4 的 ES384 使用同一结构
 录入者只维护已核对的映射和需要明示的 `assessment_gaps[]`。每个缺口含 `scope`、`assessment_status`、原因列表 `missing_information` 和相关 `claim_ids`。导出时为每个实体生成 `assessments[]`：
 
 1. 按完整作用域归组。用途、性质、阶段和条件列表采用集合语义，字符串逐字比较。自由文本同义、范围包含或部分交叠需人工复核。
-2. 有同范围显式缺口时保留空标签和相关主张。缺口的 scope 应精确指明所阻断的问题。
-3. 同范围相反的量子映射生成 disputed/null，并保留双方引用。已确定的经典标签可并列返回；不同用途分别呈现。
-4. 缺少映射与显式缺口时，注册行本身导出 not_applicable/null；其他对象导出 unassessed/null。未识别标识由查询层返回 unrecognized。
+2. 有同范围显式缺口时返回 unknown 和相关主张（not_applicable 仅表示不适用）。缺口的 scope 应精确指明所阻断的问题。
+3. 同范围已有充分依据判弱时优先输出 weak，其他原始主张仍可查询。否则，相反的量子映射生成 disputed/unknown，并保留双方引用；不同用途分别呈现。
+4. 缺少映射与显式缺口时，纯注册行本身导出 not_applicable 并省略 risk_level；其他对象导出 unassessed/unknown。未识别标识由查询层返回 unrecognized。
 
 原始映射中的 risk_level 是本库按规则作出的判断；消费者应读取 assessments 判断其当前评估状态，并用 claim_ids 回溯原文。
 
@@ -53,6 +53,6 @@ RFC 7518 §3.3 的三个 JOSE RS 注册项和 §3.4 的 ES384 使用同一结构
 
 `npm run --silent lookup -- <名称或标识> [命名空间]` 返回 matched、ambiguous 或 unrecognized、实体记录及相关证据。名称/实体 ID/同义名忽略大小写，标识使用原值精确匹配，指定命名空间后仅在该空间匹配标识。仓库版本中生成的快照可供本地读取，正式开放发布的元数据和许可见 [计划](PLAN.md)。
 
-精简查询使用 `--view risk` 或 `--view policy`。两种结果保留同样的名称/命名空间匹配语义。每个命中项带稳定 ID、名称、对应的 `assessments` 或 `institutional_stances`、所引用的主张和支持映射的来源主张。风险视图同时保留 cryptographic_analysis 与 operational_assumptions 中的评价条件。响应顶层的 evidence 仅含该视图引用的证据。政策视图中的空数组表示该匹配对象尚无已收录的机构立场；完整记录仍可用默认查询读取。维护记录和生成快照统一声明当前契约版本。
+精简查询使用 `--view risk` 或 `--view policy`。两种结果保留同样的名称/命名空间匹配语义。每个命中项带稳定 ID、名称、对应的 `assessments` 或 `institutional_stances`、所引用的主张和支持映射的来源主张。风险视图返回 cryptographic_analysis 及有出处的方案参数。operational_assumptions 随完整记录提供作参考。响应顶层的 evidence 仅含该视图引用的证据。政策视图中的空数组表示该匹配对象尚无已收录的机构立场；完整记录仍可用默认查询读取。维护记录和生成快照统一声明当前契约版本。
 
 完整视图与风险视图通过 `targets[].entity_ref` 返回一层直接引用的已审核实体。匹配项放在 `entities`；仅由引用找到的实体去重后放在可选的 `linked_entities`。匹配状态只计直接命中项。两组实体各自保留主张和评估，顶层 `evidence` 包含两组所用的全部证据。政策视图仅返回命中对象自身的机构立场。以 JOSE 的 PS 系列为例，标识确定的参数、规范给出的密钥下限与具体密钥待补的模长分别记录；签名方案的量子判断可沿引用读取。

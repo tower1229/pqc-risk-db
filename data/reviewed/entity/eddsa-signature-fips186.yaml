@@ -1,4 +1,4 @@
-schema_version: 0.3.0
+schema_version: 0.4.0
 record_type: entity
 id: eddsa-signature-fips186
 name: EdDSA（FIPS 186 范围）
@@ -50,7 +50,7 @@ claims:
   source_claim_ids:
   - eddsa-signature-crqc
   rule_id: M-QV-001
-  methodology_version: 0.1.0
+  methodology_version: 0.2.0
   risk_level: quantum-vulnerable
   rationale: NIST 指明该签名算法与 Shor 算法所需的量子计算能力。
   review:

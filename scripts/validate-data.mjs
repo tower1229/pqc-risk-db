@@ -12,10 +12,10 @@ for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.3.0`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.4.0`),
 ]));
 const riskForRule = {
-  'M-WEAK-001': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
+  'R16-A': 'weak', 'R16-B': 'weak', 'R16-C': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
 };
 
 const sameParameter = (a, b) => a?.value === b?.value && (a?.unit ?? null) === (b?.unit ?? null);

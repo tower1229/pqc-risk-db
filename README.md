@@ -2,7 +2,7 @@
 
 从标准、官方注册表和原始安全评估整理密码对象的量子风险。每项判断保留原文定位、用途、参数、攻击模型和复核记录。主要交付物为数据、数据契约及可重复生成的 JSON。
 
-首次接手的 Agent 从 [AGENTS.md](AGENTS.md) 和[接续队列](docs/STATUS.md) 开始。任务 ID 与角色已足够定位资料、产出路径、检查命令和下一位接手者。
+扫描器读取 assessments 中与目标方案、参数和用途相符的 risk_level。四个结果为 `weak`、`quantum-vulnerable`、`quantum-safe`、`unknown`，定义见[判级规则](METHODOLOGY.md)。纯注册行可以通过 targets 找到参与评级的方案。
 
 ## 读取数据
 
@@ -23,6 +23,8 @@ npm run --silent export:data > /tmp/pqc-risk-db.json
 默认查询返回匹配的完整实体和证据。对于同一个 RSA 签名对象，`--view risk` 用于查看 CRQC 假设下的安全评估，`--view policy` 用于查看机构、过渡阶段、适用对象与原文。以 TLS 套件为例，注册行能确定名称和代码点，规范能确定记录保护与 HKDF 散列；判断某次连接的密钥建立风险还需握手信息。实体中的 `assessments` 给出各作用域的分类或缺口，`claim_ids` 可以追到具体陈述与文献位置。快照中的 `evidence_usage` 可以从发生变化的文献反查主张。
 
 查询 `PS256` 时，匹配项给出 SHA-256、MGF1、32 字节盐长和 RSA 密钥的规范下限。实际密钥模长须从密钥读取。直接关联的 RSASSA-PSS 方案出现在 `linked_entities`，可沿其主张查看签名真实性的量子风险及攻击前提。
+
+公开数据使用 `npm run --silent export:public` 生成。JSON 只导出读者字段，保留逐项证据与最近复核日期。完整维护快照另由 `export:data` 生成。
 
 ## 覆盖与贡献
 
