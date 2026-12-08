@@ -24,16 +24,6 @@ npm run --silent export:data > /tmp/pqc-risk-db.json
 
 查询 `PS256` 时，匹配项给出 SHA-256、MGF1、32 字节盐长和 RSA 密钥的规范下限。实际密钥模长须从密钥读取。直接关联的 RSASSA-PSS 方案出现在 `linked_entities`，可沿其主张查看签名真实性的量子风险及攻击前提。
 
-## 当前范围
+## 覆盖与贡献
 
-当前覆盖 FIPS 203 的三个 ML-KEM 参数集、FIPS 204 的三个 ML-DSA 参数集、FIPS 205 的十二个 SLH-DSA 参数集、RFC 7518 §3.5 的三个 JOSE 签名标识及其通用方案、RFC 9864 修订或新增的三个 JOSE EdDSA 标识，以及一个 TLS 1.3 注册项。NIST IR 8547 中 RSA、ECDSA 和 EdDSA 三个传统签名族同时具备量子风险与机构迁移资料。各批的分母、未覆盖项与下一批范围见[项目状态](docs/STATUS.md)，逐项来源见[已审核数据](data/reviewed/)和[签名复核回执](docs/reviews/m1-signature-transition.md)。
-
-| 读取入口 | 内容 |
-| --- | --- |
-| [实施方案](docs/PLAN.md) | 数据覆盖、更新、开放发布与验收 |
-| [数据契约](docs/DATA_CONTRACT.md) | YAML、实体与证据、按作用域导出的分类、缺口与迁移 |
-| [来源政策](SOURCE_POLICY.md) · [方法论](METHODOLOGY.md) | 权威来源适用范围、独立复核和映射规则 |
-| [贡献指南](CONTRIBUTING.md) · [Agent 入口](AGENTS.md) | 采集、复核、测试和接续工作 |
-| [许可状态](LICENSE_POLICY.md) | 代码和整理数据的开放授权尚待负责人确定，第三方材料保留其原有条件 |
-
-公开标签为 weak、quantum-vulnerable 和 quantum-safe，其含义随主张的作用域返回。缺参数、缺上下文、证据不足或来源争议保留空标签。仓库当前提供已审核数据及本地构建，尚未发布带开放许可的稳定版本。
+[覆盖清单与待办](docs/STATUS.md)按规范范围列出分母和缺口。可从[已审核数据](data/reviewed/)查看原始记录，或按[贡献指南](CONTRIBUTING.md)提交候选。数据契约与分类规则见[规范入口](AGENTS.md#规则入口)。稳定开放版本的[许可](LICENSE_POLICY.md)尚待负责人确定。

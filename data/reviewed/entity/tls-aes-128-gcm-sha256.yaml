@@ -1,4 +1,4 @@
-schema_version: 0.2.0
+schema_version: 0.3.0
 record_type: entity
 id: tls-aes-128-gcm-sha256
 name: TLS_AES_128_GCM_SHA256

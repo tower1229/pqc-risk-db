@@ -1,4 +1,4 @@
 interface:
-  display_name: "PQC 工作规则迭代"
-  short_description: "将真实问题转化为局部规则和回归证据，记录生效范围、复核与撤销条件"
-  default_prompt: "使用 $pqc-improve-workflow 根据这次问题改进规则，并验证改动是否有效。"
+  display_name: "PQC 设计与文档审计"
+  short_description: "重构现行设计，独立审查文档职责、逻辑、实现一致性与问题关闭证据"
+  default_prompt: "使用 $pqc-improve-workflow 审查本次设计或文档修订，记录范围、发现及复审结论。"
