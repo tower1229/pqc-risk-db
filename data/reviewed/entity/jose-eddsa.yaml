@@ -58,7 +58,7 @@ claims:
     usages:
     - jws-signature
   evidence_ids:
-  - iana-jose-eddsa-algorithms
+  - iana-jose-eddsa
   - rfc9864-jose-eddsa-deprecation
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
