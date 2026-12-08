@@ -19,7 +19,7 @@ description: "为 pqc-risk-db 搜集权威公开来源并整理候选数据。�
 
 ## 3. 逐项录入候选主张
 
-按当前 Schema 和模板写入 `data/candidates/`。每项主张记录对象、原文含义、证据引用、参数、用途、安全性质、攻击模型及限制。将 `source_statement` 与 `classification_mapping` 分开；映射需要 [方法论](../../../METHODOLOGY.md) 的规则 ID、版本和理由。
+按当前 Schema、模板和[来源政策的送审路径](../../../SOURCE_POLICY.md#4-从采集到审核)提交新记录或已有记录的修订。每项主张记录对象、原文含义、证据引用、参数、用途、安全性质、攻击模型及限制。将 `source_statement` 与 `classification_mapping` 分开；映射需要 [方法论](../../../METHODOLOGY.md) 的规则 ID、版本和理由。
 
 保留可定位的短摘录或忠实摘要与来源许可信息，不整篇复制第三方材料。只填写来源能确定的参数；把同义名、历史关系和搜索关键词区分开。将机构禁用、规范成熟度与密码安全评估分别整理。
 
