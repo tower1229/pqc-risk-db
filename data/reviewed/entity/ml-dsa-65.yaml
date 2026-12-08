@@ -1,0 +1,177 @@
+schema_version: 0.2.0
+record_type: entity
+id: ml-dsa-65
+name: ML-DSA-65
+review_status: reviewed
+reviewed_at: '2026-12-08T05:01:06Z'
+specification_status: final
+entity_type: scheme
+parameter_set_fixed: true
+parameter_claim_ids:
+- ml-dsa-65-sizes
+parameters:
+  public_key_size:
+    value: 1952
+    unit: bytes
+  signature_size:
+    value: 3309
+    unit: bytes
+identifiers: []
+cryptographic_analysis:
+- security_property: signature-unforgeability
+  classical_status: unknown
+  quantum_status: assessed_resistant
+  nist_security_category: 3
+  conditions:
+  - 直接使用标准的纯签名接口签署原始消息。
+  - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
+  claim_ids:
+  - ml-dsa-65-category-3
+claims:
+- claim_id: ml-dsa-65-sizes
+  statement: FIPS 204 表 2 的 ML-DSA-65 公钥编码为 1952 字节，签名编码为 3309 字节。
+  basis: source_statement
+  scope:
+    parameters:
+      public_key_size:
+        value: 1952
+        unit: bytes
+      signature_size:
+        value: 3309
+        unit: bytes
+  evidence_ids:
+  - fips204-signature-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: FIPS 204 表 2 的 ML-DSA-65 公钥编码为 1952 字节，签名编码为 3309 字节。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: ml-dsa-65-assessment
+  statement: NIST IR 8547 将 ML-DSA-65 纳入后量子数字签名参数集。其抗伪造评估以标准规定的使用条件为前提。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: 具备量子计算能力的对手。
+    conditions:
+    - 直接使用标准的纯签名接口签署原始消息。
+    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
+  evidence_ids:
+  - nist-ir8547-pq-signatures-table3
+  - fips204-signature-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST IR 8547 将 ML-DSA-65 纳入后量子数字签名参数集。其抗伪造评估以标准规定的使用条件为前提。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: ml-dsa-65-prehash
+  statement: 若采用预哈希签名或在应用层先对待签内容取摘要，为保持该参数集的安全强度，所用获准哈希函数或 XOF 对碰撞和第二原像均需至少 192 比特经典安全强度。
+  basis: source_statement
+  scope:
+    usages:
+    - pre-hash-signature
+    - application-level-hashing
+  evidence_ids:
+  - fips204-signature-parameter-sets
+  - nist-ir8547-pq-signatures-table3
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 若采用预哈希签名或在应用层先对待签内容取摘要，为保持该参数集的安全强度，所用获准哈希函数或 XOF 对碰撞和第二原像均需至少 192 比特经典安全强度。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: ml-dsa-65-category-3
+  statement: 在所列条件下，NIST 给出的 ML-DSA-65 安全类别为 3。
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: 具备量子计算能力的对手。
+    conditions:
+    - 直接使用标准的纯签名接口签署原始消息。
+    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
+  evidence_ids:
+  - fips204-signature-parameter-sets
+  - nist-ir8547-pq-signatures-table3
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 在所列条件下，NIST 给出的 ML-DSA-65 安全类别为 3。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: ml-dsa-65-qs
+  statement: 在上述直接签署用途与运行前提下，将 ML-DSA-65 的抗量子签名评估归入 quantum-safe。
+  basis: classification_mapping
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: 具备量子计算能力的对手。
+    conditions:
+    - 直接使用标准的纯签名接口签署原始消息。
+    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
+  evidence_ids:
+  - fips204-signature-parameter-sets
+  - nist-ir8547-pq-signatures-table3
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  source_claim_ids:
+  - ml-dsa-65-assessment
+  rule_id: M-QS-001
+  methodology_version: 0.1.0
+  risk_level: quantum-safe
+  rationale: 依据 NIST 对该方案的后量子签名评估及具体参数集范围。
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: 在上述直接签署用途与运行前提下，将 ML-DSA-65 的抗量子签名评估归入 quantum-safe。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- claim_id: ml-dsa-65-errata
+  statement: NIST 2026-07-31 的潜在勘误清单中未列本批公钥或签名字节数的更改。
+  basis: source_statement
+  scope:
+    conditions:
+    - 限于已记录哈希的工作簿与 §4 表 2 的编码长度。
+  evidence_ids:
+  - fips204-potential-updates
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:00:47Z'
+  review:
+    collected_by: Codex /root/signatures
+    reviewed_by: Codex /root/audit
+    independence: independent
+    scope: NIST 2026-07-31 的潜在勘误清单中未列本批公钥或签名字节数的更改。
+    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+review:
+  collected_by: Codex /root/signatures
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: ML-DSA-65 的参数集名称、公钥与签名字节数、RBG 要求、类别条件、直接签署范围和预哈希要求。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+assessment_gaps:
+- scope:
+    usages:
+    - pre-hash-signature
+    security_properties:
+    - signature-unforgeability
+  assessment_status: needs_context
+  claim_ids:
+  - ml-dsa-65-prehash
+  missing_information:
+  - 需取得实际预哈希函数或 XOF、摘要输出长度，才能核对其抗碰撞及第二原像的经典强度是否满足该参数集要求。

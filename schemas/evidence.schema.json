@@ -2,7 +2,10 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "enum": [
+        "0.2.0",
+        "0.2.1"
+      ]
     },
     "record_type": {
       "const": "evidence"
@@ -114,8 +117,8 @@
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:evidence:0.2.0",
-  "title": "PQC Risk DB evidence draft 0.2.0",
+  "$id": "urn:pqc-risk-db:schema:evidence:0.2.1",
+  "title": "PQC Risk DB evidence draft 0.2.1",
   "allOf": [
     {
       "if": {

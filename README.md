@@ -10,15 +10,17 @@
 npm ci --ignore-scripts
 npm run check
 npm run --silent lookup -- ML-KEM-768
+npm run --silent lookup -- --view risk rsa-signature-fips186
+npm run --silent lookup -- --view policy rsa-signature-fips186
 npm run --silent lookup -- '0x13,0x01' iana.tls-cipher-suites
 npm run --silent export:data > /tmp/pqc-risk-db.json
 ```
 
-查询返回匹配的实体和证据。以 TLS 套件为例，注册行能确定名称和代码点，规范能确定记录保护与 HKDF 散列；判断某次连接的密钥建立风险还需握手信息。实体中的 `assessments` 给出各作用域的分类或缺口，`claim_ids` 可以追到具体陈述与文献位置。快照中的 `evidence_usage` 可以从发生变化的文献反查主张。
+默认查询返回匹配的完整实体和证据。对于同一个 RSA 签名对象，`--view risk` 用于查看 CRQC 假设下的安全评估，`--view policy` 用于查看机构、过渡阶段、适用对象与原文。以 TLS 套件为例，注册行能确定名称和代码点，规范能确定记录保护与 HKDF 散列；判断某次连接的密钥建立风险还需握手信息。实体中的 `assessments` 给出各作用域的分类或缺口，`claim_ids` 可以追到具体陈述与文献位置。快照中的 `evidence_usage` 可以从发生变化的文献反查主张。
 
 ## 当前范围
 
-当前覆盖 FIPS 203 表 2 全部三个 ML-KEM 参数集，NIST IR 8547 §2.1.1 讨论的 RSA、ECDSA 和 EdDSA 传统签名族，以及一个 TLS_AES_128_GCM_SHA256 注册项。分别可查到参数、带攻击模型的判断和握手缺口。分批覆盖情况见 [项目状态](docs/STATUS.md)，证据与文献复核见 [已审核数据](data/reviewed/) 和 [首批回执](docs/reviews/m0-first-batch.md)。
+当前覆盖 FIPS 203 的三个 ML-KEM 参数集、FIPS 204 的三个 ML-DSA 参数集、FIPS 205 的十二个 SLH-DSA 参数集，以及一个 TLS 1.3 注册项。NIST IR 8547 中 RSA、ECDSA 和 EdDSA 三个传统签名族同时具备量子风险与机构迁移资料。各批的分母、未覆盖项与下一批范围见[项目状态](docs/STATUS.md)，逐项来源见[已审核数据](data/reviewed/)和[签名复核回执](docs/reviews/m1-signature-transition.md)。
 
 | 读取入口 | 内容 |
 | --- | --- |

@@ -1,0 +1,21 @@
+schema_version: 0.2.0
+record_type: evidence
+id: omb-m2615-signature-phase
+publisher: Office of Management and Budget
+title: Execution of the Migration to Post-Quantum Cryptography
+url: https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf
+document_id: OMB M-26-15
+document_version: June 24, 2026
+locator: §1，正文第 1 页的国家安全系统排除条款；§3.D，正文第 5 页，Phase 4 (Signature Migration – 2031) 所列系统与计划用语。
+source_published_at: '2026-06-24'
+accessed_at: '2026-12-08T04:57:30Z'
+reviewed_at: '2026-12-08T05:00:51Z'
+review_status: reviewed
+specification_status: final
+license_note: 收录自行整理的事实与定位，原文许可由发布者说明。
+review:
+  collected_by: Codex /root/policy
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: §1，正文第 1 页的国家安全系统排除条款；§3.D，正文第 5 页，Phase 4 (Signature Migration – 2031) 所列系统与计划用语。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

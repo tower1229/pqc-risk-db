@@ -12,7 +12,7 @@ for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.2.0`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.2.1`),
 ]));
 const riskForRule = {
   'M-WEAK-001': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
@@ -111,7 +111,7 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
         }
       } else if (['scheme_ref', 'entity_ref', 'target_ref'].includes(key)) {
         reference(doc, item, 'entity', `${path}/${key}`);
-      } else if (['source_published_at', 'source_updated_at', 'stance_date', 'applies_from', 'applies_until'].includes(key)) {
+      } else if (['source_published_at', 'source_updated_at', 'stance_date', 'applies_from', 'applies_until', 'deadline'].includes(key)) {
         if (/^\d{4}-\d{2}-\d{2}$/.test(item)) {
           const date = new Date(`${item}T00:00:00Z`);
           if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== item) fail(doc, `${path}/${key}: invalid calendar date`);
@@ -135,6 +135,14 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
           if (scoped && !sameParameter(parameter, scoped)) {
             fail(doc, `${claim.claim_id}: classification conflicts with fixed entity parameter: ${name}`);
           }
+        }
+      }
+    }
+    for (const stance of record.institutional_stances ?? []) {
+      for (const id of stance.claim_ids) {
+        const entry = claims.get(id);
+        if (entry && entry.claim.basis !== 'source_statement') {
+          fail(doc, `institutional stance ${id} must cite a source_statement`);
         }
       }
     }

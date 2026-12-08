@@ -2,7 +2,10 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "enum": [
+        "0.2.0",
+        "0.2.1"
+      ]
     },
     "record_type": {
       "const": "entity"
@@ -434,6 +437,9 @@
             },
             "minItems": 1,
             "uniqueItems": true
+          },
+          "deadline": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.2.0#/$defs/partial_date"
           }
         },
         "required": [
@@ -668,8 +674,8 @@
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:entity:0.2.0",
-  "title": "PQC Risk DB entity draft 0.2.0",
+  "$id": "urn:pqc-risk-db:schema:entity:0.2.1",
+  "title": "PQC Risk DB entity draft 0.2.1",
   "allOf": [
     {
       "if": {
@@ -859,6 +865,30 @@
             }
           }
         ]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "0.2.0"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "institutional_stances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deadline": false
+              }
+            }
+          }
+        }
       }
     }
   ]

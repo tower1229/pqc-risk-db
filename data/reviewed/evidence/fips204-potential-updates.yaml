@@ -1,0 +1,22 @@
+schema_version: 0.2.0
+record_type: evidence
+id: fips204-potential-updates
+publisher: National Institute of Standards and Technology
+title: Potential Updates (Errata) for NIST FIPS 204
+url: https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx
+document_id: FIPS 204 potential updates
+document_version: Sheet1 / 2026-07-31
+locator: Sheet1 第 1 行版本日期、第 12 行状态声明、第 16–27 行全部拟更正；第 27 行指 §4 表 1 及附录 C 表 3。
+accessed_at: '2026-12-08T04:57:16Z'
+reviewed_at: '2026-12-08T05:00:47Z'
+review_status: reviewed
+specification_status: not_applicable
+license_note: 保留原文出处，记录参数值与自行归纳的适用范围。
+source_updated_at: '2026-07-31'
+content_sha256: 5bc93ce63bc647e6d1d456cb2d3a171426c15aca4a7a0e0edd40d08b7a34c793
+review:
+  collected_by: Codex /root/signatures
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: Sheet1 第 1 行版本日期、第 12 行状态声明、第 16–27 行全部拟更正；第 27 行指 §4 表 1 及附录 C 表 3。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

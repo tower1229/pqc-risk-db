@@ -1,0 +1,21 @@
+schema_version: 0.2.0
+record_type: evidence
+id: nist-ir8547-pq-signatures-table3
+publisher: National Institute of Standards and Technology
+title: Transition to Post-Quantum Cryptography Standards
+url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23
+document_id: NIST IR 8547
+document_version: October 2026 Final
+locator: §2.1.1 对量子抗性签名的说明；§4.1.1 表 3 的 ML-DSA、SLH-DSA 行、脚注 2 与表后预哈希段落。
+accessed_at: '2026-12-08T04:57:16Z'
+reviewed_at: '2026-12-08T05:00:47Z'
+review_status: reviewed
+specification_status: final
+license_note: 保留原文出处，记录参数值与自行归纳的适用范围。
+source_published_at: '2026-10-27'
+review:
+  collected_by: Codex /root/signatures
+  reviewed_by: Codex /root/audit
+  independence: independent
+  scope: §2.1.1 对量子抗性签名的说明；§4.1.1 表 3 的 ML-DSA、SLH-DSA 行、脚注 2 与表后预哈希段落。
+  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

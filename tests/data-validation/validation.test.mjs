@@ -251,3 +251,24 @@ test('repository validation rejects synthetic data and bypass formats', () => {
     assert.match(errors, /unvalidated data formats/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('institutional stances reference the original source statement', () => {
+  const record = classifiedEntity();
+  const stance = { institution: 'FIXTURE authority', document_version: 'v1',
+    original_status: 'Deprecated', scope: {}, claim_ids: ['fixture-identity'] };
+  record.institutional_stances = [stance];
+  assert.deepEqual(check(evidence(), record).errors, []);
+  stance.claim_ids = ['fixture-classification'];
+  rejects([evidence(), record], /institutional stance .* must cite a source_statement/);
+});
+
+test('a migration deadline is versioned separately from its policy interval', () => {
+  const record = entity();
+  record.institutional_stances = [{ institution: 'FIXTURE authority', document_version: 'v1',
+    original_status: 'Migration deadline', scope: {}, claim_ids: ['fixture-identity'], deadline: '2031-12-31' }];
+  rejects([evidence(), record], /deadline/);
+  record.schema_version = '0.2.1';
+  assert.deepEqual(check(evidence(), record).errors, []);
+  record.institutional_stances[0].deadline = '2031-02-29';
+  rejects([evidence(), record], /invalid calendar date/);
+});
