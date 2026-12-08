@@ -1,0 +1,44 @@
+schema_version: 0.3.0
+record_type: entity
+id: rsassa-pkcs1-v1-5
+name: RSASSA-PKCS1-v1_5
+entity_type: scheme
+review_status: candidate
+reviewed_at: null
+specification_status: final
+parameter_set_fixed: false
+identifiers: []
+claims:
+- claim_id: rsassa-pkcs1-v1-5-definition
+  statement: RFC 8017 §8.2 定义该方案由 RSA 签名和验证原语与 EMSA-PKCS1-v1_5 编码构成。其难以伪造的判断属于猜想，前提包括模 n 求 e 次根困难且所选散列具有适当性质。
+  basis: source_statement
+  scope: {usages: [digital-signature]}
+  evidence_ids: [rfc8017-rsassa-pkcs1-v1-5]
+  review_status: candidate
+  reviewed_at: null
+- claim_id: rsassa-pkcs1-v1-5-rsa-family-quantum
+  statement: NIST IR 8105 将 RSA 签名列为在大规模量子计算机条件下失去安全性的用途，正文说明此类计算机上的 Shor 算法可有效解决整数分解问题。
+  basis: source_statement
+  scope:
+    usages: [digital-signature]
+    security_properties: [signature-authenticity]
+    attack_model: 大规模量子计算机足以对相应 RSA 模数运行 Shor 算法。
+    conditions: [NIST 表 1 的判断针对 RSA 签名族。]
+  evidence_ids: [nist-ir8105-rsa-signatures]
+  review_status: candidate
+  reviewed_at: null
+- claim_id: rsassa-pkcs1-v1-5-qv
+  statement: 在大规模量子计算机足以对相应模数运行 Shor 算法时，本库将 RSASSA-PKCS1-v1_5 的签名真实性映射为 quantum-vulnerable。
+  basis: classification_mapping
+  scope:
+    usages: [digital-signature]
+    security_properties: [signature-authenticity]
+    attack_model: 大规模量子计算机足以对相应 RSA 模数运行 Shor 算法。
+  evidence_ids: [rfc8017-rsassa-pkcs1-v1-5, nist-ir8105-rsa-signatures]
+  source_claim_ids: [rsassa-pkcs1-v1-5-definition, rsassa-pkcs1-v1-5-rsa-family-quantum]
+  rule_id: M-QV-001
+  methodology_version: 0.1.0
+  risk_level: quantum-vulnerable
+  rationale: RFC 8017 将该方案明确归入 RSA 签名并给出安全假设。NIST 描述在相应量子计算能力下对 RSA 签名族的影响，由此可限定到本方案的签名真实性。
+  review_status: candidate
+  reviewed_at: null
