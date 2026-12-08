@@ -4,7 +4,8 @@
     "schema_version": {
       "enum": [
         "0.2.0",
-        "0.2.1"
+        "0.2.1",
+        "0.2.2"
       ]
     },
     "record_type": {
@@ -282,6 +283,27 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "previous_statuses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "original_status": {
+                "$ref": "#/properties/registry/properties/original_status"
+              },
+              "claim_ids": {
+                "$ref": "#/properties/registry/properties/claim_ids"
+              }
+            },
+            "required": [
+              "original_status",
+              "claim_ids"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -674,8 +696,8 @@
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:entity:0.2.1",
-  "title": "PQC Risk DB entity draft 0.2.1",
+  "$id": "urn:pqc-risk-db:schema:entity:0.2.2",
+  "title": "PQC Risk DB entity draft 0.2.2",
   "allOf": [
     {
       "if": {
@@ -886,6 +908,30 @@
               "properties": {
                 "deadline": false
               }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "0.2.0",
+              "0.2.1"
+            ]
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "object",
+            "properties": {
+              "previous_statuses": false
             }
           }
         }

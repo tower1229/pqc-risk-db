@@ -1,0 +1,70 @@
+schema_version: 0.2.1
+record_type: entity
+id: jose-ed448
+name: Ed448
+review_status: reviewed
+reviewed_at: '2026-12-08T05:31:57Z'
+specification_status: final
+entity_type: registry_mapping
+identifiers:
+- namespace: iana.jose.alg
+  value: Ed448
+  claim_ids:
+  - jose-ed448-registration
+registry:
+  name: IANA JSON Web Signature and Encryption Algorithms
+  original_status: 'JOSE Implementation Requirements: Optional'
+  claim_ids:
+  - jose-ed448-registration
+targets:
+- entity_ref: eddsa-signature-fips186
+  claim_ids:
+  - jose-ed448-parameter-set
+parameters:
+  edwards_parameter_set:
+    value: Ed448
+parameter_claim_ids:
+- jose-ed448-parameter-set
+claims:
+- claim_id: jose-ed448-registration
+  statement: IANA 将 Ed448 登记为 JOSE 的 alg 值，现行实现要求为 Optional。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+  evidence_ids:
+  - iana-jose-eddsa-algorithms
+  - rfc9864-jose-eddsa-parameters
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:31:57Z'
+  review:
+    collected_by: Codex /root/collect_cold
+    reviewed_by: Codex /root/review_cold
+    independence: independent
+    scope: IANA Ed448 算法行与 RFC 9864 §4.1.1 的 alg 用途和 Optional 实现要求。
+    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
+- claim_id: jose-ed448-parameter-set
+  statement: JOSE 签名标识 Ed448 指定 EdDSA 的 Ed448 参数集，RFC 9864 表 2 指向 RFC 8032 §5.2。
+  basis: source_statement
+  scope:
+    usages:
+    - jws-signature
+    parameters:
+      edwards_parameter_set:
+        value: Ed448
+  evidence_ids:
+  - rfc9864-jose-eddsa-parameters
+  review_status: reviewed
+  reviewed_at: '2026-12-08T05:31:57Z'
+  review:
+    collected_by: Codex /root/collect_cold
+    reviewed_by: Codex /root/review_cold
+    independence: independent
+    scope: RFC 9864 §2.2 表 2 的 Ed448 行及所引 RFC 8032 §5.2 的参数集名称。
+    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
+review:
+  collected_by: Codex /root/collect_cold
+  reviewed_by: Codex /root/review_cold
+  independence: independent
+  scope: Ed448 的 JOSE 注册行、实现要求和参数集绑定，以及对签名族的引用。
+  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。

@@ -12,7 +12,7 @@ for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.2.1`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.2.2`),
 ]));
 const riskForRule = {
   'M-WEAK-001': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
