@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: eff-1998-des-cracker-faq
+publisher: Electronic Frontier Foundation
+title: "Frequently Asked Questions (FAQ) About the Electronic Frontier Foundation's \"DES Cracker\" Machine"
+url: https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html
+document_id: EFF DES Cracker FAQ
+document_version: Last updated 1998-07-16
+locator: "Sections 'Introduction', 'Does the EFF DES Cracker really work?', 'How much did the EFF DES Cracker cost to build?', 'How long does the EFF DES Cracker take to crack DES?', and 'How does this affect cryptographic algorithms other than DES?'."
+source_published_at: 1998-07-16
+accessed_at: 2026-12-09T04:28:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "Built for under US $250,000 (budgeted at ~US $210,000), the custom ASIC EFF DES Cracker ('Deep Crack') recovered the 56-bit single-DES key in RSA Laboratories' DES Challenge II-2 in 56 hours (July 13-15, 1998) after searching 17,902,806,669,197,312 keys (24.8% of the 56-bit key space) at 88.8-92.6 billion keys/s; average design time was 4.5 days. The FAQ explicitly notes that 168-bit Triple-DES is unaffected by this exhaustive search."
+license_note: Published by EFF; this record provides only a factual summary and source locator.

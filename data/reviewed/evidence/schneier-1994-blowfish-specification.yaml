@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: schneier-1994-blowfish-specification
+publisher: Springer-Verlag (Fast Software Encryption, Cambridge Security Workshop 1993, LNCS 809) / Author Archive
+title: "Description of a New Variable-Length Key, 64-Bit Block Cipher (Blowfish)"
+url: https://www.schneier.com/academic/archives/1994/09/description_of_a_new.html
+document_id: "FSE 1993 / LNCS 809, pp. 191-204"
+document_version: Published 1994 (workshop December 1993; author web archive)
+locator: "Abstract, 'Design Decisions', and 'Description of the Algorithm' (16-round Feistel network, 64-bit block size, variable key length from 32 bits up to 448 bits)."
+source_published_at: "1994"
+accessed_at: 2026-12-09T04:26:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "Defines Blowfish as a 16-round Feistel symmetric block cipher with a 64-bit block size and a variable-length key of up to 448 bits (scalable from 32 bits), noting it is intended for applications where the key does not change often."
+license_note: Author-archived academic specification; this record provides only a factual summary and source locator.

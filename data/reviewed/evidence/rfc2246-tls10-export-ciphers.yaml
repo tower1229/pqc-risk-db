@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc2246-tls10-export-ciphers
+publisher: Internet Engineering Task Force (IETF)
+title: The TLS Protocol Version 1.0
+url: https://www.rfc-editor.org/rfc/rfc2246.txt
+document_id: RFC 2246
+document_version: January 1999
+locator: §7.4.3 (p. 39), Appendix A.5 (pp. 54-55), and Appendix C (CipherSuite definitions, pp. 60-62).
+source_published_at: 1999-01
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: deprecated
+excerpt: "Appendix C defines exportable key exchange limits: RSA_EXPORT limits RSA encryption keys to 512 bits and DHE_RSA_EXPORT limits DH keys to 512 bits; DES40_CBC provides 40 effective key bits (5 bytes of key material)."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

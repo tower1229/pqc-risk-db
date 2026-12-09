@@ -121,6 +121,19 @@ claims:
   - nist-ir8547-signature-transition
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
+- claim_id: rsa-signature-modulus-threshold
+  statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (k = 1024 vs k = 2048) and NIST SP 800-131A Rev. 2 §3 Table 2 (len(n) < 2048 vs len(n) >= 2048) establish that determining whether an RSA signature key meets the 112-bit classical security strength threshold requires knowing the actual modulus bit length len(n).
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Applies only to determining whether an RSA signature key's actual modulus length len(n) meets the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (>= 2048 bits).
+  evidence_ids:
+  - nist-sp800-57pt1r5-table2-asymmetric-strengths
+  - nist-sp800-131ar2-table2-digital-signatures
+  review_status: reviewed
+  reviewed_at: '2026-12-09T05:13:33Z'
 institutional_stances:
 - institution: NIST
   document_version: October 2026 Final
@@ -181,3 +194,14 @@ institutional_stances:
   applies_until: '2031'
 gaps:
 - §4.1.1 Table 2 gives no separate authorization for verifying historical RSA signatures after 2035. Specific verification cases require additional applicable guidance.
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Applies only to determining whether an RSA signature key's actual modulus length len(n) meets the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (>= 2048 bits).
+  claim_ids:
+  - rsa-signature-modulus-threshold
+  missing_information:
+  - Actual RSA modulus bit length len(n) (cannot be inferred from a filename such as ssh_host_rsa_key or an algorithm identifier alone).

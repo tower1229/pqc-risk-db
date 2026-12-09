@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc8996-deprecating-tls10-tls11
+publisher: Internet Engineering Task Force (IETF)
+title: Deprecating TLS 1.0 and TLS 1.1
+url: https://www.rfc-editor.org/rfc/rfc8996.txt
+document_id: RFC 8996
+document_version: BCP 195, March 2021
+locator: §1 (Introduction), §3 (SHA-1 Usage Problematic in TLS 1.0 and TLS 1.1), §4 (Do Not Use TLS 1.0), and §5 (Do Not Use TLS 1.1).
+source_published_at: 2021-03
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "The integrity of both TLS 1.0 and TLS 1.1 depends on a running SHA-1 hash of the exchanged messages, enabling a handshake downgrade attack with 2^77 operations (§3). TLS 1.0 MUST NOT be used (§4) and TLS 1.1 MUST NOT be used (§5); RFC 2246 and RFC 4346 are moved to Historic status."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

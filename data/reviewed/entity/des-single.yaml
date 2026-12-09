@@ -1,0 +1,180 @@
+schema_version: 0.4.0
+record_type: entity
+entity_type: scheme
+id: des-single
+name: Single DES (Data Encryption Standard)
+synonyms:
+  - DES
+  - Single DES
+  - DEA
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  effective_key_length:
+    value: 56
+    unit: bits
+  encoded_key_length:
+    value: 64
+    unit: bits
+  key_parity_bits:
+    value: 8
+    unit: bits
+  block_size:
+    value: 64
+    unit: bits
+parameter_claim_ids:
+  - des-single-fips46-3-parameters
+specification_status: withdrawn
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+claims:
+  - claim_id: des-single-fips46-3-parameters
+    basis: source_statement
+    statement: FIPS PUB 46-3 defines single DES as a 64-bit block cipher whose 64-bit encoded key contains 56 effective key bits used directly by the algorithm and 8 error-detection odd-parity bits not used by the algorithm. Reaffirmed October 25, 1999 for legacy systems only, FIPS 46-3 was withdrawn on May 19, 2005 for historical reference only.
+    scope:
+      usages:
+        - symmetric-encryption
+      parameters:
+        effective_key_length:
+          value: 56
+          unit: bits
+        encoded_key_length:
+          value: 64
+          unit: bits
+        key_parity_bits:
+          value: 8
+          unit: bits
+        block_size:
+          value: 64
+          unit: bits
+      conditions:
+        - Applies to single DES (DEA) only; Triple DES (TDEA) uses a three-key bundle and is modeled separately under tdea-3des.
+    evidence_ids:
+      - fips46-3-des-specification
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: des-single-classical-key-strength
+    basis: source_statement
+    statement: Under NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1, a symmetric-key algorithm with an X-bit key and no shortcut attacks provides an estimated maximum classical security strength of X bits (average exhaustive search work 2^(X-1) encryptions), and §5.6.1 states that 80 bits of security strength is no longer considered adequate. With 56 effective key bits per FIPS PUB 46-3, single DES provides at most 56 bits of classical security strength against exhaustive key search, strictly below 112 bits.
+    scope:
+      usages:
+        - symmetric-encryption
+      security_properties:
+        - confidentiality
+      parameters:
+        effective_key_length:
+          value: 56
+          unit: bits
+        encoded_key_length:
+          value: 64
+          unit: bits
+        block_size:
+          value: 64
+          unit: bits
+      attack_model: Classical exhaustive key search over the 56-bit effective key space.
+      conditions:
+        - Applies to single DES with a 56-bit effective key (64-bit encoded key including 8 parity bits); does not apply to three-key TDEA (3TDEA), which NIST SP 800-57 Part 1 Rev. 5 Table 2 lists at 112 bits.
+    evidence_ids:
+      - fips46-3-des-specification
+      - nist-sp800-57pt1r5-symmetric-strength
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: des-single-eff-exhaustive-search
+    basis: source_statement
+    statement: In July 1998, the Electronic Frontier Foundation's custom ASIC DES Cracker ('Deep Crack', built for under US $250,000) won RSA Laboratories' DES Challenge II-2 in 56 hours by testing 17,902,806,669,197,312 keys (24.8% of the 56-bit key space) at 88.8 to 92.6 billion keys per second. The EFF FAQ explicitly states that 168-bit Triple-DES is unaffected by this exhaustive search machine.
+    scope:
+      usages:
+        - symmetric-encryption
+      security_properties:
+        - confidentiality
+      parameters:
+        effective_key_length:
+          value: 56
+          unit: bits
+      attack_model: Dedicated hardware exhaustive key search (EFF Deep Crack, July 1998) over single DES's 56-bit effective key space.
+      conditions:
+        - Applies to single DES (56-bit effective key); explicitly does not transfer to 168-bit three-key Triple DES.
+    evidence_ids:
+      - eff-1998-des-cracker-faq
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: des-single-r16-a
+    basis: classification_mapping
+    statement: Single DES symmetric encryption meets R16-A because its 56-bit effective key provides at most 56 bits of classical security strength, strictly below 112 bits.
+    rationale: FIPS PUB 46-3 fixes single DES at 56 effective key bits (64 encoded bits including 8 unused odd-parity bits). Under NIST SP 800-57 Part 1 Rev. 5 §5.6.1 and §5.6.1.1, this yields at most 56 bits of classical security strength against exhaustive key search, strictly below the 112-bit R16-A threshold and confirmed practically exhaustible by EFF Deep Crack (1998, 56 hours). Three-key Triple DES (3TDEA, 112 bits in SP 800-57 Table 2) does not inherit this mapping.
+    scope:
+      usages:
+        - symmetric-encryption
+      security_properties:
+        - confidentiality
+      parameters:
+        effective_key_length:
+          value: 56
+          unit: bits
+        encoded_key_length:
+          value: 64
+          unit: bits
+        block_size:
+          value: 64
+          unit: bits
+      attack_model: Classical exhaustive key search over the 56-bit effective key space.
+      conditions:
+        - Applies to single DES with a 56-bit effective key (64-bit encoded key including 8 parity bits); does not apply to three-key TDEA (3TDEA), which NIST SP 800-57 Part 1 Rev. 5 Table 2 lists at 112 bits.
+    evidence_ids:
+      - fips46-3-des-specification
+      - nist-sp800-57pt1r5-symmetric-strength
+      - eff-1998-des-cracker-faq
+    source_claim_ids:
+      - des-single-fips46-3-parameters
+      - des-single-classical-key-strength
+      - des-single-eff-exhaustive-search
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: des-single-fips46-3-withdrawn
+    basis: source_statement
+    statement: On May 19, 2005 (70 FR 28907), the U.S. Secretary of Commerce and NIST withdrew FIPS 46-3 (DES), FIPS 74, and FIPS 81 because DES no longer provided the security needed to protect Federal government information, encouraging migration to FIPS 197 (AES) or, for some applications, TDEA under NIST SP 800-67.
+    scope:
+      usages:
+        - symmetric-encryption
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - U.S. Federal government information systems; withdrawn standards remain archived for historical reference only.
+    evidence_ids:
+      - nist-fr-2005-fips46-3-withdrawal
+      - fips46-3-des-specification
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+cryptographic_analysis:
+  - security_property: confidentiality
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: Classical exhaustive key search over the 56-bit effective key space.
+    conditions:
+      - Single DES has 56 effective key bits (64 encoded bits including 8 parity bits), giving at most 56 bits of classical security strength; demonstrated in 56 hours by EFF Deep Crack (1998).
+      - Does not apply to three-key Triple DES (tdea-3des).
+    claim_ids:
+      - des-single-fips46-3-parameters
+      - des-single-classical-key-strength
+      - des-single-eff-exhaustive-search
+institutional_stances:
+  - institution: NIST (U.S. Department of Commerce)
+    document_version: 70 FR 28907 (2005-05-19)
+    scope:
+      usages:
+        - symmetric-encryption
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - U.S. Federal government information systems; withdrawn standards remain archived for historical reference only.
+    original_status: Withdrawn (FIPS 46-3 withdrawn as of May 19, 2005)
+    stance_date: 2005-05-19
+    applies_from: 2005-05-19
+    claim_ids:
+      - des-single-fips46-3-withdrawn
+gaps:
+  - Quantum security strength of single DES is not separately classified here because single DES is already classically weak under R16-A (at most 56-bit effective key strength).
+  - Triple DES (TDEA) is tracked in a separate entity (tdea-3des) and must not inherit single DES's R16-A classification.

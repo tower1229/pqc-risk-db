@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-ir8105-ffc-dh-key-exchange
+publisher: National Institute of Standards and Technology
+title: Report on Post-Quantum Cryptography
+url: https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6
+document_id: NIST IR 8105
+document_version: April 2016 Final
+locator: §1 Introduction (printed page 1, PDF page 6), paragraphs stating that Diffie-Hellman key exchange relies on the Discrete Log Problem and that Shor's algorithm on a sufficiently powerful quantum computer efficiently solves it; Table 1 (printed page 2, PDF page 7), Finite Field Cryptography row (Purpose = Signatures, key exchange; Impact from large-scale quantum computer = No longer secure).
+source_published_at: 2016-04
+accessed_at: '2026-12-09T05:00:00Z'
+specification_status: final
+excerpt: "NIST IR 8105 §1 (p. 1) states that Diffie-Hellman key exchange depends on the Discrete Log Problem, which Shor's algorithm solves efficiently on a sufficiently powerful quantum computer; Table 1 (p. 2) lists Finite Field Cryptography key exchange as 'No longer secure' against a large-scale quantum computer."
+license_note: This record provides only a factual summary and source locator. Refer to the publisher for the source material's terms.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

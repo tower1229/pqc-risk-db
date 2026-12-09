@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: robot-usenix2018-tls-rsa-oracle
+publisher: USENIX Association (27th USENIX Security Symposium)
+title: "Return Of Bleichenbacher's Oracle Threat (ROBOT)"
+url: https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-bock.pdf
+document_id: USENIX Security 2018, pp. 817-832
+document_version: August 2018
+locator: Abstract (p. 817) and §1 (Introduction, pp. 817-818).
+source_published_at: 2018-08
+accessed_at: '2026-12-09T04:27:17Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "Large-scale evaluation of Bleichenbacher RSA PKCS#1 v1.5 padding-oracle attacks in TLS identified vulnerable implementations across nine vendor and open-source products using alerts, TCP resets, and timeouts, affecting nearly a third of Alexa Top 100 domains at measurement time; vulnerability depends on improper implementation of TLS countermeasures."
+license_note: This record provides a project-authored factual summary and source locator. Refer to USENIX and the authors for the source material's terms.

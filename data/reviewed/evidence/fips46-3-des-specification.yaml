@@ -1,0 +1,18 @@
+schema_version: 0.4.0
+record_type: evidence
+id: fips46-3-des-specification
+publisher: National Institute of Standards and Technology
+title: "Data Encryption Standard (DES)"
+url: https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf
+document_id: FIPS PUB 46-3
+document_version: Reaffirmed 1999-10-25 (withdrawn 2005-05-19)
+locator: "Archived cover sheet (PDF p. 1); Section 3 Explanation, printed p. 1 (PDF p. 6); Section 12 Implementation of this standard and Additional Information, printed pp. 4-5 (PDF pp. 9-10); Specifications, printed p. 8 (PDF p. 13)."
+source_published_at: 1999-10-25
+source_updated_at: 2005-05-19
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: withdrawn
+excerpt: "A DES key consists of 64 binary digits (\"0\"s or \"1\"s) of which 56 bits are randomly generated and used directly by the algorithm. The other 8 bits, which are not used by the algorithm, may be used for error detection (odd parity). The algorithm enciphers and deciphers 64-bit data blocks. Reaffirmed October 25, 1999, single DES was permitted for legacy systems only following a hardware-based DES key exhaustion attack; FIPS 46-3 was withdrawn on May 19, 2005 for historical reference only."
+content_sha256: 38dc009ca59d391814328fbbf3df0dfe30c69e75dc22b280efd807621e0244b1
+license_note: U.S. government publication; this record provides a factual summary, brief quotation, and source locator.

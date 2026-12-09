@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc6151-md5-security-considerations
+publisher: Internet Engineering Task Force (IETF)
+title: "Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms"
+url: https://www.rfc-editor.org/rfc/rfc6151.html
+document_id: RFC 6151
+document_version: Informational (March 2011; Updates RFC 1321 and RFC 2104; no errata or superseding RFC recorded on IETF Datatracker as of 2026-12-09)
+locator: "Section 1 (Introduction), p. 2; Section 2 (Security Considerations), p. 2; Section 2.1 (Collision Resistance), p. 3; Section 2.2 (Pre-Image and Second Pre-Image Resistance), p. 3; Section 2.3 (HMAC), pp. 3-4."
+source_published_at: 2011-03
+accessed_at: 2026-12-09T04:26:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "§2 states MD5 'is no longer acceptable where collision resistance is required such as digital signatures.' §2.1 summarizes practical MD5 collisions (under 1 minute on a 1.6 GHz laptop; <=10 s on a 2.6 GHz Pentium 4) and chosen-prefix collision attacks applied to X.509 certificates. §2.2 notes pre-image attack complexity remains 2^123.4. §2.3 states HMAC-MD5 attacks (including a 2^97-query distinguishing-H attack) 'do not seem to indicate a practical vulnerability when used as a message authentication code,' though new protocol designs should not include HMAC-MD5."
+license_note: IETF RFC (BCP 78); this record provides only a factual summary, brief quotations, and source locator.

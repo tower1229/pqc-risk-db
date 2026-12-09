@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc9142-ssh-kex-guidance
+publisher: Internet Engineering Task Force
+title: "Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)"
+url: https://www.rfc-editor.org/rfc/rfc9142
+document_id: RFC 9142
+document_version: Proposed Standard
+locator: "§1.2.2 Table 4 and accompanying paragraphs (p. 5, FFC MODP security strengths: 2048-bit group14 = 112 bits alone, ~80 bits with SHA-1, ~112 bits with SHA2-256; combined FFC+hash strength is the minimum of the two), §3.2.1 Table 9 (pp. 10–11, GEX-SHA1 SHOULD NOT, MODP < 2048 MUST NOT per RFC 8270), §3.2.2 (p. 11), §3.4 (pp. 12–13, group1 ~80 bits SHOULD NOT, group14-sha1 MAY), and §4 Table 12 (p. 14)."
+source_published_at: '2022-01'
+accessed_at: '2026-12-09T04:45:00Z'
+specification_status: final
+excerpt: "§1.2.2: The security strength of the FFC and the hash together will be the minimum of those two values. Table 4 lists 2048-bit group14 at 112 bits; when used with SHA-1 it provides approximately 80 bits of security, and with SHA2-256 approximately 112 bits. §3.4: group1 (1024-bit MODP, ~80 bits) SHOULD NOT be implemented; group14-sha1 MAY be implemented; group-exchange-sha1 SHOULD NOT be implemented."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

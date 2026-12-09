@@ -1,0 +1,228 @@
+schema_version: 0.4.0
+record_type: entity
+id: ecdsa-p192
+name: ECDSA over NIST P-192
+synonyms:
+  - ECDSA P-192
+  - ECDSA secp192r1
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  named_curve:
+    value: P-192
+  base_point_order_length:
+    value: 192
+    unit: bits
+parameter_claim_ids:
+  - ecdsa-p192-curve-order
+cryptographic_analysis:
+  - security_property: signature-authenticity
+    classical_status: known_weakness
+    quantum_status: known_vulnerability
+    attack_model: Classical elliptic-curve discrete logarithm (< 112 bits of security strength for len(n) = 192 bits; SP 800-131A Rev. 2 §3 bounds ECDSA strength by len(n)/2 and classifies len(n) < 224 as < 112 bits, while SP 800-57 Part 1 Rev. 5 Table 2 places f = 160-223 in the <= 80-bit tier); quantum Shor's algorithm on a CRQC also applies.
+    conditions:
+      - Strength is measured by f = len(n), the bit length of the base-point order n (192 bits for P-192), not by certificate encoding size or signature byte length.
+      - Falls outside the current FIPS 186-5 approved range (len(n) >= 224 bits) modeled by ecdsa-signature-fips186.
+    claim_ids:
+      - ecdsa-p192-curve-order
+      - ecdsa-p192-classical-strength
+      - ecdsa-p192-crqc
+claims:
+  - claim_id: ecdsa-p192-curve-order
+    statement: FIPS 186-4 Appendix D.1.2.1 defines Curve P-192 over GF(p) with a 192-bit prime base-point order n (len(n) = 192 bits); NIST SP 800-186 §3.2.1.1 marks P-192 for legacy-use only and refers to FIPS 186-4.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      conditions:
+        - Measured by the bit length of the base-point order n (len(n)), not certificate encoding or signature length.
+    evidence_ids:
+      - fips186-4-dsa-and-p192-parameters
+      - nist-sp800-186-p192-p224
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-classical-strength
+    statement: NIST SP 800-131A Rev. 2 §3 (pp. 9–10) states that the security strength of an elliptic-curve signature algorithm is no greater than len(n)/2 and classifies ECDSA with len(n) < 224 (explicitly including P-192) as < 112 bits of security strength; NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 groups the range f = 160-223 into the <= 80-bit tier without stating a separate per-curve work factor for P-192.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      conditions:
+        - Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the FIPS 186-5 approved ECDSA range (len(n) >= 224) modeled by ecdsa-signature-fips186.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-5-dsa-rsa-ecdsa-scope
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-r16-a
+    statement: ECDSA over P-192 meets R16-A because its base-point order bit length len(n) = 192 bits provides classical security strength strictly below 112 bits for digital signatures.
+    basis: classification_mapping
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      conditions:
+        - Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the FIPS 186-5 approved ECDSA range (len(n) >= 224) modeled by ecdsa-signature-fips186.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-4-dsa-and-p192-parameters
+    source_claim_ids:
+      - ecdsa-p192-curve-order
+      - ecdsa-p192-classical-strength
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: Curve P-192 has base-point order bit length len(n) = 192 bits; SP 800-131A Rev. 2 §3 bounds ECDSA strength by len(n)/2 and classifies len(n) < 224 as < 112 bits, and SP 800-57 Part 1 Rev. 5 Table 2 places f = 160-223 in the <= 80-bit tier.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-crqc
+    statement: NIST IR 8547 §2.1.1 identifies ECDSA digital signatures as vulnerable to Shor's algorithm on a CRQC.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-signatures
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-qv
+    statement: ECDSA over P-192 is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
+    basis: classification_mapping
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-signatures
+    source_claim_ids:
+      - ecdsa-p192-crqc
+    rule_id: M-QV-001
+    methodology_version: 0.2.0
+    risk_level: quantum-vulnerable
+    rationale: Elliptic-curve discrete logarithm signatures are vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness is tracked separately in its own scope.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-gen-disallowed
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 disallows ECDSA digital signature generation for len(n) < 224 bits.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Federal Government ECDSA digital signature generation under NIST SP 800-131A Rev. 2 Table 2.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ecdsa-p192-verify-legacy
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) allow ECDSA signature verification with 160 <= len(n) < 224 bits, explicitly naming P-192, for legacy use only.
+    basis: source_statement
+    scope:
+      usages:
+        - historical-signature-verification
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      lifecycle_stages:
+        - processing-protected-information
+      conditions:
+        - Verification of previously generated ECDSA signatures on P-192 under NIST SP 800-131A Rev. 2 Table 2.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-186-p192-p224
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - digital-signature
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Federal Government ECDSA digital signature generation under NIST SP 800-131A Rev. 2 Table 2.
+    original_status: Disallowed
+    claim_ids:
+      - ecdsa-p192-gen-disallowed
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - historical-signature-verification
+      parameters:
+        named_curve:
+          value: P-192
+        base_point_order_length:
+          value: 192
+          unit: bits
+      lifecycle_stages:
+        - processing-protected-information
+      conditions:
+        - Verification of previously generated ECDSA signatures on P-192 under NIST SP 800-131A Rev. 2 Table 2.
+    original_status: Legacy use
+    claim_ids:
+      - ecdsa-p192-verify-legacy
+gaps:
+  - ECC security strength depends on len(n) (order of base point G), not on DER/X.509 certificate encoding size or ECDSA signature byte length.

@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc3526-modp-group14
+publisher: Internet Engineering Task Force
+title: "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)"
+url: https://www.rfc-editor.org/rfc/rfc3526
+document_id: RFC 3526
+document_version: Proposed Standard
+locator: §3 (p. 3, 2048-bit MODP Group assigned id 14, prime and generator 2).
+source_published_at: '2003-05'
+accessed_at: '2026-12-09T04:25:00Z'
+specification_status: final
+excerpt: "2048-bit MODP Group (id 14): prime 2^2048 - 2^1984 - 1 + 2^64 * { [2^1918 pi] + 124476 } and generator 2."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

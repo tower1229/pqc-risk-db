@@ -1,0 +1,19 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp800-67r2-tdea-specification
+publisher: National Institute of Standards and Technology
+title: "Recommendation for the Triple Data Encryption Algorithm (TDEA) Block Cipher"
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-67r2.pdf
+archive_url: https://csrc.nist.gov/news/2023/nist-to-withdraw-sp-800-67-rev-2
+document_id: NIST SP 800-67
+document_version: Revision 2 (November 2017; withdrawn 2024-01-01)
+locator: "Withdrawn publication cover sheet (PDF p. 1, updated 2024-01-01); Section 2 ('Data Encryption Algorithm'), printed p. 3 (PDF p. 11); Section 3.1 ('Basic TDEA Forward and Inverse Cipher Operations'), printed p. 10 (PDF p. 18); Section 3.4 ('Usage Guidance'), printed p. 12 (PDF p. 20)."
+source_published_at: 2017-11
+source_updated_at: 2024-01-01
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: withdrawn
+excerpt: "Specifies TDEA over 64-bit data blocks using a key bundle of three 64-bit DEA key positions (Key1, Key2, Key3; each 64-bit DEA key carries 56 effective bits plus 8 unused odd-parity bits): 3TDEA uses three unique keys (168 independent effective bits / 192 encoded bits), and 2TDEA sets Key3 = Key1 (112 independent effective bits across three DEA key positions, without specifying a single storage/transport serialization length) and is allowed for legacy use only. §3.4 restricts one 3TDEA key bundle to applying cryptographic protection to no more than 2^20 64-bit blocks (8 MiB). Withdrawn January 1, 2024; legacy decryption, key unwrapping, and MAC verification of already-protected data remain allowed."
+content_sha256: 4d7b18d03c76044bbbc811c3433b1a27e12a549d6248889104f2d7eb137d1c92
+license_note: U.S. government publication; this record provides a factual summary and source locator.

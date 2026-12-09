@@ -1,0 +1,18 @@
+schema_version: 0.4.0
+record_type: evidence
+id: bhargavan-leurent-2016-sweet32
+publisher: Association for Computing Machinery (ACM CCS 2016) / Inria HAL Archive
+title: "On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN"
+url: https://inria.hal.science/hal-01404208/file/SWEET32_CCS16.pdf
+archive_url: https://dl.acm.org/doi/10.1145/2976749.2978423
+document_id: "DOI: 10.1145/2976749.2978423 (ACM CCS 2016, pp. 456-467); HAL: hal-01404208v2"
+document_version: Author-archived CCS 2016 version (October 2016)
+locator: "Abstract, PDF p. 2; Section 1 ('Collision Attacks on 64-bit Block Ciphers'), PDF pp. 2-4; Sections 2.1-2.4, PDF pp. 4-6; Section 3 and Table 1, PDF pp. 7-9; Section 4.2, PDF p. 10; Section 4.4 ('Attacking Basic Auth over OpenVPN'), PDF pp. 10-11; Section 4.5 ('Attacking Secure Cookies over HTTPS'), PDF p. 11; Section 5 ('Impact and Mitigation'), PDF pp. 11-12."
+source_published_at: 2016-10
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "Demonstrates practical birthday-bound (~2^32 64-bit blocks = 32 GB) CBC ciphertext-collision attacks that compromise confidentiality of repeated HTTP secrets when large data volumes are encrypted under a single key without frequent rekeying: (1) Blowfish-CBC in OpenVPN (pre-shared-key mode without rekeying) for HTTP BasicAuth credentials, and (2) 3DES-CBC in long-lived HTTPS over TLS sessions for secure session cookies. Section 5 explicitly states that the authors have no concrete measurements for SSH or IPsec, and notes that frequent rekeying well below 2^32 blocks mitigates the attack."
+content_sha256: bea24ee0c8ce976585092321e5a84275c190c119fe5af29898cabd45c4d74321
+license_note: Academic publication (ACM CCS 2016 / HAL open archive); this record provides only a factual summary and source locator.

@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp800-131ar2-table2-digital-signatures
+publisher: National Institute of Standards and Technology
+title: "Transitioning the Use of Cryptographic Algorithms and Key Lengths"
+url: https://doi.org/10.6028/NIST.SP.800-131Ar2
+document_id: NIST SP 800-131A
+document_version: Revision 2
+locator: §3, printed pp. 8–11 (PDF pp. 14–17), Table 2 (Approval Status of Algorithms Used for Digital Signature Generation and Verification), footnotes 32 and 36–40, and accompanying text for DSA, ECDSA, and RSA.
+source_published_at: '2019-03'
+accessed_at: '2026-12-09T04:25:00Z'
+specification_status: final
+excerpt: "Digital Signature Generation < 112 bits (Disallowed): DSA (L, N) != (2048, 224), (2048, 256) or (3072, 256); ECDSA len(n) < 224; RSA len(n) < 2048. Digital Signature Verification < 112 bits (Legacy use): DSA 512 <= L < 2048 or 160 <= N < 224; ECDSA 160 <= len(n) < 224 (including P-192); RSA 1024 <= len(n) < 2048. Lengths >= 112 bits are Acceptable."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

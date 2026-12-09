@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc2246-tls10-handshake-and-cbc
+publisher: Internet Engineering Task Force (IETF)
+title: The TLS Protocol Version 1.0
+url: https://www.rfc-editor.org/rfc/rfc2246.txt
+document_id: RFC 2246
+document_version: January 1999
+locator: §6.2.3.2 (CBC block cipher, pp. 19-20) and §7.4.9 (Finished, p. 46).
+source_published_at: 1999-01
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: deprecated
+excerpt: "Finished verify_data is PRF(master_secret, finished_label, MD5(handshake_messages) + SHA-1(handshake_messages)) [0..11]; in CBC mode the IV for subsequent records is the last ciphertext block from the previous record."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

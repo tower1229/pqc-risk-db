@@ -1,0 +1,154 @@
+schema_version: 0.4.0
+record_type: entity
+id: dsa-short-signature
+name: Short-parameter DSA digital signatures (L < 2048 or N < 224 bits)
+synonyms:
+  - Short DSA digital signatures
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: false
+parameter_requirements:
+  - name: field_modulus_length
+    type: integer
+    unit: bits
+    required: true
+    claim_ids:
+      - dsa-short-sig-range-strength
+  - name: subgroup_order_length
+    type: integer
+    unit: bits
+    required: true
+    claim_ids:
+      - dsa-short-sig-range-strength
+parameter_rules:
+  - rule_id: dsa-short-l-below-2048
+    all_of:
+      - parameter: field_modulus_length
+        operator: lt
+        value: 2048
+        unit: bits
+    claim_ids:
+      - dsa-short-sig-range-strength
+  - rule_id: dsa-short-n-below-224
+    all_of:
+      - parameter: subgroup_order_length
+        operator: lt
+        value: 224
+        unit: bits
+    claim_ids:
+      - dsa-short-sig-range-strength
+  - rule_id: dsa-verify-legacy-historic-pairs
+    all_of:
+      - parameter: field_modulus_length
+        operator: in
+        value:
+          - 512
+          - 576
+          - 640
+          - 704
+          - 768
+          - 832
+          - 896
+          - 960
+          - 1024
+        unit: bits
+      - parameter: subgroup_order_length
+        operator: eq
+        value: 160
+        unit: bits
+    claim_ids:
+      - dsa-short-sig-verify-legacy-range
+cryptographic_analysis:
+  - security_property: signature-authenticity
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: Classical finite-field discrete logarithm (< 112 bits of security strength when L < 2048 or N < 224 per NIST SP 800-131A Rev. 2 §3 Table 2 and SP 800-57 Part 1 Rev. 5 Table 2).
+    conditions:
+      - Applies to DSA when observed domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not apply when (L, N) is (2048, 224), (2048, 256), or (3072, 256), or when either L or N is unknown.
+    claim_ids:
+      - dsa-short-sig-range-strength
+claims:
+  - claim_id: dsa-short-sig-range-strength
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 (p. 9) classifies DSA domain parameters with (512 <= L < 2048) or (160 <= N < 224) (and smaller lengths) as < 112 bits of classical security strength, while (2048, 224), (2048, 256), and (3072, 256) provide >= 112 bits; SP 800-57 Part 1 Rev. 5 Table 2 lists (1024, 160) at <= 80 bits and (2048, 224) at 112 bits.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      conditions:
+        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-short-sig-r16-a
+    statement: DSA digital signatures with observed L < 2048 bits or N < 224 bits meet R16-A because their classical security strength is strictly below 112 bits.
+    basis: classification_mapping
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      conditions:
+        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not infer strength for arbitrary 2048-bit groups without knowing N.
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    source_claim_ids:
+      - dsa-short-sig-range-strength
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: NIST SP 800-131A Rev. 2 §3 Table 2 classifies DSA parameters with L < 2048 or N < 224 as providing < 112 bits of security strength, strictly below the R16-A threshold.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-short-sig-verify-legacy-range
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) restrict historical DSA signature verification Legacy use to previously FIPS 186-approved (L, N) pairs (FIPS 186-2 L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} with N = 160; FIPS 186-3/186-4 (1024, 160)) and note unacceptable risks below those lower bounds; FIPS 186-5 §4 disallows new DSA signature generation and restricts legacy DSA verification to signatures generated prior to FIPS 186-5 taking effect.
+    basis: source_statement
+    scope:
+      usages:
+        - historical-signature-verification
+      lifecycle_stages:
+        - processing-protected-information
+      conditions:
+        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS 186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160); partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
+        - "Additional policy prerequisite: applies only to verifying signatures generated prior to the applicable FIPS 186-5 / SP 800-131A cutoff while the (L, N) pair was approved."
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - fips186-5-dsa-rsa-ecdsa-scope
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - digital-signature
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Federal Government DSA digital signature generation with < 112 bits of security strength under SP 800-131A Rev. 2 Table 2.
+    original_status: Disallowed
+    claim_ids:
+      - dsa-short-sig-range-strength
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - historical-signature-verification
+      lifecycle_stages:
+        - processing-protected-information
+      conditions:
+        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS 186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160); partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
+        - "Additional policy prerequisite: applies only to verifying signatures generated prior to the applicable FIPS 186-5 §4 / SP 800-131A Rev. 2 §3 cutoff while the (L, N) pair was approved."
+    original_status: Legacy use
+    claim_ids:
+      - dsa-short-sig-verify-legacy-range
+gaps:
+  - Observing only L = 2048 (for example, a bare label such as DSA-2048) does not determine N (224 vs 256, or a non-standard shorter N); both L and N must be observed.
+  - Matching a historical (L, N) pair in dsa-verify-legacy-historic-pairs is only a necessary parameter filter for Legacy use; verifying authorization also requires confirming the signature generation timestamp under FIPS 186-5 §4.

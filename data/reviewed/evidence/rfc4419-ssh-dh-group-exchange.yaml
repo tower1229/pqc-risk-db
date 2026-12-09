@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc4419-ssh-dh-group-exchange
+publisher: Internet Engineering Task Force
+title: "Diffie-Hellman Group Exchange for the Secure Shell (SSH) Transport Layer Protocol"
+url: https://www.rfc-editor.org/rfc/rfc4419
+document_id: RFC 4419
+document_version: Proposed Standard
+locator: §1 (pp. 1–2) and §3 (pp. 2–3, Diffie-Hellman Group and Key Exchange negotiation of min, n, max and server-selected safe prime p and generator g).
+source_published_at: '2006-03'
+accessed_at: '2026-12-09T04:25:00Z'
+specification_status: final
+excerpt: "C sends min || n || max to S, indicating the minimal acceptable group size, the preferred size of the group, and the maximal group size in bits; S selects a matching safe prime p and generator g. The method identifier does not fix a single modulus length."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

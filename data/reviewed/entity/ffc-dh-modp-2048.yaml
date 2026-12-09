@@ -1,0 +1,117 @@
+schema_version: 0.4.0
+record_type: entity
+id: ffc-dh-modp-2048
+name: Finite Field DH (2048-bit MODP Group 14)
+synonyms:
+  - MODP Group 14
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: final
+entity_type: configuration
+scheme_ref: ffc-dh-mqv-sp80056a
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  field_modulus_length:
+    value: 2048
+    unit: bits
+  modp_group:
+    value: MODP Group 14
+parameter_claim_ids:
+  - ffc-dh-modp-2048-definition
+cryptographic_analysis:
+  - security_property: key-establishment-secrecy
+    classical_status: unknown
+    quantum_status: known_vulnerability
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    conditions:
+      - Fixed 2048-bit MODP Group 14 (RFC 3526 §3) provides approximately 112 bits of classical security strength on its own per RFC 9142 §1.2.2 Table 4 and NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 2048); exactly 112 bits excludes R16-A for the group itself, while classical_status remains unknown because the cited strength tables do not independently assess absence of known classical attacks.
+    claim_ids:
+      - ffc-dh-modp-2048-definition
+      - ffc-dh-modp-2048-classical-strength
+      - ffc-dh-modp-2048-crqc
+claims:
+  - claim_id: ffc-dh-modp-2048-definition
+    statement: RFC 3526 §3 defines the 2048-bit MODP Group (id 14) with generator 2; RFC 4253 §8.2 binds this fixed 2048-bit group to diffie-hellman-group14-sha1.
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+    evidence_ids:
+      - rfc3526-modp-group14
+      - rfc4253-ssh-pubkey-and-kex
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-modp-2048-classical-strength
+    statement: RFC 9142 §3.2.2 states that Group 14 (2048-bit MODP) represents approximately 112 bits of classical security strength, matching NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 2048 -> 112 bits).
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+      conditions:
+        - Exactly 112 bits of classical security strength is outside R16-A (< 112 bits).
+    evidence_ids:
+      - rfc9142-ssh-kex-guidance
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-modp-2048-crqc
+    statement: NIST IR 8547 §2.1.2 identifies SP 800-56A finite-field Diffie-Hellman schemes as vulnerable to Shor's algorithm on a CRQC.
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-modp-2048-qv
+    statement: Finite-field DH over 2048-bit MODP Group 14 is quantum-vulnerable under the CRQC Shor's algorithm model and does not trigger R16-A.
+    basis: classification_mapping
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    source_claim_ids:
+      - ffc-dh-modp-2048-crqc
+    rule_id: M-QV-001
+    methodology_version: 0.2.0
+    risk_level: quantum-vulnerable
+    rationale: 2048-bit MODP Group 14 provides 112 bits of classical security strength (outside R16-A) and is vulnerable to Shor's algorithm on a CRQC.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+gaps:
+  - Post-quantum transition schedules (deprecated after 2030, disallowed after 2035) remain recorded on ffc-dh-mqv-sp80056a.

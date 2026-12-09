@@ -1,0 +1,18 @@
+schema_version: 0.4.0
+record_type: evidence
+id: vanhoef-piessens-2015-rc4-nomore
+publisher: USENIX Association (24th USENIX Security Symposium)
+title: "All Your Biases Belong to Us: Breaking RC4 in WPA-TKIP and TLS"
+url: https://files.usenix.org/s3fs-public/cdn/sec15-paper-vanhoef.pdf
+archive_url: https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/vanhoef
+document_id: "USENIX Security 2015, pp. 97-112"
+document_version: Proceedings Final (August 2015)
+locator: "Abstract, printed p. 97 (PDF p. 2); Sections 2.2-2.3, printed pp. 98-99 (PDF pp. 3-4); Sections 5.1-5.4 ('Attacking WPA-TKIP'), printed pp. 105-108 (PDF pp. 10-13); Sections 6.1-6.3 ('Decrypting HTTPS Cookies'), printed pp. 108-110 (PDF pp. 13-15); Section 8, printed p. 110 (PDF p. 15)."
+source_published_at: 2015-08
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "Demonstrates two practical RC4 keystream-bias attacks under specific protocol and traffic prerequisites: (1) confidentiality compromise of repeatedly encrypted HTTPS session secrets over TLS using RC4 when an attacker can capture large ciphertext volumes with known-plaintext framing; and (2) confidentiality and message-integrity compromise in WPA-TKIP (packet decryption and 64-bit Michael MIC key recovery) by exploiting per-packet TSC-derived RC4 keys and TKIP's invertible MIC/CRC structure under repeated identical-packet traffic."
+content_sha256: 1810de76a7d6a15434b4fc536a09e6505cbd65bb0a6fb51784b2b83f3a348cdc
+license_note: USENIX Security 2015 open-access proceedings paper; this record provides only a factual summary and source locator.

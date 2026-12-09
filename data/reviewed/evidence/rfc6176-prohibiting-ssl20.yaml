@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc6176-prohibiting-ssl20
+publisher: Internet Engineering Task Force (IETF)
+title: Prohibiting Secure Sockets Layer (SSL) Version 2.0
+url: https://www.rfc-editor.org/rfc/rfc6176.txt
+document_id: RFC 6176
+document_version: March 2011
+locator: §2 (SSL 2.0 Deficiencies, p. 2) and §3 (Changes to TLS, p. 3).
+source_published_at: 2011-03
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "SSL 2.0 handshake messages are not protected, permitting a man-in-the-middle to trick the client into picking a weaker cipher suite (§2). TLS clients MUST NOT send SSL 2.0 ClientHello messages and TLS servers MUST NOT reply with an SSL 2.0 ServerHello (§3)."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

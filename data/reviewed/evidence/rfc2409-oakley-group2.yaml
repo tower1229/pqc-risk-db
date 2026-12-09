@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc2409-oakley-group2
+publisher: Internet Engineering Task Force
+title: "The Internet Key Exchange (IKE)"
+url: https://www.rfc-editor.org/rfc/rfc2409
+document_id: RFC 2409
+document_version: Proposed Standard (obsoleted by RFC 4306; group definition referenced by RFC 4253)
+locator: §6.2 (p. 22, Second Oakley Group, 1024-bit MODP prime and generator 2).
+source_published_at: '1998-11'
+accessed_at: '2026-12-09T04:25:00Z'
+specification_status: deprecated
+excerpt: "Second Oakley Group (id 2): 1024-bit MODP group with prime 2^1024 - 2^960 - 1 + 2^64 * { [2^894 pi] + 129093 } and generator 2."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

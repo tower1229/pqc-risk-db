@@ -1,0 +1,144 @@
+schema_version: 0.4.0
+record_type: entity
+id: tls-rsa-export-with-des40-cbc-sha
+name: TLS_RSA_EXPORT_WITH_DES40_CBC_SHA
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: registry_mapping
+identifiers:
+  - namespace: iana.tls-cipher-suites
+    value: 0x00,0x08
+    claim_ids:
+      - tls-0008-registration
+registry:
+  name: IANA TLS Cipher Suites
+  original_status: 'Recommended: D'
+  claim_ids:
+    - tls-0008-registration
+    - tls-0008-rfc10015-deprecated
+parameters:
+  maximum_rsa_key_length:
+    value: 512
+    unit: bits
+  effective_cipher_key_length:
+    value: 40
+    unit: bits
+parameter_claim_ids:
+  - tls-0008-definition
+targets:
+  - entity_ref: tls-rsa-export-key-exchange
+    claim_ids:
+      - tls-0008-definition
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 4346 (April 2006)
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Negotiation of TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in TLS 1.1 mode under RFC 4346 Appendix A.5.
+    original_status: MUST NOT negotiate in TLS 1.1 mode
+    applies_from: 2006-04
+    claim_ids:
+      - tls-0008-rfc4346-prohibition
+  - institution: IETF
+    document_version: RFC 9325 (BCP 195, November 2022)
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Negotiation of export-level cipher suites offering less than 112 bits of classical security under RFC 9325 §4.1.
+    original_status: MUST NOT negotiate cipher suites offering less than 112 bits of security (including export-level suites)
+    applies_from: 2022-11
+    claim_ids:
+      - tls-0008-rfc9325-prohibition
+  - institution: IETF
+    document_version: RFC 10015 (July 2026)
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Offering or selecting TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
+    original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2; IANA Recommended set to D
+    applies_from: 2026-07
+    claim_ids:
+      - tls-0008-rfc10015-deprecated
+assessment_gaps:
+  - assessment_status: needs_context
+    scope:
+      usages:
+        - tls-endpoint-configuration
+      security_properties:
+        - key-transport-confidentiality
+      conditions:
+        - Endpoint lists or supports 0x00,0x08 without confirming whether the suite is actually negotiated or whether connecting clients are vulnerable to FREAK downgrade.
+    missing_information:
+      - Whether TLS_RSA_EXPORT_WITH_DES40_CBC_SHA is actually negotiated or paired with FREAK-vulnerable clients.
+    claim_ids:
+      - tls-0008-definition
+claims:
+  - claim_id: tls-0008-registration
+    statement: IANA assigns 0x00,0x08 to TLS_RSA_EXPORT_WITH_DES40_CBC_SHA with DTLS-OK set to Y and Recommended set to D (updated 2026-01-13).
+    basis: source_statement
+    scope: {}
+    evidence_ids:
+      - iana-tls-cipher-suites-0008
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-0008-definition
+    statement: RFC 2246 Appendix A.5 and Appendix C define TLS_RSA_EXPORT_WITH_DES40_CBC_SHA (0x00,0x08) as an exportable cipher suite using RSA_EXPORT (maximum 512-bit RSA encryption modulus), DES40_CBC (40 effective key bits for record encryption), and SHA-1 MAC.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      parameters:
+        maximum_rsa_key_length:
+          value: 512
+          unit: bits
+        effective_cipher_key_length:
+          value: 40
+          unit: bits
+    evidence_ids:
+      - rfc2246-tls10-export-ciphers
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-0008-rfc4346-prohibition
+    statement: RFC 4346 Appendix A.5 prohibits TLS 1.1 implementations from negotiating TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in TLS 1.1 mode.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Negotiation of TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in TLS 1.1 mode under RFC 4346 Appendix A.5.
+    evidence_ids:
+      - rfc4346-tls11-handshake-cbc-and-export
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-0008-rfc9325-prohibition
+    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites offering less than 112 bits of classical security, including export-level suites such as TLS_RSA_EXPORT_WITH_DES40_CBC_SHA.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Negotiation of export-level cipher suites offering less than 112 bits of classical security under RFC 9325 §4.1.
+    evidence_ids:
+      - rfc9325-tls-cipher-guidelines
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-0008-rfc10015-deprecated
+    statement: RFC 10015 §4 and §5.4 Table 4 prohibit offering or selecting TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in (D)TLS 1.2 connections and set IANA Recommended to D.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-rsa-export-key-exchange
+      conditions:
+        - Offering or selecting TLS_RSA_EXPORT_WITH_DES40_CBC_SHA in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
+    evidence_ids:
+      - rfc10015-deprecating-tls12-dh-rsa
+      - iana-tls-cipher-suites-0008
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+gaps:
+  - Separate DES40_CBC record-layer symmetric cipher assessment is outside this registry mapping; its 40-bit effective key length is recorded separately in parameters from RFC 2246 Appendix C and is not conflated with the 512-bit handshake RSA encryption modulus cap.

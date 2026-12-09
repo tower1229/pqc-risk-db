@@ -1,0 +1,15 @@
+schema_version: 0.4.0
+record_type: evidence
+id: iana-ssh-parameters-pubkey
+publisher: Internet Assigned Numbers Authority
+title: "Secure Shell (SSH) Protocol Parameters — Public Key Algorithm Names"
+url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xml
+document_id: IANA SSH Protocol Parameters
+document_version: XML registry (ssh-parameters-19)
+locator: 'registry[@id="ssh-parameters-19"]/record[value="ssh-dss"] (Public Key Algorithm Names, format="ssh-dss", note="Section 6.6"; the XML record publishes no row updated attribute).'
+accessed_at: '2026-12-09T04:45:00Z'
+specification_status: final
+excerpt: "Public Key Algorithm Names (ssh-parameters-19): ssh-dss (public key format ssh-dss, RFC 4253 Section 6.6; no row updated attribute published in the XML registry)."
+license_note: This record provides only a factual summary of official IANA registry rows and source locators.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

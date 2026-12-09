@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc10015-deprecating-tls12-dh-rsa
+publisher: Internet Engineering Task Force (IETF)
+title: Deprecating Obsolete Key Exchange Methods in TLS 1.2 and DTLS 1.2
+url: https://www.rfc-editor.org/rfc/rfc10015.txt
+document_id: RFC 10015
+document_version: July 2026
+locator: §2 (Non-Ephemeral Diffie-Hellman), §3 (Ephemeral Finite Field Diffie-Hellman), §4 (RSA), §5.1 Table 1, §5.3 Table 3, §5.4 Table 4, and §6 Table 6.
+source_published_at: 2026-07
+accessed_at: '2026-12-09T04:26:35Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "Clients MUST NOT offer and servers MUST NOT select non-ephemeral FFDH (§2), FFDHE (§3), or static RSA (§4) cipher suites in (D)TLS 1.2 connections; updates RFC 9325 §4.1 from SHOULD NOT to MUST NOT (§6 Table 6) and sets IANA Recommended to D for listed suites."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

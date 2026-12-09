@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc1321-md5-specification
+publisher: Internet Engineering Task Force (IETF)
+title: "The MD5 Message-Digest Algorithm"
+url: https://www.rfc-editor.org/rfc/rfc1321.html
+document_id: RFC 1321
+document_version: Informational (April 1992; security considerations updated by RFC 6151)
+locator: "Section 1 (Executive Summary) and Section 3 (MD5 Algorithm Description), pp. 1-6."
+source_published_at: 1992-04
+accessed_at: 2026-12-09T04:26:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "MD5 takes as input a message of arbitrary length and produces as output a 128-bit 'fingerprint' or 'message digest' of the input. RFC 6151 (March 2011) replaces the original Security Considerations of RFC 1321."
+license_note: IETF RFC; this record provides only a factual summary and source locator.
