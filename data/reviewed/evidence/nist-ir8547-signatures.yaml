@@ -6,16 +6,10 @@ title: Transition to Post-Quantum Cryptography Standards
 url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10
 document_id: NIST IR 8547
 document_version: October 2026 Final
-locator: §2.1.1 Digital Signature Algorithms，正文第 3 页，列举 FIPS 186 中三种传统签名与 Shor/CRQC 的段落。
+locator: §2.1.1 Digital Signature Algorithms, printed page 3, the paragraph listing the three traditional FIPS 186 signature families and discussing Shor's algorithm and a CRQC.
 accessed_at: '2026-12-08T04:43:49Z'
 reviewed_at: '2026-12-08T04:50:08Z'
 review_status: reviewed
 specification_status: final
-license_note: 收录自行整理的事实与原文定位。第三方材料的许可由原发布者说明。
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.
 source_published_at: 2026-10
-review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/review
-  independence: independent
-  scope: 核对 §2.1.1 列出的 RSA、ECDSA、EdDSA 三种传统签名算法及 Shor/CRQC 适用条件。
-  notes: 本次扩展覆盖后使用中性 ID，沿用同一版本、同一段落。见 docs/reviews/nist-first-scopes.md。

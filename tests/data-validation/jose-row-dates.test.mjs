@@ -16,7 +16,7 @@ const evidenceDir = join(reviewedDir, 'evidence');
 const fixturePath = fileURLToPath(new URL('./fixtures/jose-row-dates.xml', import.meta.url));
 const JOSE_CITATION = /https:\/\/www\.iana\.org\/assignments\/jose\/jose\.(?:xml|xhtml)/;
 
-// 预期子表只写在这里。不要从 locator、证据 ID 或文件名反推。
+// Derive the expected subregistry from the identifier namespace.
 const EXPECTED_SUBTABLE = Object.freeze({
   'iana.jose.alg': 'web-signature-encryption-algorithms',
 });
@@ -50,7 +50,7 @@ const diskSnapshot = new Map(trackedFiles().map((path) => [path, readFileSync(pa
 function assertUntouched() {
   assert.deepEqual(trackedFiles(), [...diskSnapshot.keys()].sort());
   for (const [path, bytes] of diskSnapshot) {
-    assert.equal(Buffer.compare(readFileSync(path), bytes), 0, `测试写回了 ${relative(repo, path)}`);
+    assert.equal(Buffer.compare(readFileSync(path), bytes), 0, `Test modified ${relative(repo, path)}`);
   }
 }
 
@@ -86,7 +86,7 @@ function cloneInputs() {
 
 function byId(records, id) {
   const found = records.find((record) => record.id === id);
-  assert.ok(found, `缺少 ${id}`);
+  assert.ok(found, `Missing ${id}`);
   return found;
 }
 
@@ -103,17 +103,17 @@ function citesJose(record) {
 function indexFixture(xml) {
   const top = parser.parse(xml).registry?.[0];
   assert.equal(top?.['@_id'], 'jose');
-  assert.equal(Object.hasOwn(top, '@_updated'), false, '组日期不应写成根元素属性');
+  assert.equal(Object.hasOwn(top, '@_updated'), false, 'The group date must be a child element');
   assert.equal(typeof top.updated, 'string');
-  assert.notEqual(top.updated, '', '组级 updated 元素为空');
+  assert.notEqual(top.updated, '', 'The group updated element is empty');
   const rows = new Map();
   for (const registry of top.registry ?? []) {
     const registryId = registry['@_id'];
     assert.equal(typeof registryId, 'string');
     for (const record of registry.record ?? []) {
-      assert.equal(typeof record.value, 'string', `${registryId} 的 value 不是文本`);
+      assert.equal(typeof record.value, 'string', `${registryId} value must be a string`);
       const key = `${registryId}\0${record.value}`;
-      assert.equal(rows.has(key), false, `同一子表出现重复注册值 ${registryId} ${record.value}`);
+      assert.equal(rows.has(key), false, `Duplicate registry row ${registryId} ${record.value}`);
       rows.set(key, {
         registryId,
         value: record.value,
@@ -126,20 +126,18 @@ function indexFixture(xml) {
 }
 
 function placesIn(record) {
-  assert.equal(typeof record.locator, 'string', `${record.id}: locator 不是文本`);
-  const registry = record.locator.match(/id 为 ([a-z0-9-]+) 的 registry/);
-  assert.ok(registry, `${record.id}: locator 没有子表 id，无法登记该证据`);
-  const values = [...record.locator.matchAll(/([A-Za-z0-9_.+-]+) 的 record/g)].map((match) => match[1]);
-  assert.ok(values.length > 0, `${record.id}: locator 没有注册值，无法登记该证据`);
-  return values.map((value) => ({ registryId: registry[1], value }));
+  const selector = record.locator.match(/^registry\[@id="([a-z0-9-]+)"\]\/record\[(value="[A-Za-z0-9_.+-]+"(?: or value="[A-Za-z0-9_.+-]+")*)\](?=\.|$)/);
+  assert.ok(selector, record.id + ': locator must start with the registry row XPath');
+  const [, registryId, predicate] = selector;
+  return Array.from(predicate.matchAll(/value="([^"]+)"/g), ([, value]) => ({ registryId, value }));
 }
 
 function show(value) {
-  return value === undefined ? '未提供' : JSON.stringify(value);
+  return value === undefined ? 'absent' : JSON.stringify(value);
 }
 
 function rowState(row) {
-  return `${row.date === undefined ? '缺date' : row.date}\0${row.updated === undefined ? '缺updated' : row.updated}`;
+  return `${row.date === undefined ? 'no date' : row.date}\0${row.updated === undefined ? 'no updated' : row.updated}`;
 }
 
 function rowLabel(row) {
@@ -151,58 +149,58 @@ function rowSet(rows) {
 }
 
 function subtableSet(rows) {
-  return [...new Set(rows.map((row) => row.registryId))].sort().join('、');
+  return [...new Set(rows.map((row) => row.registryId))].sort().join(', ');
 }
 
 function assertRowsShareOneDate(record, rows) {
   if (new Set(rows.map(rowState)).size <= 1) return;
-  const detail = rows.map((row) => `${row.registryId} ${row.value} date=${show(row.date)} updated=${show(row.updated)}`).join('；');
-  assert.fail(`${record.id}: 一份证据无法同时表达 ${detail}`);
+  const detail = rows.map((row) => `${row.registryId} ${row.value} date=${show(row.date)} updated=${show(row.updated)}`).join('; ');
+  assert.fail(`${record.id}: One evidence record cannot represent different row dates: ${detail}`);
 }
 
 function assertMatchesRow(record, row, groupUpdated) {
   const where = `${record.id} ${row.registryId} ${row.value}`;
-  assert.equal(typeof record.source_published_at, 'string', `${where}: source_published_at 应为文本`);
+  assert.equal(typeof record.source_published_at, 'string', `${where}: source_published_at must be a string`);
   assert.equal(
     record.source_published_at,
     row.date,
-    `${where}: source_published_at=${show(record.source_published_at)}，该行 date=${show(row.date)}，组 updated=${show(groupUpdated)}`,
+    `${where}: source_published_at=${show(record.source_published_at)}, row date=${show(row.date)}, group updated=${show(groupUpdated)}`,
   );
   if (row.updated === undefined) {
     assert.equal(
       Object.hasOwn(record, 'source_updated_at'),
       false,
-      `${where}: 原文未提供 updated，source_updated_at=${show(record.source_updated_at)}，不能改用组 updated=${show(groupUpdated)}`,
+      `${where}: row has no updated attribute, source_updated_at=${show(record.source_updated_at)}, group updated=${show(groupUpdated)}`,
     );
     return;
   }
-  assert.equal(typeof row.updated, 'string', `${where}: 行 updated 不是文本`);
-  assert.notEqual(row.updated, '', `${where}: 行 updated 是空字符串，不能当成缺失`);
+  assert.equal(typeof row.updated, 'string', `${where}: row updated must be a string`);
+  assert.notEqual(row.updated, '', `${where}: row updated is an empty string`);
   assert.equal(
     record.source_updated_at,
     row.updated,
-    `${where}: source_updated_at=${show(record.source_updated_at)}，该行 updated=${show(row.updated)}，组 updated=${show(groupUpdated)}`,
+    `${where}: source_updated_at=${show(record.source_updated_at)}, row updated=${show(row.updated)}, group updated=${show(groupUpdated)}`,
   );
 }
 
 function claimsOf(entity) {
   const claims = new Map();
   for (const claim of entity.claims ?? []) {
-    assert.equal(claims.has(claim.claim_id), false, `${entity.id}: 重复主张 ${claim.claim_id}`);
+    assert.equal(claims.has(claim.claim_id), false, `${entity.id}: Duplicate claim ${claim.claim_id}`);
     claims.set(claim.claim_id, claim);
   }
   return claims;
 }
 
 export function verifyJoseRows({ entities, evidence, xml }) {
-  assert.ok(Array.isArray(entities) && entities.length > 0, 'entities 为空');
-  assert.ok(Array.isArray(evidence) && evidence.length > 0, 'evidence 为空');
-  assert.equal(typeof xml, 'string', 'xml 不是文本');
+  assert.ok(Array.isArray(entities) && entities.length > 0, 'No entities');
+  assert.ok(Array.isArray(evidence) && evidence.length > 0, 'No evidence records');
+  assert.equal(typeof xml, 'string', 'XML must be a string');
 
   const evidenceById = new Map();
   for (const record of evidence) {
-    assert.equal(typeof record.id, 'string', '证据缺少 id');
-    assert.equal(evidenceById.has(record.id), false, `重复证据 ${record.id}`);
+    assert.equal(typeof record.id, 'string', 'Missing evidence ID');
+    assert.equal(evidenceById.has(record.id), false, `Duplicate evidence ${record.id}`);
     evidenceById.set(record.id, record);
   }
 
@@ -212,7 +210,7 @@ export function verifyJoseRows({ entities, evidence, xml }) {
     const key = `${row.registryId}\0${row.value}`;
     const owner = ownerByRow.get(key);
     if (owner !== undefined && owner !== evidenceId) {
-      assert.fail(`重复证据 ${owner} 与 ${evidenceId} 同时指向 ${row.registryId} ${row.value}`);
+      assert.fail(`Duplicate evidence ${owner} and ${evidenceId} both point to ${row.registryId} ${row.value}`);
     }
     ownerByRow.set(key, evidenceId);
     let rows = expectedByEvidence.get(evidenceId);
@@ -228,30 +226,30 @@ export function verifyJoseRows({ entities, evidence, xml }) {
     for (const identifier of entity.identifiers ?? []) {
       const registryId = EXPECTED_SUBTABLE[identifier.namespace];
       if (registryId === undefined) continue;
-      assert.equal(typeof identifier.value, 'string', `${entity.id}: 注册值不是文本`);
-      assert.notEqual(identifier.value, '', `${entity.id}: 注册值为空`);
+      assert.equal(typeof identifier.value, 'string', `${entity.id}: registry value must be a string`);
+      assert.notEqual(identifier.value, '', `${entity.id}: registry value is empty`);
       const claimIds = identifier.claim_ids;
-      assert.ok(Array.isArray(claimIds) && claimIds.length > 0, `${entity.id} ${identifier.value}: 登记标识没有主张`);
+      assert.ok(Array.isArray(claimIds) && claimIds.length > 0, `${entity.id} ${identifier.value}: identifier has no claims`);
       const joseIds = [];
       for (const claimId of claimIds) {
         const claim = claims.get(claimId);
-        assert.ok(claim, `${entity.id}: 缺少登记主张 ${claimId}`);
+        assert.ok(claim, `${entity.id}: Missing registration claim ${claimId}`);
         const evidenceIds = claim.evidence_ids ?? [];
-        assert.ok(Array.isArray(evidenceIds), `${entity.id} ${claimId}: evidence_ids 不是数组`);
+        assert.ok(Array.isArray(evidenceIds), `${entity.id} ${claimId}: evidence_ids must be an array`);
         for (const evidenceId of evidenceIds) {
           const record = evidenceById.get(evidenceId);
-          assert.ok(record, `${entity.id} ${claimId}: 缺少证据 ${evidenceId}`);
+          assert.ok(record, `${entity.id} ${claimId}: Missing evidence ${evidenceId}`);
           if (!citesJose(record)) continue;
           joseIds.push(evidenceId);
           addRow(evidenceId, { registryId, value: identifier.value });
         }
       }
       if (joseIds.length === 0) {
-        assert.fail(`${entity.id} ${identifier.value}: 登记主张没有 JOSE 行证据`);
+        assert.fail(`${entity.id} ${identifier.value}: registration claim has no JOSE row evidence`);
       }
     }
   }
-  assert.ok(expectedByEvidence.size > 0, '没有从登记主张得到 IANA JOSE 行');
+  assert.ok(expectedByEvidence.size > 0, 'Registration claims yielded no IANA JOSE rows');
 
   const identityFailures = [];
   const matched = [];
@@ -263,7 +261,7 @@ export function verifyJoseRows({ entities, evidence, xml }) {
     const actualLabels = rowSet(actualRows);
     if (expectedLabels.join('\n') !== actualLabels.join('\n')) {
       identityFailures.push(
-        `${evidenceId}: 预期子表 ${subtableSet(expectedRows)}，实际子表 ${subtableSet(actualRows)}；预期行 ${expectedLabels.join('、')}；实际行 ${actualLabels.join('、')}`,
+        `${evidenceId}: expected subregistry ${subtableSet(expectedRows)}, actual subregistry ${subtableSet(actualRows)}; expected rows ${expectedLabels.join(', ')}; actual rows ${actualLabels.join(', ')}`,
       );
       continue;
     }
@@ -276,7 +274,7 @@ export function verifyJoseRows({ entities, evidence, xml }) {
   for (const { record, rows } of matched) {
     const parsed = rows.map((place) => {
       const row = index.rows.get(`${place.registryId}\0${place.value}`);
-      assert.ok(row, `${record.id}: 夹具缺少 ${place.registryId} ${place.value}`);
+      assert.ok(row, `${record.id}: Fixture is missing ${place.registryId} ${place.value}`);
       return row;
     });
     assertRowsShareOneDate(record, parsed);
@@ -308,19 +306,19 @@ export function verifyJoseRows({ entities, evidence, xml }) {
 
 function sliceRegistry(xml, id) {
   const match = xml.match(new RegExp(`<registry id="${id}">[\\s\\S]*?</registry>`));
-  assert.ok(match, `缺少子表 ${id}`);
+  assert.ok(match, `Missing subregistry ${id}`);
   return match[0];
 }
 
 function replaceCurveEd25519(xml, openingTag) {
   const pattern = /(<registry id="web-key-elliptic-curve">\s*)<record\b[^>]*>(\s*<value>Ed25519<\/value>)/;
-  assert.match(xml, pattern, '曲线表缺少 Ed25519');
+  assert.match(xml, pattern, 'Curve subregistry lacks Ed25519');
   const next = xml.replace(pattern, `$1${openingTag}$2`);
   assert.notEqual(next, xml);
   assert.equal(
     sliceRegistry(next, 'web-signature-encryption-algorithms'),
     sliceRegistry(xml, 'web-signature-encryption-algorithms'),
-    '算法表被改动',
+    'Algorithm subregistry was modified',
   );
   assert.match(
     sliceRegistry(next, 'web-key-elliptic-curve'),
@@ -332,7 +330,7 @@ function replaceCurveEd25519(xml, openingTag) {
 function replaceRecordOpening(xml, value, openingTag) {
   const source = `<record\\b[^>]*>(\\s*<value>${value}</value>)`;
   const matches = [...xml.matchAll(new RegExp(source, 'g'))];
-  assert.equal(matches.length, 1, `${value} 的 record 不唯一`);
+  assert.equal(matches.length, 1, `${value} must identify a unique record`);
   const next = xml.replace(new RegExp(source), `${openingTag}$1`);
   assert.notEqual(next, xml);
   return next;
@@ -385,7 +383,7 @@ test('reviewed JOSE rows match the official fixture', () => {
 test('a row date that differs from the group update stays on that row', () => {
   const result = verifyJoseRows(diskInputs());
   const differed = result.checked.filter((row) => row.updated !== undefined && row.updated !== result.groupUpdated);
-  assert.ok(differed.length > 0, '夹具没有行修订日与组更新时间不同的已引用行');
+  assert.ok(differed.length > 0, 'Fixture lacks a cited row with a distinct revision date');
   for (const row of differed) assert.equal(row.hasSourceUpdatedAt, true);
   assertUntouched();
 });
@@ -393,10 +391,10 @@ test('a row date that differs from the group update stays on that row', () => {
 test('a record without updated does not inherit the group update time', () => {
   const result = verifyJoseRows(diskInputs());
   const missing = result.checked.filter((row) => row.updated === undefined);
-  assert.ok(missing.length > 0, '夹具没有被证据引用且缺少 updated 的行');
+  assert.ok(missing.length > 0, 'Fixture lacks a cited row without updated');
   for (const row of missing) {
     assert.equal(row.hasSourceUpdatedAt, false, `${row.evidenceId} ${row.registryId} ${row.value}`);
-    assert.notEqual(row.sourcePublishedAt, result.groupUpdated, `${row.evidenceId} 把组日期写成了登记日`);
+    assert.notEqual(row.sourcePublishedAt, result.groupUpdated, `${row.evidenceId} used the group date as the registration date`);
   }
   assertUntouched();
 });
@@ -414,13 +412,13 @@ test('swapped RS256 and RS512 locators fail even when the dates match', () => {
   assert.equal(left.source_updated_at, '2015-05-06');
   assert.equal(right.source_published_at, '2015-01-23');
   assert.equal(right.source_updated_at, '2015-05-06');
-  assert.match(left.locator, /RS512 的 record/);
-  assert.match(right.locator, /RS256 的 record/);
+  assert.match(left.locator, /value="RS512"/);
+  assert.match(right.locator, /value="RS256"/);
   assert.throws(() => verifyJoseRows(inputs), (error) => {
-    assert.match(error.message, /预期行 web-signature-encryption-algorithms RS256/);
-    assert.match(error.message, /实际行 web-signature-encryption-algorithms RS512/);
-    assert.match(error.message, /预期行 web-signature-encryption-algorithms RS512/);
-    assert.match(error.message, /实际行 web-signature-encryption-algorithms RS256/);
+    assert.match(error.message, /expected rows web-signature-encryption-algorithms RS256/);
+    assert.match(error.message, /actual rows web-signature-encryption-algorithms RS512/);
+    assert.match(error.message, /expected rows web-signature-encryption-algorithms RS512/);
+    assert.match(error.message, /actual rows web-signature-encryption-algorithms RS256/);
     assert.doesNotMatch(error.message, /source_published_at/);
     return true;
   });
@@ -430,7 +428,7 @@ test('swapped RS256 and RS512 locators fail even when the dates match', () => {
 test('the same curve registration date does not reject the algorithm row', () => {
   const inputs = cloneInputs();
   const evidence = byId(inputs.evidence, 'iana-jose-eddsa-algorithms');
-  assert.match(evidence.locator, /id 为 web-signature-encryption-algorithms 的 registry/);
+  assert.match(evidence.locator, /registry\[@id="web-signature-encryption-algorithms"\]/);
   assert.equal(Object.hasOwn(evidence, 'source_updated_at'), false);
   const xml = replaceCurveEd25519(inputs.xml, '<record date="2025-05-12" updated="2017-02-23">');
   assert.match(
@@ -460,20 +458,18 @@ test('a curve row with the same date and no updated still passes', () => {
 test('a locator that names the curve subtable fails before comparing dates', () => {
   const inputs = cloneInputs();
   const record = byId(inputs.evidence, 'iana-jose-eddsa-algorithms');
-  const from = 'id 为 web-signature-encryption-algorithms 的 registry';
-  const to = 'id 为 web-key-elliptic-curve 的 registry';
+  const from = 'registry[@id="web-signature-encryption-algorithms"]';
+  const to = 'registry[@id="web-key-elliptic-curve"]';
   assert.equal(record.locator.includes(from), true);
-  assert.match(record.locator, /不得使用 web-key-elliptic-curve 同名行/);
   record.locator = record.locator.replace(from, to);
   assert.equal(record.locator.includes(from), false);
-  assert.equal((record.locator.match(/id 为 web-key-elliptic-curve 的 registry/g) ?? []).length, 1);
-  assert.match(record.locator, /不得使用 web-key-elliptic-curve 同名行/);
+  assert.ok(record.locator.startsWith(to));
   assert.throws(() => verifyJoseRows(inputs), (error) => {
-    assert.match(error.message, /预期子表 web-signature-encryption-algorithms/);
-    assert.match(error.message, /实际子表 web-key-elliptic-curve/);
-    assert.match(error.message, /预期行 web-signature-encryption-algorithms Ed25519/);
-    assert.match(error.message, /实际行 web-key-elliptic-curve Ed25519/);
-    assert.doesNotMatch(error.message, /source_published_at|该行 date|该行 updated|串到子表/);
+    assert.match(error.message, /expected subregistry web-signature-encryption-algorithms/);
+    assert.match(error.message, /actual subregistry web-key-elliptic-curve/);
+    assert.match(error.message, /expected rows web-signature-encryption-algorithms Ed25519/);
+    assert.match(error.message, /actual rows web-key-elliptic-curve Ed25519/);
+    assert.doesNotMatch(error.message, /source_published_at|row date|row updated|subregistry date mixup/);
     return true;
   });
   assertUntouched();
@@ -486,8 +482,8 @@ test('the expected registered value comes from the identifier, not the evidence 
   assert.equal(identifier.value, 'RS256');
   identifier.value = 'RS256X';
   assert.throws(() => verifyJoseRows(inputs), (error) => {
-    assert.match(error.message, /预期行 web-signature-encryption-algorithms RS256X/);
-    assert.match(error.message, /实际行 web-signature-encryption-algorithms RS256/);
+    assert.match(error.message, /expected rows web-signature-encryption-algorithms RS256X/);
+    assert.match(error.message, /actual rows web-signature-encryption-algorithms RS256/);
     assert.doesNotMatch(error.message, /source_published_at/);
     return true;
   });
@@ -504,8 +500,8 @@ test('an implementation-requirement claim does not supply row identity', () => {
   assert.deepEqual(registration.evidence_ids, ['iana-jose-es384']);
   registration.evidence_ids = [];
   assert.throws(() => verifyJoseRows(inputs), (error) => {
-    assert.match(error.message, /jose-es384 ES384: 登记主张没有 JOSE 行证据/);
-    assert.doesNotMatch(error.message, /source_published_at|预期行/);
+    assert.match(error.message, /jose-es384 ES384: registration claim has no JOSE row evidence/);
+    assert.doesNotMatch(error.message, /source_published_at|expected rows/);
     return true;
   });
   assertUntouched();
@@ -520,8 +516,8 @@ test('RS384 rejects the registry group time as its row updated', () => {
   assert.throws(() => verifyJoseRows(inputs), (error) => {
     assert.match(error.message, /iana-jose-rs384 web-signature-encryption-algorithms RS384/);
     assert.match(error.message, /source_updated_at="2026-11-16"/);
-    assert.match(error.message, /该行 updated="2015-05-06"/);
-    assert.match(error.message, /组 updated="2026-11-16"/);
+    assert.match(error.message, /row updated="2015-05-06"/);
+    assert.match(error.message, /group updated="2026-11-16"/);
     return true;
   });
   assertUntouched();
@@ -535,9 +531,9 @@ test('filling the group time into evidence without updated fails because the att
   record.source_updated_at = '2026-11-16';
   assert.throws(() => verifyJoseRows(inputs), (error) => {
     assert.match(error.message, /iana-jose-eddsa-algorithms/);
-    assert.match(error.message, /原文未提供 updated/);
+    assert.match(error.message, /row has no updated attribute/);
     assert.match(error.message, /source_updated_at="2026-11-16"/);
-    assert.match(error.message, /不能改用组 updated="2026-11-16"/);
+    assert.match(error.message, /group updated="2026-11-16"/);
     return true;
   });
   assertUntouched();
@@ -549,7 +545,7 @@ test('an empty updated attribute is not treated as absent', () => {
   assert.match(xml, /<record date="2015-01-23" updated="">\s*<value>RS256<\/value>/);
   assert.throws(() => verifyJoseRows({ ...inputs, xml }), (error) => {
     assert.match(error.message, /iana-jose-rs256 web-signature-encryption-algorithms RS256/);
-    assert.match(error.message, /空字符串/);
+    assert.match(error.message, /empty string/);
     return true;
   });
   assertUntouched();
@@ -562,7 +558,7 @@ test('one evidence cannot express a PS384 row after its updated attribute change
   assert.match(xml, /<record date="2015-01-23" updated="2015-01-30">\s*<value>PS256<\/value>/);
   assert.match(xml, /<record date="2015-01-23" updated="2015-01-30">\s*<value>PS512<\/value>/);
   assert.throws(() => verifyJoseRows({ ...inputs, xml }), (error) => {
-    assert.match(error.message, /iana-jose-ps-algorithms: 一份证据无法同时表达/);
+    assert.match(error.message, /iana-jose-ps-algorithms: One evidence record cannot represent different row dates:/);
     assert.match(error.message, /PS384/);
     assert.match(error.message, /updated="2015-06-01"/);
     return true;

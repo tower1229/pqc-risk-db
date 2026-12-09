@@ -6,16 +6,10 @@ title: Module-Lattice-Based Key-Encapsulation Mechanism Standard
 url: https://csrc.nist.gov/pubs/fips/203/final
 document_id: FIPS 203
 document_version: 2024-08-13 Final
-locator: Abstract，ML-KEM 安全假设与三个参数集；Planning Note (11/17/2025) 与 Documentation 中的 Errata 入口。
+locator: Abstract, ML-KEM security assumptions and the three parameter sets; Planning Note (11/17/2025) and the Errata link under Documentation.
 accessed_at: '2026-12-08T04:44:12Z'
 reviewed_at: '2026-12-08T04:47:30Z'
 review_status: reviewed
 specification_status: final
-license_note: 收录自行整理的事实与原文定位。第三方材料的许可由原发布者说明。
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.
 source_published_at: '2024-08-13'
-review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/review
-  independence: independent
-  scope: NIST 出版页的发布日期、摘要、三个参数集和潜在勘误入口。
-  notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。

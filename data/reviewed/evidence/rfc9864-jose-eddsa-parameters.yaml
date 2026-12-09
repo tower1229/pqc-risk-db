@@ -6,16 +6,10 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-2.2
 document_id: RFC 9864
 document_version: October 2025
-locator: 摘要末段、§2.2 表 2 的 Name、Description 及 JOSE Implementation Requirements 列，§4.1.1 两个 JOSE Algorithm Name 的登记块。
+locator: Last paragraph of the abstract; §2.2 Table 2, Name, Description, and JOSE Implementation Requirements; §4.1.1, both JOSE Algorithm Name registration blocks.
 source_published_at: 2025-10
 accessed_at: '2026-12-08T05:29:58Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:31:57Z'
 specification_status: final
-license_note: 采用自行整理的摘要与定位。原文的 Copyright Notice 指向 IETF Trust 和 BCP 78。
-review:
-  collected_by: Codex /root/collect_cold
-  reviewed_by: Codex /root/review_cold
-  independence: independent
-  scope: 摘要的替代关系、§2.2 表 2 的两个签名参数集与 §4.1.1 的两条 JOSE 登记。
-  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
+license_note: This record provides a project-authored summary and locator. The source's Copyright Notice refers to the IETF Trust and BCP 78.

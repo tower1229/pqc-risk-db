@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-来源: https://www.iana.org/assignments/jose/jose.xml
-获取时间: 2026-12-08T12:06:48Z
-全文 SHA-256: c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f
-本夹具只保留复现行级日期所需的官方 record 片段、组级 updated，以及同名值在另一子表的对照行。不是注册表全文。
+Source: https://www.iana.org/assignments/jose/jose.xml
+Retrieved: 2026-12-08T12:06:48Z
+Full source SHA-256: c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f
+This fixture contains the official rows needed for row-date checks, the group-level updated element, and a same-name comparison row from another subregistry.
 -->
 <registry xmlns="http://www.iana.org/assignments" id="jose">
   <updated>2026-11-16</updated>

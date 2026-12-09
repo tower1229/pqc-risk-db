@@ -6,16 +6,10 @@ title: Securing the Nation Against Advanced Cryptographic Attacks
 url: https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12909.pdf
 document_id: Executive Order 14412
 document_version: Federal Register, 91 FR 38483, June 25, 2026
-locator: §4(b)(i)–(iii)：联邦资产清单范围、密钥建立和数字签名各自的完成期限。命令签署于 2026-06-22，Federal Register 刊载于 2026-06-25。
+locator: §4(b)(i)–(iii), federal inventory scope and separate completion deadlines for key establishment and digital signatures. The order was signed on 2026-06-22 and published in the Federal Register on 2026-06-25.
 source_published_at: '2026-06-25'
 accessed_at: '2026-12-08T04:57:30Z'
 reviewed_at: '2026-12-08T05:00:51Z'
 review_status: reviewed
 specification_status: final
-license_note: 收录自行整理的事实与定位，原文许可由发布者说明。
-review:
-  collected_by: Codex /root/policy
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: §4(b)(i)–(iii)：联邦资产清单范围、密钥建立和数字签名各自的完成期限。命令签署于 2026-06-22，Federal Register 刊载于 2026-06-25。
-  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.

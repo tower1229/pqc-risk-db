@@ -28,9 +28,6 @@
     "reviewed_at": {
       "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/nullable_datetime"
     },
-    "review": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
-    },
     "specification_status": {
       "enum": [
         "unknown",
@@ -709,15 +706,11 @@
       },
       "then": {
         "required": [
-          "reviewed_at",
-          "review"
+          "reviewed_at"
         ],
         "properties": {
           "reviewed_at": {
             "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/datetime"
-          },
-          "review": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
           }
         },
         "type": "object"

@@ -30,8 +30,8 @@ targets:
     claim_ids:
       - jose-rs384-binding
 operational_assumptions:
-  - statement: JWS 的 RS384 签名须使用模长至少为 2048 位的 RSA 密钥。
-    violation_effect: 短于下限的密钥不符合 RFC 7518 §3.3 的要求。
+  - statement: JWS signing with RS384 requires an RSA key with a modulus of at least 2048 bits.
+    violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.3.
     claim_ids:
       - jose-rs384-key-requirement
 assessment_gaps:
@@ -40,16 +40,16 @@ assessment_gaps:
       usages:
         - jws-signature
       conditions:
-        - 核对实际密钥是否满足 JOSE 的最低模数长度要求。
+        - Checking whether the actual RSA key meets the JOSE minimum modulus bit length.
     missing_information:
-      - 实际 RSA 公钥的模数位长度。
+      - The actual RSA public key modulus bit length.
     claim_ids:
       - jose-rs384-key-requirement
       - jose-rs384-key-unknown
       - jose-rs384-jwk-modulus
 claims:
   - claim_id: jose-rs384-registration
-    statement: IANA 将 RS384 登记为 JOSE 的 alg 值。
+    statement: IANA registers RS384 as a JOSE alg value.
     basis: source_statement
     scope:
       usages:
@@ -58,14 +58,8 @@ claims:
       - iana-jose-rs384
     review_status: reviewed
     reviewed_at: 2026-12-08T10:32:56Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: IANA 的 alg 栏与 RS384 原值。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs384-implementation-requirement
-    statement: IANA 在 RS384 行给出的 JOSE 实现要求为 Optional。
+    statement: IANA lists the JOSE Implementation Requirements for RS384 as Optional.
     basis: source_statement
     scope:
       usages:
@@ -74,14 +68,8 @@ claims:
       - iana-jose-rs384
     review_status: reviewed
     reviewed_at: 2026-12-08T10:31:30Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: IANA 在 RS384 行给出的 JOSE 实现要求为 Optional。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs384-binding
-    statement: RFC 7518 将 JWS 的 RS384 绑定到 RSASSA-PKCS1-v1_5，签名和验证均使用 SHA-384。
+    statement: RFC 7518 binds the JWS identifier RS384 to RSASSA-PKCS1-v1_5 with SHA-384 for both signing and verification.
     basis: source_statement
     scope:
       usages:
@@ -93,14 +81,8 @@ claims:
       - rfc7518-jose-rs
     review_status: reviewed
     reviewed_at: 2026-12-08T10:31:30Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: RFC 7518 将 JWS 的 RS384 绑定到 RSASSA-PKCS1-v1_5，签名和验证均使用 SHA-384。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs384-key-requirement
-    statement: RFC 7518 §3.3 要求 RS384 使用至少 2048 位的 RSA 密钥。
+    statement: RFC 7518 §3.3 requires an RSA key of at least 2048 bits for RS384.
     basis: source_statement
     scope:
       usages:
@@ -113,14 +95,8 @@ claims:
       - rfc7518-jose-rs
     review_status: reviewed
     reviewed_at: 2026-12-08T10:32:56Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: JWS 操作的 RSA 密钥最低长度要求。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs384-key-unknown
-    statement: RS384 可用于不同长度的 RSA 密钥，实际位长度无法从标识得出。
+    statement: RS384 can use RSA keys of different sizes. Determining the actual bit length requires the key.
     basis: source_statement
     scope:
       usages:
@@ -129,33 +105,15 @@ claims:
       - rfc9864-rsa-signing
     review_status: reviewed
     reviewed_at: 2026-12-08T10:32:56Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: RFC 9864 §6.1 中同一标识可用多种大小的密钥。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs384-jwk-modulus
-    statement: RSA 公钥 JWK 的 n 成员给出模数值，可由该整数的位长度取得实际模长。
+    statement: The n member of an RSA public JWK gives the modulus value. Its integer bit length gives the actual modulus bit length.
     basis: source_statement
     scope:
       usages:
         - jws-signature
       conditions:
-        - 实际 RSA 公钥以 JWK 表示。
+        - The actual RSA public key is represented as a JWK.
     evidence_ids:
       - rfc7518-jose-ps
     review_status: reviewed
     reviewed_at: 2026-12-08T10:32:56Z
-    review:
-      collected_by: Codex /root/retest_b
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: RFC 7518 §6.3.1.1 对公钥 JWK 的模数成员 n 的定义与尺寸示例。
-      notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。
-review:
-  collected_by: Codex /root/retest_b
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: 注册身份与实现要求、指定方案与散列、JWS 密钥长度下限及实际模长缺口。
-  notes: 原文与复测反查差异见 docs/reviews/c01-jose-rs.md。

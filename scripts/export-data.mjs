@@ -41,7 +41,7 @@ export function assessments(entity) {
       const opposed = [...labels.get('quantum-safe'), ...labels.get('quantum-vulnerable')];
       results.push({
         scope, assessment_status: 'disputed', risk_level: 'unknown',
-        claim_ids: opposed.map((claim) => claim.claim_id), missing_information: ['同范围量子评估相反，需逐项复核。'],
+        claim_ids: opposed.map((claim) => claim.claim_id), missing_information: ['Conflicting quantum assessments for this scope require review.'],
       });
       labels.delete('quantum-safe');
       labels.delete('quantum-vulnerable');
@@ -55,7 +55,7 @@ export function assessments(entity) {
     const registry = entity.entity_type === 'registry_mapping';
     results.push({
       scope: {}, assessment_status: registry ? 'not_applicable' : 'unassessed',
-      claim_ids: [], missing_information: registry ? [] : ['尚无已审核的适用分类依据。'],
+      claim_ids: [], missing_information: registry ? [] : ['No reviewed classification applies to this scope.'],
       ...(!registry && { risk_level: 'unknown' }),
     });
   }

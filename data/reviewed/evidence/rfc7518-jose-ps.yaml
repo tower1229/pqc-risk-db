@@ -6,16 +6,10 @@ title: JSON Web Algorithms (JWA)
 url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5
 document_id: RFC 7518
 document_version: May 2015
-locator: §3.5 前两段、alg 表及签名与验证说明适用于 PS 系列。§6.3.1.1 首段和后续尺寸示例说明 RSA 公钥 JWK 的模数成员 n 与其 Base64urlUInt 表示。
+locator: §3.5, first two paragraphs, alg table, and signing and verification instructions for the PS series. §6.3.1.1, opening paragraph and subsequent size example for the RSA public JWK modulus member n and its Base64urlUInt representation.
 accessed_at: 2026-12-08T10:37:05Z
 review_status: reviewed
 reviewed_at: 2026-12-08T10:37:05Z
 specification_status: final
-license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+license_note: This record provides a factual summary and source locator. Refer to the original publisher for third-party terms.
 source_published_at: 2015-05
-review:
-  collected_by: Codex /root/collection；Codex /root/final_a（RS512）
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: §3.5 既有 PS 系列定位，以及 §6.3.1.1 中 PS 和 RS 签名公钥以 JWK 表示时的模数值与编码。
-  notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。

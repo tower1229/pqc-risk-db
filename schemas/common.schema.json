@@ -34,41 +34,6 @@
         "withdrawn"
       ]
     },
-    "review": {
-      "type": "object",
-      "properties": {
-        "collected_by": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reviewed_by": {
-          "type": "string",
-          "minLength": 1
-        },
-        "independence": {
-          "enum": [
-            "independent",
-            "same_actor_second_pass"
-          ]
-        },
-        "scope": {
-          "type": "string",
-          "minLength": 1
-        },
-        "notes": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "collected_by",
-        "reviewed_by",
-        "independence",
-        "scope",
-        "notes"
-      ],
-      "additionalProperties": false
-    },
     "parameter": {
       "type": "object",
       "properties": {
@@ -193,9 +158,6 @@
         "reviewed_at": {
           "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/nullable_datetime"
         },
-        "review": {
-          "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
-        },
         "claim_changed_at": {
           "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/datetime"
         },
@@ -257,15 +219,11 @@
           },
           "then": {
             "required": [
-              "reviewed_at",
-              "review"
+              "reviewed_at"
             ],
             "properties": {
               "reviewed_at": {
                 "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/datetime"
-              },
-              "review": {
-                "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
               }
             },
             "type": "object"

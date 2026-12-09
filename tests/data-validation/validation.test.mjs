@@ -21,7 +21,6 @@ test('candidate can explicitly retain missing evidence without assigning risk', 
   const record = entity();
   record.review_status = 'candidate';
   record.reviewed_at = null;
-  delete record.review;
   record.identifiers = [];
   record.claims = [];
   record.gaps = ['Need the original source.'];
@@ -33,7 +32,6 @@ test('source links must exist and reviewed data cannot depend on candidates', ()
   const source = evidence();
   source.review_status = 'candidate';
   source.reviewed_at = null;
-  delete source.review;
   rejects([source, entity()], /depends on unreviewed record/);
 });
 
@@ -57,15 +55,19 @@ test('unknown fields and unreviewed claims in reviewed entities are rejected', (
   }
 });
 
-test('reviewed records need audit metadata and cannot mislabel the same actor as independent', () => {
-  const missing = evidence();
-  delete missing.review;
-  rejects([missing], /required property 'review'/);
-  const dishonest = evidence();
-  dishonest.review.reviewed_by = dishonest.review.collected_by;
-  rejects([dishonest], /independent reviewer must differ/);
-  dishonest.review.independence = 'same_actor_second_pass';
-  assert.deepEqual(check(dishonest).errors, []);
+test('reviewed records require a review date and reject embedded audit details', () => {
+  for (const record of [evidence(), entity()]) {
+    const missingDate = { ...record, reviewed_at: null };
+    rejects([missingDate], /must be string/);
+    const embeddedAudit = { ...record, review: { reviewed_by: 'FIXTURE reviewer' } };
+    rejects([embeddedAudit], /additional properties/);
+  }
+  const record = entity();
+  record.claims[0].reviewed_at = null;
+  rejects([evidence(), record], /must be string/);
+  record.claims[0].reviewed_at = record.reviewed_at;
+  record.claims[0].review = { reviewed_by: 'FIXTURE reviewer' };
+  rejects([evidence(), record], /additional properties/);
 });
 
 test('gaps need an explanation and cannot carry an authored risk label', () => {

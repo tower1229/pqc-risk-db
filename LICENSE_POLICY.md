@@ -1,11 +1,7 @@
-# 许可证状态
+# License status
 
-更新时间：2026-12-07。
+The project has not selected a license for either its code and documentation or its independently curated data. The package is marked `UNLICENSED` and `private` in [package.json](package.json). Public visibility and reproducible exports do not grant an open license.
 
-| 内容 | 当前状态 | 发布前动作 |
-| --- | --- | --- |
-| 项目代码、文档、项目内技能 | 尚未选定代码/文档许可证；`package.json` 暂标 `UNLICENSED` 并设为私有包。 | 由项目负责人确定授权方式，加入对应许可证全文与适用范围。 |
-| 项目自行整理的数据 | 尚未选定数据许可证。 | 单独确定数据许可证与署名方式，并写入发布元数据。 |
-| 第三方标准、研究、截图、摘要与摘录 | 不因收录而获得本项目的授权。 | 按每份来源记录适用许可和引用信息；优先链接及必要的短摘录。 |
+Third-party standards, publications, excerpts, and registry materials remain subject to the terms of their original publishers. See each evidence record's `license_note` and source citation for the scope of material used here.
 
-仓库公开可见不代表项目已经选定复用许可。本次初始化不创建开放许可承诺，也不发布稳定数据包。许可证选择是 [D-004](docs/DECISIONS.md) 中明确保留的发布前决定，不阻止资料整理和本地开发。
+A stable open release requires the maintainer to choose the licenses, specify their coverage and attribution, and include the applicable license texts.

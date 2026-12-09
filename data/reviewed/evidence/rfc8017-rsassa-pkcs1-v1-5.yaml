@@ -7,15 +7,9 @@ url: https://www.rfc-editor.org/rfc/rfc8017.html#section-8.2
 document_id: RFC 8017
 document_version: November 2016 (Informational)
 source_published_at: 2016-11
-locator: §8.2 首段定义组合的 RSA 原语和编码。第二段及紧接的安全假设段说明所选散列函数，附录 A.2.4 首段列出多种散列。
+locator: §8.2, first paragraph defining the RSA primitives and encoding; second paragraph and the subsequent security assumption paragraph for the chosen hash; Appendix A.2.4, first paragraph listing hash options.
 accessed_at: 2026-12-08T10:23:28Z
 review_status: reviewed
 reviewed_at: 2026-12-08T10:26:22Z
 specification_status: final
-license_note: 仅记录文献摘要与定位，转载以原文 Copyright Notice 的条款为准。
-review:
-  collected_by: Codex /root/collect_a
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: §8.2 首段定义组合的 RSA 原语和编码。第二段及紧接的安全假设段说明所选散列函数，附录 A.2.4 首段列出多种散列。
-  notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
+license_note: This record summarizes and locates the source. Its Copyright Notice sets the terms for reproduction.

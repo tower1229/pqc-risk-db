@@ -30,9 +30,9 @@ assessment_gaps:
     usages:
     - jws-signature
     conditions:
-    - 确定旧标识所用的 EdDSA 签名变体。
+    - Identify the EdDSA signature variant used by the legacy identifier.
   missing_information:
-  - 实际 OKP 密钥的 crv 值。
+  - The crv value of the actual OKP key.
   claim_ids:
   - jose-eddsa-key-subtype
 migration_candidates:
@@ -40,19 +40,19 @@ migration_candidates:
   usages:
   - jws-signature
   limitations:
-  - 原 OKP 密钥的 crv 为 Ed25519，且要沿用该签名变体。
+  - The original OKP key has crv Ed25519 and the same signature variant is needed.
   claim_ids:
   - jose-eddsa-replacement-ed25519
 - target_ref: jose-ed448
   usages:
   - jws-signature
   limitations:
-  - 原 OKP 密钥的 crv 为 Ed448，且要沿用该签名变体。
+  - The original OKP key has crv Ed448 and the same signature variant is needed.
   claim_ids:
   - jose-eddsa-replacement-ed448
 claims:
 - claim_id: jose-eddsa-registration
-  statement: IANA 将 EdDSA 登记为 JOSE 的 alg 值，现行实现要求为 Deprecated。
+  statement: IANA registers EdDSA as a JOSE alg value with current implementation requirements of Deprecated.
   basis: source_statement
   scope:
     usages:
@@ -62,14 +62,8 @@ claims:
   - rfc9864-jose-eddsa-deprecation
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: EdDSA 在 JOSE 的 alg 用途和现行 Deprecated 实现要求。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
 - claim_id: jose-eddsa-original-registration
-  statement: 2017 年 1 月的 RFC 8037 将 EdDSA 登记为 alg，实现要求为 Optional。
+  statement: RFC 8037 of January 2017 registered EdDSA for alg usage with implementation requirements of Optional.
   basis: source_statement
   scope:
     usages:
@@ -78,14 +72,8 @@ claims:
   - rfc8037-jose-eddsa-registration
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: RFC 8037 §5 算法注册块的时间、EdDSA 原值、用途与 Optional。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
 - claim_id: jose-eddsa-key-subtype
-  statement: RFC 8037 为 JWS 签名定义了多态 alg 值 EdDSA。签名变体由 OKP 密钥的 crv 确定，Ed25519 和 Ed448 分别选择同名变体。
+  statement: RFC 8037 defines the polymorphic alg value EdDSA for JWS signatures. The OKP key's crv determines the signature variant. Ed25519 and Ed448 select the corresponding named variants.
   basis: source_statement
   scope:
     usages:
@@ -95,53 +83,29 @@ claims:
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: RFC 8037 §§2、3.1 的 OKP crv 与签名变体映射，RFC 9864 §2.2 的多态定义。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
 - claim_id: jose-eddsa-replacement-ed25519
-  statement: RFC 9864 给出的完全指定型替代标识 Ed25519 绑定 Ed25519 参数集，可表达 RFC 8037 中同名密钥子类型所选的签名变体。
+  statement: The fully specified replacement identifier Ed25519 in RFC 9864 binds the Ed25519 parameter set and can represent the signature variant selected by the key subtype of the same name in RFC 8037.
   basis: source_statement
   scope:
     usages:
     - jws-signature
     conditions:
-    - 原 OKP 密钥的 crv 为 Ed25519，且要沿用该签名变体。
+    - The original OKP key has crv Ed25519 and the same signature variant is needed.
   evidence_ids:
   - rfc8037-jose-eddsa-key-subtypes
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: RFC 8037 所列 Ed25519 密钥子类型与 RFC 9864 的 Ed25519 替代登记及适用条件。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
 - claim_id: jose-eddsa-replacement-ed448
-  statement: RFC 9864 给出的完全指定型替代标识 Ed448 绑定 Ed448 参数集，可表达 RFC 8037 中同名密钥子类型所选的签名变体。
+  statement: The fully specified replacement identifier Ed448 in RFC 9864 binds the Ed448 parameter set and can represent the signature variant selected by the key subtype of the same name in RFC 8037.
   basis: source_statement
   scope:
     usages:
     - jws-signature
     conditions:
-    - 原 OKP 密钥的 crv 为 Ed448，且要沿用该签名变体。
+    - The original OKP key has crv Ed448 and the same signature variant is needed.
   evidence_ids:
   - rfc8037-jose-eddsa-key-subtypes
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: RFC 8037 所列 Ed448 密钥子类型与 RFC 9864 的 Ed448 替代登记及适用条件。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
-review:
-  collected_by: Codex /root/collect_cold
-  reviewed_by: Codex /root/review_cold
-  independence: independent
-  scope: 旧 JOSE 注册值的身份、历史及现行实现要求、密钥子类型缺口和两个条件化替代项。
-  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。

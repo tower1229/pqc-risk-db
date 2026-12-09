@@ -30,8 +30,8 @@ targets:
     claim_ids:
       - jose-rs512-binding
 operational_assumptions:
-  - statement: JWS 使用 RS512 签名或验签时，RSA 密钥至少为 2048 比特。
-    violation_effect: 低于下限的密钥违反 RFC 7518 §3.3 的要求。
+  - statement: JWS signing or verification with RS512 requires an RSA key of at least 2048 bits.
+    violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.3.
     claim_ids:
       - jose-rs512-key-minimum
 assessment_gaps:
@@ -40,16 +40,16 @@ assessment_gaps:
       usages:
         - jws-signature
       conditions:
-        - 核对实际密钥是否满足 RFC 7518 的最低模长要求。
+        - Checking whether the actual RSA key meets the RFC 7518 minimum modulus bit length.
     missing_information:
-      - 实际使用的 RSA 公钥模数的位长度。若采用 RSA 公钥 JWK 表示，可由其 n 成员的整数值确定位长。
+      - The actual RSA public key modulus bit length. For an RSA public JWK, use the bit length of the integer represented by n.
     claim_ids:
       - jose-rs512-key-minimum
       - jose-rs512-key-unknown
       - jose-rs512-jwk-modulus
 claims:
   - claim_id: jose-rs512-registration
-    statement: IANA 将 RS512 登记为 JOSE 的 alg 值。
+    statement: IANA registers RS512 as a JOSE alg value.
     basis: source_statement
     scope:
       usages:
@@ -58,14 +58,8 @@ claims:
       - iana-jose-rs512
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: IANA 将 RS512 登记为 JOSE 的 alg 值。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs512-implementation-requirement
-    statement: IANA 的 RS512 行将 JOSE 实现要求列为 Optional。
+    statement: IANA lists the JOSE Implementation Requirements for RS512 as Optional.
     basis: source_statement
     scope:
       usages:
@@ -74,14 +68,8 @@ claims:
       - iana-jose-rs512
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: IANA 的 RS512 行将 JOSE 实现要求列为 Optional。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs512-binding
-    statement: JWS alg 为 RS512 时，签名和验证均使用 RSASSA-PKCS1-v1_5 和 SHA-512。
+    statement: JWS signing and verification with alg RS512 use RSASSA-PKCS1-v1_5 with SHA-512.
     basis: source_statement
     scope:
       usages:
@@ -93,14 +81,8 @@ claims:
       - rfc7518-jose-rs
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: JWS alg 为 RS512 时，签名和验证均使用 RSASSA-PKCS1-v1_5 和 SHA-512。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs512-key-minimum
-    statement: RFC 7518 §3.3 要求含 RS512 在内的这些算法使用至少 2048 比特的 RSA 密钥。
+    statement: RFC 7518 §3.3 requires RSA keys of at least 2048 bits for the listed algorithms, including RS512.
     basis: source_statement
     scope:
       usages:
@@ -113,14 +95,8 @@ claims:
       - rfc7518-jose-rs
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: RFC 7518 §3.3 要求含 RS512 在内的这些算法使用至少 2048 比特的 RSA 密钥。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs512-key-unknown
-    statement: RFC 9864 指出 RS512 支持不同长度的 RSA 密钥，因此 RS512 标识不能唯一确定实际模长。
+    statement: RFC 9864 notes that RS512 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
     basis: source_statement
     scope:
       usages:
@@ -129,33 +105,15 @@ claims:
       - rfc9864-rsa-signing
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: RFC 9864 指出 RS512 支持不同长度的 RSA 密钥，因此 RS512 标识不能唯一确定实际模长。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
   - claim_id: jose-rs512-jwk-modulus
-    statement: 当 RSA 公钥以 JWK 表示时，n 成员以 Base64urlUInt 编码实际模数值。
+    statement: For an RSA public JWK, n encodes the actual modulus value as a Base64urlUInt.
     basis: source_statement
     scope:
       usages:
         - jws-signature
       conditions:
-        - 使用 RSA 公钥的 JWK 表示。
+        - The actual RSA public key is represented as a JWK.
     evidence_ids:
       - rfc7518-jose-ps
     review_status: reviewed
     reviewed_at: 2026-12-08T10:37:05Z
-    review:
-      collected_by: Codex /root/final_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: 当 RSA 公钥以 JWK 表示时，n 成员以 Base64urlUInt 编码实际模数值。
-      notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。
-review:
-  collected_by: Codex /root/final_a
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: RS512 的登记、SHA-512 方案绑定、密钥要求、部署缺口、JWK 表示与通用方案关联。
-  notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。

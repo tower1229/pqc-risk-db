@@ -23,14 +23,14 @@ cryptographic_analysis:
   quantum_status: assessed_resistant
   nist_security_category: 3
   conditions:
-  - 直接使用标准的纯签名接口签署原始消息。
-  - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
-  - 每个密钥对最多签署 2^64 条消息，评估性质限于选择消息攻击下的存在性不可伪造（EUF-CMA）。
+  - The original message is signed directly using the standard's pure signature interface.
+  - Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.
+  - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
   claim_ids:
   - slh-dsa-shake-192f-category-3
 claims:
 - claim_id: slh-dsa-shake-192f-sizes
-  statement: FIPS 205 表 2 的 SLH-DSA-SHAKE-192f 公钥编码为 48 字节，签名编码为 35664 字节。
+  statement: FIPS 205 Table 2 specifies a 48-byte public key encoding and a 35664-byte signature encoding for SLH-DSA-SHAKE-192f.
   basis: source_statement
   scope:
     parameters:
@@ -44,38 +44,26 @@ claims:
   - fips205-signature-parameter-sets
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:47Z'
-  review:
-    collected_by: Codex /root/signatures
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: FIPS 205 表 2 的 SLH-DSA-SHAKE-192f 公钥编码为 48 字节，签名编码为 35664 字节。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: slh-dsa-shake-192f-assessment
-  statement: NIST IR 8547 将 SLH-DSA-SHAKE-192f 纳入后量子数字签名参数集。其抗伪造评估以标准规定的使用条件为前提。
+  statement: NIST IR 8547 includes SLH-DSA-SHAKE-192f among the post-quantum signature parameter sets. Its assessment of resistance to forgery assumes use under the conditions prescribed by the standard.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     security_properties:
     - signature-unforgeability
-    attack_model: 具备量子计算能力的对手。
+    attack_model: An adversary with quantum computing capabilities.
     conditions:
-    - 直接使用标准的纯签名接口签署原始消息。
-    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
-    - 每个密钥对最多签署 2^64 条消息，评估性质限于选择消息攻击下的存在性不可伪造（EUF-CMA）。
+    - The original message is signed directly using the standard's pure signature interface.
+    - Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.
+    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
   evidence_ids:
   - nist-ir8547-pq-signatures-table3
   - fips205-signature-parameter-sets
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:47Z'
-  review:
-    collected_by: Codex /root/signatures
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: NIST IR 8547 将 SLH-DSA-SHAKE-192f 纳入后量子数字签名参数集。其抗伪造评估以标准规定的使用条件为前提。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: slh-dsa-shake-192f-prehash
-  statement: 若采用预哈希签名或在应用层先对待签内容取摘要，为保持该参数集的安全强度，所用获准哈希函数或 XOF 对碰撞和第二原像均需至少 192 比特经典安全强度。
+  statement: To retain the parameter set's security strength when using pre-hash signing or hashing the input at the application layer, the approved hash function or XOF needs at least 192 bits of classical security strength against both collision and second-preimage attacks.
   basis: source_statement
   scope:
     usages:
@@ -86,49 +74,37 @@ claims:
   - nist-ir8547-pq-signatures-table3
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:47Z'
-  review:
-    collected_by: Codex /root/signatures
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: 若采用预哈希签名或在应用层先对待签内容取摘要，为保持该参数集的安全强度，所用获准哈希函数或 XOF 对碰撞和第二原像均需至少 192 比特经典安全强度。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: slh-dsa-shake-192f-category-3
-  statement: 在所列条件下，NIST 给出的 SLH-DSA-SHAKE-192f 安全类别为 3。
+  statement: NIST gives security category 3 for SLH-DSA-SHAKE-192f under the stated conditions.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     security_properties:
     - signature-unforgeability
-    attack_model: 具备量子计算能力的对手。
+    attack_model: An adversary with quantum computing capabilities.
     conditions:
-    - 直接使用标准的纯签名接口签署原始消息。
-    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
-    - 每个密钥对最多签署 2^64 条消息，评估性质限于选择消息攻击下的存在性不可伪造（EUF-CMA）。
+    - The original message is signed directly using the standard's pure signature interface.
+    - Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.
+    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
   evidence_ids:
   - fips205-signature-parameter-sets
   - nist-ir8547-pq-signatures-table3
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:47Z'
-  review:
-    collected_by: Codex /root/signatures
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: 在所列条件下，NIST 给出的 SLH-DSA-SHAKE-192f 安全类别为 3。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: slh-dsa-shake-192f-qs
-  statement: 在上述直接签署用途与运行前提下，将 SLH-DSA-SHAKE-192f 的抗量子签名评估归入 quantum-safe。
+  statement: Under the stated direct-signing use and operating conditions, the assessment of SLH-DSA-SHAKE-192f's quantum resistance maps to quantum-safe.
   basis: classification_mapping
   scope:
     usages:
     - digital-signature
     security_properties:
     - signature-unforgeability
-    attack_model: 具备量子计算能力的对手。
+    attack_model: An adversary with quantum computing capabilities.
     conditions:
-    - 直接使用标准的纯签名接口签署原始消息。
-    - 密钥生成使用符合标准的获准随机比特发生器，安全强度至少为 192 比特。
-    - 每个密钥对最多签署 2^64 条消息，评估性质限于选择消息攻击下的存在性不可伪造（EUF-CMA）。
+    - The original message is signed directly using the standard's pure signature interface.
+    - Key generation uses an approved, standards-compliant random bit generator with at least 192 bits of security strength.
+    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
   evidence_ids:
   - fips205-signature-parameter-sets
   - nist-ir8547-pq-signatures-table3
@@ -139,19 +115,7 @@ claims:
   rule_id: M-QS-001
   methodology_version: 0.2.0
   risk_level: quantum-safe
-  rationale: 依据 NIST 对该方案的后量子签名评估及具体参数集范围。
-  review:
-    collected_by: Codex /root/signatures
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: 在上述直接签署用途与运行前提下，将 SLH-DSA-SHAKE-192f 的抗量子签名评估归入 quantum-safe。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
-review:
-  collected_by: Codex /root/signatures
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: SLH-DSA-SHAKE-192f 的参数集名称、公钥与签名字节数、RBG 要求、类别条件、直接签署范围和预哈希要求。
-  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+  rationale: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter set.
 assessment_gaps:
 - scope:
     usages:
@@ -162,4 +126,4 @@ assessment_gaps:
   claim_ids:
   - slh-dsa-shake-192f-prehash
   missing_information:
-  - 需取得实际预哈希函数或 XOF、摘要输出长度，才能核对其抗碰撞及第二原像的经典强度是否满足该参数集要求。
+  - The actual pre-hash function or XOF and digest output length are needed to assess whether classical collision and second-preimage strength meet the requirements for the parameter set.

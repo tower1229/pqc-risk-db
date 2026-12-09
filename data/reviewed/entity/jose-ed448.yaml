@@ -27,7 +27,7 @@ parameter_claim_ids:
 - jose-ed448-parameter-set
 claims:
 - claim_id: jose-ed448-registration
-  statement: IANA 将 Ed448 登记为 JOSE 的 alg 值，现行实现要求为 Optional。
+  statement: IANA registers Ed448 as a JOSE alg value with current implementation requirements of Optional.
   basis: source_statement
   scope:
     usages:
@@ -37,14 +37,8 @@ claims:
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: IANA Ed448 算法行与 RFC 9864 §4.1.1 的 alg 用途和 Optional 实现要求。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
 - claim_id: jose-ed448-parameter-set
-  statement: JOSE 签名标识 Ed448 指定 EdDSA 的 Ed448 参数集，RFC 9864 表 2 指向 RFC 8032 §5.2。
+  statement: The JOSE signature identifier Ed448 specifies the Ed448 parameter set for EdDSA. RFC 9864 Table 2 refers to RFC 8032 §5.2.
   basis: source_statement
   scope:
     usages:
@@ -56,15 +50,3 @@ claims:
   - rfc9864-jose-eddsa-parameters
   review_status: reviewed
   reviewed_at: '2026-12-08T05:31:57Z'
-  review:
-    collected_by: Codex /root/collect_cold
-    reviewed_by: Codex /root/review_cold
-    independence: independent
-    scope: RFC 9864 §2.2 表 2 的 Ed448 行及所引 RFC 8032 §5.2 的参数集名称。
-    notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
-review:
-  collected_by: Codex /root/collect_cold
-  reviewed_by: Codex /root/review_cold
-  independence: independent
-  scope: Ed448 的 JOSE 注册行、实现要求和参数集绑定，以及对签名族的引用。
-  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。

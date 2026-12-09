@@ -1,4 +1,3 @@
-// The public repository consumes this snapshot, never the development tree or its history.
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { buildDataset } from './export-data.mjs';

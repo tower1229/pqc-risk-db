@@ -6,16 +6,10 @@ title: Stateless Hash-Based Digital Signature Standard
 url: https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.205.pdf#page=53
 document_id: FIPS 205
 document_version: 2024-08-13 Final
-locator: §11 表 2，按参数集全名查 pk bytes、sig bytes 与 security category；表后 EUF-CMA 消息数限制。§3.1 随机性生成要求，§10.2 签名及预哈希。
+locator: §11 Table 2, pk bytes, sig bytes, and security category by full parameter-set name; EUF-CMA message limit below the table; §3.1 randomness generation; §10.2 signing and pre-hashing.
 accessed_at: '2026-12-08T04:57:16Z'
 reviewed_at: '2026-12-08T05:00:47Z'
 review_status: reviewed
 specification_status: final
-license_note: 保留原文出处，记录参数值与自行归纳的适用范围。
+license_note: This record cites the source and provides parameter values and a project-authored summary of their scope.
 source_published_at: '2024-08-13'
-review:
-  collected_by: Codex /root/signatures
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: §11 表 2，按参数集全名查 pk bytes、sig bytes 与 security category；表后 EUF-CMA 消息数限制。§3.1 随机性生成要求，§10.2 签名及预哈希。
-  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。

@@ -1,8 +1,7 @@
-# 贡献入口
+# Contributing
 
-从[项目状态](docs/STATUS.md)领取有限清单或验证任务；[项目工作约定](AGENTS.md)列出规范与技能入口。
+Use the [data correction template](.github/ISSUE_TEMPLATE/data-correction.md) for mistakes, missing conditions, revised sources, or disputes. Include the affected stable IDs, what the original material says, and a location a reviewer can reopen.
 
-- 数据提交附候选文件、原文定位和[文献审核回执](templates/review.md)。
-- 工程提交说明输入、行为差异和实际检查。参与者使用 Node.js 24，运行 `npm ci --ignore-scripts` 和 `npm run check`。
-- 设计或文档提交附[独立审计](.agents/skills/pqc-improve-workflow/SKILL.md)结果。
-- 用聚焦分支提交 [PR](.github/PULL_REQUEST_TEMPLATE.md)，保留作者已有修改，注明未覆盖范围和接续工作。
+For a data contribution, check the [data contract](docs/DATA_CONTRACT.md) and follow the [source policy](SOURCE_POLICY.md#submit-and-review-changes). The [entity](templates/entity.yaml) and [evidence](templates/evidence.yaml) examples are starting points for new candidates. Use English for summaries, conditions, and gaps and preserve official values under the source policy.
+
+With Node.js 24, run `npm ci --ignore-scripts` and `npm run check`. For a behavior change, include a representative input and expected result. Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to record the evidence and checks actually performed.

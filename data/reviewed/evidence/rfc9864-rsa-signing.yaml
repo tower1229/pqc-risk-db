@@ -6,16 +6,10 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-6.1
 document_id: RFC 9864
 document_version: October 2025
-locator: §6.1 第一段点名 RS256、RS384、RS512 和 PS* 可用不同大小的密钥，并举出 2048 与 4096 位。第二段说明未提出新的 RSA 注册项。文首 Updates 包含 RFC 7518。
+locator: §6.1, first paragraph names RS256, RS384, RS512, and PS* and gives 2048 and 4096 bits as examples of key sizes. The second paragraph states that no new RSA registrations are proposed. The document header lists RFC 7518 under Updates.
 accessed_at: 2026-12-08T10:37:05Z
 review_status: reviewed
 reviewed_at: 2026-12-08T10:37:05Z
 specification_status: final
-license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+license_note: This record provides a factual summary and source locator. Refer to the original publisher for third-party terms.
 source_published_at: 2025-10
-review:
-  collected_by: Codex /root/collection（原证据）；Codex /root/collect_a（本次扩展）；Codex /root/retest_b（RS384）；Codex /root/final_a（RS512）
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: §6.1 第一、二段，PS* 与 RS256、RS384、RS512 的可用密钥大小及未新增 RSA 标识的说明。
-  notes: RS512 的独立复核、候选差异与读取结果见 docs/reviews/c01-jose-rs.md。

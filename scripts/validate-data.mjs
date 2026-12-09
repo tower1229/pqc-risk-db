@@ -86,11 +86,6 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
       value.forEach((item, index) => walk(doc, item, `${path}/${index}`));
       return;
     }
-    if (value.review_status === 'reviewed' && value.review) {
-      const { collected_by: collector, reviewed_by: reviewer, independence } = value.review;
-      if (independence === 'independent' && collector === reviewer) fail(doc, `${path}: independent reviewer must differ from collector`);
-      if (independence === 'same_actor_second_pass' && collector !== reviewer) fail(doc, `${path}: same_actor_second_pass must name the same actor`);
-    }
     for (const [key, item] of Object.entries(value)) {
       // Parameter names are source-defined data, not repository reference fields.
       // Their values are already restricted to scalar value/unit pairs by Schema.

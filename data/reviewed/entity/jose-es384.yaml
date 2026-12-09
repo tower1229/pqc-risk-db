@@ -35,17 +35,17 @@ targets:
     claim_ids:
       - jose-es384-binding
 operational_assumptions:
-  - statement: ES384 的签名和验证使用 P-384 曲线上的 ECDSA 密钥。
-    violation_effect: 使用其他曲线的密钥不符合 RFC 7518 §3.4 对 ES384 的定义。
+  - statement: ES384 signing and verification use ECDSA keys on curve P-384.
+    violation_effect: A key on another curve fails the ES384 requirements in RFC 7518 §3.4.
     claim_ids:
       - jose-es384-binding
-  - statement: ES384 的 R 与 S 各为 384 比特，JWS 签名为 96 个八位字节。
-    violation_effect: 分量长度或签名长度不符的值不符合 RFC 7518 §3.4 对 ES384 的规定。
+  - statement: ES384 uses 384 bits for each of R and S, yielding a 96-octet JWS signature.
+    violation_effect: A value with a different component or signature length fails the ES384 encoding requirements in RFC 7518 §3.4.
     claim_ids:
       - jose-es384-signature-encoding
 claims:
   - claim_id: jose-es384-registration
-    statement: IANA 将 ES384 登记为 JOSE 的 alg 值；该行说明为 ECDSA using P-384 and SHA-384，使用位置为 alg。
+    statement: IANA registers ES384 as a JOSE alg value, with the row description ECDSA using P-384 and SHA-384 and usage location alg.
     basis: source_statement
     scope:
       usages:
@@ -54,14 +54,8 @@ claims:
       - iana-jose-es384
     review_status: reviewed
     reviewed_at: 2026-12-08T11:32:35Z
-    review:
-      collected_by: Grok 4.7 (grok-4.7-high), collector B
-      reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-      independence: independent
-      scope: IANA jose.xml 中 ES384 行的值、说明与 alg 用途。
-      notes: 底稿为封存提交 5ab15f2。说明保留在本主张中，不写入 synonyms。见 docs/reviews/es384-blind-adjudication.md。
   - claim_id: jose-es384-implementation-requirement
-    statement: IANA 在 ES384 行给出的 JOSE Implementation Requirements 为 Optional。
+    statement: IANA lists the JOSE Implementation Requirements for ES384 as Optional.
     basis: source_statement
     scope:
       usages:
@@ -70,14 +64,8 @@ claims:
       - iana-jose-es384
     review_status: reviewed
     reviewed_at: 2026-12-08T11:32:35Z
-    review:
-      collected_by: Grok 4.7 (grok-4.7-high), collector B
-      reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-      independence: independent
-      scope: 同一 IANA 行的 JOSE Implementation Requirements。
-      notes: 底稿为封存提交 5ab15f2。与登记身份分开，便于只改实现要求时单独重审。见 docs/reviews/es384-blind-adjudication.md。
   - claim_id: jose-es384-binding
-    statement: RFC 7518 §3.4 将 JWS 的 ES384 绑定到 ECDSA，曲线为 P-384，散列为 SHA-384；这些曲线定义见其所引的 FIPS PUB 186-4。
+    statement: RFC 7518 §3.4 binds the JWS identifier ES384 to ECDSA on curve P-384 with hash SHA-384. It cites FIPS PUB 186-4 for the curve definitions.
     basis: source_statement
     scope:
       usages:
@@ -88,20 +76,14 @@ claims:
         named_curve:
           value: P-384
       conditions:
-        - 曲线名和散列取自 §3.4 的定义段与 alg 表 ES384 行。
-        - 目标是已审核的 FIPS 186 ECDSA 族；本主张不收录该族的量子评估或迁移日程。
+        - The curve name and hash come from the definition in §3.4 and its alg table row for ES384.
+        - The target is the reviewed FIPS 186 ECDSA family. Its quantum assessment and migration schedule are documented separately.
     evidence_ids:
       - rfc7518-jose-es384
     review_status: reviewed
     reviewed_at: 2026-12-08T11:32:35Z
-    review:
-      collected_by: Grok 4.7 (grok-4.7-high), collector B
-      reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-      independence: independent
-      scope: RFC 7518 §3.4 定义段、alg 表 ES384 行与参考文献 [DSS]。
-      notes: 底稿为封存提交 5ab15f2。targets 只引用本主张。见 docs/reviews/es384-blind-adjudication.md。
   - claim_id: jose-es384-signature-encoding
-    statement: RFC 7518 §3.4 规定 ES384 的 R 与 S 各为 384 比特，JWS 签名值为 96 个八位字节。
+    statement: RFC 7518 §3.4 specifies 384 bits for each of R and S in ES384 and a 96-octet JWS signature value.
     basis: source_statement
     scope:
       usages:
@@ -117,42 +99,24 @@ claims:
       - rfc7518-jose-es384
     review_status: reviewed
     reviewed_at: 2026-12-08T11:32:35Z
-    review:
-      collected_by: Grok 4.7 (grok-4.7-high), collector B
-      reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-      independence: independent
-      scope: RFC 7518 §3.4 对 P-384 SHA-384 的 R、S 比特长度和 96 八位字节签名的直接陈述。
-      notes: 底稿为封存提交 5ab15f2。本主张不挂在 targets 上，风险视图经由运行条件读取。见 docs/reviews/es384-blind-adjudication.md。
   - claim_id: jose-es384-fully-specified
-    statement: RFC 9864 §2.1 写明，COSE 的 ECDSA 注册未指定曲线，而 RFC 7518 中对应的 JOSE 注册是完全指定的。
+    statement: RFC 9864 §2.1 says the COSE ECDSA registrations do not specify the curve and that the corresponding RFC 7518 JOSE registrations are fully specified.
     basis: source_statement
     scope:
       usages:
         - jws-signature
       conditions:
-        - 该段举例的是 COSE ES256，没有点名 ES384。
-        - “对应的 JOSE 注册”为复数。ES384 是 RFC 7518 §3.4 的 JOSE ECDSA 注册项，因而计入该复数。
-        - P-384 与 SHA-384 的取值仍以 RFC 7518 §3.4 为准。
+        - The example in this paragraph is COSE ES256. It does not name ES384.
+        - The wording “corresponding JOSE registrations” is plural. It includes ES384, an ECDSA registration defined for JOSE in RFC 7518 §3.4.
+        - RFC 7518 §3.4 remains the source for the P-384 and SHA-384 values.
     evidence_ids:
       - rfc9864-jose-ecdsa-fully-specified
     review_status: reviewed
     reviewed_at: 2026-12-08T11:32:35Z
-    review:
-      collected_by: Grok 4.7 (grok-4.7-high), collector B
-      reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-      independence: independent
-      scope: RFC 9864 §2.1 关于 JOSE ECDSA 注册已完全指定的陈述。
-      notes: 底稿为封存提交 5ab15f2。见 docs/reviews/es384-blind-adjudication.md。
 gaps:
-  - IANA 该行 Algorithm Analysis Document(s) 为 n/a。本记录不据此写安全结论。
-  - 不记录 ES384 的经典或量子安全位数。RFC 7518 的 [DSS] 是 FIPS PUB 186-4（2013 年 7 月）。FIPS 186-5 已取代 186-4；本次没有逐条比对两版 ECDSA 算法。指向 ecdsa-signature-fips186 只用于读取该方案已有判断。
-  - 标识固定曲线 P-384 和散列 SHA-384，不包含具体公钥坐标。JSON Web Key Elliptic Curve 表中的 P-384 是另一个注册项，引用 RFC 7518 §6.2.1.1，本次不另建实体。
-  - RFC 7518 附录 A.1 把 ES384 对照到 XML DSIG URI、JCA 名 SHA384withECDSA 和 OID 1.2.840.10045.4.3.3。这些标识不记为别名，也不记入 iana.jose.alg。
-  - RFC 9864 §4.2.2 把 COSE 算法 ES384（整数值 -35）标为 Deprecated。那是另一个注册表中的值，不是 IANA JOSE alg 的 ES384，因此不在本实体建主张或证据引用。
-  - 量子判断和机构迁移留在 ecdsa-signature-fips186，不复制到本注册项。
-review:
-  collected_by: Grok 4.7 (grok-4.7-high), collector B
-  reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-  independence: independent
-  scope: JOSE alg ES384 的登记身份、Optional、ECDSA P-384 SHA-384 绑定、R 与 S 的长度，以及与 COSE 同名值的区分。
-  notes: 底稿为封存提交 5ab15f2。行级日期、删除 COSE 主张、targets 只保留绑定，是裁定后的修正，不是两份交卷的原始一致内容。见 docs/reviews/es384-adoption.md。
+  - The IANA row gives Algorithm Analysis Document(s) as n/a. This field supplies no basis for a security conclusion.
+  - Classical and quantum security strengths for ES384 are outside this record's scope. RFC 7518 cites July 2013 FIPS PUB 186-4 as [DSS]. FIPS 186-5 supersedes it, but the ECDSA algorithms in the two editions have not been compared here. The link to ecdsa-signature-fips186 provides access to the existing assessments for that scheme.
+  - The identifier fixes curve P-384 and hash SHA-384. The actual public key coordinates depend on the key. The P-384 row in the JSON Web Key Elliptic Curve registry is a separate registration citing RFC 7518 §6.2.1.1 and is outside this record's scope.
+  - RFC 7518 Appendix A.1 cross-references ES384 to an XML DSIG URI, the JCA name SHA384withECDSA, and OID 1.2.840.10045.4.3.3. Those identifiers are outside this record's synonyms and the iana.jose.alg namespace.
+  - RFC 9864 §4.2.2 marks ES384 (integer -35) as Deprecated in the separate COSE registry. It supplies no claim or evidence about the IANA JOSE alg row.
+  - Quantum assessments and institutional migration guidance are available on ecdsa-signature-fips186.

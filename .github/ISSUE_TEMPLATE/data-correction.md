@@ -1,23 +1,19 @@
 ---
-name: 数据修正或来源更新
-about: 提供有定位的原文，报告错误、条件遗漏、争议或失效资料
+name: Data correction or source update
+about: Report an incorrect claim, omitted condition, dispute, or revised source
 title: "[data] "
 labels: ""
 assignees: ""
 ---
 
-## 对象与版本
+## Affected records
 
-记录 ID、claim ID、数据版本或文件路径：
+<!-- Give the record or claim ID and the dataset version or file path. -->
 
-## 原文证据
+## Primary source
 
-发布者、文档版本、URL、章节/段落/表格与适用范围：
+<!-- Give the publisher, document version, URL, precise location, and applicable scope. -->
 
-## 差异与影响
+## Proposed correction
 
-目前写法、原文实际支持的内容、遗漏条件和受影响用途：
-
-## 建议处理与尚缺信息
-
-修正、补来源、标记争议、撤回或待进一步核对：
+<!-- Describe what the source supports, the affected use or parameters, and any unresolved information. -->

@@ -1,5 +1,3 @@
-# 已审核数据
+# Reviewed data
 
-按 [当前覆盖清单](../../docs/STATUS.md) 查看实体、证据和未覆盖项。进入本目录须按 [来源政策](../../SOURCE_POLICY.md) 完成规定范围的文献核对并保留回执。
-
-`reviewed` 表示来源与整理内容已核对；身份、定义或缺口本身也可以被审核。它不表示对象安全、已获机构批准、规范已正式发布或本项目做过密码实验。
+`entity/` and `evidence/` hold the source YAML for queries and exports. The [data contract](../../docs/DATA_CONTRACT.md) describes the records. See the [source policy](../../SOURCE_POLICY.md#submit-and-review-changes) to propose a correction.
