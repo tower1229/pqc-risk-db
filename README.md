@@ -26,6 +26,7 @@ Read `assessments` for the four [risk labels](METHODOLOGY.md#3-risk-labels-and-a
 ## Data and contributions
 
 - [Reviewed YAML](data/reviewed/) is the data source. The [data contract](docs/DATA_CONTRACT.md) describes the records, queries, and deterministic exports.
+- The [NIST IR 8547 source matrix](docs/IR8547_SOURCE_MATRIX.md) documents all 46 items in Tables 2–8 and links the institutional guidance checked on December 9, 2026.
 - See [coverage](docs/COVERAGE.md) for the tracked standards, registry samples, and known gaps.
 - Follow the [contribution guide](CONTRIBUTING.md) to submit evidence or report a [data correction](.github/ISSUE_TEMPLATE/data-correction.md).
 - See the [license status](LICENSE_POLICY.md) for project and third-party material.

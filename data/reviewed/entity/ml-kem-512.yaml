@@ -30,6 +30,17 @@ operational_assumptions:
   violation_effect: Using a weaker random bit generator fails the FIPS 203 randomness generation requirement for this parameter set.
   claim_ids:
   - ml-kem-512-rbg
+cryptographic_analysis:
+- security_property: shared-secret-confidentiality
+  classical_status: unknown
+  quantum_status: assessed_resistant
+  nist_security_category: 1
+  conditions:
+  - Uses the ML-KEM-512 parameter set and operating requirements in FIPS 203.
+  - NIST IR 8547 §4.1.2 Table 5 reports 128 bits of classical security strength and Security Category 1 for ML-KEM-512; this classical strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
+  claim_ids:
+  - ml-kem-512-ir8547-table5
+  - ml-kem-512-assumption
 claims:
 - claim_id: ml-kem-512-parameters
   statement: The FIPS 203 §8 Table 2 row for ML-KEM-512 gives fixed values for k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.
@@ -103,3 +114,73 @@ claims:
   methodology_version: 0.2.0
   risk_level: quantum-safe
   rationale: The FIPS 203 assessment of ML-KEM and the named row in §8 jointly establish the scope for ML-KEM-512.
+- claim_id: ml-kem-512-ir8547-table5
+  statement: NIST IR 8547 §4.1.2 Table 5 lists ML-KEM-512 under ML-KEM [FIPS203] with 128 bits of classical security strength and Security Category 1. This reported classical security strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - shared-secret-confidentiality
+    parameters:
+      classical_security_strength:
+        value: 128
+        unit: bits
+      nist_security_category:
+        value: 1
+        unit: null
+    conditions:
+    - Uses the ML-KEM-512 parameter set and operating requirements in FIPS 203.
+    - Table 5 reports classical security strength (128 bits) and NIST PQC Security Category 1 separately from RBG requirements and quantum attack work estimates.
+  evidence_ids:
+  - nist-ir8547-pq-key-establishment-table5
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:52:20Z'
+- claim_id: ml-kem-512-ir8547-approved-kem
+  statement: At the time of NIST IR 8547 (October 2026 Final), NIST states that ML-KEM is the only approved post-quantum key-establishment scheme based on public-key cryptography. HQC was selected for standardization as a future alternative and is tracked separately.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
+  evidence_ids:
+  - nist-ir8547-ml-kem-guidance
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:52:20Z'
+- claim_id: ml-kem-512-ir8547-parameter-selection
+  statement: NIST allows other ML-KEM parameter sets when using the default ML-KEM-768 is impractical. Table 5 lists ML-KEM-512 at Category 1 and ML-KEM-768 at Category 3.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Applies when the default ML-KEM-768 is impractical and Category 1 meets the required security level.
+    - ML-KEM-512 provides the Category 1 strength listed in Table 5.
+  evidence_ids:
+  - nist-ir8547-ml-kem-guidance
+  - nist-ir8547-pq-key-establishment-table5
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:52:20Z'
+institutional_stances:
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
+  original_status: Approved post-quantum key-establishment scheme (only approved public-key PQC key-establishment scheme at publication)
+  claim_ids:
+  - ml-kem-512-ir8547-approved-kem
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Applies when the default ML-KEM-768 is impractical and Category 1 meets the required security level.
+    - ML-KEM-512 provides the Category 1 strength listed in Table 5.
+  original_status: Other parameter sets may be used when the default is impractical
+  claim_ids:
+  - ml-kem-512-ir8547-parameter-selection
