@@ -5,6 +5,14 @@ Baseline checkout: `tower1229/pqc-risk-db` at
 (`master`, merge of PR #11). Compared against `npm run --silent export:data`
 from that tree (35 reviewed entities, 35 reviewed evidence records).
 
+**Subsequent coverage at `aca70f1` (2026-12-09).** [PR #12](https://github.com/tower1229/pqc-risk-db/pull/12)
+added reviewed records for Table 4 rows 21–23: `ffc-dh-mqv-sp80056a`,
+`ecc-dh-mqv-sp80056a`, and `rsa-key-establishment-sp80056b`. The resulting
+export has 38 entities and 39 evidence records. Across the 46 items, 21 are
+covered, 4 partial, and 21 absent. Within the 26 core items (Tables 2–5), 21
+are covered, 3 partial (Table 5), and 2 absent (Table 3). The row-level coverage
+and baseline count table below refer to `2b23713`.
+
 Primary source: [NIST IR 8547](https://doi.org/10.6028/NIST.IR.8547),
 *Transition to Post-Quantum Cryptography Standards*, October 2026 Final
 ([CSRC final record](https://csrc.nist.gov/pubs/ir/8547/final); document
@@ -101,9 +109,11 @@ Source locator: [§4.1.2, Table 4 (printed pp. 16–17 / PDF pp. 23–24)](https
 (continued on [PDF p. 24](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24)).
 
 Official transition for all three rows: **Deprecated after 2030; Disallowed
-after 2035**. Application-specific guidance and OMB M-26-15 may require earlier
-migration for harvest-now-decrypt-later risk (high value assets, high impact
-systems, and other systems with highly sensitive data by 2030-12-31).
+after 2035**. Application-specific guidance may call for earlier migration to
+address harvest-now-decrypt-later risk. IR 8547 separately reports that OMB
+M-26-15 requires federal agencies to migrate high-value assets, high-impact
+systems, and other systems with highly sensitive data to quantum-resistant
+key establishment by 2030-12-31.
 
 | # | Row | Object / use | Official conclusion | Baseline ID(s) | Coverage |
 | ---: | --- | --- | --- | --- | --- |
@@ -226,7 +236,7 @@ status.
 
 | Publisher / instrument (source & locator) | Force / status | Applies to | Parameters or dates checked | Spot-check notes |
 | --- | --- | --- | --- | --- |
-| **NSA** — CNSA 2.0 (CNSSP 15 algorithm suite); [CSI CNSA 2.0 FAQ Ver. 2.2 (Oct 2026), p. 7 algorithm table & Timeframe](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF#page=7) | Binding for National Security Systems using public algorithms; commercial/DIB guidance via NSA CSI | NSS (and related vendor products for NSS) | Key establishment: **ML-KEM-1024** for all classification levels. Symmetric: **AES-256** for all classification levels. Timelines in FAQ/CNSSP 15 include new acquisitions by 2027-01-01, phase-out of non-supporting equipment by 2030-12-31, and full QR mandate by 2031-12-31. | **ML-KEM-768**: not the CNSA 2.0 KE parameter (contrast NIST IR 8547 default 768). **AES-128**: not approved in CNSA 2.0 (AES-256 only). |
+| **NSA** — CNSA 2.0 (CNSSP 15 algorithm suite); [CSI CNSA 2.0 FAQ Ver. 2.2 (Oct 2026), p. 7 algorithm table & Timeframe](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF#page=7) | Binding for National Security Systems using public algorithms; commercial/DIB guidance via NSA CSI | NSS (and related vendor products for NSS) | Key establishment: **ML-KEM-1024** for all classification levels. Symmetric: **AES-256** for all classification levels. Timelines in FAQ/CNSSP 15 include new acquisitions by 2027-01-01, phase-out of NSS equipment and services without CNSA 2.0 support by 2030-12-31 unless granted an exception, and use of CNSA 2.0 by 2031-12-31 unless otherwise noted. [FAQ timeframe, p. 17](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF#page=17). | **ML-KEM-768**: not the CNSA 2.0 KE parameter (contrast NIST IR 8547 default 768). **AES-128**: not approved in CNSA 2.0 (AES-256 only). |
 | **ASD** — Information Security Manual, *Guidelines for Cryptography*, **December 2026** ([web](https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography); [PDF, 3 Dec 2026](https://www.cyber.gov.au/sites/default/files/2026-11/23.%20ISM%20-%20Guidelines%20for%20cryptography%20%28December%202026%29.pdf), controls `ISM-1995`, `ISM-1769`, `ISM-1770`, `ISM-1917`) | ASD ISM controls for Australian government systems (control applicability NC/OS/P/S/TS as marked) | Australian government / ISM-aligned systems | `ISM-1995` (NC, OS, P, S, TS): ML-KEM-768 or ML-KEM-1024 for session-key encapsulation, preferably 1024; **ML-KEM-768 not approved beyond 2030**. `ISM-1769` (NC, OS, P, S): AES-128, AES-192, or AES-256, preferably AES-256. `ISM-1770` (TS): AES-192 or AES-256, preferably AES-256 (AES-128 not listed for TS). Accompanying guidance: AES-128 and AES-192 will not be approved beyond 2030. `ISM-1917` (NC, OS, P, S, TS): new crypto equipment, applications, and libraries intended beyond 2030 must support ML-DSA-87, ML-KEM-1024, SHA-384, SHA-512, and AES-256 by 2030. | **ML-KEM-768**: allowed now, sunset after 2030 (stricter than NIST’s ongoing default). **AES-128**: currently usable only for NC/OS/P/S under `ISM-1769` (not listed for TS under `ISM-1770`), with preference for AES-256, and not approved beyond 2030. |
 | **UK NCSC** — [*Timelines for migration to post-quantum cryptography* (published 2025-03-20)](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) (Key milestones section) | Non-binding national guidance | UK organisations, especially large orgs / CNI / bespoke IT | By **2028**: discovery + initial plan. By **2031**: highest-priority migrations + refined plan. By **2035**: complete migration of systems, services, and products. | Does not prescribe ML-KEM-768 vs 1024 in the timeline document; dates are planning milestones, not algorithm mandates. |
 | **MAS** — [*Technology Risk Management Guidelines* (18 Jan 2021)](https://www.mas.gov.sg/regulation/guidelines/technology-risk-management-guidelines) ([PDF, §10.1–10.2, pp. 36–37](https://www.mas.gov.sg/-/media/mas/regulations-and-financial-stability/regulatory-and-supervisory-framework/risk-management/trm-guidelines-18-january-2021.pdf)) | Supervisory guidelines for Singapore FIs | Financial institutions in Singapore | §10.1: use algorithms from well-established international standards; choose algorithm and key length to meet security objectives; monitor cryptanalysis and update as needed. No named PQC parameter sets or migration dates in §10. | **AES-128 / ML-KEM-768**: not named; parameter choice is risk-based under TRM, not a fixed suite. |
@@ -251,6 +261,5 @@ status.
   3) consistent with the List of Tables and §4.1.2 prose.
 - Institutional rows cite the publisher pages/PDFs named above; they are a
   fixed external checklist, not claims already loaded into the risk DB.
-- After sibling LMS/HSS, XMSS/XMSSMT, or Table 4 work is accepted, re-run the
-  export and update the coverage cells; do not backfill this matrix from
-  unreviewed branch trees.
+- To record subsequent coverage, re-run the export at the merged commit and
+  identify the affected rows in a dated update alongside the original baseline.
