@@ -1,0 +1,316 @@
+schema_version: 0.4.0
+record_type: entity
+id: lms-hss-sp800208
+name: LMS and HSS (SP 800-208)
+review_status: reviewed
+reviewed_at: '2026-12-09T03:45:44Z'
+specification_status: final
+entity_type: scheme
+parameter_set_fixed: false
+identifiers: []
+synonyms:
+- LMS
+- HSS
+- Leighton-Micali Signature
+- Hierarchical Signature System
+- LMS/HSS
+search_keywords:
+- stateful hash-based signature
+- HBS
+- SP 800-208
+- IR 8547 Table 3
+cryptographic_analysis:
+- security_property: signature-unforgeability
+  classical_status: unknown
+  quantum_status: assessed_resistant
+  nist_security_category: 3
+  attack_model: An adversary with quantum computing capabilities.
+  conditions:
+  - Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256/192 or SHAKE256/192 as listed in IR 8547 Table 3.
+  - No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).
+  - Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.
+  claim_ids:
+  - lms-hss-category-3
+  - lms-hss-quantum-resistant
+  - lms-hss-state-prerequisite
+  - lms-hss-hardware-key-sig-gen
+- security_property: signature-unforgeability
+  classical_status: unknown
+  quantum_status: assessed_resistant
+  nist_security_category: 5
+  attack_model: An adversary with quantum computing capabilities.
+  conditions:
+  - Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SP 800-208 §4.3 names the 256-bit SHAKE parameter sets SHAKE256/256).
+  - No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).
+  - Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.
+  claim_ids:
+  - lms-hss-category-5
+  - lms-hss-quantum-resistant
+  - lms-hss-state-prerequisite
+  - lms-hss-hardware-key-sig-gen
+claims:
+- claim_id: lms-hss-family
+  statement: NIST IR 8547 §2.1.1 and SP 800-208 identify LMS as a stateful hash-based signature scheme and HSS as its multi-tree (hierarchical) variant. Both are profiles under SP 800-208.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - LMS is the single-tree base scheme; HSS is the multi-tree hierarchical variant built from LMS trees.
+  evidence_ids:
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-sp800-208-scope-and-applications
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-category-3
+  statement: IR 8547 Table 3 assigns LMS/HSS parameter sets with SHA-256/192 or SHAKE256/192 a classical security strength of 192 bits and NIST security category 3.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: An adversary with quantum computing capabilities.
+    parameters:
+      hash_variant:
+        value: SHA-256/192 or SHAKE256/192
+        unit: null
+      classical_security_strength:
+        value: 192
+        unit: bits
+      nist_security_category:
+        value: 3
+        unit: null
+    conditions:
+    - Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.
+    - The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function.
+  evidence_ids:
+  - nist-ir8547-pq-signatures-table3-stateful-hbs
+  - nist-sp800-208-scope-and-applications
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-category-5
+  statement: IR 8547 Table 3 assigns LMS/HSS parameter sets with SHA-256 or SHAKE256 a classical security strength of 256 bits and NIST security category 5. SP 800-208 §4.3 names the 256-bit SHAKE parameter sets SHAKE256/256.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: An adversary with quantum computing capabilities.
+    parameters:
+      hash_variant:
+        value: SHA-256 or SHAKE256
+        unit: null
+      classical_security_strength:
+        value: 256
+        unit: bits
+      nist_security_category:
+        value: 5
+        unit: null
+    conditions:
+    - Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256 and With SHAKE256.
+    - SP 800-208 §4.3 (Tables 5 and 6) names the corresponding 256-bit SHAKE parameter sets SHAKE256/256; IR 8547 Table 3 wording "With SHAKE256" is preserved as printed.
+    - The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function.
+  evidence_ids:
+  - nist-ir8547-pq-signatures-table3-stateful-hbs
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-shake256-256-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-quantum-resistant
+  statement: NIST IR 8547 states that LMS, HSS, and the other SP 800-208 stateful HBS schemes are resistant to attacks by quantum computers when used under the conditions prescribed for those schemes.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: An adversary with quantum computing capabilities.
+    conditions:
+    - Applies to LMS and HSS as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.
+    - Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each HSS subtree root only once.
+    - Key and signature generation follow SP 800-208 hardware-module requirements.
+  evidence_ids:
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-ir8547-pq-signatures-table3-stateful-hbs
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-conformance-key-sig-gen
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-state-prerequisite
+  statement: Security of LMS/HSS relies on the signer ensuring that no individual OTS private key signs more than one message. SP 800-208 §1.2 states that if an attacker obtains digital signatures for two different messages created using the same OTS key, it becomes computationally feasible to forge signatures on arbitrary messages. SP 800-208 §8.1 requires the cryptographic module to increment the leaf index (q in LMS) and store the incremented value in nonvolatile storage before exporting a signature or accepting another signing request, and §8.1 footnote 9 requires compliant multi-tree HSS implementations to sign the root of each subtree only once because re-signing the same root is vulnerable to fault injection attacks.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    conditions:
+    - Applies whenever LMS or HSS private keys are used to generate signatures.
+    - If an attacker obtains digital signatures for two different messages created with the same OTS key, forging signatures on arbitrary messages becomes computationally feasible (SP 800-208 §1.2).
+    - Leaf index updates must be persisted in nonvolatile storage before exporting a signature or accepting another request, and HSS subtree roots must be signed only once (SP 800-208 §8.1 and footnote 9).
+  evidence_ids:
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-conformance-key-sig-gen
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-hardware-key-sig-gen
+  statement: SP 800-208 requires that LMS/HSS key generation and signature generation be performed in hardware cryptographic modules that do not allow export of secret keying material, even in encrypted form. §8.1 further requires FIPS 140-2 or FIPS 140-3 Level 3 or higher physical security, a non-modifiable or limited operational environment, approved mode only with no bypass, and an entropy source inside the module boundary.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    lifecycle_stages:
+    - key-generation
+    - applying-protection
+    conditions:
+    - Applies to key generation and signature generation for LMS and HSS under SP 800-208.
+    - Signature verification is outside the hardware-only validation rule stated for key and signature generation in §8.1.
+  evidence_ids:
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-conformance-key-sig-gen
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-not-general-use
+  statement: NIST states that stateful HBS schemes, including LMS and HSS, are not intended for general use because of state-management requirements, but may be useful for applications such as software and firmware signing. SP 800-208 §1.1 elaborates intended-application characteristics and gives firmware-update authentication for constrained devices as an example that may fit the profile.
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - NIST's "not intended for general use" scoping for stateful HBS under IR 8547 §2.1.1 and SP 800-208 §1.1.
+    - Firmware or software signing is cited as an intended-application example, not as a substitute for the Table 3 quantum-resistance conditions or SP 800-208 operating requirements.
+  evidence_ids:
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-sp800-208-scope-and-applications
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+- claim_id: lms-hss-qs-cat3
+  statement: Under the stated hash variants and SP 800-208 operating conditions, LMS/HSS with SHA-256/192 or SHAKE256/192 maps to quantum-safe for signature unforgeability.
+  basis: classification_mapping
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: An adversary with quantum computing capabilities.
+    parameters:
+      hash_variant:
+        value: SHA-256/192 or SHAKE256/192
+        unit: null
+      nist_security_category:
+        value: 3
+        unit: null
+    conditions:
+    - Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256/192 or SHAKE256/192.
+    - No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).
+    - Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.
+  evidence_ids:
+  - nist-ir8547-pq-signatures-table3-stateful-hbs
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-conformance-key-sig-gen
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+  source_claim_ids:
+  - lms-hss-quantum-resistant
+  - lms-hss-category-3
+  - lms-hss-state-prerequisite
+  - lms-hss-hardware-key-sig-gen
+  rule_id: M-QS-001
+  methodology_version: 0.2.0
+  risk_level: quantum-safe
+  rationale: IR 8547 lists these LMS/HSS hash variants among post-quantum signatures at category 3, and SP 800-208 supplies the state-management and hardware conditions that the assessment depends on.
+- claim_id: lms-hss-qs-cat5
+  statement: Under the stated hash variants and SP 800-208 operating conditions, LMS/HSS with SHA-256 or SHAKE256 maps to quantum-safe for signature unforgeability.
+  basis: classification_mapping
+  scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    attack_model: An adversary with quantum computing capabilities.
+    parameters:
+      hash_variant:
+        value: SHA-256 or SHAKE256
+        unit: null
+      nist_security_category:
+        value: 5
+        unit: null
+    conditions:
+    - Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SHAKE256/256 in SP 800-208 §4.3 naming).
+    - No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).
+    - Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.
+  evidence_ids:
+  - nist-ir8547-pq-signatures-table3-stateful-hbs
+  - nist-ir8547-stateful-hbs-section-2-1-1
+  - nist-sp800-208-scope-and-applications
+  - nist-sp800-208-conformance-key-sig-gen
+  - nist-sp800-208-shake256-256-parameter-sets
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:45:44Z'
+  source_claim_ids:
+  - lms-hss-quantum-resistant
+  - lms-hss-category-5
+  - lms-hss-state-prerequisite
+  - lms-hss-hardware-key-sig-gen
+  rule_id: M-QS-001
+  methodology_version: 0.2.0
+  risk_level: quantum-safe
+  rationale: IR 8547 lists these LMS/HSS hash variants among post-quantum signatures at category 5, and SP 800-208 supplies the state-management and hardware conditions that the assessment depends on.
+institutional_stances:
+- institution: NIST
+  document_version: IR 8547 October 2026 Final; SP 800-208 October 2020 Final
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Stateful HBS schemes under SP 800-208, including LMS and HSS.
+    - Firmware or software signing is an intended-application example, not a general unrestricted authorization.
+  original_status: Not intended for general use; may be useful for applications like software and firmware signing
+  claim_ids:
+  - lms-hss-not-general-use
+  stance_date: '2026-10'
+assessment_gaps:
+- scope:
+    usages:
+    - digital-signature
+    security_properties:
+    - signature-unforgeability
+    conditions:
+    - Deployment or signing history where it is unknown whether any OTS private key has been reused, whether leaf indices were persisted in nonvolatile storage before exporting signatures, or whether state rollback or cloning occurred.
+  assessment_status: needs_context
+  claim_ids:
+  - lms-hss-state-prerequisite
+  missing_information:
+  - Verification of the evaluated deployment's signing history and nonvolatile state-management controls to confirm that no OTS key was reused and that HSS subtree roots were signed only once.
+- scope:
+    usages:
+    - firmware-signing
+    - software-signing
+    security_properties:
+    - signature-unforgeability
+    conditions:
+    - Applies to deployments where only the firmware-signing or software-signing use (or an institutional restriction to that use) is known, without verified evidence of SP 800-208 state management or hardware key/signature-generation compliance.
+  assessment_status: needs_context
+  claim_ids:
+  - lms-hss-not-general-use
+  missing_information:
+  - Whether the deployment also meets SP 800-208 state-management and hardware key/signature-generation conditions. An institutional choice to restrict LMS/HSS to firmware signing does not by itself inherit or replace NIST's scoped Table 3 quantum-resistance assessment, and NIST's firmware example is not a general-use conclusion.
+- scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Applies to queries that require an exact SP 800-208 parameter set name, tree height, multi-tree layer count, or key/signature encoding size beyond the Table 3 hash-variant security category.
+  assessment_status: needs_parameters
+  claim_ids:
+  - lms-hss-family
+  - lms-hss-category-3
+  - lms-hss-category-5
+  missing_information:
+  - The concrete approved LMS or HSS parameter set (including tree height, LM-OTS/Winternitz parameters, and whether the instance is single-tree LMS or multi-tree HSS) when encoding sizes or a single named parameter set must be assessed. Table 3 fixes only hash-variant classical strength and security category.
+gaps:
+- IR 8547 Table 3 groups LMS with HSS and does not list individual LMS_* or HSS level counts; SP 800-208 §§4 and 7 supply those parameter sets and distributed multi-tree guidance separately.
+- Distributed HSS deployments may invoke additional SP 800-208 §7 module-distribution requirements not restated in IR 8547 Table 3.

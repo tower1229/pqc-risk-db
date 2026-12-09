@@ -5,6 +5,13 @@ Baseline checkout: `tower1229/pqc-risk-db` at
 (`master`, merge of PR #11). Compared against `npm run --silent export:data`
 from that tree (35 reviewed entities, 35 reviewed evidence records).
 
+**After the Table 3 stateful signature review (2026-12-09).** Reviewed records
+for rows 19 and 20 are available as `lms-hss-sp800208` and
+`xmss-xmssmt-sp800208`. With these additions, 23 of the 26 core items are
+covered. The remaining three are partially covered ML-KEM rows in Table 5.
+Across all 46 items, 23 are covered, 4 partial, and 19 absent. The export at
+this stage contains 40 entities and 44 evidence records.
+
 **Subsequent coverage at `aca70f1` (2026-12-09).** [PR #12](https://github.com/tower1229/pqc-risk-db/pull/12)
 added reviewed records for Table 4 rows 21–23: `ffc-dh-mqv-sp80056a`,
 `ecc-dh-mqv-sp80056a`, and `rsa-key-establishment-sp80056b`. The resulting
