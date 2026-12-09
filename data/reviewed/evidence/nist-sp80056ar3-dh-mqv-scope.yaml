@@ -1,0 +1,15 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp80056ar3-dh-mqv-scope
+publisher: National Institute of Standards and Technology
+title: Recommendation for Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf#page=4
+document_id: NIST SP 800-56A
+document_version: Revision 3, April 2018
+locator: Abstract (front matter); §1 Introduction and §2 Scope and Purpose, printed page 1; §4 Overview of Key-Establishment Schemes, printed page 14. Distinguishes finite-field cryptography (FFC) and elliptic-curve cryptography (ECC) settings for Diffie-Hellman and MQV key-agreement schemes, and notes that SP 800-56B covers integer-factorization schemes separately.
+source_published_at: 2018-04
+accessed_at: '2026-12-09T03:09:47Z'
+reviewed_at: '2026-12-09T03:31:41Z'
+review_status: reviewed
+specification_status: final
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.
