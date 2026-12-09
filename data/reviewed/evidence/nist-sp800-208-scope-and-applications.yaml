@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp800-208-scope-and-applications
+publisher: National Institute of Standards and Technology
+title: Recommendation for Stateful Hash-Based Signature Schemes
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=10
+document_id: NIST SP 800-208
+document_version: October 2020 Final
+locator: Introduction (printed pages 1–2), stating that approved parameter sets use 192- or 256-bit outputs with SHA-256 or SHAKE256 and that key and signature generation must be performed in hardware cryptographic modules that do not allow export of secret keying material even in encrypted form; §1.1 Intended Applications for Stateful HBS Schemes (printed page 1); §1.2 The Importance of the Proper Maintenance of State (printed pages 1–2), stating that if an attacker obtains digital signatures for two different messages created using the same OTS key, it becomes computationally feasible to forge signatures on arbitrary messages.
+accessed_at: '2026-12-09T03:10:04Z'
+reviewed_at: '2026-12-09T03:45:44Z'
+review_status: reviewed
+specification_status: final
+license_note: This record cites the source and provides a project-authored locator summary. Refer to the publisher for the source material's terms.
+source_published_at: '2020-10-29'
+content_sha256: 9ac6bee3da878e883874847b40f80d2265d6268385d8201f866581437533465f

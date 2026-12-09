@@ -1,0 +1,18 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-ir8547-pq-signatures-table3-stateful-hbs
+publisher: National Institute of Standards and Technology
+title: Transition to Post-Quantum Cryptography Standards
+url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=23
+document_id: NIST IR 8547
+document_version: October 2026 Final
+locator: §4.1.1 Table 3 Post-quantum digital signature algorithms, LMS/HSS [SP800208] rows (With SHA-256/192 and With SHAKE256/192 → 192 bits, security category 3; With SHA-256 and With SHAKE256 → 256 bits, security category 5) and XMSS/XMSSMT [SP800208] rows with the same hash-variant mapping. Distinct from the ML-DSA and SLH-DSA rows covered by evidence id nist-ir8547-pq-signatures-table3.
+accessed_at: '2026-12-09T03:10:04Z'
+reviewed_at: '2026-12-09T03:45:44Z'
+review_status: reviewed
+specification_status: final
+license_note: This record cites the source and provides a project-authored locator summary. Refer to the publisher for the source material's terms.
+source_published_at: '2026-10-27'
+content_sha256: 3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280
+gaps:
+- Table 3 labels the 256-bit SHAKE row as "With SHAKE256" without the "/256" suffix used in SP 800-208 §§4.3 and 5.3 ("SHAKE256/256"). Category and classical-strength values are taken from the IR table cells as printed.

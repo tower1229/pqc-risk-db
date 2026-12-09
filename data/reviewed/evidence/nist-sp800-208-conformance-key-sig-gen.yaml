@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp800-208-conformance-key-sig-gen
+publisher: National Institute of Standards and Technology
+title: Recommendation for Stateful Hash-Based Signature Schemes
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=37
+document_id: NIST SP 800-208
+document_version: October 2020 Final
+locator: §8.1 Key Generation and Signature Generation and footnote 9 (printed page 28), requiring hardware cryptographic module validation (FIPS 140-2 or FIPS 140-3 Level 3 or higher physical security; non-modifiable or limited operational environment), approved mode only with no bypass, prohibition on exporting private keying material, entropy source inside the module boundary, incrementing the leaf index (q in LMS, idx in XMSS, idx_sig in XMSSMT) and storing the incremented value in nonvolatile storage before exporting a signature or accepting another signing request so an OTS key is never used more than once, and (footnote 9) requiring compliant multi-tree implementations (HSS and XMSSMT) to sign each subtree root only once because re-signing the same root is vulnerable to fault injection attacks.
+accessed_at: '2026-12-09T03:10:04Z'
+reviewed_at: '2026-12-09T03:45:44Z'
+review_status: reviewed
+specification_status: final
+license_note: This record cites the source and provides a project-authored locator summary. Refer to the publisher for the source material's terms.
+source_published_at: '2020-10-29'
+content_sha256: 9ac6bee3da878e883874847b40f80d2265d6268385d8201f866581437533465f

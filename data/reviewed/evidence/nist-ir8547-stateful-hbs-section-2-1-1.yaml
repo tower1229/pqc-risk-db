@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-ir8547-stateful-hbs-section-2-1-1
+publisher: National Institute of Standards and Technology
+title: Transition to Post-Quantum Cryptography Standards
+url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=10
+document_id: NIST IR 8547
+document_version: October 2026 Final
+locator: §2.1.1 Digital Signature Algorithms, printed page 3, the paragraph naming LMS and XMSS with multi-tree variants HSS and XMSSMT under SP 800-208, stating resistance to quantum-computer attacks, describing OTS private-key state dependence, and stating that stateful HBS schemes are not intended for general use but may be useful for applications like software and firmware signing.
+accessed_at: '2026-12-09T03:10:04Z'
+reviewed_at: '2026-12-09T03:45:44Z'
+review_status: reviewed
+specification_status: final
+license_note: This record cites the source and provides a project-authored locator summary. Refer to the publisher for the source material's terms.
+source_published_at: '2026-10-27'
+content_sha256: 3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280
