@@ -1,0 +1,70 @@
+# Risk assessment issue register
+
+Review baseline: [`6a37d16`](https://github.com/tower1229/pqc-risk-db/commit/6a37d16454aeba6e3557c5a5af5935a0cdc661d451f2c65aec665db33479dad6), schema 0.4.0 and methodology 0.2.0. Opened 2026-12-09. All entries are open. The baseline repository check passed 48 tests; that result does not cover the counterexamples below. Synthetic inputs are regression cases, never source evidence.
+
+Use the stable IDs in fixes and independent review. Close an entry here only when its acceptance case passes; add the fixing commit and the test or evidence receipt. This list tracks confirmed findings, not an approved migration or a new classification policy.
+
+## P1: correctness and evidence
+
+### PQC-01: Public output drops machine-readable applicability
+
+**Observed on baseline.** The [short RSA signature record](../data/reviewed/entity/rsa-short-signature.yaml) contains `modulus_length < 2048`, but neither [public export](../scripts/export-public.mjs) nor the [risk lookup projection](../scripts/lookup.mjs) exposes the machine-readable rule with the assessment. Exact JOSE `RS256` resolves to a registry record and linked RSA scheme; the lookup alone cannot determine whether the classical short-modulus finding matches.
+
+**Acceptance:** A consumer reading only public JSON can connect an observation, the applicability predicate, its scoped conclusion and its evidence. Test a known 1024-bit modulus (rule matches), known 2048-bit modulus (rule does not match; no implication of safety), and missing modulus (indeterminate). Retain the independently supported quantum conclusion for RSA signatures.
+
+### PQC-02: A gap can suppress a supported conclusion
+
+**Reproduced with a synthetic case.** [Derivation](../scripts/export-data.mjs) applies an exact-scope gap before a reviewed mapping. A gap about independent information can therefore erase an already supported conclusion. Reversing precedence unconditionally would also be incorrect when the missing fact is a prerequisite of the finding itself.
+
+**Acceptance:** With a required fact missing, keep the finding conditional or indeterminate. With an independent gap and an already applicable finding, return the finding and the gap without conflating the two. Keep conflict, missing input, and non-applicability distinguishable.
+
+### PQC-03: Derived assessment can hide an independent risk dimension
+
+**Confirmed in code.** In one scope group, a classical `weak` result short-circuits derived quantum outputs. Quantum claims remain in source data. The existing short RSA record can show both because its mappings currently group separately; the issue is loss of information when both belong in one group.
+
+**Acceptance:** A consumer can recover separate supported classical and quantum conclusions for the same assessed property without relying on editorial scope wording. Any summary label must not hide either dimension. Quantum signature forgery and future decryption of recorded traffic are different outcomes.
+
+### PQC-04: Equivalent scopes can evade conflict detection
+
+**Reproduced with a synthetic case.** Identical scope text groups opposed quantum mappings into `disputed`. Changing only the capitalization of an equivalent condition yields two separate results. [Current grouping](DATA_CONTRACT.md#derived-assessments) compares strings verbatim.
+
+**Acceptance:** Equivalent scopes group despite wording differences, while a genuinely different property, threat assumption or decision-relevant condition stays distinct. Include both a positive conflict and a negative control; do not equate arbitrary text similarity with semantic equivalence.
+
+### PQC-05: Valid references can be inapplicable evidence
+
+**Reproduced in memory.** Replacing the short RSA weakness mapping's supporting statement with the same entity's reviewed historical verification policy passes [validation](../scripts/validate-data.mjs) and still exports `weak`. A valid reviewed reference does not by itself establish applicability.
+
+**Acceptance:** Reject that mismatch and comparable obvious use, property or parameter mismatches. Allow valid scoped supporting evidence. Structural checks complement independent review of what the source actually establishes.
+
+### PQC-06: Two published mappings need narrower evidence wording
+
+**Checked against primary sources.**
+
+- **Sweet32:** [Blowfish](../data/reviewed/entity/blowfish.yaml), [three-key TDEA](../data/reviewed/entity/tdea-3key.yaml) and [generic 3DES/TDEA](../data/reviewed/entity/tdea-3des.yaml) need to distinguish the birthday-collision scale (about 32 GiB) from the specific plaintext-recovery demonstrations (about 785 GB in their setups). Neither is a universal recovery threshold. See the [original paper](https://sweet32.info/SWEET32_CCS16.pdf).
+- **TLS 1.0/1.1:** Preserve the evidence-backed handshake-integrity finding. A negotiated version alone does not establish the prerequisites for the paper's downgrade scenario. This is separate from record confidentiality, policy prohibition, and proof about a particular deployment. See [TLS 1.0](../data/reviewed/entity/tls-1-0.yaml), [TLS 1.1](../data/reviewed/entity/tls-1-1.yaml), [RFC 8996 §3](https://www.rfc-editor.org/rfc/rfc8996.html#section-3), and the [original research §V-D](https://who.rocq.inria.fr/Gaetan.Leurent/files/SLOTH_NDSS16.pdf#page=10).
+
+**Acceptance:** Correct the statements, linked mappings and consumer-facing summaries where necessary. Independent review confirms that the demonstrated property and prerequisites are supported by the cited passages. No live attack testing is needed.
+
+## P2: representation and maintenance
+
+### PQC-07: A known margin below a selected baseline is not represented distinctly
+
+**Confirmed representation gap**, not a known wrong SHA-224 assessment in the database. [NIST IR 8547 Tables 6–8](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) list SHA-224 and SHA3-224 collision resistance at 112 classical bits and below Category 1, but preimage resistance at Category 3. The same report separately rates AES-128 and AES-256 as Categories 1 and 5. Existing labels do not explicitly distinguish an assessed margin below a selected baseline from missing evidence or a known effective quantum attack.
+
+**Acceptance:** Preserve source-reported strength and category by property, with the definition of any selected baseline kept separate. A known below-baseline result must not be recast as a demonstrated break or as missing evidence. Do not alter the meaning of existing labels incidentally during format work.
+
+### PQC-08: Policy date precision does not fully encode boundary semantics
+
+**Confirmed contract gap**, not an observed scanner incident. The [data contract](DATA_CONTRACT.md#claims-and-evidence) stores time fields and source precision but does not uniformly encode distinctions such as “after,” “by,” and “effective on.”
+
+**Acceptance:** Preserve original wording and precision, with explicit comparable semantics where warranted by the source. Test dates on either side of “after 2030”; never invent a day for a date reported only to year precision. A policy date does not change the underlying cryptographic strength.
+
+### PQC-09: Parameter provenance and locator maintenance require manual synchronization
+
+**Confirmed structural cost**, not a demonstrated nonlinear growth rate or mass locator failure. The [data contract](DATA_CONTRACT.md#claims-and-evidence) requires synchronization of exposed parameter values, source-statement scope values and their references. [Source policy](../SOURCE_POLICY.md#record-precise-evidence) fits distinct locator types into one textual field, limiting version-specific anchor checks.
+
+**Acceptance:** Reduce duplicate entry without losing exact value, unit, scope or provenance. Preserve source version and the best available anchor; distinguish source-native sections, table rows or registry identities from optional pagination. Keep historical evidence independently traceable.
+
+## Out of scope for this register
+
+The 112-bit rule's strict inequality is intentional; a policy deadline does not change that fact. Restricting the CLI to bounded lookup and avoiding automatic whole-construction conclusions from components are scope choices, not data defects. Neither incomplete catalog coverage nor a lack of multi-hop evaluation is evidence of an incorrect classification.
