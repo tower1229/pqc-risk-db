@@ -29,5 +29,10 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Validate data, behavior, and repository guidance
+      - name: Validate data, queries, and documentation links
         run: npm run check
+      - name: Check that the public snapshot is reproducible
+        run: |
+          npm run --silent export:public > "$RUNNER_TEMP/pqc-first.json"
+          npm run --silent export:public > "$RUNNER_TEMP/pqc-second.json"
+          cmp "$RUNNER_TEMP/pqc-first.json" "$RUNNER_TEMP/pqc-second.json"

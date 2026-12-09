@@ -50,9 +50,6 @@
     "review_status": {
       "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review_status"
     },
-    "review": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
-    },
     "source_published_at": {
       "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/partial_date"
     },
@@ -131,15 +128,11 @@
       },
       "then": {
         "required": [
-          "reviewed_at",
-          "review"
+          "reviewed_at"
         ],
         "properties": {
           "reviewed_at": {
             "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/datetime"
-          },
-          "review": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review"
           }
         },
         "type": "object"

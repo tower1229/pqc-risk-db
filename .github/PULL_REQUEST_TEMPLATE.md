@@ -1,21 +1,11 @@
-## 问题与目标
+## Change
 
-<!-- 说明实际问题及用户可观察的结果，关联 docs/tasks 中的任务。 -->
+<!-- Describe the reader-visible change and affected records or commands. -->
 
-## 本次变化
+## Evidence and review
 
-<!-- 数据 / 契约 / 程序 / 网页 / 技能规则；列出范围和新行为。 -->
+<!-- For data changes, give stable IDs, source URLs, locators, conditions, and actual review results. For design or documentation changes, give the independently reviewed revision and the outcome. -->
 
-## 依据与审核
+## Verification
 
-<!-- 数据改动提供原文、claim、适用条件、实际审核者和回执。纯工程改动写清不适用。 -->
-
-设计或文档有改动时，附独立审计者、被审提交、范围、发现、修正及复审结论。步骤见 [项目审计技能](../.agents/skills/pqc-improve-workflow/SKILL.md)。
-
-## 实际验证
-
-<!-- 列实际运行的命令/核对步骤、结果、未执行部分及原因。不要勾选未做的工作。 -->
-
-## 影响与接续
-
-<!-- 当前契约与全量转换结果、未决缺口、后续任务；如果发现可复发问题，链接经验记录与规则变化。 -->
+<!-- List the commands and checks performed, results, and any unverified scope. -->

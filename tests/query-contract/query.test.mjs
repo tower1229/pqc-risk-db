@@ -18,7 +18,6 @@ test('reviewed snapshot is deterministic and candidate-only records are excluded
     cpSync(join(repo, 'data', 'reviewed'), join(root, 'data', 'reviewed'), { recursive: true });
     const first = buildDataset(root);
     const source = { ...first.evidence[0], id: 'candidate-source-for-export-test', review_status: 'candidate', reviewed_at: null };
-    delete source.review;
     writeFileSync(join(root, 'data', 'candidates', 'extra.yaml'), JSON.stringify(source));
     assert.deepEqual(buildDataset(root), first);
     for (const entity of first.entities) {
@@ -40,6 +39,9 @@ test('TLS identifier resolves with sources and leaves the handshake assessment o
   assert.equal(entity.name, 'TLS_AES_128_GCM_SHA256');
   assert.ok(entity.assessments.some((view) => view.risk_level === 'unknown' && view.assessment_status === 'needs_context'));
   assert.ok(result.evidence.length >= 2);
+  const iana = result.evidence.find((source) => source.id === 'iana-tls-cipher-suites-1301');
+  assert.equal(iana.source_published_at, '2018-05-29');
+  assert.equal(iana.source_updated_at, '2025-08-12');
   assert.deepEqual(lookup(dataset, '0x13,0x01', 'unknown'), { status: 'unrecognized', entities: [], evidence: [] });
   const duplicate = { ...entity, id: 'fixture-alternative', name: 'other' };
   assert.equal(lookup({ ...dataset, entities: [entity, duplicate] }, '0x13,0x01').status, 'ambiguous');
@@ -340,24 +342,21 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
   assert.equal(iana.source_updated_at, '2015-01-30');
   assert.match(iana.locator, /date="2015-01-23"/);
   assert.match(iana.locator, /updated="2015-01-30"/);
-  assert.match(iana.locator, /子元素 updated/);
-  assert.doesNotMatch(iana.locator, /根元素的属性 updated|根元素 updated=/);
-  assert.equal((iana.gaps ?? []).some((gap) => gap.includes('未给出该行')), false);
+  assert.match(iana.locator, /^registry\[@id="web-signature-encryption-algorithms"\]\/record\[value="ES384"\]/);
   const rfc = full.evidence.find((source) => source.id === 'rfc7518-jose-es384');
   assert.equal(rfc.url, 'https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4');
   assert.match(rfc.locator, /§3\.4/);
-  assert.match(rfc.locator, /alg 表/);
   assert.match(rfc.locator, /96/);
   assert.match(rfc.locator, /\[DSS\]/);
-  assert.doesNotMatch(rfc.locator, /§3\.1|§3\.5|§7\.1|ES256|步骤 2/);
+  assert.doesNotMatch(rfc.locator, /§3\.1|§3\.5|§7\.1|ES256/);
   const fullySpecified = full.evidence.find((source) => source.id === 'rfc9864-jose-ecdsa-fully-specified');
   assert.match(fullySpecified.locator, /§2\.1/);
   assert.doesNotMatch(fullySpecified.locator, /§4\.2\.2|Updates/);
   const registration = entry.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
   const requirement = entry.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
   assert.equal(requirement.claim_id, entry.registry.claim_ids[0]);
-  assert.match(registration.statement, /IANA 将 ES384 登记为 JOSE 的 alg 值/);
-  assert.match(requirement.statement, /为 Optional。$/);
+  assert.match(registration.statement, /IANA registers ES384 as a JOSE alg value/);
+  assert.match(requirement.statement, /Optional\.$/);
 
   const root = mkdtempSync(join(tmpdir(), 'pqc-es384-status-'));
   try {
@@ -369,7 +368,7 @@ test('JOSE ES384 exposes its binding and encoding without adopting the registry 
     const oldRequirement = record.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
     const oldBinding = record.claims.find((claim) => claim.claim_id === 'jose-es384-binding');
     assert.equal(oldRequirement.statement, requirement.statement);
-    oldRequirement.statement = 'IANA 在 ES384 行给出的 JOSE Implementation Requirements 为 Deprecated。';
+    oldRequirement.statement = 'IANA lists the JOSE Implementation Requirements for ES384 as Deprecated.';
     record.registry.original_status = 'JOSE Implementation Requirements: Deprecated';
     writeFileSync(path, JSON.stringify(record));
     const after = buildDataset(root);

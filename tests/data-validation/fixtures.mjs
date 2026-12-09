@@ -1,12 +1,4 @@
 // Deliberately synthetic software fixtures. They assert no cryptographic facts.
-export function review() {
-  return {
-    collected_by: 'FIXTURE collector', reviewed_by: 'FIXTURE reviewer',
-    independence: 'independent', scope: 'Synthetic contract exercise only',
-    notes: 'No real source was reviewed; never publish this fixture.',
-  };
-}
-
 export function evidence() {
   return {
     schema_version: '0.4.0', record_type: 'evidence', id: 'fixture-evidence',
@@ -14,7 +6,7 @@ export function evidence() {
     url: 'https://example.invalid/fixture', document_id: 'FIXTURE-1',
     document_version: 'FIXTURE version', locator: 'FIXTURE section',
     accessed_at: '2026-12-07T01:00:00Z', reviewed_at: '2026-12-07T02:00:00Z',
-    review_status: 'reviewed', review: review(), specification_status: 'draft',
+    review_status: 'reviewed', specification_status: 'draft',
     license_note: 'Synthetic fixture; no third-party material.',
   };
 }
@@ -23,13 +15,13 @@ export function entity() {
   return {
     schema_version: '0.4.0', record_type: 'entity', entity_type: 'scheme',
     id: 'fixture-scheme', name: 'FIXTURE scheme',
-    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z', review: review(),
+    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
     specification_status: 'draft', parameter_set_fixed: false,
     identifiers: [{ namespace: 'fixture', value: 'FIXTURE', claim_ids: ['fixture-identity'] }],
     claims: [{
       claim_id: 'fixture-identity', statement: 'FIXTURE identity statement.',
       basis: 'source_statement', evidence_ids: ['fixture-evidence'], scope: {},
-      review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z', review: review(),
+      review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
     }],
   };
 }
@@ -44,7 +36,7 @@ export function classifiedEntity() {
     claim_id: 'fixture-classification', statement: 'FIXTURE mapping, no real security assertion.',
     basis: 'classification_mapping', evidence_ids: ['fixture-evidence'],
     source_claim_ids: ['fixture-identity'], scope,
-    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z', review: review(),
+    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
     rule_id: 'M-QV-001', methodology_version: '0.2.0',
     rationale: 'Synthetic fixture only.', risk_level: 'quantum-vulnerable',
   });

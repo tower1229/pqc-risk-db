@@ -1,7 +1,7 @@
 schema_version: 0.4.0
 record_type: entity
 id: rsa-signature-fips186
-name: RSA 签名（FIPS 186 范围）
+name: RSA signatures (FIPS 186 scope)
 review_status: reviewed
 reviewed_at: '2026-12-08T05:00:51Z'
 specification_status: final
@@ -10,37 +10,31 @@ identifiers: []
 parameter_set_fixed: false
 claims:
 - claim_id: rsa-signature-crqc
-  statement: NIST 将 FIPS 186 采用的 RSA 签名列入在 CRQC 上易受 Shor 算法影响的数字签名算法。
+  statement: NIST identifies RSA signatures as adopted by FIPS 186 as digital signatures vulnerable to Shor's algorithm on a CRQC.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     security_properties:
     - signature-authenticity
-    attack_model: Shor 算法运行于具备密码分析能力的量子计算机（CRQC）。
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
     conditions:
-    - 适用于 NIST IR 8547 §2.1.1 讨论的、由 FIPS 186 采用的 RSA 签名。
+    - Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
   evidence_ids:
   - nist-ir8547-signatures
   review_status: reviewed
   reviewed_at: '2026-12-08T04:47:30Z'
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/review
-    independence: independent
-    scope: §2.1.1 中使用场景、Shor 算法与 CRQC 前提。
-    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
 - claim_id: rsa-signature-qv
-  statement: 在所述 CRQC 模型下，FIPS 186 范围的 RSA 签名具有量子脆弱性。
+  statement: RSA signatures within the scope of FIPS 186 are quantum-vulnerable under the stated CRQC model.
   basis: classification_mapping
   scope:
     usages:
     - digital-signature
     security_properties:
     - signature-authenticity
-    attack_model: Shor 算法运行于具备密码分析能力的量子计算机（CRQC）。
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
     conditions:
-    - 适用于 NIST IR 8547 §2.1.1 讨论的、由 FIPS 186 采用的 RSA 签名。
+    - Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
   evidence_ids:
   - nist-ir8547-signatures
   review_status: reviewed
@@ -50,23 +44,17 @@ claims:
   rule_id: M-QV-001
   methodology_version: 0.2.0
   risk_level: quantum-vulnerable
-  rationale: NIST 明确指出适用的签名算法、量子攻击及其所需的计算能力。
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/review
-    independence: independent
-    scope: M-QV-001 在该签名主张适用范围内的映射。
-    notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+  rationale: NIST explicitly identifies the applicable signature algorithm, the quantum attack, and the computing capability it requires.
 - claim_id: rsa-signature-nist-deprecated
-  statement: NIST 计划在 2030 年之后弃用表 2 所列的 RSA 数字签名；过渡期间，数据所有者须审视风险并决定是否继续使用。
+  statement: NIST plans to deprecate the RSA signatures listed in Table 2 after 2030. During the transition, data owners must assess the risks when deciding whether to continue use.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     conditions:
-    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
-    - 表 2 中 RSA 行要求参数提供至少 112 比特经典安全强度。
-    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
+    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
     lifecycle_stages:
     - applying-protection
   evidence_ids:
@@ -74,22 +62,16 @@ claims:
   - nist-ir8547-transition-status
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
-  review:
-    collected_by: Codex /root/policy
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: NIST 计划在 2030 年之后弃用表 2 所列的 RSA 数字签名；过渡期间，数据所有者须审视风险并决定是否继续使用。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: rsa-signature-nist-disallowed
-  statement: NIST 计划在 2035 年之后禁止在所列用途中使用表 2 的 RSA 数字签名。
+  statement: NIST plans to disallow the RSA signatures listed in Table 2 for the specified uses after 2035.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     conditions:
-    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
-    - 表 2 中 RSA 行要求参数提供至少 112 比特经典安全强度。
-    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
+    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
     lifecycle_stages:
     - applying-protection
   evidence_ids:
@@ -97,72 +79,48 @@ claims:
   - nist-ir8547-transition-status
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
-  review:
-    collected_by: Codex /root/policy
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: NIST 计划在 2035 年之后禁止在所列用途中使用表 2 的 RSA 数字签名。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: rsa-signature-priority-hva-deadline
-  statement: 与 RSA 签名迁移有关的优先期限：EO 14412 指示 OMB 发布指南，要求联邦机构的全部高价值资产和高影响系统在 2031-12-31 前（含当日）转用后量子数字签名。
+  statement: For priority migration relevant to RSA signatures, EO 14412 directs OMB to issue guidance that requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum digital signatures by 2031-12-31, inclusive.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     conditions:
-    - 美国联邦机构的高价值资产或高影响系统；所引 OMB 实施备忘录排除国家安全系统。
-    - 系统迁移里程碑，限数字签名用途。
+    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
+    - System migration milestone for digital signatures.
   evidence_ids:
   - eo14412-priority-signatures
   - omb-m2615-signature-phase
   - nist-ir8547-signature-transition
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
-  review:
-    collected_by: Codex /root/policy
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: 与 RSA 签名迁移有关的优先期限：EO 14412 指示 OMB 发布指南，要求联邦机构的全部高价值资产和高影响系统在 2031-12-31 前（含当日）转用后量子数字签名。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: rsa-signature-priority-plan-phase
-  statement: 与 RSA 签名迁移有关的联邦计划：OMB 指出，在 2031 年数字签名迁移阶段，机构计划应将高价值资产、高影响系统、含高度敏感数据的系统及机构认定特别易受 CRQC 攻击的系统迁至后量子数字签名。
+  statement: For federal migration planning relevant to RSA signatures, OMB says agency plans should migrate high-value assets, high-impact systems, systems containing highly sensitive data, and systems the agency identifies as particularly susceptible to CRQC attacks to post-quantum signatures in the 2031 digital signature phase.
   basis: source_statement
   scope:
     usages:
     - digital-signature
     conditions:
-    - 美国联邦机构 PQC 迁移计划，排除国家安全系统。
-    - Phase 4 的规划用语为 should migrate，年份精度为 2031。
+    - US federal agency PQC migration planning, excluding national security systems.
+    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
   evidence_ids:
   - omb-m2615-signature-phase
   - nist-ir8547-signature-transition
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
-  review:
-    collected_by: Codex /root/policy
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: 与 RSA 签名迁移有关的联邦计划：OMB 指出，在 2031 年数字签名迁移阶段，机构计划应将高价值资产、高影响系统、含高度敏感数据的系统及机构认定特别易受 CRQC 攻击的系统迁至后量子数字签名。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 - claim_id: rsa-signature-legacy-verification-scope
-  statement: NIST 给出的 legacy use 定义可涵盖验证此前已经生成的签名；表 2 对 RSA 的状态列仅给出弃用和禁用两项。
+  statement: NIST's definition of legacy use can include verification of previously generated signatures. The Table 2 status columns for RSA list deprecation and disallowance.
   basis: source_statement
   scope:
     usages:
     - historical-signature-verification
     conditions:
-    - 术语定义与表 2 的列值。
+    - Definitions of terms and column values in Table 2.
   evidence_ids:
   - nist-ir8547-transition-status
   - nist-ir8547-signature-transition
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
-  review:
-    collected_by: Codex /root/policy
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: NIST 给出的 legacy use 定义可涵盖验证此前已经生成的签名；表 2 对 RSA 的状态列仅给出弃用和禁用两项。
-    notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
 institutional_stances:
 - institution: NIST
   document_version: October 2026 Final
@@ -170,9 +128,9 @@ institutional_stances:
     usages:
     - digital-signature
     conditions:
-    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
-    - 表 2 中 RSA 行要求参数提供至少 112 比特经典安全强度。
-    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
+    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
     lifecycle_stages:
     - applying-protection
   original_status: Deprecated after 2030
@@ -186,9 +144,9 @@ institutional_stances:
     usages:
     - digital-signature
     conditions:
-    - NIST 标准和指南下，用 FIPS 186 算法生成新签名以施加密码保护。
-    - 表 2 中 RSA 行要求参数提供至少 112 比特经典安全强度。
-    - 受更早联邦优先系统期限约束的系统另行适用提前迁移要求。
+    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
+    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
     lifecycle_stages:
     - applying-protection
   original_status: Disallowed after 2035
@@ -202,8 +160,8 @@ institutional_stances:
     usages:
     - digital-signature
     conditions:
-    - 美国联邦机构的高价值资产或高影响系统；所引 OMB 实施备忘录排除国家安全系统。
-    - 系统迁移里程碑，限数字签名用途。
+    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
+    - System migration milestone for digital signatures.
   original_status: PQC for digital signatures by December 31, 2031
   claim_ids:
   - rsa-signature-priority-hva-deadline
@@ -214,18 +172,12 @@ institutional_stances:
     usages:
     - digital-signature
     conditions:
-    - 美国联邦机构 PQC 迁移计划，排除国家安全系统。
-    - Phase 4 的规划用语为 should migrate，年份精度为 2031。
+    - US federal agency PQC migration planning, excluding national security systems.
+    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
   original_status: Phase 4 (Signature Migration – 2031)
   claim_ids:
   - rsa-signature-priority-plan-phase
   applies_from: '2031'
   applies_until: '2031'
 gaps:
-- §4.1.1 表 2 未单列 RSA 在 2035 年之后验证历史签名的授权。判断特定验证场景需补充适用规范。
-review:
-  collected_by: Codex /root/policy
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: 仅复核本次新增的机构立场、时间、经典强度、提前迁移安排和历史验证限制；原风险主张保留各自的审核记录。
-  notes: 逐项核对版本、原文位置、数值及适用条件，详见 docs/reviews/m1-signature-transition.md。
+- §4.1.1 Table 2 gives no separate authorization for verifying historical RSA signatures after 2035. Specific verification cases require additional applicable guidance.

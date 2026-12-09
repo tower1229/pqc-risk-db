@@ -9,7 +9,7 @@ specification_status: final
 claims:
   - claim_id: sha1-signature-collision-strength
     basis: source_statement
-    statement: NIST 表 3 脚注 74 记载，SHA-1 在依赖抗碰撞性的数字签名用途中已显示低于 80 位安全强度。
+    statement: NIST Table 3, footnote 74, reports that SHA-1 has demonstrated less than 80 bits of security strength for digital signatures that rely on collision resistance.
     scope: &a1
       usages:
         - digital-signature
@@ -19,16 +19,10 @@ claims:
       - nist-sp800-57pt1r5-sha1-signature-strength
     review_status: reviewed
     reviewed_at: 2026-12-08T14:09:09Z
-    review: &a2
-      collected_by: Codex
-      reviewed_by: Codex /root/audit
-      independence: independent
-      scope: NIST SP 800-57 Part 1 Rev. 5 §5.6.1, Table 3, digital signatures column and footnote 74. SHA-1 collision resistance for signatures.
-      notes: 已核对表 3 对数字签名与 HMAC 的区分及脚注 74 的强度结论。
   - claim_id: sha1-signature-r16-a
     basis: classification_mapping
-    statement: 签名散列的抗碰撞强度命中 R16-A。
-    rationale: NIST 明确给出的经典强度低于 112 位门槛。该行的用途限定为依赖抗碰撞性的数字签名，不能用来判定 HMAC。
+    statement: The collision resistance of the signature hash meets R16-A.
+    rationale: NIST's stated classical security strength is below the 112-bit threshold. The cited row concerns digital signatures that rely on collision resistance. HMAC has its own assessment scope.
     scope: *a1
     evidence_ids:
       - nist-sp800-57pt1r5-sha1-signature-strength
@@ -39,7 +33,5 @@ claims:
     risk_level: weak
     review_status: reviewed
     reviewed_at: 2026-12-08T14:09:09Z
-    review: *a2
 review_status: reviewed
 reviewed_at: 2026-12-08T14:09:09Z
-review: *a2

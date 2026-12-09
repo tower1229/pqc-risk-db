@@ -6,16 +6,10 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-4.1.2
 document_id: RFC 9864
 document_version: October 2025
-locator: §4.1.2，弃用的 JOSE EdDSA 注册项，Algorithm Usage Locations 和 JOSE Implementation Requirements 两栏。
+locator: §4.1.2, deprecated JOSE EdDSA registration block, Algorithm Usage Locations and JOSE Implementation Requirements.
 source_published_at: 2025-10
 accessed_at: '2026-12-08T05:29:58Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:31:57Z'
 specification_status: final
-license_note: 采用自行整理的摘要与定位。原文的 Copyright Notice 指向 IETF Trust 和 BCP 78。
-review:
-  collected_by: Codex /root/collect_cold
-  reviewed_by: Codex /root/review_cold
-  independence: independent
-  scope: §4.1.2 的旧 JOSE 注册修订及 Deprecated 的原始拼写。
-  notes: 原文定位和核对结果见 docs/reviews/m1-jose-eddsa.md。
+license_note: This record provides a project-authored summary and locator. The source's Copyright Notice refers to the IETF Trust and BCP 78.

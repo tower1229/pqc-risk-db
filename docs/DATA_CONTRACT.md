@@ -1,58 +1,47 @@
-# 数据契约 0.4.0
+# Data contract 0.4.0
 
-2026-12-08。适用于维护 YAML 和当前 JSON 快照。方法论版本为 0.2.0。字段全集、枚举与必填条件见 [common](../schemas/common.schema.json)、[entity](../schemas/entity.schema.json) 和 [evidence](../schemas/evidence.schema.json)。
+The [common](../schemas/common.schema.json), [entity](../schemas/entity.schema.json), and [evidence](../schemas/evidence.schema.json) schemas define field types and required properties. The classification methodology version is 0.2.0.
 
-## 记录与身份
+## Records and identity
 
-一个 YAML 文档承载一个实体或一条证据，记录 ID 和主张 ID 在各自范围内全库唯一。实体有 scheme、configuration、composite_profile、registry_mapping 四类。对象可用带命名空间的标识绑定若干主张。搜索关键词仅作导航。同一名称、代码点可能对应多项，消费者应保留歧义。
+Each YAML file contains one entity or one evidence record. Record IDs are unique across both types and claim IDs are globally unique. Entities have one of four types:
 
-scheme 的固定状态可为 true、false、null。configuration 有方案引用、非空固定参数。组合记录保留组件角色与条件。注册项保留原始状态及其出处，允许只录入有来源的注册行；targets 为空时必须有 gaps 说明哪些目标尚未收录。注册项本身只承载来源陈述。
+- `scheme` describes an algorithm or scheme. `parameter_set_fixed` can be true, false, or null.
+- `configuration` identifies a scheme and a nonempty set of fixed parameters.
+- `composite_profile` identifies components, their roles, and conditions. Assessments of the composite require evidence applying to the whole construction.
+- `registry_mapping` describes an identifier, its original registry status, and any supported target bindings. A record with no target identifies the missing target in `gaps`.
 
-当权威文献更改注册行时，`registry.original_status` 保存最近核对的原始措辞；可选的 `registry.previous_statuses[]` 按从早到晚的顺序保留已核实的历史措辞。每项用 `claim_ids` 指向本实体的来源陈述，以证据的版本和章节定位。省略历史表示尚未收录。文献发布日期、注册表更新时间与某条记录的生效日各有含义。替代标识用已有的 `migration_candidates` 保存目标、用途、限制和依据，完整查询返回这些候选；调用方按实际参数判断适用项。
+Resolve registry identifiers by exact namespace and value. An official name or equivalent name can be a synonym for the same entity. Copy registry descriptions into source claims and keep same-name objects in other registry fields distinct. A registered value with its own status, binding, or replacement relationship is a registry record with claims supporting those facts.
 
-### 采集时的身份判定
+A registry's `original_status` preserves the most recently reviewed source wording. `previous_statuses`, when available, preserves verified historical wording in chronological order. `migration_candidates` describes replacements, their purposes, evidence, and applicability. Choosing a fully specified identifier and moving to a post-quantum scheme are different operations.
 
-| 原文能确定的内容 | 录入决定 |
-| --- | --- |
-| 同一对象的正式全称、缩写或等义名称 | 复用实体并记录适用别名。相同字符串出现在不同协议字段时，先确认注册表、字段角色和原值，再判断是否指向同一对象。 |
-| 注册说明，或另一注册表中的同名值 | 注册说明写入来源主张，不写入 `synonyms`，查询不得因此命中。另一注册表的同名对象只在 `gaps` 说明它不是本实体，不为它建主张或证据引用。 |
-| 有独立登记状态、绑定或替代关系的协议标识 | 建注册项，并给目标关系附上能支持该绑定的来源主张。查询命中只计算直接匹配；关联对象保留自己的身份、风险和依据。 |
-| 规范固定一组参数或定义带角色的组合 | 按参数集、具名配置或组合的独立定义选择维护单元。组件间的联系只授权读取相应对象；对整体作判断需要直接支持整体与该用途的依据。 |
-| 一个标识有多个替代项 | 在候选项说明替代目的、适用用途与选取条件。消除协议标识歧义和迁移到后量子签名是两个不同目的。 |
+For JOSE, `identifiers[].claim_ids` supports identity and `registry.claim_ids` supports current implementation requirements. `targets[].claim_ids` supports scheme bindings and their defined parameters. Separately fixed encoding details go in `parameter_claim_ids`. For ES384, the scheme binding fixes the named curve and signature hash, while the component and JWS signature lengths are encoding details. For the RS and PS series, the key size requirement and the observed modulus length are separate facts. Preserve distinctions between unspecified inputs, permitted absence, defaults under documented conditions, and invalid missing fields. The CLI performs no protocol parsing or general condition evaluation.
 
-RFC 7518 §3.3 的三个 JOSE RS 注册项和 §3.4 的 ES384 使用同一结构。登记身份与可单独修订的实现要求分别使用主张：`identifiers[].claim_ids` 定位原值，`registry.claim_ids` 定位登记状态。协议绑定同时确定方案和该方案的固定参数时，`targets[].claim_ids` 只引用支持这一绑定的主张，风险视图从这些主张读取参数及出处。标识另外固定、但不属于该绑定的参数，不放入 `targets`；它们仍由 `parameter_claim_ids` 发布，并由风险视图直接展开参数及其来源主张。ES384 的曲线与散列属于绑定，R 与 S 的长度属于后一种参数。仅由实际部署确定的值仍通过缺口表示。§3.4 没有最低密钥长度，不套用 §3.3 的密钥长度缺口。其他注册类型仍待各自样本检验。
+## Claims and evidence
 
-确定参数时先问“参数出现在哪里”。材料没给出值、规范允许整个字段缺席、成员省略时采用规范默认值、应出现的字段缺失而不合规范，需分别在来源主张、适用条件或缺口中说明。只有满足默认规则的上下文才能记录默认解释。当前契约不执行报文解析。若文字说明仍无法让查询者分辨，提交最小反例再修订字段。
+- A `source_statement` summarizes one source-backed fact. Its `evidence_ids` and `scope` preserve the evidence, use, property, attack model, parameters, stage, and conditions.
+- A `classification_mapping` records a rule, methodology version, label, rationale, and `source_claim_ids` pointing to reviewed source statements on the same entity. See the [methodology](../METHODOLOGY.md) for applicability.
+- Top-level `parameters` provides values and units for consumers. Every parameter on a reviewed record must match a reviewed source statement's `scope.parameters` by name, value, and unit through `parameter_claim_ids`. Reuse the same key and unit for the same quantity. Examples include `named_curve` with no unit, `signature_hash`, `ecdsa_component_length` in bits, and `jws_signature_length` in octets.
+- `institutional_stances` preserves the issuer, source version, original wording, scoping conditions, and supporting claims. `deadline` is a migration completion date; `applies_from` and `applies_until` are the bounds of the stated period. Keep the source's date precision.
+- `review_status` and `reviewed_at` describe the disposition and timing of source review. Reviewed records and claims require a date. See the [source policy](../SOURCE_POLICY.md) for publication and revision dates, versions, and locators.
 
-## 主张、参数与证据
+The public YAML and full query no longer carry embedded audit identity objects in `review`. The existing `export:public` field set is unchanged. Evidence URLs, versions, locators, review dates, and claim links remain available.
 
-- `source_statement` 对应可定位的原文，`scope` 保存用途、性质、攻击模型、参数、阶段和条件。证据保存文档、版本、locator、成功访问及实际审核时间。何时把同一文献拆成多条证据，只按[来源政策](../SOURCE_POLICY.md#2-以主张为单位建证据链)判断。
-- 顶层 `parameters` 是供读取的值/单位。已审核实体的每项参数必须通过 `parameter_claim_ids` 引用本实体已审核的来源陈述，其中 `scope.parameters` 明确记录同名、同值、同单位的定义。多项参数可共用同一条主张。含义与出处的适用性由复核者判断。参数键表示物理量。已审核记录使用过的键必须复用其含义、值类型和单位；同一物理量不得再引入第二个键。每条记录的值按该对象自己的原文填写。规范点名的椭圆曲线使用 `named_curve`，值为曲线名称、不带单位。ECDSA 的 R 或 S 分量比特长度使用 `ecdsa_component_length`（bits）。JWS 签名的八位组长度使用 `jws_signature_length`（octets）。签名散列继续使用 `signature_hash`。
-- `classification_mapping` 使用本实体的 `source_claim_ids`、证据、规则、方法论版本、带性质的 scope、标签与理由。经典问题、量子风险、机构要求分别保留。具名配置、组件、注册推荐状态均不会自动传播分类。
-- 原文发布日期和修订日期保留原有精度；成功访问、最近复核与本库结论变更分别记录。规范成熟度与本库审核状态独立。审核元数据保留实际采集者、复核者、独立性、核对范围和说明。
-- 参数要求与声明式条件可整理类型、单位和运算符。当前读取按对象与标识匹配，条件以原范围返回；通用规则求值留到真实查询需要时实施。
+## Derived assessments
 
-## 机构立场
+Each `assessment_gaps` entry gives a `scope`, an `assessment_status`, `missing_information`, and supporting `claim_ids`. Export derives `assessments` from these gaps and reviewed mappings:
 
-`institutional_stances[]` 记录发布机构、文档版本、原始状态、作用域及相关主张。其 `claim_ids` 引用本实体的来源陈述。可选 deadline 表示须完成迁移的最后期限，applies_from / applies_until 表示机构状态适用的期间。分别记录原文能够确定的年、季度、月或日。经典安全强度门槛、系统类别、用途、例外等限定条件须随记录返回。机构要求单独展示，风险映射始终沿自己的证据链计算。
+1. Group by the entire scope. Scope lists are treated as unordered sets for grouping, and string values are compared verbatim. Use consistent wording for equivalent conditions and keep scopes distinct where their meaning differs.
+2. A matching explicit gap takes precedence and carries the applicable claim IDs. Such a gap yields `unknown`, with `risk_level` omitted for `not_applicable`.
+3. In a scope with no explicit gap, a supported `weak` mapping takes precedence. Opposing quantum mappings in the same scope yield `disputed` and `unknown`, with both claim IDs. Mappings for different scopes remain separate.
+4. With no mappings or gaps, a plain registry mapping yields `not_applicable` with no `risk_level`. Other entities yield `unassessed` and `unknown`.
 
-## 分类视图
+Consume the derived `assessments` and use `claim_ids` to trace them to the sources.
 
-录入者只维护已核对的映射和需要明示的 `assessment_gaps[]`。每个缺口含 `scope`、`assessment_status`、原因列表 `missing_information` 和相关 `claim_ids`。导出时为每个实体生成 `assessments[]`：
+## Queries and exports
 
-1. 按完整作用域归组。用途、性质、阶段和条件列表采用集合语义，字符串逐字比较。自由文本同义、范围包含或部分交叠需人工复核。
-2. 有同范围显式缺口时返回 unknown 和相关主张（not_applicable 仅表示不适用）。缺口的 scope 应精确指明所阻断的问题。
-3. 同范围已有充分依据判弱时优先输出 weak，其他原始主张仍可查询。否则，相反的量子映射生成 disputed/unknown，并保留双方引用；不同用途分别呈现。
-4. 缺少映射与显式缺口时，纯注册行本身导出 not_applicable 并省略 risk_level；其他对象导出 unassessed/unknown。未识别标识由查询层返回 unrecognized。
+`npm run --silent lookup -- [--view full|risk|policy] <name-or-identifier> [namespace]` returns `matched`, `ambiguous`, or `unrecognized`. IDs, names, and synonyms match case-insensitively. Identifiers match exact values. An explicit namespace restricts the search to identifiers in that namespace.
 
-原始映射中的 risk_level 是本库按规则作出的判断；消费者应读取 assessments 判断其当前评估状态，并用 claim_ids 回溯原文。
+The default view returns full records. The risk view includes assessments, cryptographic analyses, scheme parameters, and the claims and sources supporting them. The policy view includes institutional stances and their claim and source chains. An empty stance list means no applicable stance has been recorded for the matched entity. Full and risk views return one layer of directly linked reviewed `targets` in `linked_entities`. Only direct matches count toward the lookup status. Each linked entity retains its own scope and assessments.
 
-## 校验、查询与导出
-
-`npm run check` 检查数据结构、引用、测试和仓库指引。`npm run --silent export:data` 输出经校验的 reviewed 数据，包含 entities、evidence、schema_version、methodology_version 和 evidence_usage。evidence_usage 列出引用各证据的实体和主张，含通过 source_claim_ids 间接依赖的映射。每次构建使用固定排序，无运行时时间戳；同一输入可重复构建。
-
-`npm run --silent lookup -- <名称或标识> [命名空间]` 返回 matched、ambiguous 或 unrecognized、实体记录及相关证据。名称/实体 ID/同义名忽略大小写，标识使用原值精确匹配，指定命名空间后仅在该空间匹配标识。仓库版本中生成的快照可供本地读取，正式开放发布的元数据和许可见 [计划](PLAN.md)。
-
-精简查询使用 `--view risk` 或 `--view policy`。两种结果保留同样的名称/命名空间匹配语义。每个命中项带稳定 ID、名称、对应的 `assessments` 或 `institutional_stances`、所引用的主张和支持映射的来源主张。风险视图返回 cryptographic_analysis 及有出处的方案参数。operational_assumptions 随完整记录提供作参考。响应顶层的 evidence 仅含该视图引用的证据。政策视图中的空数组表示该匹配对象尚无已收录的机构立场；完整记录仍可用默认查询读取。维护记录和生成快照统一声明当前契约版本。
-
-完整视图与风险视图通过 `targets[].entity_ref` 返回一层直接引用的已审核实体。匹配项放在 `entities`；仅由引用找到的实体去重后放在可选的 `linked_entities`。匹配状态只计直接命中项。两组实体各自保留主张和评估，顶层 `evidence` 包含两组所用的全部证据。政策视图仅返回命中对象自身的机构立场。以 JOSE 的 PS 系列为例，标识确定的参数、规范给出的密钥下限与具体密钥待补的模长分别记录；签名方案的量子判断可沿引用读取。
+`npm run --silent export:public` emits the subset intended for scanners and other data consumers. `npm run --silent export:data` emits the complete reviewed dataset and `evidence_usage`, a reverse index of direct evidence references and references through mapping dependencies. Both exports include version fields and deterministic ordering. Candidate records are excluded from lookups and exports.

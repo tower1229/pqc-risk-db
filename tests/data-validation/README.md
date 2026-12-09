@@ -1,7 +1,3 @@
-# 数据结构与引用校验测试
+# Data validation tests
 
-运行 `npm test`。`fixtures.mjs` 只生成带 `FIXTURE` 标记和保留示例域名的合成对象，用于检查软件契约；不得复制到 `data/` 或发布为真实条目。
-
-测试覆盖候选/已审核隔离、审核元数据、未知状态、分类映射与作用域、证据与主张引用、重复 ID、参数类型和固定参数冲突、四类实体边界、日期精度、YAML 重复键、夹具与未校验格式隔离。它们不访问网络、不实现密码算法、不证明资料中的安全性结论。
-
-查询、作用域冲突和导出行为另见[查询回归](../query-contract/README.md)。
+`npm test` covers schemas, claim and evidence references, reviewed and candidate boundaries, structured gaps, and date precision. The offline IANA JOSE fixture tests row identity and dates. The synthetic records in [fixtures.mjs](fixtures.mjs) test software behavior only.

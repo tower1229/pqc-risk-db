@@ -10,7 +10,7 @@ parameter_set_fixed: false
 identifiers: []
 claims:
   - claim_id: rsassa-pkcs1-v1-5-definition
-    statement: RSASSA-PKCS1-v1_5 结合 RSA 签名原语 RSASP1、验证原语 RSAVP1 与 EMSA-PKCS1-v1_5 编码。编码使用所选散列函数。
+    statement: RSASSA-PKCS1-v1_5 combines the RSA signing primitive RSASP1, verification primitive RSAVP1, and EMSA-PKCS1-v1_5 encoding. The encoding uses the selected hash function.
     basis: source_statement
     scope:
       usages:
@@ -19,42 +19,30 @@ claims:
       - rfc8017-rsassa-pkcs1-v1-5
     review_status: reviewed
     reviewed_at: 2026-12-08T10:26:22Z
-    review:
-      collected_by: Codex /root/collect_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: 签名与验签原语、编码和通用方案的散列选择。
-      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
   - claim_id: rsassa-pkcs1-v1-5-rsa-family-quantum
-    statement: NIST 在大规模量子计算机条件下将 RSA 签名列为失去安全性的用途，并说明 Shor 算法可高效求解整数分解问题。
+    statement: NIST lists RSA signatures as insecure under the large-scale quantum computer assumption and explains that Shor's algorithm efficiently solves integer factorization.
     basis: source_statement
     scope:
       usages:
         - digital-signature
       security_properties:
         - signature-authenticity
-      attack_model: 攻击者拥有能对相应 RSA 模数运行 Shor 算法的大规模量子计算机。
+      attack_model: An adversary with a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
       conditions:
-        - NIST 评估对象是 RSA 签名族。
+        - NIST assesses the RSA signature family.
     evidence_ids:
       - nist-ir8105-rsa-signatures
     review_status: reviewed
     reviewed_at: 2026-12-08T10:26:22Z
-    review:
-      collected_by: Codex /root/collect_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: NIST IR 8105 对 RSA 签名族的判断及大规模量子计算机条件。
-      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
   - claim_id: rsassa-pkcs1-v1-5-qv
-    statement: 在能对相应 RSA 模数运行 Shor 算法的大规模量子计算机条件下，本库将 RSASSA-PKCS1-v1_5 的签名真实性映射为 quantum-vulnerable。
+    statement: This database maps RSASSA-PKCS1-v1_5 signature authenticity to quantum-vulnerable given a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
     basis: classification_mapping
     scope:
       usages:
         - digital-signature
       security_properties:
         - signature-authenticity
-      attack_model: 攻击者拥有能对相应 RSA 模数运行 Shor 算法的大规模量子计算机。
+      attack_model: An adversary with a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
     evidence_ids:
       - rfc8017-rsassa-pkcs1-v1-5
       - nist-ir8105-rsa-signatures
@@ -64,18 +52,6 @@ claims:
     rule_id: M-QV-001
     methodology_version: 0.2.0
     risk_level: quantum-vulnerable
-    rationale: RFC 8017 将该方案定义在 RSA 签名和验证原语之上。NIST IR 8105 对相关量子计算机条件下的 RSA 签名族作出判断，映射仅适用于该方案的签名真实性。
+    rationale: RFC 8017 defines this scheme in terms of the RSA signing and verification primitives. NIST IR 8105 assesses the RSA signature family under the relevant quantum computer assumption. The mapping is limited to the authenticity of this scheme's signatures.
     review_status: reviewed
     reviewed_at: 2026-12-08T10:26:22Z
-    review:
-      collected_by: Codex /root/collect_a
-      reviewed_by: Codex /root/c01_judge
-      independence: independent
-      scope: M-QV-001 对本方案签名真实性的有条件映射。
-      notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。
-review:
-  collected_by: Codex /root/collect_a
-  reviewed_by: Codex /root/c01_judge
-  independence: independent
-  scope: 通用签名方案、RSA 族评估与本库量子分类映射。
-  notes: 原文定位、首轮候选差异及裁定见 docs/reviews/c01-jose-rs.md。

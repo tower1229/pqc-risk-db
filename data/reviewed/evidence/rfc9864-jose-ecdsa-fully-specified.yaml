@@ -6,20 +6,14 @@ title: Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) 
 url: https://www.rfc-editor.org/rfc/rfc9864.html#section-2.1
 document_id: RFC 9864
 document_version: October 2025
-locator: §2.1 说明 COSE 的 ECDSA 注册未指定曲线，并以 COSE 的 ES256 为例；括注写明 RFC 7518 中对应的 JOSE 注册是完全指定的。
+locator: §2.1, the COSE ECDSA registrations omit the curve, with COSE ES256 as an example. The parenthetical says the corresponding RFC 7518 JOSE registrations are fully specified.
 accessed_at: 2026-12-08T11:32:35Z
 reviewed_at: 2026-12-08T11:32:35Z
 review_status: reviewed
 specification_status: final
-license_note: IETF Trust 与文中署名作者保留权利，见文首 Copyright Notice 与 BCP 78；仅记录事实摘要和定位。
+license_note: The IETF Trust and the identified document authors retain rights. See the Copyright Notice and BCP 78. This record provides a factual summary and locator.
 source_published_at: 2025-10
 excerpt: "The COSE algorithm registrations for ECDSA are polymorphic, since they do not specify the curve used. (The corresponding JOSE registrations in [RFC7518] are fully specified.)"
 gaps:
-  - 该段没有点名 ES384。同一官方勘误 JSON 中 RFC 9864 的条目数为 0。
-  - 文首 Updates 包含 RFC 7518。本主张只依赖 §2.1 的括注，定位不收录文首或 §4.2.2。
-review:
-  collected_by: Grok 4.7 (grok-4.7-high), collector B
-  reviewed_by: adjudicator C, dispatched as claude-opus-5-5-high
-  independence: independent
-  scope: RFC 9864 §2.1 关于 JOSE ECDSA 注册已完全指定的括注。
-  notes: COSE ES384 的弃用状态不由本证据承担。见 docs/reviews/es384-blind-adjudication.md。
+  - The paragraph does not name ES384. The same official errata JSON contains no entries for RFC 9864.
+  - The document header lists RFC 7518 under Updates. This claim relies on the parenthetical in §2.1, with the header and §4.2.2 outside the cited location.

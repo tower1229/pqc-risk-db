@@ -6,16 +6,10 @@ title: Report on Post-Quantum Cryptography
 url: https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=7
 document_id: NIST IR 8105
 document_version: April 2016 Final
-locator: §1 Shor 算法与整数分解困难假设的段落，Table 1 的 RSA 行（Purpose 含 Signatures）及其 large-scale quantum computer 条件。
+locator: §1, paragraphs on Shor's algorithm and the integer factorization assumption; Table 1, RSA row (including Signatures in Purpose) and the large-scale quantum computer condition.
 accessed_at: '2026-12-08T05:20:45Z'
 review_status: reviewed
 reviewed_at: '2026-12-08T05:22:22Z'
 specification_status: final
-license_note: 收录事实摘要与原文定位；第三方材料许可由原发布者说明。
+license_note: This record provides a factual summary and source locator. Refer to the original publisher for third-party terms.
 source_published_at: 2016-04
-review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: §1 Shor 算法与整数分解困难假设的段落，Table 1 的 RSA 行（Purpose 含 Signatures）及其 large-scale quantum computer 条件。
-  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。

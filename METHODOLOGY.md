@@ -1,86 +1,54 @@
-# 分类方法论
+# Classification methodology
 
-**方法论版本：0.2.0**  
-**制定日期：2026-12-07**  
-**状态：分类规则已用于首批文献映射。**
+Version 0.2.0 · 2026-12-07
 
-本文件落实[实施方案](docs/PLAN.md)的分类边界。它定义如何把适用的来源陈述映射为本库标签，不构成任何密码对象的安全证明，也不表示已有条目通过文献审核。首批应用见[审核回执](docs/reviews/m0-first-batch.md)。
+## 1. Assessment scope
 
-## 1. 分类的对象
+Classify a defined object for the parameters, use, security property, attack model, and conditions the cited source supports. A conclusion for one use does not transfer to all uses of an algorithm. A component assessment does not automatically apply to the construction that uses it.
 
-每次分类都针对明确的对象、参数、用途、安全性质、攻击模型与适用条件。不得把其中一种用途的结论推广到整个算法家族，或者把组件结论自动传播给组合构造。
+| Field | Meaning |
+| --- | --- |
+| `cryptographic_analysis` | A source's assessment of a cryptographic property, with its conditions and limits |
+| `institutional_stances` | An institution's or registry's stated position within its scope and time period |
+| `assessments` | The database's classification and gaps derived from reviewed claims |
 
-将三种信息分开保存和展示：
+Record a `source_statement` for the source's finding. A separate `classification_mapping` cites the supporting statements through `source_claim_ids` and records the evidence, `rule_id`, `methodology_version`, and rationale. Reviewed mappings depend on reviewed statements.
 
-| 信息 | 含义 | 不能替代的内容 |
+## 2. Rules
+
+### Weak today (`weak`)
+
+R16 defines three criteria for a weak assessment. Any one criterion can support a scoped assessment when the entry includes its use, parameters, rationale, source claims, and precise evidence.
+
+| Rule | Criterion | Required evidence |
 | --- | --- | --- |
-| `cryptographic_analysis` | 来源对密码性质与攻击的陈述，保留其条件和局限 | 本项目自己的攻击实验或安全证明 |
-| `institutional_stances` | 机构、注册表在特定范围和时间的立场 | 对象已被数学攻破的证据 |
-| `assessments` | 本项目按下列规则进行的归一化映射 | 来源原始表述、参数条件和剩余缺口 |
+| R16-A | Classical security strength below 112 bits for the evaluated use | Cite an applicable standard's table or row, or original analysis connecting the strength to the relevant parameters and property. Exactly 112 bits is outside this rule. A threshold comparison alone provides no evidence that a particular instance has been broken in practice. [NIST SP 800-57 Part 1 Rev. 5 §5.6.1, Tables 2 and 3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
+| R16-B | A design flaw with a publicly demonstrated practical attack | Cite the original research and define the broken property, construction, and conditions. Results specific to an implementation or deployment establish only that scope. |
+| R16-C | The scheme lacks the encryption or authentication protection being evaluated | Cite the specification that defines the construction and identify the missing protection, such as peer authentication for anonymous key exchange. The evaluated protection must be relevant to the scheme's purpose. |
 
-先记录 `basis: source_statement` 的来源主张，再记录 `basis: classification_mapping` 的分类主张。后者通过 `source_claim_ids` 明确关联所依赖的来源主张，并保存证据、`rule_id`、`methodology_version` 和映射理由；已审核映射只能依赖已审核的来源主张。单独挂一个机构主页或文档链接不能完成映射。
+Deprecation, deadlines, and legacy names alone do not qualify. The SHA-1 signature assessment concerns collision resistance and leaves HMAC uses separately scoped. If a weak assessment needs missing information, retain applicable independently supported quantum findings and report the gap. Implementation, deployment, and migration information belongs in its own scope.
 
-## 2. 判级规则
+### M-QV-001 (`quantum-vulnerable`)
 
-下面三条是映射规则框架。它们没有预先断言任何真实算法的风险级别；具体对象的来源依据、原文位置和适用条件必须在条目中逐项提供。尚未建立特定对象证据链时不得仅凭规则编号赋值。
+A reviewed source supports a known effective quantum attack on the specified security property. Record the model, parameters, and attack conditions. An assessment under a CRQC assumption describes a modeled adversary and does not establish that such a machine is available today. A lower security margin or a generic search speedup alone is insufficient.
 
-### Weak today（`weak`）
+### M-QS-001 (`quantum-safe`)
 
-采用 [R16](https://github.com/whgreate/qubitzero/issues/21) 的三条准入条件。清单由已审核的 weak 分类主张组成。每项保存规则号、用途和参数、理由、原文定位及来源主张。命中一条即可。
+A reviewed source supports resistance to known quantum attacks under the stated parameters, use, and assumptions. Preserve the scope, status of the source, and review date. A post-quantum name, listing, component, or absence of a published attack alone is insufficient.
 
-| rule_id | 准入条件 | 逐项依据 |
+## 3. Risk labels and assessment status
+
+| `assessment_status` | `risk_level` | Interpretation |
 | --- | --- | --- |
-| R16-A | 该用途的经典安全强度低于 112 位 | 说明强度与参数如何对应，引用适用标准的表、行或原始分析。112 位本身不命中。强度门槛不能单独证明某个实例已被经济地攻破。[NIST SP 800-57 Pt. 1 Rev. 5 §5.6.1，表 2、3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
-| R16-B | 设计缺陷已有公开的实际攻击 | 引用原始研究，说明被破坏的性质和适用构造。针对特定软件实现或部署的结果不能扩展到整个算法。 |
-| R16-C | 方案明确缺失所评估的加密或认证保护 | 引用定义该模式的规范，点明缺失的保护，例如无认证套件的对端认证。普通签名方案本来不承担加密职责。 |
+| `assessed` | `weak`, `quantum-vulnerable`, or `quantum-safe` | A reviewed mapping satisfies the applicable rule |
+| `needs_parameters` or `needs_context` | `unknown` | A parameter or use could change the result |
+| `unassessed` or `disputed` | `unknown` | There is insufficient evidence or an unresolved disagreement |
+| `not_applicable` | Omitted | The row itself has no assessable question, as with a pure registry identifier |
 
-弃用、迁移期限、名称中出现旧算法均不足以入表。SHA-1 在签名中的碰撞结果只支持相应用途。缺少判弱所需事实时，仍可使用独立有据的量子结论；没有适用证据时返回 `unknown`。实现、运行环境、迁移优先级和机构政策可供另行查询，不参与算法判级。算法定义的参数、用途和攻击模型保留在作用域中。
+Keep the known facts and missing information. When several gaps apply, choose the status for the direct blocker and retain the other reasons. Review status describes source checking. Specification status describes source maturity. Assessment status describes what the scoped evidence supports. Resolution results such as `unrecognized` and `ambiguous` are returned by lookup.
 
-### M-QV-001：`quantum-vulnerable`
+## 4. Conflicting evidence
 
-**适用条件：** 已审核的适用来源支持该对象的相关安全性质在明确的量子攻击模型下存在已知有效攻击。
+Compare parameter values, uses, properties, versions, attack models, and policy scopes before declaring a conflict. Keep separately scoped results. In an identical scope a supported classical weakness takes precedence in the derived view while the quantum claims remain available. Opposing quantum assessments in that scope produce `disputed` with `unknown` and links to both claims. Preserve supersession and historical scope when a newer source replaces an older one. See the [data contract](docs/DATA_CONTRACT.md#derived-assessments) for grouping and precedence.
 
-记录攻击针对的性质、模型、参数和来源给出的条件。标签表达来源中的量子风险评估，不表示现实中已存在能够完成该攻击的设备，也不提供本项目估算的破解日期。
-
-来源仅讨论安全余量下降、搜索加速或可能的未来风险时，不自动满足本规则。不能机械地把经典安全位数减半，再据此生成分类。
-
-### M-QS-001：`quantum-safe`
-
-**适用条件：** 已审核的适用来源明确支持该对象在所述参数、用途和假设下抵抗已知量子攻击的评估。
-
-保存评估的范围、假设、规范或研究成熟度及核对时间。标签是有时间与条件限制的文献整理结论，不表达绝对安全保证。
-
-“来源没有谈量子攻击”“暂时没有找到攻击论文”“名称包含 PQC”“被收录到某列表”均不能单独满足本规则。组件中存在后量子算法，也不能代替组合构造自身的来源依据。
-
-## 3. 风险标签与评估状态
-
-对可评级的作用域，`risk_level` 有四个值。前三个由已审核的分类主张支撑，第四个由证据与缺口推导。
-
-| assessment_status | risk_level | 含义 |
-| --- | --- | --- |
-| assessed | weak / quantum-vulnerable / quantum-safe | 分别满足 R16、已知有效量子攻击、或权威来源支持抵抗已知量子攻击 |
-| needs_parameters / needs_context | unknown | 缺少会改变结论的参数或用途 |
-| unassessed / disputed | unknown | 无充分证据，或同一作用域的依据存在未解决冲突 |
-| not_applicable | 省略字段 | 对该行没有可评级的问题，例如纯注册身份。调用方可沿 targets 查看方案。 |
-
-返回全部已知事实和缺口；单个状态字段不能代替缺口清单。多个缺口同时存在时，以对当前查询的直接阻断原因选取状态，并保留其他原因。具体响应结构与确定性选择规则由查询契约约定；未实现的规则不得宣传为已有能力。
-
-`review_status` 表示本项目是否核对了来源与内容；`specification_status` 表示来源规范的成熟度；`assessment_status` 表示当前信息能否支持分类。三者互不替代。准确整理的草案、历史弱算法和带缺口条目都可以完成来源审核。
-
-未识别标识、歧义标识和非法输入应由解析或输入校验明确报告，不得伪装为 `quantum-safe` 或 `not_applicable`。
-
-## 4. 参数与条件
-
-复核者只采用原文明确绑定的参数值、单位和前提。具名配置可以确定一组参数；用途、生命周期和部署条件仍按各自依据判断。缺少必要信息时保留缺口，条件不明的结果须随其原范围呈现。查询的匹配与分组行为见[数据契约](docs/DATA_CONTRACT.md)。
-
-## 5. 多结论与冲突
-
-先核对表面矛盾是否来自不同对象版本、参数、用途、安全性质、攻击模型、生命周期或机构适用范围。范围不同的结论分别保存；不得为了得到一个标签而删除差异。
-
-同一查询范围内，若经典弱点已充分支持 `weak`，可以展示 `weak`，同时保留独立的量子分析。仅有量子风险事实但当前分类仍缺必要信息时，保留该事实并返回缺口，不把局部已知当成整个评估完整。
-
-若同一范围内的分类依据确有实质冲突，返回 `disputed` 与 `risk_level: unknown`，列明冲突的主张、证据及尚未解决的差异。机构数量、声望、来源更新时间或 Agent 投票都不能单独解除冲突。新版本明确替代旧版时，应保存替代关系与历史适用范围。
-
-## 6. 方法论版本
-
-方法论版本独立于数据结构版本。变更标签含义时，记录受影响的规则和主张，在同一变更中重新核对映射和回归用例。正式数据的采纳条件见[来源政策](SOURCE_POLICY.md)，发布物要求见[首期方案](docs/PLAN.md)。
+A change to a classification rule calls for a methodology version change and review of the affected mappings and regressions. Follow the [source policy](SOURCE_POLICY.md) for evidence review.

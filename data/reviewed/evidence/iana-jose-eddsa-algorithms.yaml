@@ -6,19 +6,13 @@ title: JSON Object Signing and Encryption (JOSE)
 url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: https://www.iana.org/assignments/jose/jose.xml 中 id 为 web-signature-encryption-algorithms 的 registry。Ed25519 的 record 带属性 date="2025-05-12"，没有 updated 属性，原文未提供。子元素 value 为 Ed25519，description 为 EdDSA using the Ed25519 parameter set in RFC 8032 section 5.1，usage 为 alg，requirements 为 Optional，xref 指向 RFC 9864 section 2.2，analysis 指向 RFC 8032。Ed448 的 record 带属性 date="2025-05-12"，没有 updated 属性，原文未提供。子元素 value 为 Ed448，description 为 EdDSA using the Ed448 parameter set in RFC 8032 section 5.2，usage 为 alg，requirements 为 Optional，xref 指向 RFC 9864 section 2.2，analysis 指向 RFC 8032。不得使用 web-key-elliptic-curve 同名行的 date="2016-08-22" 与 updated="2017-02-23"。整组日期是文档根下的子元素 updated，文本为 2026-11-16；它只标明组级日期，不写入 source_updated_at。
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="Ed25519" or value="Ed448"]. Both rows have date="2025-05-12" and no updated attribute. The descriptions are EdDSA using the Ed25519 parameter set in RFC 8032 section 5.1 and EdDSA using the Ed448 parameter set in RFC 8032 section 5.2, respectively. Both have usage alg, requirements Optional, reference RFC 9864 section 2.2, and analysis RFC 8032. The same names in web-key-elliptic-curve identify different rows with date="2016-08-22" and updated="2017-02-23". The group updated child element reads 2026-11-16 and does not supply source_updated_at.
 accessed_at: 2026-12-08T12:06:48Z
 reviewed_at: 2026-12-08T12:42:44Z
 review_status: reviewed
 specification_status: not_applicable
-license_note: 仅保留事实摘要与定位；第三方材料许可依原发布者说明。
+license_note: This record provides a factual summary and source locator. Refer to the original publisher for third-party terms.
 source_published_at: 2025-05-12
-excerpt: "Ed25519、Ed448；usage alg；Optional；date 2025-05-12；原文未提供 updated。"
+excerpt: Ed25519, Ed448; usage alg; Optional; date 2025-05-12; no updated attribute in the source.
 gaps:
-  - 原文未提供 Ed25519 与 Ed448 这两行 record 的 updated 属性。
-review:
-  collected_by: "Grok 4.7（调度模型 grok-4.7-high），行日期修订者 A"
-  reviewed_by: 复核者 B，调度模型 claude-opus-5-5-high
-  independence: independent
-  scope: jose.xml 算法表 Ed25519 与 Ed448 两行的身份、实现要求与行级日期。两行都没有 updated 属性。
-  notes: B 已在 docs/reviews/jose-rowdates-b-rereview.md 复审接受，原文快照 SHA-256 为 c232e2f8ff039ab7f8013f0e0a8baf2e39886df3582c6904dc668aa030f45d2f。裁定提交 569da81650e9768d9e167d55da5a796523247b1645848161b87dfe10948c2252。EdDSA 行因为日期不同（2016-08-22 / 2025-05-12）已改由 iana-jose-eddsa 承担。
+  - The Ed25519 and Ed448 records have no updated attribute in the source.

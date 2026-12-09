@@ -37,8 +37,8 @@ targets:
   claim_ids:
   - jose-ps256-settings
 operational_assumptions:
-- statement: RSA 模数至少为 2048 比特。
-  violation_effect: 未满足 RFC 7518 §3.5 的最低密钥长度要求。
+- statement: The RSA modulus must have at least 2048 bits.
+  violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.5.
   claim_ids:
   - jose-ps256-key-requirement
 assessment_gaps:
@@ -47,15 +47,15 @@ assessment_gaps:
     usages:
     - jws-signature
     conditions:
-    - 核对实际密钥是否满足 JOSE 最低模数长度要求。
+    - Checking whether the actual RSA key meets the JOSE minimum modulus bit length.
   missing_information:
-  - 实际使用的 RSA 公钥模数位长度。
+  - The actual RSA public key modulus bit length.
   claim_ids:
   - jose-ps256-key-requirement
   - jose-ps256-key-unknown
 claims:
 - claim_id: jose-ps256-registration
-  statement: IANA 登记 PS256 用于 JOSE 的 alg 字段，JOSE Implementation Requirements 为 Optional。
+  statement: IANA registers PS256 for the JOSE alg field, with JOSE Implementation Requirements of Optional.
   basis: source_statement
   scope:
     usages:
@@ -64,14 +64,8 @@ claims:
   - iana-jose-ps-algorithms
   review_status: reviewed
   reviewed_at: '2026-12-08T05:22:22Z'
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: IANA 登记 PS256 用于 JOSE 的 alg 字段，JOSE Implementation Requirements 为 Optional。
-    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
 - claim_id: jose-ps256-settings
-  statement: PS256 指定 RSASSA-PSS，签名散列和 MGF1 散列均为 SHA-256；盐长等于该散列输出长度，即 32 字节。
+  statement: PS256 specifies RSASSA-PSS with SHA-256 for both the signature hash and MGF1. The salt length equals the hash output length of 32 bytes.
   basis: source_statement
   scope:
     usages:
@@ -91,14 +85,8 @@ claims:
   - fips180-4-sha2-digest-sizes
   review_status: reviewed
   reviewed_at: '2026-12-08T05:22:22Z'
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: PS256 指定 RSASSA-PSS，签名散列和 MGF1 散列均为 SHA-256；盐长等于该散列输出长度，即 32 字节。
-    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
 - claim_id: jose-ps256-key-requirement
-  statement: RFC 7518 §3.5 对 PS256 要求至少 2048 比特的 RSA 密钥；该下限由实际 RSA 模数的位长度判断。
+  statement: RFC 7518 §3.5 requires an RSA key of at least 2048 bits for PS256, measured by the actual RSA modulus bit length.
   basis: source_statement
   scope:
     usages:
@@ -111,14 +99,8 @@ claims:
   - rfc7518-jose-ps
   review_status: reviewed
   reviewed_at: '2026-12-08T05:22:22Z'
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: RFC 7518 §3.5 对 PS256 要求至少 2048 比特的 RSA 密钥；该下限由实际 RSA 模数的位长度判断。
-    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
 - claim_id: jose-ps256-key-unknown
-  statement: PS256 可用于不同长度的 RSA 密钥，单凭该标识无法确定实际密钥的模数位长度。
+  statement: PS256 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
   basis: source_statement
   scope:
     usages:
@@ -128,15 +110,3 @@ claims:
   - rfc7518-jose-ps
   review_status: reviewed
   reviewed_at: '2026-12-08T05:22:22Z'
-  review:
-    collected_by: Codex /root/collection
-    reviewed_by: Codex /root/audit
-    independence: independent
-    scope: PS256 可用于不同长度的 RSA 密钥，单凭该标识无法确定实际密钥的模数位长度。
-    notes: 逐项核对见 docs/reviews/m1-jose-pss.md。
-review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/audit
-  independence: independent
-  scope: JOSE 注册信息、参数与最低密钥长度、通用方案目标及实际密钥信息缺口。
-  notes: 逐项核对见 docs/reviews/m1-jose-pss.md。

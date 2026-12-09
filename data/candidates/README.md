@@ -1,5 +1,3 @@
-# 候选数据
+# Candidate data
 
-从 [贡献指南](../../CONTRIBUTING.md) 和 `templates/` 开始，按 [数据契约](../../docs/DATA_CONTRACT.md) 保存 YAML。
-
-这里可以保留已明确指出缺口、尚未完成规定核对的资料。候选不进入稳定发布数据。模板及软件测试中的合成记录不应复制到这里冒充实际采集成果。
+Add new candidate records under `entity/` or `evidence/`. Follow the [source policy](../../SOURCE_POLICY.md#submit-and-review-changes) for new and existing records. Candidates can express gaps and are excluded from query and export results.

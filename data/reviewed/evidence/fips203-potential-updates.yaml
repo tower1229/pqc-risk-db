@@ -6,18 +6,12 @@ title: Potential Updates (Errata) — NIST FIPS 203
 url: https://csrc.nist.gov/files/pubs/fips/203/final/docs/fips-203-potential-updates.xlsx
 document_id: FIPS 203 Potential Updates
 document_version: null
-locator: Sheet1，第 16–17 行及表前关于 potential corrections 状态的说明。
+locator: Sheet1, rows 16–17 and the statement above the table on the status of potential corrections.
 accessed_at: '2026-12-08T04:44:12Z'
 reviewed_at: '2026-12-08T04:47:30Z'
 review_status: reviewed
 specification_status: not_applicable
-license_note: 收录自行整理的事实与原文定位。第三方材料的许可由原发布者说明。
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.
 content_sha256: edf899c89762449f43d7713883caeefc2e4ae9ae98d5a76b339547db22cb3ac7
 gaps:
-- 工作簿未提供独立版本号，以本次读取文件的 SHA-256 定位。
-review:
-  collected_by: Codex /root/collection
-  reviewed_by: Codex /root/review
-  independence: independent
-  scope: 核对当前 XLSX SHA-256、Sheet1 第 16–17 行与拟修订状态。
-  notes: 已逐项对照原文，对应定位和处理意见见 docs/reviews/m0-first-batch.md。
+- The workbook has no independent version number. The SHA-256 identifies the reviewed file.
