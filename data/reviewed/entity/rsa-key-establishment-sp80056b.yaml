@@ -1,0 +1,189 @@
+schema_version: 0.4.0
+record_type: entity
+id: rsa-key-establishment-sp80056b
+name: RSA key establishment (SP 800-56B scope)
+synonyms:
+- RSA key agreement and key transport
+- SP 800-56B RSA
+review_status: reviewed
+reviewed_at: '2026-12-09T03:31:41Z'
+specification_status: final
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: false
+claims:
+- claim_id: rsa-ke-definition-agreement
+  statement: SP 800-56B Rev. 2 specifies RSA-based pair-wise key-agreement schemes in which participants establish a shared secret and derive keying material. This use is distinct from RSA digital signatures under FIPS 186.
+  basis: source_statement
+  scope:
+    usages:
+    - key-agreement
+    conditions:
+    - RSA key-agreement schemes as specified in SP 800-56B Rev. 2 §4.2 and Section 8.
+    - Does not cover RSA signatures recorded under rsa-signature-fips186.
+  evidence_ids:
+  - nist-sp80056br2-rsa-key-establishment-scope
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: rsa-ke-definition-transport
+  statement: SP 800-56B Rev. 2 specifies RSA-based pair-wise key-transport schemes in which a sender encrypts selected secret keying material to a receiver's public key. This use is distinct from both RSA key agreement in the same Recommendation and RSA digital signatures under FIPS 186.
+  basis: source_statement
+  scope:
+    usages:
+    - key-transport
+    conditions:
+    - RSA key-transport schemes as specified in SP 800-56B Rev. 2 §4.3 and Section 9.
+    - Does not cover RSA signatures recorded under rsa-signature-fips186.
+  evidence_ids:
+  - nist-sp80056br2-rsa-key-establishment-scope
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: rsa-ke-crqc
+  statement: NIST identifies the SP 800-56B RSA key-establishment algorithms as vulnerable to Shor's algorithm on a CRQC.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    security_properties:
+    - key-establishment-secrecy
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    conditions:
+    - Applies to RSA key-establishment schemes as specified in SP 800-56B and discussed in NIST IR 8547 §2.1.2.
+    - Does not transfer to RSA digital signatures under FIPS 186 or rsa-signature-fips186.
+  evidence_ids:
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: rsa-ke-qv
+  statement: RSA key-establishment schemes within the scope of SP 800-56B are quantum-vulnerable under the stated CRQC model.
+  basis: classification_mapping
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    security_properties:
+    - key-establishment-secrecy
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    conditions:
+    - Applies to RSA key-establishment schemes as specified in SP 800-56B and discussed in NIST IR 8547 §2.1.2.
+    - Does not transfer to RSA digital signatures under FIPS 186 or rsa-signature-fips186.
+  evidence_ids:
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+  source_claim_ids:
+  - rsa-ke-crqc
+  rule_id: M-QV-001
+  methodology_version: 0.2.0
+  risk_level: quantum-vulnerable
+  rationale: NIST IR 8547 §2.1.2 identifies SP 800-56B RSA key-establishment algorithms and the Shor/CRQC attack model. Table 4's RSA row cites SP 800-56B, not FIPS 186 signature guidance.
+- claim_id: rsa-ke-nist-deprecated
+  statement: NIST plans to deprecate RSA key-establishment schemes as listed in Table 4 after 2030. Organizations may continue using these algorithms and parameter sets as they migrate to ML-KEM or other approved quantum-resistant techniques.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    conditions:
+    - Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.
+    - The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    - Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186.
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: rsa-ke-nist-disallowed
+  statement: NIST plans to disallow RSA key-establishment schemes as listed in Table 4 for the specified uses after 2035.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    conditions:
+    - Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.
+    - The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    - Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186.
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: rsa-ke-federal-deadline-ir8547
+  statement: NIST IR 8547 §4.1.2 states that federal agencies must comply with OMB Memorandum M-26-15, which requires high-value assets, high-impact systems, and other systems with highly sensitive data to transition to quantum-resistant key establishment by December 31, 2030.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase.
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+institutional_stances:
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    conditions:
+    - Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.
+    - The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    - Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186.
+    lifecycle_stages:
+    - applying-protection
+  original_status: Deprecated after 2030
+  claim_ids:
+  - rsa-ke-nist-deprecated
+  applies_from: '2031'
+  applies_until: '2035'
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    - key-agreement
+    - key-transport
+    conditions:
+    - Use of SP 800-56B RSA key-establishment schemes under NIST standards and guidelines.
+    - The RSA row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    - Table 2 RSA signature policy under FIPS 186 is a separate institutional stance on rsa-signature-fips186.
+    lifecycle_stages:
+    - applying-protection
+  original_status: Disallowed after 2035
+  claim_ids:
+  - rsa-ke-nist-disallowed
+  applies_from: '2036'
+gaps:
+- RSA signature queries must use rsa-signature-fips186 and Table 2; they do not inherit Table 4 key-establishment policy.
+- Choosing between key agreement and key transport, and the RSA modulus length that realizes ≥ 112 bits of classical security strength, need instance-specific evidence.
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Applies only to determining whether a deployment's RSA key-establishment parameters meet the NIST IR 8547 §4.1.2 Table 4 requirement of at least 112 bits of classical security strength.
+  claim_ids:
+  - rsa-ke-nist-deprecated
+  - rsa-ke-nist-disallowed
+  missing_information:
+  - Actual RSA modulus length and whether the instance is key agreement or key transport.

@@ -1,0 +1,157 @@
+schema_version: 0.4.0
+record_type: entity
+id: ecc-dh-mqv-sp80056a
+name: Elliptic Curve DH and MQV (SP 800-56A scope)
+synonyms:
+- ECC DH and MQV
+- Elliptic-curve Diffie-Hellman and MQV
+review_status: reviewed
+reviewed_at: '2026-12-09T03:31:41Z'
+specification_status: final
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: false
+claims:
+- claim_id: ecc-dh-mqv-definition
+  statement: SP 800-56A Rev. 3 specifies pair-wise key-agreement schemes based on the discrete logarithm problem over elliptic curves, including Diffie-Hellman and MQV variations in the ECC setting. This entity covers that elliptic-curve family and does not include the finite-field schemes in the same Recommendation.
+  basis: source_statement
+  scope:
+    usages:
+    - key-agreement
+    conditions:
+    - Elliptic-curve (ECC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.
+    - Finite-field DH and MQV schemes in SP 800-56A are a separate Table 4 row and a separate entity.
+  evidence_ids:
+  - nist-sp80056ar3-dh-mqv-scope
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: ecc-dh-mqv-crqc
+  statement: NIST identifies the SP 800-56A key-establishment algorithms, including elliptic-curve Diffie-Hellman and MQV schemes, as vulnerable to Shor's algorithm on a CRQC.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - key-establishment-secrecy
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    conditions:
+    - Applies to Elliptic Curve DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
+  evidence_ids:
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: ecc-dh-mqv-qv
+  statement: Elliptic Curve DH and MQV schemes within the scope of SP 800-56A are quantum-vulnerable under the stated CRQC model.
+  basis: classification_mapping
+  scope:
+    usages:
+    - key-establishment
+    security_properties:
+    - key-establishment-secrecy
+    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    conditions:
+    - Applies to Elliptic Curve DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
+  evidence_ids:
+  - nist-ir8547-key-establishment
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+  source_claim_ids:
+  - ecc-dh-mqv-crqc
+  rule_id: M-QV-001
+  methodology_version: 0.2.0
+  risk_level: quantum-vulnerable
+  rationale: NIST IR 8547 §2.1.2 identifies the SP 800-56A key-establishment algorithms and the Shor/CRQC attack model; Table 4 separates the elliptic-curve row from the finite-field row.
+- claim_id: ecc-dh-mqv-nist-deprecated
+  statement: NIST plans to deprecate Elliptic Curve DH and MQV as listed in Table 4 after 2030. Organizations may continue using these algorithms and parameter sets as they migrate to ML-KEM or other approved quantum-resistant techniques.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.
+    - The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: ecc-dh-mqv-nist-disallowed
+  statement: NIST plans to disallow Elliptic Curve DH and MQV as listed in Table 4 for the specified uses after 2035.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.
+    - The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    lifecycle_stages:
+    - applying-protection
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  - nist-ir8547-transition-status
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+- claim_id: ecc-dh-mqv-federal-deadline-ir8547
+  statement: NIST IR 8547 §4.1.2 states that federal agencies must comply with OMB Memorandum M-26-15, which requires high-value assets, high-impact systems, and other systems with highly sensitive data to transition to quantum-resistant key establishment by December 31, 2030.
+  basis: source_statement
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase.
+  evidence_ids:
+  - nist-ir8547-key-establishment-transition
+  review_status: reviewed
+  reviewed_at: '2026-12-09T03:31:41Z'
+institutional_stances:
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.
+    - The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    lifecycle_stages:
+    - applying-protection
+  original_status: Deprecated after 2030
+  claim_ids:
+  - ecc-dh-mqv-nist-deprecated
+  applies_from: '2031'
+  applies_until: '2035'
+- institution: NIST
+  document_version: October 2026 Final
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Use of SP 800-56A Elliptic Curve DH and MQV schemes to establish keys under NIST standards and guidelines.
+    - The Elliptic Curve DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
+    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
+    lifecycle_stages:
+    - applying-protection
+  original_status: Disallowed after 2035
+  claim_ids:
+  - ecc-dh-mqv-nist-disallowed
+  applies_from: '2036'
+gaps:
+- Table 4 does not authorize treating a TLS cipher suite name as evidence of the Elliptic Curve DH or MQV mechanism actually negotiated.
+- Specific curves and classical security strength for a deployment need additional applicable guidance beyond the ≥ 112-bit threshold in Table 4.
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - key-establishment
+    conditions:
+    - Applies only to determining whether a deployment's Elliptic Curve DH or MQV parameters meet the NIST IR 8547 §4.1.2 Table 4 requirement of at least 112 bits of classical security strength.
+  claim_ids:
+  - ecc-dh-mqv-nist-deprecated
+  - ecc-dh-mqv-nist-disallowed
+  missing_information:
+  - Actual ECC domain parameters or named curve and classical security strength for the evaluated instance.

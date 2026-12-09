@@ -1,0 +1,15 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp80056br2-rsa-key-establishment-scope
+publisher: National Institute of Standards and Technology
+title: Recommendation for Pair-Wise Key Establishment Using Integer Factorization Cryptography
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Br2.pdf#page=4
+document_id: NIST SP 800-56B
+document_version: Revision 2, March 2019
+locator: Abstract (front matter); §1 Introduction, printed page 1, stating RSA-based key-agreement and key-transport schemes; §4.2 Key-Agreement Process, printed pages 19–20; §4.3 Key-Transport Process, printed pages 20–21. FIPS 186 digital signatures are outside this Recommendation's scheme definitions.
+source_published_at: 2019-03
+accessed_at: '2026-12-09T03:09:47Z'
+reviewed_at: '2026-12-09T03:31:41Z'
+review_status: reviewed
+specification_status: final
+license_note: This record provides a project-authored account of the facts and a source locator. Refer to the publisher for the source material's terms.
