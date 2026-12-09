@@ -18,7 +18,7 @@ Record a `source_statement` for the source's finding. A separate `classification
 
 ### Weak today (`weak`)
 
-The rules follow [R16](https://github.com/whgreate/qubitzero/issues/21). Any one rule can support a scoped assessment when the entry includes its use, parameters, rationale, source claims, and precise evidence.
+R16 defines three criteria for a weak assessment. Any one criterion can support a scoped assessment when the entry includes its use, parameters, rationale, source claims, and precise evidence.
 
 | Rule | Criterion | Required evidence |
 | --- | --- | --- |
