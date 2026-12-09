@@ -1,0 +1,153 @@
+schema_version: 0.4.0
+record_type: entity
+id: ssh-kex-group14-sha1-method
+name: SSH diffie-hellman-group14-sha1 key exchange method (2048-bit MODP Group 14 with SHA-1)
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: final
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  field_modulus_length:
+    value: 2048
+    unit: bits
+  modp_group:
+    value: MODP Group 14
+  kex_hash:
+    value: SHA-1
+parameter_claim_ids:
+  - ssh-kex-group14-sha1-method-definition
+cryptographic_analysis:
+  - security_property: key-exchange-security
+    classical_status: known_weakness
+    quantum_status: known_vulnerability
+    attack_model: Combined SSH KEX classical security strength is approximately 80 bits per RFC 9142 §1.2.2 because the 2048-bit MODP Group 14 (~112 bits alone) is paired with SHA-1; quantum Shor's algorithm on a CRQC also applies to the FFC DH group.
+    conditions:
+      - Applies to the complete diffie-hellman-group14-sha1 key exchange method (2048-bit MODP Group 14 paired with SHA-1), NOT to MODP Group 14 itself (which provides ~112 bits alone and ~112 bits when paired with SHA2-256).
+      - RFC 9142 §3.4 MAY status is an interoperability implementation permission and does not negate the ~80-bit combined security strength in §1.2.2.
+    claim_ids:
+      - ssh-kex-group14-sha1-method-definition
+      - ssh-kex-group14-sha1-method-strength
+      - ssh-kex-group14-sha1-method-crqc
+claims:
+  - claim_id: ssh-kex-group14-sha1-method-definition
+    statement: RFC 4253 §8.2 defines the diffie-hellman-group14-sha1 key exchange method as Diffie-Hellman over 2048-bit MODP Group 14 (RFC 3526 §3) paired with SHA-1 as the exchange and KDF hash.
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+        kex_hash:
+          value: SHA-1
+    evidence_ids:
+      - rfc4253-ssh-pubkey-and-kex
+      - rfc3526-modp-group14
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-kex-group14-sha1-method-strength
+    statement: RFC 9142 §1.2.2 Table 4 and the following paragraph (p. 5) state that 2048-bit MODP Group 14 provides 112 bits of security strength on its own, that the combined FFC+hash strength is the minimum of the two, that Group 14 paired with SHA-1 provides approximately 80 bits of security, and that Group 14 paired with SHA2-256 provides approximately 112 bits of security.
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+      security_properties:
+        - key-exchange-security
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+        kex_hash:
+          value: SHA-1
+      conditions:
+        - "Combined method assessment: weakness (~80 bits < 112 bits) arises from pairing with SHA-1 per RFC 9142 §1.2.2, not from a short DH group; Group 14 alone and Group 14 with SHA2-256 provide ~112 bits and are outside R16-A."
+    evidence_ids:
+      - rfc9142-ssh-kex-guidance
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-kex-group14-sha1-method-r16-a
+    statement: The complete diffie-hellman-group14-sha1 SSH key exchange method meets R16-A because RFC 9142 §1.2.2 estimates its combined classical security strength with SHA-1 at approximately 80 bits (strictly below 112 bits), while the 2048-bit MODP Group 14 component itself remains at 112 bits.
+    basis: classification_mapping
+    scope:
+      usages:
+        - ssh-key-exchange
+      security_properties:
+        - key-exchange-security
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+        kex_hash:
+          value: SHA-1
+      conditions:
+        - "Combined method assessment: weakness (~80 bits < 112 bits) arises from pairing with SHA-1 per RFC 9142 §1.2.2, not from a short DH group; Group 14 alone and Group 14 with SHA2-256 provide ~112 bits and are outside R16-A."
+    evidence_ids:
+      - rfc9142-ssh-kex-guidance
+    source_claim_ids:
+      - ssh-kex-group14-sha1-method-definition
+      - ssh-kex-group14-sha1-method-strength
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: RFC 9142 §1.2.2 explicitly assesses the complete Group 14 + SHA-1 key exchange method at approximately 80 bits of classical security strength (< 112 bits), strictly separated from the 2048-bit MODP Group 14 component (~112 bits) and Group 14 + SHA2-256 (~112 bits).
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-kex-group14-sha1-method-crqc
+    statement: NIST IR 8547 §2.1.2 identifies finite-field Diffie-Hellman key establishment as vulnerable to Shor's algorithm on a CRQC.
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+      security_properties:
+        - key-exchange-security
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+        kex_hash:
+          value: SHA-1
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-kex-group14-sha1-method-qv
+    statement: The diffie-hellman-group14-sha1 SSH key exchange method is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
+    basis: classification_mapping
+    scope:
+      usages:
+        - ssh-key-exchange
+      security_properties:
+        - key-exchange-security
+      parameters:
+        field_modulus_length:
+          value: 2048
+          unit: bits
+        modp_group:
+          value: MODP Group 14
+        kex_hash:
+          value: SHA-1
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    source_claim_ids:
+      - ssh-kex-group14-sha1-method-crqc
+    rule_id: M-QV-001
+    methodology_version: 0.2.0
+    risk_level: quantum-vulnerable
+    rationale: The underlying finite-field Diffie-Hellman exchange is vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness of the SHA-1 pairing is tracked in its own scope.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+gaps:
+  - Do not attribute this method-level R16-A weakness to a short DH group; ffc-dh-modp-2048 separately records that MODP Group 14 is 2048 bits (~112 bits) and outside R16-A, and pairing Group 14 with SHA2-256 yields ~112 bits per RFC 9142 §1.2.2.

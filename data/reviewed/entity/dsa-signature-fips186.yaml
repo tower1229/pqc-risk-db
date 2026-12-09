@@ -1,0 +1,88 @@
+schema_version: 0.4.0
+record_type: entity
+id: dsa-signature-fips186
+name: DSA (FIPS 186 scope)
+synonyms:
+  - Digital Signature Algorithm
+  - FIPS 186 DSA
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: false
+assessment_gaps:
+  - assessment_status: needs_parameters
+    scope:
+      usages:
+        - digital-signature
+      conditions:
+        - Determining whether a DSA instance's domain parameters (L, N) provide < 112 bits of classical security strength (R16-A) or >= 112 bits.
+    missing_information:
+      - Actual DSA domain parameter bit lengths L = len(p) and N = len(q).
+    claim_ids:
+      - dsa-fips186-4-definition
+      - dsa-fips186-5-status
+claims:
+  - claim_id: dsa-fips186-4-definition
+    statement: FIPS 186-4 §4.1–§4.2 defines DSA digital signatures over finite-field domain parameters (p, q, g) with parameter-length pairs (L, N) of (1024, 160), (2048, 224), (2048, 256), and (3072, 256).
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+    evidence_ids:
+      - fips186-4-dsa-and-p192-parameters
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-fips186-5-status
+    statement: FIPS 186-5 §4 no longer approves DSA for digital signature generation, while permitting DSA to verify signatures generated prior to the implementation date of FIPS 186-5.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
+    evidence_ids:
+      - fips186-5-dsa-rsa-ecdsa-scope
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-fips186-5-legacy-verify
+    statement: FIPS 186-5 §4 states that DSA may be used to verify signatures generated prior to the implementation date of FIPS 186-5, referencing FIPS 186-4 for the specification.
+    basis: source_statement
+    scope:
+      usages:
+        - historical-signature-verification
+      lifecycle_stages:
+        - processing-protected-information
+    evidence_ids:
+      - fips186-5-dsa-rsa-ecdsa-scope
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: NIST
+    document_version: FIPS PUB 186-5 (2023-02-03)
+    scope:
+      usages:
+        - digital-signature
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
+    original_status: No longer approved for digital signature generation
+    claim_ids:
+      - dsa-fips186-5-status
+  - institution: NIST
+    document_version: FIPS PUB 186-5 (2023-02-03)
+    scope:
+      usages:
+        - historical-signature-verification
+      lifecycle_stages:
+        - processing-protected-information
+    original_status: May be used to verify signatures generated prior to the implementation date of FIPS 186-5
+    claim_ids:
+      - dsa-fips186-5-legacy-verify
+gaps:
+  - Unknown DSA parameter lengths (L, N) do not trigger R16-A; evaluate fixed parameter configurations such as dsa-1024-160-signature (weak) or dsa-2048-224-signature (112-bit boundary, not R16-A).
+  - NIST IR 8547 §4.1.1 Table 2 omits DSA because FIPS 186-5 no longer approves DSA for new signature generation; a separate CRQC quantum-vulnerability citation for DSA requires its own primary source claim if needed.

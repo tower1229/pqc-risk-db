@@ -1,0 +1,155 @@
+schema_version: 0.4.0
+record_type: entity
+id: dsa-1024-160-signature
+name: DSA (L=1024, N=160) digital signatures
+synonyms:
+  - DSA 1024/160
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: configuration
+scheme_ref: dsa-signature-fips186
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  field_modulus_length:
+    value: 1024
+    unit: bits
+  subgroup_order_length:
+    value: 160
+    unit: bits
+parameter_claim_ids:
+  - dsa-1024-160-classical-strength
+cryptographic_analysis:
+  - security_property: signature-authenticity
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: Classical finite-field discrete logarithm (<= 80 bits estimated maximum security strength per NIST SP 800-57 Part 1 Rev. 5 Table 2 for L = 1024, N = 160).
+    conditions:
+      - Applies to DSA digital signatures with L = len(p) = 1024 bits and N = len(q) = 160 bits.
+    claim_ids:
+      - dsa-1024-160-classical-strength
+claims:
+  - claim_id: dsa-1024-160-classical-strength
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates a maximum classical security strength of <= 80 bits for FFC (DSA, DH, MQV) with L = 1024 bits and N = 160 bits (defined in FIPS 186-4 §4.2).
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      conditions:
+        - Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.
+    evidence_ids:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-4-dsa-and-p192-parameters
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-1024-160-r16-a
+    statement: DSA (L=1024, N=160) digital signatures meet R16-A because their NIST-estimated classical security strength (<= 80 bits) is strictly below 112 bits.
+    basis: classification_mapping
+    scope:
+      usages:
+        - digital-signature
+      security_properties:
+        - signature-authenticity
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      conditions:
+        - Applies to DSA digital signatures with L = 1024 bits and N = 160 bits.
+    evidence_ids:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    source_claim_ids:
+      - dsa-1024-160-classical-strength
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns FFC (DSA) with L = 1024 and N = 160 an estimated maximum classical security strength of <= 80 bits, strictly below 112 bits.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-1024-160-gen-disallowed
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 disallows DSA digital signature generation for (L, N) = (1024, 160) (< 112 bits of security strength); FIPS 186-5 §4 further removes approval for all DSA signature generation.
+    basis: source_statement
+    scope:
+      usages:
+        - digital-signature
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - fips186-5-dsa-rsa-ecdsa-scope
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: dsa-1024-160-verify-legacy
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 allows DSA signature verification for (512 <= L < 2048) or (160 <= N < 224) as Legacy use only.
+    basis: source_statement
+    scope:
+      usages:
+        - historical-signature-verification
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - processing-protected-information
+    evidence_ids:
+      - nist-sp800-131ar2-table2-digital-signatures
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - digital-signature
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+    original_status: Disallowed
+    claim_ids:
+      - dsa-1024-160-gen-disallowed
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - historical-signature-verification
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - processing-protected-information
+    original_status: Legacy use
+    claim_ids:
+      - dsa-1024-160-verify-legacy

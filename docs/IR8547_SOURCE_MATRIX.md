@@ -6,7 +6,7 @@ coverage. Rows 24–26 are available as `ml-kem-512`, `ml-kem-768`, and
 `ml-kem-1024`, with separate evidence for Table 5 and its selection guidance.
 The 20 items in Tables 6–8 are delivered in this report. Of these, SHA-1 has
 partial database coverage and 19 have no matching reviewed record. The
-public export contains 40 entities, 46 evidence records, and 214 claims.
+public export at the Table 5 milestone contained 40 entities, 46 evidence records, and 214 claims.
 The dated snapshots and row-level baseline counts below preserve the original
 comparison.
 

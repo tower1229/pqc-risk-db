@@ -1,0 +1,18 @@
+schema_version: 0.4.0
+record_type: evidence
+id: stevens-2009-md5-rogue-ca
+publisher: International Association for Cryptologic Research / Springer (CRYPTO 2009, LNCS 5677)
+title: "Short Chosen-Prefix Collisions for MD5 and the Creation of a Rogue CA Certificate"
+url: https://pure.tue.nl/ws/files/3191443/Metis227808.pdf
+archive_url: https://ir.cwi.nl/pub/13874
+document_id: "DOI: 10.1007/978-3-642-03356-8_4 (CRYPTO 2009, LNCS 5677, pp. 55-69); CWI pub/13874"
+document_version: Version of Record (August 2009; initial rogue CA proof-of-concept presented 2008-12-30, CWI pub/13874 dated 2008-12-01)
+locator: "Abstract, printed p. 55 (PDF p. 2); Section 4 and Table 3, printed pp. 61-63 (PDF pp. 8-10); Section 5 ('Rogue CA Certificate Construction') and Fig. 1, printed pp. 63-65 (PDF pp. 10-12); Section 6, printed pp. 65-66 (PDF pp. 12-13); Table 6 ('Collision complexities - Historical overview'), printed p. 68 (PDF p. 15)."
+source_published_at: 2009-08
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "Demonstrates a practical short chosen-prefix MD5 collision construction against X.509v3 certificate issuance: Section 4 reports that the collision-construction computation (~2^49 MD5 compression calls) averaged under a day on the authors' testbed, and Section 5 reports obtaining a browser-trusted rogue X.509v3 CA certificate (CA=TRUE) after multiple attempts against a commercial CA using predictable sequential serial numbers and validity periods. Table 6 and Section 6 also report MD5 collision complexity reduced from the 2^64 trivial birthday bound to ~2^16 compressions (identical-prefix) and ~2^39 compressions (general chosen-prefix)."
+content_sha256: 2d620f636471d81a06dc12544b46cfd1251f102237667c42db3eaab9f58d3388
+license_note: Academic publication (IACR/Springer) and CWI archive record; this record provides only a factual summary and source locator.

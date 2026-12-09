@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc7465-prohibiting-rc4-tls
+publisher: Internet Engineering Task Force (IETF)
+title: "Prohibiting RC4 Cipher Suites"
+url: https://www.rfc-editor.org/rfc/rfc7465.html
+document_id: RFC 7465
+document_version: Standards Track - Proposed Standard (February 2015; Updates RFC 2246, RFC 4346, RFC 5246; Updated by RFC 8996)
+locator: "Abstract, p. 1; Section 1 (Introduction), p. 2; Section 2 (Changes to TLS), pp. 2-3; Section 3 (Security Considerations), p. 3; Appendix A (RC4 Cipher Suites), p. 5."
+source_published_at: 2015-02
+accessed_at: 2026-12-09T04:26:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "§1 cites RC4 keystream bias cryptanalysis (AlFardan et al. 2013, requiring 2^26 sessions or 13*2^30 encryptions to recover repeatedly encrypted plaintexts) as leaving RC4 insufficient for TLS sessions. §2 normatively requires across all TLS versions that TLS clients MUST NOT include RC4 cipher suites in ClientHello, TLS servers MUST NOT select an RC4 cipher suite, and servers MUST terminate the handshake if a client offers only RC4 cipher suites (MAY send insufficient_security fatal alert)."
+license_note: IETF RFC (BCP 78); this record provides only a factual summary, normative terms, and source locator.

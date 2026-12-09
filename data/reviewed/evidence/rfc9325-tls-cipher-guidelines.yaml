@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc9325-tls-cipher-guidelines
+publisher: Internet Engineering Task Force (IETF)
+title: Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)
+url: https://www.rfc-editor.org/rfc/rfc9325.txt
+document_id: RFC 9325
+document_version: BCP 195, November 2022
+locator: §4.1 (General Guidelines, pp. 13-14).
+source_published_at: 2022-11
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "Implementations MUST NOT negotiate cipher suites with NULL encryption (no confidentiality) and MUST NOT negotiate cipher suites offering less than 112 bits of security, including 40-bit and 56-bit export-level encryption. Static RSA (TLS_RSA_WITH_*) SHOULD NOT be negotiated (subsequently updated to MUST NOT in (D)TLS 1.2 by RFC 10015)."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

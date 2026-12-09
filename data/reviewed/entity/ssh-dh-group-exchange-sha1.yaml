@@ -1,0 +1,85 @@
+schema_version: 0.4.0
+record_type: entity
+id: ssh-dh-group-exchange-sha1
+name: diffie-hellman-group-exchange-sha1
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: registry_mapping
+identifiers:
+  - namespace: iana.ssh.kex
+    value: diffie-hellman-group-exchange-sha1
+    claim_ids:
+      - ssh-dh-gex-sha1-iana-row
+registry:
+  name: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
+  original_status: "OK to implement: SHOULD NOT"
+  claim_ids:
+    - ssh-dh-gex-sha1-iana-row
+parameters:
+  kex_hash:
+    value: SHA-1
+parameter_claim_ids:
+  - ssh-dh-gex-sha1-definition
+targets:
+  - entity_ref: ssh-kex-gex-sha1-method
+    claim_ids:
+      - ssh-dh-gex-sha1-definition
+assessment_gaps:
+  - assessment_status: needs_parameters
+    scope:
+      usages:
+        - ssh-key-exchange-group-size
+      conditions:
+        - Determining whether the dynamically negotiated safe-prime MODP group modulus length len(p) is below 2048 bits (short-group R16-A check only).
+    missing_information:
+      - Actual negotiated MODP prime modulus bit length len(p) (RFC 4419 §3 min/n/max and server-selected p).
+    claim_ids:
+      - ssh-dh-gex-sha1-definition
+claims:
+  - claim_id: ssh-dh-gex-sha1-iana-row
+    statement: IANA SSH Key Exchange Method Names (ssh-parameters-16, row updated 2021-09-14) registers diffie-hellman-group-exchange-sha1 with OK to implement = SHOULD NOT (RFC 4419 / RFC 9142).
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+    evidence_ids:
+      - iana-ssh-parameters-kex
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-dh-gex-sha1-definition
+    statement: RFC 4419 §3 defines diffie-hellman-group-exchange-sha1 as finite-field Diffie-Hellman key exchange with SHA-1 where the client sends min || n || max and the server selects a safe prime p and generator g dynamically; the identifier does not fix len(p) and does not bind the exchange to SP 800-56A conformance or MQV.
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+      parameters:
+        kex_hash:
+          value: SHA-1
+      conditions:
+        - Negotiated group size depends on the runtime exchange and server moduli configuration.
+    evidence_ids:
+      - rfc4419-ssh-dh-group-exchange
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ssh-dh-gex-sha1-rfc9142-status
+    statement: RFC 9142 §3.2.1 Table 9 and §4 Table 12 recommend SHOULD NOT for diffie-hellman-group-exchange-sha1 and note per RFC 8270 that MODP groups < 2048 bits MUST NOT be used.
+    basis: source_statement
+    scope:
+      usages:
+        - ssh-key-exchange
+    evidence_ids:
+      - rfc9142-ssh-kex-guidance
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 9142 (2022-01)
+    scope:
+      usages:
+        - ssh-key-exchange
+    original_status: SHOULD NOT
+    claim_ids:
+      - ssh-dh-gex-sha1-rfc9142-status
+gaps:
+  - Unknown negotiated modulus len(p) blocks only the short-group determination (needs_parameters); linked ssh-kex-gex-sha1-method independently records the RFC 9142 §1.2.2 SHA-1 hash cap (~80 bits) without binding RFC 4419 SSH group exchange to SP 800-56A or MQV.

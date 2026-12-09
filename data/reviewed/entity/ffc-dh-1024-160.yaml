@@ -1,0 +1,171 @@
+schema_version: 0.4.0
+record_type: entity
+id: ffc-dh-1024-160
+name: Finite Field DH (L=1024, N=160)
+synonyms:
+  - FFC DH 1024/160
+  - DH-1024-160
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: scheme
+identifiers: []
+parameter_set_fixed: true
+parameters:
+  field_modulus_length:
+    value: 1024
+    unit: bits
+  subgroup_order_length:
+    value: 160
+    unit: bits
+parameter_claim_ids:
+  - ffc-dh-1024-160-classical-strength
+cryptographic_analysis:
+  - security_property: key-establishment-secrecy
+    classical_status: known_weakness
+    quantum_status: known_vulnerability
+    attack_model: Classical finite-field discrete logarithm (<= 80 bits estimated maximum security strength per NIST SP 800-57 Part 1 Rev. 5 Table 2); quantum Shor's algorithm on a CRQC also applies.
+    conditions:
+      - Applies to finite-field Diffie-Hellman with L = len(p) = 1024 bits and N = len(q) = 160 bits (the legacy SP 800-56A FA parameter-size set).
+      - Falls outside the current SP 800-56A Rev. 3 approved parameter sets (FB/FC and Appendix D safe-prime groups >= 112 bits) modeled by ffc-dh-mqv-sp80056a.
+    claim_ids:
+      - ffc-dh-1024-160-classical-strength
+      - ffc-dh-1024-160-crqc
+claims:
+  - claim_id: ffc-dh-1024-160-classical-strength
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates a maximum classical security strength of <= 80 bits for FFC (DSA, DH, MQV) with L = 1024 bits and N = 160 bits.
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      conditions:
+        - Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3 approved sets modeled by ffc-dh-mqv-sp80056a.
+    evidence_ids:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-1024-160-r16-a
+    statement: Finite-field DH with L = 1024 bits and N = 160 bits meets R16-A because its NIST-estimated classical security strength (<= 80 bits) is strictly below 112 bits.
+    basis: classification_mapping
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      conditions:
+        - Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3 approved sets modeled by ffc-dh-mqv-sp80056a.
+    evidence_ids:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    source_claim_ids:
+      - ffc-dh-1024-160-classical-strength
+    rule_id: R16-A
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns FFC (L = 1024, N = 160) an estimated maximum classical security strength of <= 80 bits, strictly below 112 bits.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-1024-160-crqc
+    statement: NIST IR 8547 §2.1.2 identifies finite-field Diffie-Hellman key-establishment algorithms as vulnerable to Shor's algorithm on a CRQC.
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-1024-160-qv
+    statement: Finite-field DH (L=1024, N=160) is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
+    basis: classification_mapping
+    scope:
+      usages:
+        - key-agreement
+      security_properties:
+        - key-establishment-secrecy
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
+    evidence_ids:
+      - nist-ir8547-key-establishment
+    source_claim_ids:
+      - ffc-dh-1024-160-crqc
+    rule_id: M-QV-001
+    methodology_version: 0.2.0
+    risk_level: quantum-vulnerable
+    rationale: Finite-field Diffie-Hellman is vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness is tracked separately in its own scope.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: ffc-dh-1024-160-disallowed
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 disallows finite-field DH and MQV key agreement with (len(p), len(q)) = (1024, 160) (< 112 bits of security strength).
+    basis: source_statement
+    scope:
+      usages:
+        - key-agreement
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Federal Government finite-field DH key agreement under NIST SP 800-131A Rev. 2 Table 4.
+    evidence_ids:
+      - nist-sp800-131ar2-table4-5-key-establishment
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      usages:
+        - key-agreement
+      parameters:
+        field_modulus_length:
+          value: 1024
+          unit: bits
+        subgroup_order_length:
+          value: 160
+          unit: bits
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Federal Government finite-field DH key agreement under NIST SP 800-131A Rev. 2 Table 4.
+    original_status: Disallowed
+    claim_ids:
+      - ffc-dh-1024-160-disallowed
+gaps:
+  - SP 800-57 Part 1 Rev. 5 Table 2 lists discrete FFC parameter pairs; non-listed parameter sizes require FIPS 140 IG 7.5 estimation.

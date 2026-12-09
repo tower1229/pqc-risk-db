@@ -1,0 +1,124 @@
+schema_version: 0.4.0
+record_type: entity
+id: tls-dh-anon-key-exchange
+name: TLS anonymous Diffie-Hellman key exchange (DH_anon)
+synonyms:
+  - TLS_DH_anon_*
+  - Anonymous Diffie-Hellman in TLS 1.2
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+specification_status: deprecated
+entity_type: scheme
+parameter_set_fixed: false
+identifiers: []
+cryptographic_analysis:
+  - security_property: peer-authentication
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: Active man-in-the-middle impersonation and interception without server or client authentication.
+    conditions:
+      - A TLS anonymous Diffie-Hellman (DH_anon) cipher suite is actually negotiated for the connection (and no independent out-of-band channel authenticates the Finished messages).
+      - Applies specifically to peer authentication; record encryption confidentiality against purely passive eavesdroppers is provided separately by the negotiated bulk cipher (e.g., AES-128-CBC).
+    claim_ids:
+      - tls-dh-anon-no-authentication
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 5246 (August 2008)
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      conditions:
+        - Use of DH_anon cipher suites in TLS 1.2 under RFC 5246 Appendix A.5.
+    original_status: MUST NOT be used unless the application layer has specifically requested to allow anonymous key exchange
+    applies_from: 2008-08
+    claim_ids:
+      - tls-dh-anon-rfc5246-restriction
+  - institution: IETF
+    document_version: RFC 10015 (July 2026)
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      conditions:
+        - Offering or selecting DH_anon cipher suites in (D)TLS 1.2 connections under RFC 10015 §2 and §5.1 Table 1.
+    original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2
+    applies_from: 2026-07
+    claim_ids:
+      - tls-dh-anon-rfc10015-prohibition
+assessment_gaps:
+  - assessment_status: needs_context
+    scope:
+      usages:
+        - tls-endpoint-configuration
+      security_properties:
+        - peer-authentication
+      conditions:
+        - Endpoint supports or lists a DH_anon cipher suite without confirming that the suite is actually negotiated on the evaluated connection.
+    missing_information:
+      - Whether a DH_anon cipher suite is actually negotiated on the evaluated connection rather than merely enabled in configuration.
+    claim_ids:
+      - tls-dh-anon-no-authentication
+claims:
+  - claim_id: tls-dh-anon-no-authentication
+    statement: RFC 5246 Appendix A.5 and Appendix F.1.1.1 specify that DH_anon cipher suites authenticate neither party and provide protection only against passive eavesdropping, leaving connections vulnerable to active man-in-the-middle attacks unless an independent tamper-proof channel verifies the Finished messages.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      security_properties:
+        - peer-authentication
+      attack_model: Active man-in-the-middle impersonation and interception without server or client authentication.
+      conditions:
+        - A TLS anonymous Diffie-Hellman (DH_anon) cipher suite is actually negotiated for the connection (and no independent out-of-band channel authenticates the Finished messages).
+        - Applies specifically to peer authentication; record encryption confidentiality against purely passive eavesdroppers is provided separately by the negotiated bulk cipher (e.g., AES-128-CBC).
+    evidence_ids:
+      - rfc5246-tls12-rsa-null-anon
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-dh-anon-r16-c
+    statement: Actual negotiation of a TLS DH_anon cipher suite meets R16-C for peer authentication because the specification omits both server and client authentication, leaving the connection open to active man-in-the-middle attacks.
+    basis: classification_mapping
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      security_properties:
+        - peer-authentication
+      attack_model: Active man-in-the-middle impersonation and interception without server or client authentication.
+      conditions:
+        - A TLS anonymous Diffie-Hellman (DH_anon) cipher suite is actually negotiated for the connection (and no independent out-of-band channel authenticates the Finished messages).
+        - Applies specifically to peer authentication; record encryption confidentiality against purely passive eavesdroppers is provided separately by the negotiated bulk cipher (e.g., AES-128-CBC).
+    evidence_ids:
+      - rfc5246-tls12-rsa-null-anon
+    source_claim_ids:
+      - tls-dh-anon-no-authentication
+    rule_id: R16-C
+    methodology_version: 0.2.0
+    risk_level: weak
+    rationale: RFC 5246 Appendix A.5 and F.1.1.1 explicitly define DH_anon as completely unauthenticated against active MitM, satisfying R16-C for peer-authentication. Record confidentiality against passive eavesdroppers is not absent when paired with an encryption cipher such as AES-128-CBC.
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-dh-anon-rfc5246-restriction
+    statement: RFC 5246 Appendix A.5 requires that anonymous Diffie-Hellman cipher suites MUST NOT be used by TLS 1.2 implementations unless the application layer has specifically requested to allow anonymous key exchange.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      conditions:
+        - Use of DH_anon cipher suites in TLS 1.2 under RFC 5246 Appendix A.5.
+    evidence_ids:
+      - rfc5246-tls12-rsa-null-anon
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: tls-dh-anon-rfc10015-prohibition
+    statement: RFC 10015 §2 and §5.1 Table 1 deprecate non-ephemeral and anonymous FFDH cipher suites (including TLS_DH_anon_WITH_AES_128_CBC_SHA256) in (D)TLS 1.2, requiring that clients MUST NOT offer and servers MUST NOT select them.
+    basis: source_statement
+    scope:
+      usages:
+        - tls-anonymous-handshake
+      conditions:
+        - Offering or selecting DH_anon cipher suites in (D)TLS 1.2 connections under RFC 10015 §2 and §5.1 Table 1.
+    evidence_ids:
+      - rfc10015-deprecating-tls12-dh-rsa
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+gaps:
+  - Record-layer encryption confidentiality (e.g., AES-128-CBC) is separate from the missing peer authentication of DH_anon.

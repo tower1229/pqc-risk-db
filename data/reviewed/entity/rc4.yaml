@@ -1,0 +1,172 @@
+schema_version: 0.4.0
+record_type: entity
+entity_type: scheme
+id: rc4
+name: RC4
+synonyms:
+  - ARC4
+  - ARCFOUR
+identifiers: []
+parameter_set_fixed: false
+specification_status: unknown
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'
+claims:
+  - claim_id: rc4-nomore-https-tls-attack
+    basis: source_statement
+    statement: Vanhoef and Piessens (USENIX Security 2015, 'RC4 NOMORE', Abstract, §2.3, §6.1-§6.3) demonstrated a practical keystream-bias attack compromising confidentiality of repeatedly encrypted HTTPS session secrets over TLS using RC4 (where initial keystream bytes are not discarded), assuming large ciphertext capture volumes and attacker-controlled known-plaintext framing across persistent connections.
+    scope:
+      usages:
+        - https-over-tls
+      security_properties:
+        - confidentiality
+      attack_model: Statistical RC4 keystream-bias plaintext recovery against repeatedly encrypted HTTPS secrets over TLS (Vanhoef and Piessens, USENIX Security 2015).
+      conditions:
+        - TLS endpoints negotiate an RC4 cipher suite for HTTPS without discarding biased initial keystream bytes.
+        - A target secret (such as a session cookie) is repeatedly encrypted across large ciphertext volumes with known-plaintext framing and alignment.
+    evidence_ids:
+      - vanhoef-piessens-2015-rc4-nomore
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: rc4-nomore-https-tls-r16-b
+    basis: classification_mapping
+    statement: RC4 used in HTTPS over TLS sessions exposed to repeated secret encryption and known-plaintext framing meets R16-B.
+    rationale: Vanhoef and Piessens (USENIX Security 2015, §6) publicly demonstrated practical confidentiality compromise of a repeatedly encrypted HTTPS session cookie over TLS RC4 by exploiting inherent RC4 keystream biases under large-volume capture and known-plaintext framing. This R16-B mapping applies only when RC4 is negotiated in a session satisfying those prerequisites; mere implementation support, TLS prohibition policy, or unspecified RC4 usage do not prove a given session is compromised.
+    scope:
+      usages:
+        - https-over-tls
+      security_properties:
+        - confidentiality
+      attack_model: Statistical RC4 keystream-bias plaintext recovery against repeatedly encrypted HTTPS secrets over TLS (Vanhoef and Piessens, USENIX Security 2015).
+      conditions:
+        - TLS endpoints negotiate an RC4 cipher suite for HTTPS without discarding biased initial keystream bytes.
+        - A target secret (such as a session cookie) is repeatedly encrypted across large ciphertext volumes with known-plaintext framing and alignment.
+    evidence_ids:
+      - vanhoef-piessens-2015-rc4-nomore
+    source_claim_ids:
+      - rc4-nomore-https-tls-attack
+    rule_id: R16-B
+    methodology_version: 0.2.0
+    risk_level: weak
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: rc4-nomore-wpa-tkip-attack
+    basis: source_statement
+    statement: Vanhoef and Piessens (USENIX Security 2015, Abstract, §2.2, §5.1-§5.4) demonstrated a practical RC4 keystream-bias attack against WPA-TKIP that compromises both confidentiality and message integrity by exploiting per-packet TSC-derived RC4 keys together with TKIP's invertible Michael MIC and CRC ICV under repeated identical-packet transmission, enabling packet decryption and 64-bit MIC key recovery while the PTK remains unchanged.
+    scope:
+      usages:
+        - wpa-tkip
+      security_properties:
+        - confidentiality
+        - message-integrity
+      attack_model: Per-TSC RC4 keystream-bias attack exploiting TKIP's CRC and Michael MIC structure under repeated identical-packet transmission (Vanhoef and Piessens, USENIX Security 2015).
+      conditions:
+        - Wireless network uses WPA-TKIP with per-packet RC4 keys derived from the public TKIP Sequence Counter (TSC).
+        - Attacker can induce repeated transmission of identical packets within one PTK lifetime and capture the wireless ciphertext.
+    evidence_ids:
+      - vanhoef-piessens-2015-rc4-nomore
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: rc4-nomore-wpa-tkip-r16-b
+    basis: classification_mapping
+    statement: RC4 used within WPA-TKIP wireless links under repeated identical-packet transmission meets R16-B.
+    rationale: Vanhoef and Piessens (USENIX Security 2015, §5) publicly demonstrated practical WPA-TKIP packet decryption and 64-bit Michael MIC key recovery by exploiting per-TSC RC4 keystream biases alongside TKIP's CRC and Michael MIC under repeated identical-packet transmission. This R16-B mapping is scoped to WPA-TKIP deployments meeting those protocol and traffic prerequisites.
+    scope:
+      usages:
+        - wpa-tkip
+      security_properties:
+        - confidentiality
+        - message-integrity
+      attack_model: Per-TSC RC4 keystream-bias attack exploiting TKIP's CRC and Michael MIC structure under repeated identical-packet transmission (Vanhoef and Piessens, USENIX Security 2015).
+      conditions:
+        - Wireless network uses WPA-TKIP with per-packet RC4 keys derived from the public TKIP Sequence Counter (TSC).
+        - Attacker can induce repeated transmission of identical packets within one PTK lifetime and capture the wireless ciphertext.
+    evidence_ids:
+      - vanhoef-piessens-2015-rc4-nomore
+    source_claim_ids:
+      - rc4-nomore-wpa-tkip-attack
+    rule_id: R16-B
+    methodology_version: 0.2.0
+    risk_level: weak
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: rc4-rfc7465-tls-prohibition
+    basis: source_statement
+    statement: RFC 7465 (§1 and §2, Standards Track - Proposed Standard, February 2015; updating RFC 2246, RFC 4346, and RFC 5246; updated by RFC 8996) cites RC4 keystream-bias cryptanalysis (AlFardan et al. 2013) and normatively prohibits RC4 across all TLS versions—TLS clients MUST NOT include RC4 cipher suites in ClientHello, TLS servers MUST NOT select an RC4 cipher suite, and servers MUST terminate the handshake if a client offers only RC4 cipher suites (MAY send insufficient_security fatal alert).
+    scope:
+      usages:
+        - tls-record-protection
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Applies to TLS clients and servers across all TLS versions under IETF RFC 7465; normative prohibition is distinct from proving that a specific non-TLS or unnegotiated RC4 occurrence satisfies practical attack prerequisites.
+    evidence_ids:
+      - rfc7465-prohibiting-rc4-tls
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+  - claim_id: rc4-missing-prerequisites-boundary
+    basis: source_statement
+    statement: Vanhoef and Piessens (USENIX Security 2015, §5-§6) demonstrate practical RC4 plaintext recovery under specific protocol and traffic prerequisites (repeatedly encrypted fixed secrets in TLS/HTTPS or repeated identical packets in WPA-TKIP), while RFC 7465 (§2) defines a TLS negotiation prohibition. Observing only that an implementation supports RC4, citing RFC 7465's prohibition alone, or observing RC4 without confirmed protocol usage and attack prerequisites does not establish that a given session has been compromised.
+    scope:
+      usages:
+        - unspecified
+      security_properties:
+        - confidentiality
+      conditions:
+        - Only implementation support for RC4, a policy prohibition (such as RFC 7465), or an unspecified RC4 usage is observed without confirming active negotiation and practical bias-exploitation prerequisites (repeated target plaintext and sufficient ciphertext volume).
+    evidence_ids:
+      - vanhoef-piessens-2015-rc4-nomore
+      - rfc7465-prohibiting-rc4-tls
+    review_status: reviewed
+    reviewed_at: '2026-12-09T05:13:33Z'
+cryptographic_analysis:
+  - security_property: confidentiality
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: Statistical keystream-bias plaintext recovery against RC4 in HTTPS/TLS and WPA-TKIP (Vanhoef and Piessens, USENIX Security 2015).
+    conditions:
+      - Requires active RC4 use under protocol conditions allowing repeated encryption of target plaintext and large ciphertext capture (plus known-plaintext framing in HTTPS/TLS or per-TSC key construction in WPA-TKIP).
+      - Implementation support alone, policy prohibition alone, or unknown usage do not confirm session compromise.
+    claim_ids:
+      - rc4-nomore-https-tls-attack
+      - rc4-nomore-wpa-tkip-attack
+  - security_property: message-integrity
+    classical_status: known_weakness
+    quantum_status: unknown
+    attack_model: WPA-TKIP 64-bit Michael MIC key recovery via per-TSC RC4 keystream bias decryption (Vanhoef and Piessens, USENIX Security 2015).
+    conditions:
+      - Specific to WPA-TKIP combining per-TSC RC4 encryption with TKIP's invertible Michael MIC and CRC ICV.
+    claim_ids:
+      - rc4-nomore-wpa-tkip-attack
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 7465 (Proposed Standard, 2015-02; updated by RFC 8996)
+    scope:
+      usages:
+        - tls-record-protection
+      lifecycle_stages:
+        - applying-protection
+      conditions:
+        - Applies to TLS clients and servers across all TLS versions under IETF RFC 7465; normative prohibition is distinct from proving that a specific non-TLS or unnegotiated RC4 occurrence satisfies practical attack prerequisites.
+    original_status: MUST NOT negotiate RC4 cipher suites in TLS (clients MUST NOT offer; servers MUST NOT select and MUST terminate RC4-only handshakes)
+    stance_date: 2015-02
+    applies_from: 2015-02
+    claim_ids:
+      - rc4-rfc7465-tls-prohibition
+assessment_gaps:
+  - assessment_status: needs_context
+    scope:
+      usages:
+        - unspecified
+      security_properties:
+        - confidentiality
+      conditions:
+        - Only implementation support for RC4, a policy prohibition (such as RFC 7465), or an unspecified RC4 usage is observed without confirming active negotiation and practical bias-exploitation prerequisites (repeated target plaintext and sufficient ciphertext volume).
+    missing_information:
+      - Confirm actual protocol usage, whether RC4 is negotiated on active sessions (rather than merely compiled or supported), key-length/stream-discard configuration, and whether repeated target plaintext and sufficient ciphertext capture conditions exist before assigning R16-B.
+    claim_ids:
+      - rc4-missing-prerequisites-boundary
+gaps:
+  - Named TLS RC4 cipher suites (listed in RFC 7465 Appendix A) and protocol-version profiles are tracked separately from this standalone cipher primitive.
+  - RC4 originated as a proprietary stream cipher without a single formal international specification; specification_status is retained as unknown pending a canonical specification reference.
+  - Classical key-length strength under R16-A (for example, 40-bit export RC4 versus 128-bit RC4) depends on the negotiated key length and is not asserted here without observed key-length parameters.

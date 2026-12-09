@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: fips186-5-dsa-rsa-ecdsa-scope
+publisher: National Institute of Standards and Technology
+title: "Digital Signature Standard (DSS)"
+url: https://doi.org/10.6028/NIST.FIPS.186-5
+document_id: FIPS PUB 186-5
+document_version: Final
+locator: §4 (printed p. 16, PDF p. 25, DSA no longer approved for generation), §5.1 (printed p. 16, PDF p. 25, RSA even modulus >= 2048 bits), and §6.1 Table 1 (printed pp. 20–21, PDF pp. 29–30, ECDSA len(n) >= 224 bits).
+source_published_at: '2023-02-03'
+accessed_at: '2026-12-09T04:25:00Z'
+specification_status: final
+excerpt: "This standard no longer approves the DSA for digital signature generation. However, the DSA may be used to verify signatures generated prior to the implementation date of this standard. §5.1 specifies RSA modulus bit length even and >= 2048 bits. §6.1 Table 1 lists ECDSA len(n) 224-255 as approximately len(n)/2; at least 112 bits."
+license_note: This record provides only a factual summary, brief quotation, and source locator.
+review_status: reviewed
+reviewed_at: '2026-12-09T05:13:33Z'

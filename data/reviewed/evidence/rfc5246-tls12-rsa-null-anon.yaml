@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: rfc5246-tls12-rsa-null-anon
+publisher: Internet Engineering Task Force (IETF)
+title: The Transport Layer Security (TLS) Protocol Version 1.2
+url: https://www.rfc-editor.org/rfc/rfc5246.txt
+document_id: RFC 5246
+document_version: August 2008
+locator: §7.4.7.1 (pp. 58-60), Appendix A.5 (pp. 74-76), Appendix F.1.1.1 (pp. 91-92), and Appendix F.1.1.2 (p. 92).
+source_published_at: 2008-08
+accessed_at: '2026-12-09T04:26:08Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: deprecated
+excerpt: "RFC 5246 defines static RSA key exchange with PKCS#1 v1.5 and Bleichenbacher countermeasures (§7.4.7.1, F.1.1.2), specifies TLS_NULL_WITH_NULL_NULL as the unnegotiable initial state (A.5), defines TLS_RSA_WITH_NULL_SHA256 (0x00,0x3B) and TLS_DH_anon_WITH_AES_128_CBC_SHA256 (0x00,0x6C), and warns that anonymous DH is vulnerable to active MitM (A.5, F.1.1.1)."
+license_note: This record provides a project-authored factual summary and source locator. Refer to the IETF Trust for the source material's terms.

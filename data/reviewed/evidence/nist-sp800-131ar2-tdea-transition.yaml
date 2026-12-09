@@ -1,0 +1,17 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-sp800-131ar2-tdea-transition
+publisher: National Institute of Standards and Technology
+title: "Transitioning the Use of Cryptographic Algorithms and Key Lengths"
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf
+document_id: NIST SP 800-131A
+document_version: Revision 2 (Final, March 2019; Revision 3 Initial Public Draft posted 2024-10-21)
+locator: "Section 2 ('Encryption and Decryption Using Block Cipher Algorithms') and Table 1 ('Approval Status of Symmetric Algorithms Used for Encryption and Decryption'), printed pp. 6-7 (PDF pp. 12-13)."
+source_published_at: 2019-03
+accessed_at: 2026-12-09T04:27:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "Table 1 and §2 reaffirm that two-key TDEA is disallowed for applying encryption protection (without the post-2023 3TDEA exception clause) and allow two-key TDEA for legacy decryption of already-protected data only in modes specified in NIST SP 800-38A. Three-key TDEA encryption is deprecated through December 31, 2023 (existing applications only, approved modes, subject to SP 800-67's limit of <= 2^20 64-bit data blocks per key bundle) and disallowed after December 31, 2023 unless specifically allowed by other NIST guidance; three-key TDEA decryption of already-protected data is allowed for legacy use."
+content_sha256: 5c81a1095e0eee35ce0e627b8cc672c1c2239367b0de9bb53d7271c9ab9d7d27
+license_note: U.S. government publication; this record provides a factual summary and source locator.

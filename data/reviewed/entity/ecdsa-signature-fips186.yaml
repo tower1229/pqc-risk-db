@@ -121,6 +121,19 @@ claims:
   - nist-ir8547-signature-transition
   review_status: reviewed
   reviewed_at: '2026-12-08T05:00:51Z'
+- claim_id: ecdsa-signature-order-threshold
+  statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (f = 160-223 vs f = 224-255) and NIST SP 800-131A Rev. 2 §3 Table 2 (len(n) < 224 vs len(n) >= 224) establish that determining whether an ECDSA signature key meets the 112-bit classical security strength threshold requires knowing the base-point order bit length len(n).
+  basis: source_statement
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Applies only to determining whether an ECDSA key's actual named curve and base-point order bit length len(n) meet the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (len(n) >= 224 bits).
+  evidence_ids:
+  - nist-sp800-57pt1r5-table2-asymmetric-strengths
+  - nist-sp800-131ar2-table2-digital-signatures
+  review_status: reviewed
+  reviewed_at: '2026-12-09T05:13:33Z'
 institutional_stances:
 - institution: NIST
   document_version: October 2026 Final
@@ -181,3 +194,14 @@ institutional_stances:
   applies_until: '2031'
 gaps:
 - §4.1.1 Table 2 gives no separate authorization for verifying historical ECDSA signatures after 2035. Specific verification cases require additional applicable guidance.
+assessment_gaps:
+- assessment_status: needs_parameters
+  scope:
+    usages:
+    - digital-signature
+    conditions:
+    - Applies only to determining whether an ECDSA key's actual named curve and base-point order bit length len(n) meet the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (len(n) >= 224 bits).
+  claim_ids:
+  - ecdsa-signature-order-threshold
+  missing_information:
+  - Actual named curve and base-point order bit length len(n) (measured by len(n), not certificate encoding or signature length).

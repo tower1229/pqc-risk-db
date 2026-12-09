@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: drown-usenix2016-ssl20-oracle
+publisher: USENIX Association (25th USENIX Security Symposium)
+title: "DROWN: Breaking TLS using SSLv2"
+url: https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_aviram.pdf
+document_id: USENIX Security 2016, pp. 689-706
+document_version: August 2016
+locator: Abstract (p. 689) and §1 (Introduction, pp. 689-690).
+source_published_at: 2016-08
+accessed_at: '2026-12-09T04:26:55Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "General DROWN exploits protocol-level flaws in SSLv2 with 40-bit export cipher suites as a Bleichenbacher RSA padding oracle to decrypt an RSA ciphertext (encrypted premaster secret under a 2048-bit RSA modulus) from a passively collected TLS 1.2 handshake when the RSA key is reused across TLS and SSLv2, compromising the target TLS session's confidentiality. An OpenSSL-specific SSLv2 implementation variant is also demonstrated."
+license_note: This record provides a project-authored factual summary and source locator. Refer to USENIX and the authors for the source material's terms.

@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: smack-freak-sp2015-rsa-export
+publisher: IEEE Symposium on Security and Privacy (IEEE S&P 2015)
+title: "A Messy State of the Union: Taming the Composite State Machines of TLS"
+url: https://www.ieee-security.org/TC/SP2015/papers-archived/6949a535.pdf
+document_id: doi:10.1109/SP.2015.39
+document_version: IEEE S&P 2015, pp. 535-552
+locator: "§V-D (FREAK: Server Impersonation Using RSA Export Downgrade, pp. 544-545)."
+source_published_at: 2015-05
+accessed_at: '2026-12-09T04:27:45Z'
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: not_applicable
+excerpt: "When a server supports RSA_EXPORT (with <= 512-bit ephemeral RSA modulus, often cached/reused) and a client exhibits a state-machine composition bug accepting ServerKeyExchange during a non-export RSA handshake (OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE), an active MitM can downgrade the handshake and factor the 512-bit ephemeral RSA key to break server authentication and session confidentiality."
+license_note: This record provides a project-authored factual summary and source locator. Refer to IEEE and the authors for the source material's terms.

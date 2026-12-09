@@ -1,0 +1,16 @@
+schema_version: 0.4.0
+record_type: evidence
+id: nist-fr-2005-fips46-3-withdrawal
+publisher: National Institute of Standards and Technology (U.S. Department of Commerce)
+title: "Announcing Approval of the Withdrawal of Federal Information Processing Standard (FIPS) 46-3, Data Encryption Standard (DES); FIPS 74, Guidelines for Implementing and Using the NBS Data Encryption Standard; and FIPS 81, DES Modes of Operation"
+url: https://www.federalregister.gov/documents/2005/05/19/05-9945/announcing-approval-of-the-withdrawal-of-federal-information-processing-standard-fips-46-3-data
+document_id: 70 FR 28907 (FR Doc. 05-9945)
+document_version: Final Notice (2005-05-19)
+locator: "70 FR 28907-28908, SUMMARY, DATES, and SUPPLEMENTARY INFORMATION (responses regarding withdrawal of FIPS 46-3, FIPS 74, and FIPS 81)."
+source_published_at: 2005-05-19
+accessed_at: 2026-12-09T04:28:00Z
+reviewed_at: '2026-12-09T05:13:33Z'
+review_status: reviewed
+specification_status: final
+excerpt: "The Secretary of Commerce approved withdrawal of FIPS 46-3 (DES), FIPS 74, and FIPS 81 effective May 19, 2005 because FIPS 46-3, DES, no longer provides the security needed to protect Federal government information. Federal organizations are encouraged to use FIPS 197 (AES) or, for some applications, TDEA specified in NIST SP 800-67."
+license_note: U.S. Federal Register public notice; this record provides a factual summary and source locator.
