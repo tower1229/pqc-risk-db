@@ -12,8 +12,8 @@ export function publicDataset(dataset) {
     schema_version, methodology_version,
     entities: entities.map((entity) => ({
       ...pick(entity, ['id', 'name', 'entity_type', 'identifiers', 'synonyms', 'parameters',
-        'parameter_claim_ids', 'scheme_ref', 'components', 'targets', 'assessments',
-        'cryptographic_analysis', 'institutional_stances', 'operational_assumptions']),
+        'parameter_claim_ids', 'parameter_requirements', 'parameter_rules', 'scheme_ref', 'components',
+        'targets', 'assessments', 'cryptographic_analysis', 'institutional_stances', 'operational_assumptions']),
       claims: entity.claims.map((claim) => pick(claim, ['claim_id', 'basis', 'statement', 'scope',
         'evidence_ids', 'source_claim_ids', 'rule_id', 'methodology_version', 'risk_level', 'rationale'])),
     })),

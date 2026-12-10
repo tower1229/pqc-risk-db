@@ -25,7 +25,7 @@ For JOSE, `identifiers[].claim_ids` supports identity and `registry.claim_ids` s
 - `institutional_stances` preserves the issuer, source version, original wording, scoping conditions, and supporting claims. `deadline` is a migration completion date; `applies_from` and `applies_until` are the bounds of the stated period. Keep the source's date precision.
 - `review_status` and `reviewed_at` describe the disposition and timing of source review. Reviewed records and claims require a date. See the [source policy](../SOURCE_POLICY.md) for publication and revision dates, versions, and locators.
 
-The public YAML and full query no longer carry embedded audit identity objects in `review`. The existing `export:public` field set is unchanged. Evidence URLs, versions, locators, review dates, and claim links remain available.
+The public YAML and full query no longer carry embedded audit identity objects in `review`. `export:public` exposes `parameter_requirements`, `parameter_rules`, and derived `assessments[].parameter_rule_ids` alongside the existing public entity, claim, and evidence fields. Evidence URLs, versions, locators, review dates, and claim links remain available.
 
 ## Derived assessments
 
@@ -33,7 +33,7 @@ Each `assessment_gaps` entry gives a `scope`, an `assessment_status`, `missing_i
 
 1. Group by the entire scope. Scope lists are treated as unordered sets for grouping, and string values are compared verbatim. Use consistent wording for equivalent conditions and keep scopes distinct where their meaning differs.
 2. A matching explicit gap takes precedence and carries the applicable claim IDs. Such a gap yields `unknown`, with `risk_level` omitted for `not_applicable`.
-3. In a scope with no explicit gap, a supported `weak` mapping takes precedence. Opposing quantum mappings in the same scope yield `disputed` and `unknown`, with both claim IDs. Mappings for different scopes remain separate.
+3. In a scope with no explicit gap, classical `weak` mappings and quantum mappings are emitted independently so that neither dimension hides the other. Opposing quantum mappings in the same scope yield `disputed` and `unknown`, with both claim IDs. When `parameter_rules` reference a mapping or its supporting source claims, the derived assessment carries their sorted `parameter_rule_ids`. Multiple `parameter_rule_ids` on one assessment combine in disjunctive normal form (OR across listed rules, where each rule's `all_of` conditions are ANDed): the assessment applies if any listed rule matches, does not apply if all listed rules evaluate to not matched, and is indeterminate if no rule matches and at least one rule cannot be evaluated due to missing or unit-mismatched inputs. Mappings for different scopes remain separate.
 4. With no mappings or gaps, a plain registry mapping yields `not_applicable` with no `risk_level`. Other entities yield `unassessed` and `unknown`.
 
 Consume the derived `assessments` and use `claim_ids` to trace them to the sources.
@@ -42,6 +42,6 @@ Consume the derived `assessments` and use `claim_ids` to trace them to the sourc
 
 `npm run --silent lookup -- [--view full|risk|policy] <name-or-identifier> [namespace]` returns `matched`, `ambiguous`, or `unrecognized`. IDs, names, and synonyms match case-insensitively. Identifiers match exact values. An explicit namespace restricts the search to identifiers in that namespace.
 
-The default view returns full records. The risk view includes assessments, cryptographic analyses, scheme parameters, and the claims and sources supporting them. The policy view includes institutional stances and their claim and source chains. An empty stance list means no applicable stance has been recorded for the matched entity. Full and risk views return one layer of directly linked reviewed `targets` in `linked_entities`. Only direct matches count toward the lookup status. Each linked entity retains its own scope and assessments.
+The default view returns full records. The risk view includes assessments, cryptographic analyses, scheme parameters, `parameter_requirements`, the `parameter_rules` referenced by `assessments[].parameter_rule_ids` (excluding policy-only rules), and the claims and sources supporting them. The policy view includes institutional stances and their claim and source chains. An empty stance list means no applicable stance has been recorded for the matched entity. Full and risk views return one layer of directly linked reviewed `targets` in `linked_entities`. Only direct matches count toward the lookup status. Each linked entity retains its own scope and assessments.
 
 `npm run --silent export:public` emits the subset intended for scanners and other data consumers. `npm run --silent export:data` emits the complete reviewed dataset and `evidence_usage`, a reverse index of direct evidence references and references through mapping dependencies. Both exports include version fields and deterministic ordering. Candidate records are excluded from lookups and exports.

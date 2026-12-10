@@ -157,7 +157,7 @@ test('published parameter values require an explicit local source with matching 
   assert.deepEqual(check(evidence(), record).errors, []);
 });
 
-test('opposing quantum mappings stay disputed across set order; other properties remain visible', () => {
+test('opposing quantum mappings stay disputed across set order; classical weak does not hide quantum outcomes', () => {
   const record = classifiedEntity();
   record.claims[1].scope.usages = ['a', 'b'];
   const opposed = structuredClone(record.claims[1]);
@@ -177,12 +177,119 @@ test('opposing quantum mappings stay disputed across set order; other properties
   record.claims.push(weak);
   assert.deepEqual(check(evidence(), record).errors, []);
   const views = assessments(record);
-  assert.deepEqual(views.map((v) => v.risk_level), ['weak']);
+  assert.deepEqual(views.map((v) => v.risk_level), ['weak', 'unknown']);
+  assert.equal(views[1].assessment_status, 'disputed');
+  assert.deepEqual(views[1].claim_ids.sort(), ['fixture-classification', 'fixture-opposed']);
   opposed.scope.usages = ['c'];
-  assert.equal(assessments(record).length, 2);
+  const split = assessments(record);
+  assert.equal(split.length, 3);
+  assert.deepEqual(split.filter((v) => v.scope.usages.includes('a')).map((v) => v.risk_level), ['weak', 'quantum-vulnerable']);
+  // Also verify weak + quantum-safe in the same scope both survive independently.
+  const weakAndSafe = structuredClone(opposed);
+  weakAndSafe.claim_id = 'fixture-classical-on-c';
+  weakAndSafe.rule_id = 'R16-B';
+  weakAndSafe.risk_level = 'weak';
+  record.claims.push(weakAndSafe);
+  assert.deepEqual(assessments(record).filter((v) => v.scope.usages.includes('c')).map((v) => v.risk_level), ['weak', 'quantum-safe']);
   record.assessment_gaps = [{ scope: { ...opposed.scope }, assessment_status: 'needs_context',
     missing_information: ['Need deployment context.'], claim_ids: [] }];
   assert.equal(assessments(record).find((v) => v.scope.usages.includes('c')).risk_level, 'unknown');
+});
+
+test('classification mappings reject inapplicable source_claim_ids (PQC-05)', () => {
+  // 1. Counterexample: historical signature verification policy cannot justify digital-signature weakness.
+  const wrongUsageAndStage = classifiedEntity();
+  wrongUsageAndStage.claims.push({
+    claim_id: 'fixture-legacy-verify',
+    statement: 'FIXTURE legacy verification policy.',
+    basis: 'source_statement',
+    evidence_ids: ['fixture-evidence'],
+    scope: {
+      usages: ['historical-signature-verification'],
+      lifecycle_stages: ['processing-protected-information'],
+    },
+    review_status: 'reviewed',
+    reviewed_at: '2026-12-07T02:00:00Z',
+  });
+  wrongUsageAndStage.claims[1].scope = {
+    usages: ['digital-signature'],
+    security_properties: ['signature-authenticity'],
+  };
+  wrongUsageAndStage.claims[1].source_claim_ids = ['fixture-legacy-verify'];
+  rejects([evidence(), wrongUsageAndStage], /inapplicable lifecycle_stages|lack a compatible source_statement/);
+
+  // 2. Multi-reference bypass: mixing an inapplicable legacy policy alongside a valid source must still be rejected.
+  const mixedBypass = classifiedEntity();
+  mixedBypass.claims[0].scope = { usages: ['digital-signature'], security_properties: ['signature-authenticity'] };
+  mixedBypass.claims.push({
+    claim_id: 'fixture-legacy-verify',
+    statement: 'FIXTURE legacy verification policy.',
+    basis: 'source_statement',
+    evidence_ids: ['fixture-evidence'],
+    scope: {
+      usages: ['historical-signature-verification'],
+      lifecycle_stages: ['processing-protected-information'],
+    },
+    review_status: 'reviewed',
+    reviewed_at: '2026-12-07T02:00:00Z',
+  });
+  mixedBypass.claims[1].scope = {
+    usages: ['digital-signature'],
+    security_properties: ['signature-authenticity'],
+  };
+  mixedBypass.claims[1].source_claim_ids = ['fixture-identity', 'fixture-legacy-verify'];
+  rejects([evidence(), mixedBypass], /inapplicable lifecycle_stages/);
+
+  // 3. Independent usage mismatch (same security_properties, no lifecycle_stages).
+  const wrongUsageOnly = classifiedEntity();
+  wrongUsageOnly.claims[0].scope = { usages: ['historical-signature-verification'], security_properties: ['FIXTURE property'] };
+  rejects([evidence(), wrongUsageOnly], /lack a compatible source_statement covering security_property FIXTURE property/);
+
+  // 4. Independent lifecycle_stages mismatch (same usages and security_properties).
+  const wrongStageOnly = classifiedEntity();
+  wrongStageOnly.claims[0].scope = {
+    usages: ['FIXTURE usage'],
+    security_properties: ['FIXTURE property'],
+    lifecycle_stages: ['processing-protected-information'],
+  };
+  wrongStageOnly.claims[1].scope.lifecycle_stages = ['applying-protection'];
+  rejects([evidence(), wrongStageOnly], /incompatible lifecycle_stages/);
+
+  // 5. Incompatible security_properties.
+  const wrongProperty = classifiedEntity();
+  wrongProperty.claims[0].scope = { usages: ['FIXTURE usage'], security_properties: ['confidentiality'] };
+  rejects([evidence(), wrongProperty], /incompatible security_properties/);
+
+  // 6. Partial security_properties coverage when mapping claims multiple properties.
+  const partialProperty = classifiedEntity();
+  partialProperty.claims[0].scope = { usages: ['FIXTURE usage'], security_properties: ['confidentiality'] };
+  partialProperty.claims[1].scope.security_properties = ['confidentiality', 'integrity'];
+  rejects([evidence(), partialProperty], /covering security_property integrity/);
+
+  // 7. Conflicting scoped parameter value/unit.
+  const wrongParam = classifiedEntity();
+  wrongParam.claims[0].scope = {
+    usages: ['FIXTURE usage'],
+    security_properties: ['FIXTURE property'],
+    parameters: { modulus_length: { value: 2048, unit: 'bits' } },
+  };
+  wrongParam.claims[1].scope.parameters = { modulus_length: { value: 1024, unit: 'bits' } };
+  rejects([evidence(), wrongParam], /conflicts on parameter modulus_length/);
+
+  // 8. Positive control: a general algorithm definition + a compatible security-property statement passes.
+  const definitionPlusAnalysis = classifiedEntity();
+  definitionPlusAnalysis.claims[0].scope = { usages: ['symmetric-encryption'] };
+  definitionPlusAnalysis.claims.push({
+    claim_id: 'fixture-security-analysis',
+    statement: 'FIXTURE security analysis.',
+    basis: 'source_statement',
+    evidence_ids: ['fixture-evidence'],
+    scope: { usages: ['FIXTURE usage'], security_properties: ['FIXTURE property'] },
+    review_status: 'reviewed',
+    reviewed_at: '2026-12-07T02:00:00Z',
+  });
+  definitionPlusAnalysis.claims[1].source_claim_ids = ['fixture-identity', 'fixture-security-analysis'];
+  assert.deepEqual(check(evidence(), definitionPlusAnalysis).errors, []);
 });
 
 test('configurations cannot contradict fixed scheme parameters', () => {

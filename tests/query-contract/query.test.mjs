@@ -418,3 +418,52 @@ test('public data retains scoped R16 evidence and excludes maintenance metadata'
     assert.equal(Object.hasOwn(item, 'review'), false);
   }
 });
+
+test('public JSON and risk lookup expose machine-readable applicability rules without leaking policy rules (PQC-01)', () => {
+  const dataset = buildDataset(repo);
+  const pub = publicDataset(dataset);
+  const evaluateRule = (rule, observed) => {
+    for (const cond of rule.all_of) {
+      if (!Object.hasOwn(observed, cond.parameter)) return 'indeterminate';
+      const input = observed[cond.parameter];
+      if ((input.unit ?? null) !== (cond.unit ?? null)) return 'indeterminate';
+      if (cond.operator === 'lt' && !(input.value < cond.value)) return 'not_matched';
+    }
+    return 'matched';
+  };
+  const evaluateDisjunction = (rules, observed) => {
+    const outcomes = rules.map((rule) => evaluateRule(rule, observed));
+    if (outcomes.includes('matched')) return 'matched';
+    if (outcomes.includes('indeterminate')) return 'indeterminate';
+    return 'not_matched';
+  };
+
+  const pubShortRsa = pub.entities.find((item) => item.id === 'rsa-short-signature');
+  const riskShortRsa = lookup(dataset, 'rsa-short-signature', undefined, 'risk').entities[0];
+  // Risk view must not leak policy-only parameter_rules or claims.
+  assert.deepEqual(riskShortRsa.parameter_rules.map((r) => r.rule_id), ['rsa-sig-below-2048']);
+  assert.equal(riskShortRsa.claims.some((c) => c.claim_id === 'rsa-short-sig-verify-legacy-range'), false);
+
+  for (const entity of [pubShortRsa, riskShortRsa]) {
+    assert.ok(entity.parameter_requirements.some((req) => req.name === 'modulus_length' && req.unit === 'bits'));
+    const weakAssessment = entity.assessments.find((row) => row.risk_level === 'weak');
+    const quantumAssessment = entity.assessments.find((row) => row.risk_level === 'quantum-vulnerable');
+    assert.deepEqual(weakAssessment.parameter_rule_ids, ['rsa-sig-below-2048']);
+    assert.equal(quantumAssessment.parameter_rule_ids, undefined);
+    const rule = entity.parameter_rules.find((item) => item.rule_id === 'rsa-sig-below-2048');
+    assert.ok(rule);
+    assert.ok(rule.claim_ids.every((id) => entity.claims.some((claim) => claim.claim_id === id)));
+    assert.equal(evaluateRule(rule, { modulus_length: { value: 1024, unit: 'bits' } }), 'matched');
+    assert.equal(evaluateRule(rule, { modulus_length: { value: 2048, unit: 'bits' } }), 'not_matched');
+    assert.equal(evaluateRule(rule, {}), 'indeterminate');
+  }
+
+  // Multi-rule OR (DNF) semantics on dsa-short-signature (L < 2048 OR N < 224).
+  const pubDsa = pub.entities.find((item) => item.id === 'dsa-short-signature');
+  const dsaWeak = pubDsa.assessments.find((row) => row.risk_level === 'weak');
+  assert.deepEqual(dsaWeak.parameter_rule_ids, ['dsa-short-l-below-2048', 'dsa-short-n-below-224']);
+  const dsaRules = dsaWeak.parameter_rule_ids.map((id) => pubDsa.parameter_rules.find((r) => r.rule_id === id));
+  assert.equal(evaluateDisjunction(dsaRules, { field_modulus_length: { value: 1024, unit: 'bits' } }), 'matched');
+  assert.equal(evaluateDisjunction(dsaRules, { field_modulus_length: { value: 2048, unit: 'bits' }, subgroup_order_length: { value: 224, unit: 'bits' } }), 'not_matched');
+  assert.equal(evaluateDisjunction(dsaRules, { field_modulus_length: { value: 2048, unit: 'bits' } }), 'indeterminate');
+});

@@ -32,6 +32,7 @@ export function classifiedEntity() {
     usages: ['FIXTURE usage'], security_properties: ['FIXTURE property'],
     attack_model: 'FIXTURE model', conditions: ['FIXTURE condition'],
   };
+  result.claims[0].scope = { security_properties: ['FIXTURE property'] };
   result.claims.push({
     claim_id: 'fixture-classification', statement: 'FIXTURE mapping, no real security assertion.',
     basis: 'classification_mapping', evidence_ids: ['fixture-evidence'],

@@ -1,6 +1,6 @@
 # Classification methodology
 
-Version 0.2.0 · 2026-12-07
+Version 0.2.0 · 2026-12-07 (derived-view clarification 2026-12-10)
 
 ## 1. Assessment scope
 
@@ -49,6 +49,6 @@ Keep the known facts and missing information. When several gaps apply, choose th
 
 ## 4. Conflicting evidence
 
-Compare parameter values, uses, properties, versions, attack models, and policy scopes before declaring a conflict. Keep separately scoped results. In an identical scope a supported classical weakness takes precedence in the derived view while the quantum claims remain available. Opposing quantum assessments in that scope produce `disputed` with `unknown` and links to both claims. Preserve supersession and historical scope when a newer source replaces an older one. See the [data contract](docs/DATA_CONTRACT.md#derived-assessments) for grouping and precedence.
+Compare parameter values, uses, properties, versions, attack models, and policy scopes before declaring a conflict. Keep separately scoped results. In an identical scope, supported classical weaknesses and quantum assessments are emitted independently so that neither dimension hides the other. Opposing quantum assessments in that scope produce `disputed` with `unknown` and links to both claims. Preserve supersession and historical scope when a newer source replaces an older one. See the [data contract](docs/DATA_CONTRACT.md#derived-assessments) for grouping and precedence.
 
-A change to a classification rule calls for a methodology version change and review of the affected mappings and regressions. Follow the [source policy](SOURCE_POLICY.md) for evidence review.
+A change to a classification rule calls for a methodology version change and review of the affected mappings and regressions. Emitting classical `weak` and quantum assessments independently in the derived view removes display shadowing without changing any R16, M-QV-001, or M-QS-001 mapping rule, so `methodology_version` remains `0.2.0`. Follow the [source policy](SOURCE_POLICY.md) for evidence review.

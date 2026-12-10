@@ -20,6 +20,22 @@ function projectEntity(entity, view) {
     fields.parameter_claim_ids = entity.parameter_claim_ids;
     for (const id of entity.parameter_claim_ids ?? []) ids.add(id);
   }
+  if (view === 'risk' && entity.parameter_requirements?.length) {
+    fields.parameter_requirements = entity.parameter_requirements;
+    for (const requirement of entity.parameter_requirements) {
+      for (const id of requirement.claim_ids ?? []) ids.add(id);
+    }
+  }
+  if (view === 'risk' && entity.parameter_rules?.length) {
+    const usedRuleIds = new Set((entity.assessments ?? []).flatMap((assessment) => assessment.parameter_rule_ids ?? []));
+    const riskRules = entity.parameter_rules.filter((rule) => usedRuleIds.has(rule.rule_id));
+    if (riskRules.length) {
+      fields.parameter_rules = riskRules;
+      for (const rule of riskRules) {
+        for (const id of rule.claim_ids ?? []) ids.add(id);
+      }
+    }
+  }
   // A mapping can only reference local source statements, so one expansion suffices.
   for (const claim of entity.claims) {
     if (ids.has(claim.claim_id)) {

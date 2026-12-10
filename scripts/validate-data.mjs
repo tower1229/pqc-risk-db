@@ -132,6 +132,50 @@ export function validateDocuments(documents, { allowFixtures = false } = {}) {
           }
         }
       }
+      if (claim.basis === 'classification_mapping') {
+        const sources = (claim.source_claim_ids ?? [])
+          .map((id) => claims.get(id))
+          .filter((entry) => entry && entry.doc.record.id === record.id && entry.claim.basis === 'source_statement')
+          .map((entry) => entry.claim);
+        if (sources.length) {
+          const mappingUsages = claim.scope.usages ?? [];
+          const mappingProperties = claim.scope.security_properties ?? [];
+          const mappingStages = claim.scope.lifecycle_stages ?? [];
+          const coveredProperties = new Set();
+          for (const source of sources) {
+            const sourceUsages = source.scope.usages ?? [];
+            const sourceProperties = source.scope.security_properties ?? [];
+            const sourceStages = source.scope.lifecycle_stages ?? [];
+            if (sourceProperties.length && !mappingProperties.some((prop) => sourceProperties.includes(prop))) {
+              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has incompatible security_properties`);
+            }
+            if (sourceStages.length && mappingStages.length && !mappingStages.some((stage) => sourceStages.includes(stage))) {
+              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has incompatible lifecycle_stages`);
+            }
+            if (sourceStages.length && !mappingStages.length && (!sourceUsages.length || (mappingUsages.length && !mappingUsages.some((usage) => sourceUsages.includes(usage))))) {
+              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has inapplicable lifecycle_stages for this mapping scope`);
+            }
+            for (const [name, parameter] of Object.entries(claim.scope.parameters ?? {})) {
+              const sourceParameter = source.scope.parameters?.[name];
+              if (sourceParameter && !sameParameter(parameter, sourceParameter)) {
+                fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} conflicts on parameter ${name}`);
+              }
+            }
+            const usageOk = !mappingUsages.length || !sourceUsages.length || mappingUsages.some((usage) => sourceUsages.includes(usage));
+            const stageOk = !sourceStages.length || (mappingStages.length > 0 && mappingStages.some((stage) => sourceStages.includes(stage)));
+            if (usageOk && stageOk && sourceProperties.length) {
+              for (const prop of sourceProperties) {
+                if (mappingProperties.includes(prop)) coveredProperties.add(prop);
+              }
+            }
+          }
+          for (const prop of mappingProperties) {
+            if (!coveredProperties.has(prop)) {
+              fail(doc, `${claim.claim_id}: source_claim_ids lack a compatible source_statement covering security_property ${prop}`);
+            }
+          }
+        }
+      }
     }
     for (const stance of record.institutional_stances ?? []) {
       for (const id of stance.claim_ids) {

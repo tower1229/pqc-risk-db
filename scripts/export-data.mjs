@@ -11,6 +11,20 @@ function scopeKey(value) {
   return value;
 }
 
+function matchingParameterRuleIds(entity, claims) {
+  const rules = entity.parameter_rules ?? [];
+  if (!rules.length) return [];
+  const relatedClaimIds = new Set();
+  for (const claim of claims) {
+    relatedClaimIds.add(claim.claim_id);
+    for (const sourceId of claim.source_claim_ids ?? []) relatedClaimIds.add(sourceId);
+  }
+  return rules
+    .filter((rule) => rule.claim_ids.some((id) => relatedClaimIds.has(id)))
+    .map((rule) => rule.rule_id)
+    .toSorted();
+}
+
 export function assessments(entity) {
   const gaps = (entity.assessment_gaps ?? []).map((gap) =>
     gap.assessment_status === 'not_applicable' ? { ...gap } : { ...gap, risk_level: 'unknown' });
@@ -32,23 +46,32 @@ export function assessments(entity) {
       }
       continue;
     }
+    const pushAssessed = (risk_level, matches) => {
+      const parameter_rule_ids = matchingParameterRuleIds(entity, matches);
+      results.push({
+        scope, assessment_status: 'assessed', risk_level,
+        claim_ids: matches.map((claim) => claim.claim_id), missing_information: [],
+        ...(parameter_rule_ids.length ? { parameter_rule_ids } : {}),
+      });
+    };
     if (labels.has('weak')) {
-      results.push({ scope, assessment_status: 'assessed', risk_level: 'weak',
-        claim_ids: labels.get('weak').map((claim) => claim.claim_id), missing_information: [] });
-      continue;
+      pushAssessed('weak', labels.get('weak'));
+      labels.delete('weak');
     }
     if (labels.has('quantum-safe') && labels.has('quantum-vulnerable')) {
       const opposed = [...labels.get('quantum-safe'), ...labels.get('quantum-vulnerable')];
+      const parameter_rule_ids = matchingParameterRuleIds(entity, opposed);
       results.push({
         scope, assessment_status: 'disputed', risk_level: 'unknown',
-        claim_ids: opposed.map((claim) => claim.claim_id), missing_information: ['Conflicting quantum assessments for this scope require review.'],
+        claim_ids: opposed.map((claim) => claim.claim_id),
+        missing_information: ['Conflicting quantum assessments for this scope require review.'],
+        ...(parameter_rule_ids.length ? { parameter_rule_ids } : {}),
       });
       labels.delete('quantum-safe');
       labels.delete('quantum-vulnerable');
     }
     for (const [risk_level, matches] of labels) {
-      results.push({ scope, assessment_status: 'assessed', risk_level,
-        claim_ids: matches.map((claim) => claim.claim_id), missing_information: [] });
+      pushAssessed(risk_level, matches);
     }
   }
   if (!results.length) {
