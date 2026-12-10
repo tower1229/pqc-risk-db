@@ -69,17 +69,23 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance:** Preserve source-reported strength and category by property, with the definition of any selected baseline kept separate. A known below-baseline result must not be recast as a demonstrated break or as missing evidence. Do not alter the meaning of existing labels incidentally during format work.
 
+**Design direction (2026-12-10, confirmed by the maintainer; pending implementation):** In Schema 0.5.0 / Methodology 0.3.0, keep the three-label `risk_level` set (`weak`, `quantum-vulnerable`, `quantum-safe`) and deliberately extend `quantum-vulnerable` with a distinct rule `M-QV-002` for properties explicitly rated below the NIST PQC Category 1 minimum floor (keeping `M-QV-001` strictly for effective quantum attacks such as Shor's algorithm). Expose sorted `rule_ids` on derived `assessments[]` so consumers distinguish `M-QV-001` from `M-QV-002`, and record structured `security_level` (`classical_security_bits` for exact values only / `null` for inequalities, `quantum_security_bits`, and `nist_security_category` supporting `below_category_1 | 1..5 | null`) on `source_statement` so stricter agency baselines (e.g., CNSA 2.0 Category 5) stay decoupled in `institutional_stances`. Acceptance criteria above will be updated accordingly alongside Methodology 0.3.0. Detailed design: `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
+
 ### PQC-08: Policy date precision does not fully encode boundary semantics
 
 **Confirmed contract gap**, not an observed scanner incident. The [data contract](DATA_CONTRACT.md#claims-and-evidence) stores time fields and source precision but does not uniformly encode distinctions such as “after,” “by,” and “effective on.”
 
 **Acceptance:** Preserve original wording and precision, with explicit comparable semantics where warranted by the source. Test dates on either side of “after 2030”; never invent a day for a date reported only to year precision. A policy date does not change the underlying cryptographic strength.
 
+**Design direction (2026-12-10, confirmed by the maintainer; pending implementation):** Simplify in Schema 0.5.0 by removing all four policy date fields (`stance_date`, `applies_from`, `applies_until`, `deadline`) from `institutional_stances`. Policy timelines remain verbatim in `original_status` and cited `evidence` records (which retain `source_published_at`, `source_updated_at`, and `reviewed_at`), eliminating invented day/month precision and keeping the database focused on cryptographic risk and cited stances rather than cross-jurisdiction compliance date arithmetic. Detailed design: `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
+
 ### PQC-09: Parameter provenance and locator maintenance require manual synchronization
 
 **Confirmed structural cost**, not a demonstrated nonlinear growth rate or mass locator failure. The [data contract](DATA_CONTRACT.md#claims-and-evidence) requires synchronization of exposed parameter values, source-statement scope values and their references. [Source policy](../SOURCE_POLICY.md#record-precise-evidence) fits distinct locator types into one textual field, limiting version-specific anchor checks.
 
 **Acceptance:** Reduce duplicate entry without losing exact value, unit, scope or provenance. Preserve source version and the best available anchor; distinguish source-native sections, table rows or registry identities from optional pagination. Keep historical evidence independently traceable.
+
+**Design direction (2026-12-10, confirmed by the maintainer; pending implementation):** In Schema 0.5.0, eliminate parameter duplication by recording fixed entity parameters once at top-level `parameters` linked via `parameter_claim_ids` to the defining `source_statement` (no longer duplicating them inside `source_statement.scope.parameters`; `scope.parameters` is reserved for claim-specific qualifiers such as `cipher_mode: CBC`). Keep `evidence.locator` as a single human-readable string rather than splitting into structured AST objects, while documenting in `SOURCE_POLICY.md` that version-stable native anchors (sections, table rows, registry IDs) come first with pagination optional in parentheses. Detailed design: `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
 
 ## Out of scope for this register
 
