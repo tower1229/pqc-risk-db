@@ -10,9 +10,9 @@ document_version: Author-archived CCS 2016 version (October 2016)
 locator: "Abstract, PDF p. 2; Section 1 ('Collision Attacks on 64-bit Block Ciphers'), PDF pp. 2-4; Sections 2.1-2.4, PDF pp. 4-6; Section 3 and Table 1, PDF pp. 7-9; Section 4.2, PDF p. 10; Section 4.4 ('Attacking Basic Auth over OpenVPN'), PDF pp. 10-11; Section 4.5 ('Attacking Secure Cookies over HTTPS'), PDF p. 11; Section 5 ('Impact and Mitigation'), PDF pp. 11-12."
 source_published_at: 2016-10
 accessed_at: 2026-12-09T04:27:00Z
-reviewed_at: '2026-12-09T05:13:33Z'
+reviewed_at: '2026-12-10T03:02:00Z'
 review_status: reviewed
 specification_status: not_applicable
-excerpt: "Demonstrates practical birthday-bound (~2^32 64-bit blocks = 32 GB) CBC ciphertext-collision attacks that compromise confidentiality of repeated HTTP secrets when large data volumes are encrypted under a single key without frequent rekeying: (1) Blowfish-CBC in OpenVPN (pre-shared-key mode without rekeying) for HTTP BasicAuth credentials, and (2) 3DES-CBC in long-lived HTTPS over TLS sessions for secure session cookies. Section 5 explicitly states that the authors have no concrete measurements for SSH or IPsec, and notes that frequent rekeying well below 2^32 blocks mitigates the attack."
+excerpt: "Demonstrates practical CBC ciphertext-collision attacks on 64-bit block ciphers driven by the ~2^32-block (~32 GiB) birthday-collision scale: in their concrete setups, recovering a two-block HTTP secret had an expected transfer volume of ~785 GB (~2^36.6 blocks), with experimental recovery demonstrated at 705 GB for Blowfish-CBC in OpenVPN (pre-shared-key mode without rekeying, §4.4) and 610 GB for 3DES-CBC in long-lived HTTPS over TLS (§4.5); neither 32 GiB nor the demonstration volumes are universal recovery thresholds. Section 5 explicitly states that the authors have no concrete measurements for SSH or IPsec, and notes that frequent rekeying well below 2^32 blocks mitigates the attack."
 content_sha256: bea24ee0c8ce976585092321e5a84275c190c119fe5af29898cabd45c4d74321
 license_note: Academic publication (ACM CCS 2016 / HAL open archive); this record provides only a factual summary and source locator.

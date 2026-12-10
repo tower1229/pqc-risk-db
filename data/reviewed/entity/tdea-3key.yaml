@@ -28,7 +28,7 @@ parameter_claim_ids:
   - tdea-3key-sp80067r2-definition
 specification_status: withdrawn
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+reviewed_at: '2026-12-10T03:02:00Z'
 claims:
   - claim_id: tdea-3key-sp80067r2-definition
     basis: source_statement
@@ -101,7 +101,7 @@ claims:
     reviewed_at: '2026-12-09T05:13:33Z'
   - claim_id: tdea-3key-sweet32-https-tls-attack
     basis: source_statement
-    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a practical birthday-bound (~2^32 64-bit blocks = 32 GB) CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable plaintext is present.
+    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable plaintext is present. While ciphertext collisions arise at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.5 HTTPS recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally recovered a two-block cookie from a 610 GB trace; neither 32 GiB nor those demonstration volumes are universal recovery thresholds.
     scope:
       usages:
         - https-over-tls
@@ -115,20 +115,21 @@ claims:
           unit: bits
         cipher_mode:
           value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32 blocks = 32 GB per key; Sweet32, CCS 2016).
+      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration; neither is a universal recovery threshold).
       conditions:
         - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
-        - Long-lived TLS session or high-volume encryption under the same key without frequent rekeying well below 2^32 64-bit blocks (32 GB).
+        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32 §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable plaintext blocks.
     evidence_ids:
       - bhargavan-leurent-2016-sweet32
       - nist-sp800-67r2-tdea-specification
     review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+    reviewed_at: '2026-12-10T03:02:00Z'
+    claim_changed_at: '2026-12-10T02:45:00Z'
   - claim_id: tdea-3key-sweet32-https-tls-r16-b
     basis: classification_mapping
     statement: Three-key TDEA (3TDEA) in CBC mode used in long-lived, high-volume HTTPS over TLS sessions without frequent rekeying meets R16-B.
-    rationale: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.5) publicly demonstrated practical confidentiality compromise of repeated HTTPS session cookies over 3DES-CBC due to the 64-bit block birthday bound (~2^32 blocks = 32 GB) under a single key without frequent rekeying. This R16-B mapping applies independently of 3TDEA's 112-bit key strength when CBC mode, high same-key data volume, and repeated secret plus known-plaintext conditions hold; it does not apply to low-volume uses, unspecified uses, or unmeasured protocols such as SSH or IPsec.
+    rationale: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.5) publicly demonstrated practical confidentiality compromise of repeated HTTPS session cookies over 3DES-CBC due to the 64-bit block birthday-collision scale (~2^32 blocks, about 32 GiB), with their concrete HTTPS plaintext-recovery setup expecting ~785 GB and recovering a two-block cookie from a 610 GB trace under a single key without frequent rekeying (neither 32 GiB nor those demonstration volumes are universal recovery thresholds). This R16-B mapping applies independently of 3TDEA's 112-bit key strength when CBC mode, high same-key data volume, and repeated secret plus known-plaintext conditions hold; it does not apply to low-volume uses, unspecified uses, or unmeasured protocols such as SSH or IPsec.
     scope:
       usages:
         - https-over-tls
@@ -142,10 +143,10 @@ claims:
           unit: bits
         cipher_mode:
           value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32 blocks = 32 GB per key; Sweet32, CCS 2016).
+      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration; neither is a universal recovery threshold).
       conditions:
         - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
-        - Long-lived TLS session or high-volume encryption under the same key without frequent rekeying well below 2^32 64-bit blocks (32 GB).
+        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32 §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable plaintext blocks.
     evidence_ids:
       - bhargavan-leurent-2016-sweet32
@@ -157,7 +158,8 @@ claims:
     methodology_version: 0.2.0
     risk_level: weak
     review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+    reviewed_at: '2026-12-10T03:02:00Z'
+    claim_changed_at: '2026-12-10T02:45:00Z'
   - claim_id: tdea-3key-sweet32-extrapolation-limits
     basis: source_statement
     statement: Bhargavan and Leurent (ACM CCS 2016, §2.1, §3.1, §5) explicitly state that they have no concrete measurements for SSH or IPsec, and note that frequent rekeying well below 2^32 64-bit blocks mitigates the birthday-bound attack.
@@ -255,7 +257,7 @@ cryptographic_analysis:
   - security_property: confidentiality
     classical_status: known_weakness
     quantum_status: unknown
-    attack_model: Sweet32 CBC birthday-bound collision attack (~2^32 64-bit blocks = 32 GB) in long-lived HTTPS over TLS sessions (CCS 2016).
+    attack_model: Sweet32 CBC birthday-bound collision attack (~2^32 64-bit blocks / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the HTTPS/TLS 3DES-CBC recovery demonstration, CCS 2016 §4.5; neither is a universal recovery threshold).
     conditions:
       - Requires 3DES-CBC over HTTPS/TLS with high data volume under one key without frequent rekeying, plus repeated secret and known/predictable plaintext.
       - Does not apply to low-volume uses (well below 2^20 blocks), unknown usage/data volume, or unmeasured SSH/IPsec deployments.
@@ -337,7 +339,7 @@ institutional_stances:
       - tdea-3key-sp80067r2-withdrawal
 operational_assumptions:
   - statement: Under NIST SP 800-67 Rev. 2 §3.4 (prior to withdrawal), a single 3TDEA key bundle was limited to protecting at most 2^20 64-bit data blocks (8 MiB).
-    violation_effect: Encrypting data volumes approaching the 2^32-block (32 GB) birthday bound under one key in CBC mode enables Sweet32 ciphertext-collision plaintext recovery when known plaintext and repeated secrets are present.
+    violation_effect: Encrypting data volumes reaching the ~2^32-block (~32 GiB) birthday-collision scale under one key in CBC mode exposes ciphertext collisions, and sustained high-volume transfers (~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS/TLS demonstration; neither figure is a universal recovery threshold) enable plaintext recovery when known plaintext and repeated secrets are present.
     claim_ids:
       - tdea-3key-sp80067r2-block-limit
       - tdea-3key-sweet32-https-tls-attack

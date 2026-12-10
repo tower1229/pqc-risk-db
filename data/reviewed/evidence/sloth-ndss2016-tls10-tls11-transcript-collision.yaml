@@ -9,8 +9,8 @@ document_version: NDSS 2016 (HAL v1, March 2016)
 locator: Abstract (p. 1) and §V-D (Downgrading TLS 1.0-1.1 to Weak Ciphersuites using a Chosen-Prefix Transcript Collision, p. 10).
 source_published_at: 2016-02
 accessed_at: '2026-12-09T04:26:55Z'
-reviewed_at: '2026-12-09T05:13:33Z'
+reviewed_at: '2026-12-10T03:02:00Z'
 review_status: reviewed
 specification_status: not_applicable
-excerpt: "In TLS 1.0 and 1.1, Finished MACs are computed over the concatenation of MD5 and SHA-1 of the handshake transcript; a chosen-prefix collision on this construction takes 2^77 work, allowing a network attacker to downgrade the connection to a mutually supported weak cipher suite."
+excerpt: "In TLS 1.0 and 1.1, Finished MACs are computed over the concatenation of MD5 and SHA-1 of the handshake transcript; a chosen-prefix collision on this construction takes 2^77 work, enabling a downgrade to a mutually supported weak cipher suite when the paper's active-MITM and handshake prerequisites hold (a negotiated TLS 1.0/1.1 version alone does not establish those prerequisites)."
 license_note: This record provides a project-authored factual summary and source locator. Refer to the authors and Internet Society for the source material's terms.

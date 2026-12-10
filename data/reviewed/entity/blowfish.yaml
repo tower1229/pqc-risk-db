@@ -32,7 +32,7 @@ parameter_requirements:
       - blowfish-sweet32-openvpn-attack
 specification_status: final
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+reviewed_at: '2026-12-10T03:02:00Z'
 claims:
   - claim_id: blowfish-schneier1994-definition
     basis: source_statement
@@ -52,7 +52,7 @@ claims:
     reviewed_at: '2026-12-09T05:13:33Z'
   - claim_id: blowfish-sweet32-openvpn-attack
     basis: source_statement
-    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.2, §4.4) demonstrated a practical birthday-bound (~2^32 64-bit blocks = 32 GB) CBC ciphertext-collision attack compromising confidentiality of repeated HTTP BasicAuth credentials over an OpenVPN tunnel using Blowfish-CBC without frequent rekeying (demonstrated in pre-shared-key mode, and analyzed for OpenVPN TLS mode when high traffic crosses infrequent rekey intervals).
+    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.2, §4.4) demonstrated a practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTP BasicAuth credentials over an OpenVPN tunnel using Blowfish-CBC without frequent rekeying (demonstrated in pre-shared-key mode, and analyzed for OpenVPN TLS mode when high traffic crosses infrequent rekey intervals). While ciphertext collisions begin at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.4 OpenVPN recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally recovered the 16-byte token after 705 GB; neither 32 GiB nor those demonstration volumes are universal recovery thresholds.
     scope:
       usages:
         - http-over-openvpn
@@ -64,20 +64,21 @@ claims:
           unit: bits
         cipher_mode:
           value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32 blocks = 32 GB per key; Sweet32, CCS 2016).
+      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 705 GB observed in the Sweet32 §4.4 OpenVPN demonstration; neither is a universal recovery threshold).
       conditions:
         - OpenVPN tunnel uses Blowfish in CBC mode (BF-CBC).
-        - Data encrypted under a single key approaches or exceeds the 2^32 64-bit block (32 GB) birthday bound without frequent rekeying well below 2^32 blocks (for example, pre-shared-key mode with no rekeying, or high-volume traffic across infrequent rekey intervals).
+        - Data encrypted under a single key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) and sustained high volume without frequent rekeying well below 2^32 blocks (Sweet32 §4.4 expected ~785 GB and observed 705 GB in its OpenVPN setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as HTTP BasicAuth credentials) alongside known or predictable plaintext blocks.
     evidence_ids:
       - bhargavan-leurent-2016-sweet32
       - schneier-1994-blowfish-specification
     review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+    reviewed_at: '2026-12-10T03:02:00Z'
+    claim_changed_at: '2026-12-10T02:45:00Z'
   - claim_id: blowfish-sweet32-openvpn-r16-b
     basis: classification_mapping
     statement: Blowfish-CBC used in high-volume HTTP over OpenVPN tunnels without frequent rekeying meets R16-B.
-    rationale: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.4) publicly demonstrated practical confidentiality compromise of repeated HTTP BasicAuth credentials over Blowfish-CBC in OpenVPN without frequent rekeying due to Blowfish's 64-bit block size (~2^32-block = 32 GB birthday bound). This R16-B mapping applies only when CBC mode, same-key data volume approaching the birthday bound without frequent rekeying, and repeated secret plus known-plaintext exposure hold; it does not apply to low-volume uses, unspecified uses, or unmeasured protocols such as SSH or IPsec.
+    rationale: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.4) publicly demonstrated practical confidentiality compromise of repeated HTTP BasicAuth credentials over Blowfish-CBC in OpenVPN without frequent rekeying due to Blowfish's 64-bit block size (~2^32-block / ~32 GiB birthday-collision scale; ~785 GB expected and 705 GB observed in their concrete OpenVPN plaintext-recovery setup, with neither figure acting as a universal recovery threshold). This R16-B mapping applies only when CBC mode, high same-key data volume without frequent rekeying, and repeated secret plus known-plaintext exposure hold; it does not apply to low-volume uses, unspecified uses, or unmeasured protocols such as SSH or IPsec.
     scope:
       usages:
         - http-over-openvpn
@@ -89,10 +90,10 @@ claims:
           unit: bits
         cipher_mode:
           value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32 blocks = 32 GB per key; Sweet32, CCS 2016).
+      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 705 GB observed in the Sweet32 §4.4 OpenVPN demonstration; neither is a universal recovery threshold).
       conditions:
         - OpenVPN tunnel uses Blowfish in CBC mode (BF-CBC).
-        - Data encrypted under a single key approaches or exceeds the 2^32 64-bit block (32 GB) birthday bound without frequent rekeying well below 2^32 blocks (for example, pre-shared-key mode with no rekeying, or high-volume traffic across infrequent rekey intervals).
+        - Data encrypted under a single key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) and sustained high volume without frequent rekeying well below 2^32 blocks (Sweet32 §4.4 expected ~785 GB and observed 705 GB in its OpenVPN setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as HTTP BasicAuth credentials) alongside known or predictable plaintext blocks.
     evidence_ids:
       - bhargavan-leurent-2016-sweet32
@@ -104,7 +105,8 @@ claims:
     methodology_version: 0.2.0
     risk_level: weak
     review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+    reviewed_at: '2026-12-10T03:02:00Z'
+    claim_changed_at: '2026-12-10T02:45:00Z'
   - claim_id: blowfish-sweet32-extrapolation-limits
     basis: source_statement
     statement: Bhargavan and Leurent (ACM CCS 2016, §3.1, Table 1, §5) list Blowfish in SSH-1, SSH-2, IKEv1, and IKEv2 (not in standard TLS cipher suites) and explicitly state they have no concrete measurements for SSH or IPsec; §5.2 further states that frequent rekeying well below 2^32 64-bit blocks mitigates birthday-bound collision attacks.
@@ -128,7 +130,7 @@ cryptographic_analysis:
   - security_property: confidentiality
     classical_status: known_weakness
     quantum_status: unknown
-    attack_model: Sweet32 CBC birthday-bound collision attack (~2^32 64-bit blocks = 32 GB) in OpenVPN tunnels using Blowfish-CBC (CCS 2016).
+    attack_model: Sweet32 CBC birthday-bound collision attack (~2^32 64-bit blocks / ~32 GiB collision scale; ~785 GB expected / 705 GB observed in the OpenVPN Blowfish-CBC recovery demonstration, CCS 2016 §4.4; neither is a universal recovery threshold).
     conditions:
       - Demonstrated on HTTP BasicAuth over OpenVPN Blowfish-CBC without frequent rekeying.
       - Observing only the Blowfish name, 64-bit block size, or generic 'network session' label does not establish that a deployment meets Sweet32 conditions.

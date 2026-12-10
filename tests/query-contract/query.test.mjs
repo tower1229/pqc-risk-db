@@ -467,3 +467,26 @@ test('public JSON and risk lookup expose machine-readable applicability rules wi
   assert.equal(evaluateDisjunction(dsaRules, { field_modulus_length: { value: 2048, unit: 'bits' }, subgroup_order_length: { value: 224, unit: 'bits' } }), 'not_matched');
   assert.equal(evaluateDisjunction(dsaRules, { field_modulus_length: { value: 2048, unit: 'bits' } }), 'indeterminate');
 });
+
+test('Sweet32 and TLS 1.0/1.1 mappings preserve narrowed primary-source wording (PQC-06)', () => {
+  const pub = publicDataset(buildDataset(repo));
+  for (const [id, observedVolume] of [
+    ['blowfish', /705 GB/],
+    ['tdea-3key', /610 GB/],
+    ['tdea-3des', /610 GB/],
+  ]) {
+    const entity = pub.entities.find((item) => item.id === id);
+    const mapping = entity.claims.find((claim) => claim.rule_id === 'R16-B');
+    assert.match(mapping.rationale, /32 GiB/);
+    assert.match(mapping.rationale, /785 GB/);
+    assert.match(mapping.rationale, observedVolume);
+    assert.match(mapping.rationale, /universal recovery threshold/i);
+  }
+  for (const id of ['tls-1-0', 'tls-1-1']) {
+    const entity = pub.entities.find((item) => item.id === id);
+    const mapping = entity.claims.find((claim) => claim.rule_id === 'R16-A');
+    assert.ok(entity.assessments.some((row) => row.risk_level === 'weak' && row.scope.security_properties.includes('handshake-integrity')));
+    assert.match(mapping.rationale, /does not establish the full prerequisites/i);
+    assert.match(mapping.rationale, /SLOTH/i);
+  }
+});
