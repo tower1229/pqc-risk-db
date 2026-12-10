@@ -1,6 +1,6 @@
 # Risk assessment issue register
 
-Review baseline: [`6a37d16`](https://github.com/tower1229/pqc-risk-db/commit/6a37d16454aeba6e3557c5a5af5935a0cdc661d451f2c65aec665db33479dad6), schema 0.4.0 and methodology 0.2.0. Opened 2026-12-09. All entries are open. The baseline repository check passed 48 tests; that result does not cover the counterexamples below. Synthetic inputs are regression cases, never source evidence.
+Review baseline: [`6a37d16`](https://github.com/tower1229/pqc-risk-db/commit/6a37d16454aeba6e3557c5a5af5935a0cdc661d451f2c65aec665db33479dad6), schema 0.4.0 and methodology 0.2.0. Opened 2026-12-09. Updated 2026-12-10: PQC-01, PQC-03, and PQC-05 are closed in [`a7b4a06`](https://github.com/tower1229/pqc-risk-db/commit/a7b4a06a57cc4df0ab2949fc421dc2f6fa1a388cf50d6f918e7e2f3e701104e2); PQC-02, PQC-04, and PQC-06 through PQC-09 remain open. Synthetic inputs are regression cases, never source evidence.
 
 Use the stable IDs in fixes and independent review. Close an entry here only when its acceptance case passes; add the fixing commit and the test or evidence receipt. This list tracks confirmed findings, not an approved migration or a new classification policy.
 
@@ -11,6 +11,9 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 **Observed on baseline.** The [short RSA signature record](../data/reviewed/entity/rsa-short-signature.yaml) contains `modulus_length < 2048`, but neither [public export](../scripts/export-public.mjs) nor the [risk lookup projection](../scripts/lookup.mjs) exposes the machine-readable rule with the assessment. Exact JOSE `RS256` resolves to a registry record and linked RSA scheme; the lookup alone cannot determine whether the classical short-modulus finding matches.
 
 **Acceptance:** A consumer reading only public JSON can connect an observation, the applicability predicate, its scoped conclusion and its evidence. Test a known 1024-bit modulus (rule matches), known 2048-bit modulus (rule does not match; no implication of safety), and missing modulus (indeterminate). Retain the independently supported quantum conclusion for RSA signatures.
+
+**Status (2026-12-10):** Closed in [`a7b4a06`](https://github.com/tower1229/pqc-risk-db/commit/a7b4a06a57cc4df0ab2949fc421dc2f6fa1a388cf50d6f918e7e2f3e701104e2).
+**Resolution:** Export `parameter_requirements` and `parameter_rules` in [public export](../scripts/export-public.mjs), attach sorted `parameter_rule_ids` to derived assessments in [derivation](../scripts/export-data.mjs) with explicit OR (DNF) multi-rule semantics documented in [data contract](DATA_CONTRACT.md#derived-assessments), and expose only assessment-referenced `parameter_rules` in the `risk` view of [lookup](../scripts/lookup.mjs) so policy-only rules (such as `rsa-sig-verify-legacy-historic-lengths`) do not leak into `risk`. By design, `jose-rs256` (`RS256`) remains linked to the general `rsassa-pkcs1-v1-5` scheme with its `needs_parameters` gap, while short-modulus applicability rules live on `rsa-short-signature` and are now directly consumable from public JSON. Verified in `tests/query-contract/query.test.mjs` for 1024-bit (`matched`), 2048-bit (`not_matched`), missing modulus (`indeterminate`), independent `quantum-vulnerable` retention, `risk`-view isolation, and multi-rule DNF evaluation on `dsa-short-signature`.
 
 ### PQC-02: A gap can suppress a supported conclusion
 
@@ -24,6 +27,9 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance:** A consumer can recover separate supported classical and quantum conclusions for the same assessed property without relying on editorial scope wording. Any summary label must not hide either dimension. Quantum signature forgery and future decryption of recorded traffic are different outcomes.
 
+**Status (2026-12-10):** Closed in [`a7b4a06`](https://github.com/tower1229/pqc-risk-db/commit/a7b4a06a57cc4df0ab2949fc421dc2f6fa1a388cf50d6f918e7e2f3e701104e2).
+**Resolution:** Removed the `weak` short-circuit in [derivation](../scripts/export-data.mjs) so that classical `weak` and quantum (`quantum-vulnerable`, `quantum-safe`, or `disputed`) assessments are emitted independently within the same scope. Updated [data contract](DATA_CONTRACT.md#derived-assessments), documented in [methodology](../METHODOLOGY.md#4-conflicting-evidence) why `methodology_version` remains `0.2.0` (derived-view display fix without changing mapping rules), and covered `weak` + `disputed`, `weak` + `quantum-vulnerable`, and `weak` + `quantum-safe` in `tests/data-validation/validation.test.mjs`.
+
 ### PQC-04: Equivalent scopes can evade conflict detection
 
 **Reproduced with a synthetic case.** Identical scope text groups opposed quantum mappings into `disputed`. Changing only the capitalization of an equivalent condition yields two separate results. [Current grouping](DATA_CONTRACT.md#derived-assessments) compares strings verbatim.
@@ -35,6 +41,9 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 **Reproduced in memory.** Replacing the short RSA weakness mapping's supporting statement with the same entity's reviewed historical verification policy passes [validation](../scripts/validate-data.mjs) and still exports `weak`. A valid reviewed reference does not by itself establish applicability.
 
 **Acceptance:** Reject that mismatch and comparable obvious use, property or parameter mismatches. Allow valid scoped supporting evidence. Structural checks complement independent review of what the source actually establishes.
+
+**Status (2026-12-10):** Closed in [`a7b4a06`](https://github.com/tower1229/pqc-risk-db/commit/a7b4a06a57cc4df0ab2949fc421dc2f6fa1a388cf50d6f918e7e2f3e701104e2).
+**Resolution:** Added scope-compatibility checks in [validation](../scripts/validate-data.mjs) for `classification_mapping` records: each cited `source_statement` is rejected if it conflicts on `security_properties`, `lifecycle_stages` (including stage-scoped policy claims mixed into unstaged mappings with disjoint usages), or scoped `parameters`, and every `security_property` declared by the mapping must be covered by at least one `source_statement` with compatible `usages` and `lifecycle_stages`. Verified with isolated negative tests (usage-only, stage-only, multi-reference mix-in bypass, partial property coverage, parameter conflict) and a positive definition+analysis control in `tests/data-validation/validation.test.mjs`.
 
 ### PQC-06: Two published mappings need narrower evidence wording
 
