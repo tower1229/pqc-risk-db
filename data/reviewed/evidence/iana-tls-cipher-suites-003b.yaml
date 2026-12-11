@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: iana-tls-cipher-suites-003b
 publisher: Internet Assigned Numbers Authority (IANA)
@@ -6,7 +6,7 @@ title: Transport Layer Security (TLS) Parameters
 url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
 document_id: TLS Cipher Suites
 document_version: null
-locator: 'TLS Cipher Suites table, row with Value 0x00,0x3B. In the official XML, registry[@id="tls-parameters-4"]/record[value="0x00,0x3B"] lists TLS_RSA_WITH_NULL_SHA256, DTLS-OK=Y, Recommended=D, References=RFC5246 and RFC10015, with updated="2026-01-13" and no date attribute (group Last Updated: 2026-11-05).'
+locator: 'TLS Cipher Suites table, row with Value 0x00,0x3B. In the official XML, registry[@id="tls-parameters-4"]/record[value="0x00,0x3B"] lists TLS_RSA_WITH_NULL_SHA256, DTLS-OK=Y, Recommended=D, References=RFC5246 and RFC10015, with updated="2026-01-13" and no date attribute (root registry Last Updated: 2026-11-05).'
 source_updated_at: '2026-01-13'
 accessed_at: '2026-12-09T04:26:08Z'
 reviewed_at: '2026-12-09T05:13:33Z'

@@ -1,0 +1,211 @@
+schema_version: 0.5.0
+record_type: entity
+id: rsa-signatures
+name: RSA digital signatures
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+identifiers: []
+facts:
+  - id: rsa-short-sig-range-strength
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    statement: SP 800-57 Part 1 Rev. 5 Table 2 rates 1024-bit RSA at no more than 80 bits and 2048-bit RSA at 112
+      bits. SP 800-131A Rev. 2 Table 2 places sub-2048-bit signing in the below-112-bit range.
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-5-dsa-rsa-ecdsa-scope
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: project-inference
+  - id: rsa-short-sig-crqc
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+    statement: NIST IR 8547 §2.1.1 identifies RSA digital signatures as vulnerable to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-signatures
+    kind: quantum-attack
+  - id: rsa-short-sig-verify-legacy-range
+    scope:
+      entity: rsa-signatures
+      use: historical-signature-verification
+      stage: processing-protected-information
+      conditions:
+        - "Necessary length condition only: len(n) must be a historically FIPS 186-approved modulus length in
+          {1024, 1280, 1536, 1792} bits (non-standard lengths such as 1537 bits are not authorized by the
+          Table 2 range alone)."
+        - "Additional policy prerequisite: applies only to verifying previously generated signatures produced
+          during the period when that modulus length was approved under FIPS 186 / SP 800-131A; len(n) < 1024
+          bits is outside legacy-use allowance."
+      when:
+        observed_modulus_length:
+          in:
+            - 1024
+            - 1280
+            - 1536
+            - 1792
+          unit: bits
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) restrict historical RSA signature
+      verification Legacy use to previously FIPS 186-approved modulus lengths (explicitly citing 1024, 1280,
+      1536, and 1792 bits) for signatures generated while those lengths were approved, noting that lengths
+      below 1024 bits have unacceptable risks; membership in 1024 <= len(n) < 2048 alone does not authorize
+      arbitrary non-standard modulus lengths such as 1537 bits.
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+  - id: rsa-2048-sig-classical-strength
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        observed_modulus_length:
+          eq: 2048
+          unit: bits
+    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for an RSA
+      modulus of 2048 bits.
+    rating_label: RSA table rating
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: rsa-2048-sig-crqc
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        observed_modulus_length:
+          eq: 2048
+          unit: bits
+      threat: CRQC running Shor’s algorithm
+    statement: The reviewed RSA signature family assessment applies to signature authenticity at a 2048-bit
+      modulus under the CRQC Shor premise.
+    evidence:
+      - nist-ir8547-signatures
+    kind: quantum-attack
+  - id: rsa-long-signature-crqc
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        observed_modulus_length:
+          gt: 2048
+          unit: bits
+      threat: CRQC running Shor’s algorithm
+    statement: The reviewed quantum assessment of RSA signing applies under the stated Shor premise.
+    evidence:
+      - nist-ir8547-signatures
+      - nist-ir8105-rsa-signatures
+    kind: quantum-attack
+  - id: rsa-signatures-weis-rsa896
+    scope:
+      entity: rsa-signatures
+      use: factoring-benchmark
+      property: modulus-factorization
+    statement: Weis reports factoring the RSA-896 challenge modulus in September 2026. The experiment measures
+      that modulus and does not measure the cost of factoring RSA-1024.
+    evidence:
+      - weis-rsa896
+decisions:
+  - id: rsa-short-sig-r16-a
+    scope:
+      from: rsa-short-sig-range-strength
+    status: weak
+    criteria:
+      - R16-A
+    reason: >-
+      The reviewed NIST strength tables support the estimate across the sub-2048-bit signing range.
+      {{comparison}}
+  - id: rsa-2048-signature-authenticity
+    scope:
+      from: rsa-2048-sig-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - rsa-2048-sig-classical-strength
+    reason: >-
+      {{comparison}} NIST IR 8547 identifies Shor’s attack on RSA signing, supporting the quantum verdict
+      under the stated CRQC premise.
+  - id: rsa-long-signature-authenticity
+    scope:
+      from: rsa-long-signature-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Under the stated CRQC premise the reviewed family assessment applies to RSA signature authenticity.
+notes:
+  - scope:
+      entity: rsa-signatures
+    statement: Determining whether an observed deployment matches this range requires reading the actual RSA
+      modulus bit length len(n); filenames and algorithm identifiers alone do not establish len(n) < 2048.
+  - scope:
+      entity: rsa-signatures
+    statement: Matching a historical modulus length in rsa-sig-verify-legacy-historic-lengths is only a necessary
+      parameter filter for Legacy use; verifying authorization also requires confirming that the signature was
+      generated during the historical approval period.
+  - scope:
+      entity: rsa-signatures
+      property: signature-authenticity
+    statement: Applies when the observed RSA modulus length satisfies len(n) < 2048 bits (for example, 1024 bits
+      or 1536 bits); len(n) = 2048 bits (112 bits) is excluded. Does not apply when the modulus length is
+      unknown or inferred solely from a filename (such as ssh_host_rsa_key) or a protocol algorithm name (such
+      as ssh-rsa or RS256).
+    facts:
+      - rsa-short-sig-range-strength
+      - rsa-short-sig-crqc
+synonyms:
+  - Short RSA digital signatures
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: rsa-signatures
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Federal Government RSA digital signature generation with len(n) < 2048 bits under SP 800-131A Rev. 2
+          Table 2.
+    original_status: Disallowed
+    facts:
+      - rsa-short-sig-range-strength
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: rsa-signatures
+      use: historical-signature-verification
+      stage: processing-protected-information
+      conditions:
+        - "Necessary length condition only: len(n) must be a historically FIPS 186-approved modulus length in
+          {1024, 1280, 1536, 1792} bits (the 1024 <= len(n) < 2048 range alone does not authorize arbitrary
+          lengths such as 1537 bits)."
+        - "Additional policy prerequisite: applies only to verifying previously generated signatures produced
+          during the period when that modulus length was approved under FIPS 186 / SP 800-131A; len(n) < 1024
+          bits is outside legacy-use allowance."
+    original_status: Legacy use
+    facts:
+      - rsa-short-sig-verify-legacy-range

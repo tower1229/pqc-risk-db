@@ -1,97 +1,105 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-rsa-with-aes-128-cbc-sha
 name: TLS_RSA_WITH_AES_128_CBC_SHA
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.tls-cipher-suites
     value: 0x00,0x2F
-    claim_ids:
+    facts:
       - tls-002f-registration
-registry:
-  name: IANA TLS Cipher Suites
-  original_status: 'Recommended: D'
-  claim_ids:
-    - tls-002f-registration
-    - tls-002f-rfc10015-deprecated
-targets:
-  - entity_ref: tls-rsa-key-transport
-    claim_ids:
+facts:
+  - id: tls-002f-registration
+    scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+    statement: IANA assigns 0x00,0x2F to TLS_RSA_WITH_AES_128_CBC_SHA with DTLS-OK set to Y and Recommended set to
+      D (updated 2026-01-13).
+    evidence:
+      - iana-tls-cipher-suites-002f
+  - id: tls-002f-definition
+    scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+      use: tls-rsa-key-transport
+    statement: RFC 5246 Appendix A.5 defines TLS_RSA_WITH_AES_128_CBC_SHA (0x00,0x2F) as a TLS 1.2 cipher suite
+      using static RSA key transport (PKCS#1 v1.5 premaster-secret encryption), AES-128-CBC record encryption,
+      and SHA-1 HMAC.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+  - id: tls-002f-rfc10015-deprecated
+    scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+      use: tls-rsa-key-transport
+      conditions:
+        - Offering or selecting TLS_RSA_WITH_AES_128_CBC_SHA in (D)TLS 1.2 connections.
+    statement: RFC 10015 §4 and §5.4 Table 4 deprecate TLS_RSA_WITH_AES_128_CBC_SHA in (D)TLS 1.2, requiring that
+      clients MUST NOT offer and servers MUST NOT select it, and setting IANA Recommended to D.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+      - iana-tls-cipher-suites-002f
+  - id: tls-rsa-with-aes-128-cbc-sha-binds-tls-rsa-key-transport
+    scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+    relation:
+      kind: binding
+      target: tls-rsa-key-transport
+      reuse: false
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+    statement: Separate AES-128-CBC and HMAC-SHA1 component assessments are outside this registry mapping record.
+  - scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+    statement: Configuration support, actual negotiation, and implementation-level Bleichenbacher oracle exposure
+      are distinct layers; the identifier alone establishes neither actual negotiation nor ROBOT
+      vulnerability.
+  - scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+      use: tls-rsa-key-transport
+      property: bleichenbacher-oracle-resistance
+      conditions:
+        - Only configuration support or negotiation of 0x00,0x2F (TLS_RSA_WITH_AES_128_CBC_SHA) is observed
+          without implementation-level verification of RFC 5246 §7.4.7.1 Bleichenbacher countermeasures.
+        - Independent of RSA modulus length; observing a 2048-bit key does not resolve ROBOT, and credible
+          implementation-oracle evidence does not require knowing the modulus length.
+    statement: Whether the specific TLS server implementation exposes a distinguishable PKCS#1 v1.5 padding oracle
+      (ROBOT).
+    facts:
+      - tls-002f-definition
+  - scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+      use: tls-rsa-key-transport
+      property: classical-key-size-strength
+      conditions:
+        - Only the cipher suite identifier 0x00,0x2F is observed; the identifier does not fix the server's RSA
+          modulus bit length.
+        - Independent of ROBOT implementation-oracle evaluation.
+    statement: The actual RSA public key modulus bit length deployed by the server certificate for this cipher suite.
+    facts:
       - tls-002f-definition
 institutional_stances:
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-rsa-key-transport
+      entity: tls-rsa-with-aes-128-cbc-sha
+      use: tls-rsa-key-transport
       conditions:
         - Offering or selecting TLS_RSA_WITH_AES_128_CBC_SHA in (D)TLS 1.2 connections.
     original_status: MUST NOT offer and MUST NOT select; IANA Recommended set to D
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-002f-rfc10015-deprecated
-assessment_gaps:
-  - assessment_status: needs_context
+  - institution: IANA TLS Cipher Suites
     scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - bleichenbacher-oracle-resistance
-      conditions:
-        - Only configuration support or negotiation of 0x00,0x2F (TLS_RSA_WITH_AES_128_CBC_SHA) is observed without implementation-level verification of RFC 5246 §7.4.7.1 Bleichenbacher countermeasures.
-        - Independent of RSA modulus length; observing a 2048-bit key does not resolve ROBOT, and credible implementation-oracle evidence does not require knowing the modulus length.
-    missing_information:
-      - Whether the specific TLS server implementation exposes a distinguishable PKCS#1 v1.5 padding oracle (ROBOT).
-    claim_ids:
-      - tls-002f-definition
-  - assessment_status: needs_parameters
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - classical-key-size-strength
-      conditions:
-        - Only the cipher suite identifier 0x00,0x2F is observed; the identifier does not fix the server's RSA modulus bit length.
-        - Independent of ROBOT implementation-oracle evaluation.
-    missing_information:
-      - The actual RSA public key modulus bit length deployed by the server certificate for this cipher suite.
-    claim_ids:
-      - tls-002f-definition
-claims:
-  - claim_id: tls-002f-registration
-    statement: IANA assigns 0x00,0x2F to TLS_RSA_WITH_AES_128_CBC_SHA with DTLS-OK set to Y and Recommended set to D (updated 2026-01-13).
-    basis: source_statement
-    scope: {}
-    evidence_ids:
-      - iana-tls-cipher-suites-002f
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-002f-definition
-    statement: RFC 5246 Appendix A.5 defines TLS_RSA_WITH_AES_128_CBC_SHA (0x00,0x2F) as a TLS 1.2 cipher suite using static RSA key transport (PKCS#1 v1.5 premaster-secret encryption), AES-128-CBC record encryption, and SHA-1 HMAC.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-002f-rfc10015-deprecated
-    statement: RFC 10015 §4 and §5.4 Table 4 deprecate TLS_RSA_WITH_AES_128_CBC_SHA in (D)TLS 1.2, requiring that clients MUST NOT offer and servers MUST NOT select it, and setting IANA Recommended to D.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      conditions:
-        - Offering or selecting TLS_RSA_WITH_AES_128_CBC_SHA in (D)TLS 1.2 connections.
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-      - iana-tls-cipher-suites-002f
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Separate AES-128-CBC and HMAC-SHA1 component assessments are outside this registry mapping record.
-  - Configuration support, actual negotiation, and implementation-level Bleichenbacher oracle exposure are distinct layers; the identifier alone establishes neither actual negotiation nor ROBOT vulnerability.
+      entity: tls-rsa-with-aes-128-cbc-sha
+    original_status: "Recommended: D"
+    facts:
+      - tls-002f-registration
+      - tls-002f-rfc10015-deprecated

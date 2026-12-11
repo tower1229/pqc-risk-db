@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: proos-zalka-ecdlp
+publisher: John Proos and Christof Zalka
+title: Shor's discrete logarithm quantum algorithm for elliptic curves
+url: https://arxiv.org/abs/quant-ph/0301141
+document_id: arXiv:quant-ph/0301141
+document_version: v2 (2004)
+locator: Abstract and elliptic curve discrete logarithm algorithm for curves over prime fields.
+source_published_at: 2003-01
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

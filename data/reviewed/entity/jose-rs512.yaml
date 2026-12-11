@@ -1,119 +1,111 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: jose-rs512
 name: RS512
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: 2026-12-08T10:37:05Z
+review:
+  reviewed_at: 2026-12-08T10:37:05Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.jose.alg
     value: RS512
-    claim_ids:
+    facts:
       - jose-rs512-registration
-registry:
-  name: IANA JSON Web Signature and Encryption Algorithms
-  original_status: "JOSE Implementation Requirements: Optional"
-  claim_ids:
-    - jose-rs512-implementation-requirement
-parameters:
-  signature_hash:
-    value: SHA-512
-  minimum_rsa_modulus_length:
-    value: 2048
-    unit: bits
-parameter_claim_ids:
-  - jose-rs512-binding
-  - jose-rs512-key-minimum
-targets:
-  - entity_ref: rsassa-pkcs1-v1-5
-    claim_ids:
-      - jose-rs512-binding
-operational_assumptions:
-  - statement: JWS signing or verification with RS512 requires an RSA key of at least 2048 bits.
-    violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.3.
-    claim_ids:
-      - jose-rs512-key-minimum
-assessment_gaps:
-  - assessment_status: needs_parameters
+facts:
+  - id: jose-rs512-registration
     scope:
-      usages:
-        - jws-signature
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+    statement: IANA registers RS512 as a JOSE alg value.
+    evidence:
+      - iana-jose-rs512
+  - id: jose-rs512-implementation-requirement
+    scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+    statement: IANA lists the JOSE Implementation Requirements for RS512 as Optional.
+    evidence:
+      - iana-jose-rs512
+  - id: jose-rs512-binding
+    scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+      property: signature-authenticity
+    statement: JWS signing and verification with alg RS512 use RSASSA-PKCS1-v1_5 with SHA-512.
+    evidence:
+      - rfc7518-jose-rs
+    values:
+      signature_hash: SHA-512
+    relation:
+      kind: binding
+      target: rsassa-pkcs1-v1-5
+      reuse: true
+      role: registered JWS algorithm
+      fixed:
+        signature_hash: jose-rs512-binding
+  - id: jose-rs512-key-minimum
+    scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+      when:
+        minimum_rsa_modulus_length:
+          eq: 2048
+          unit: bits
+    statement: RFC 7518 §3.3 requires RSA keys of at least 2048 bits for the listed algorithms, including RS512.
+    evidence:
+      - rfc7518-jose-rs
+    values:
+      required_modulus_length:
+        ge: 2048
+        unit: bits
+  - id: jose-rs512-key-unknown
+    scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+    statement: "RFC 9864 §6.1 discusses the variability of RSA key sizes. The RS512 identifier alone does not supply the modulus. For an RSA public JWK, RFC 7518 §6.3.1.1 defines n as the modulus value."
+    evidence:
+      - rfc7518-jose-ps
+      - rfc9864-rsa-signing
+  - id: jose-rs512-jwk-modulus
+    scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
+      conditions:
+        - The actual RSA public key is represented as a JWK.
+    statement: For an RSA public JWK, n encodes the actual modulus value as a Base64urlUInt.
+    evidence:
+      - rfc7518-jose-ps
+decisions: []
+notes:
+  - scope:
+      entity: jose-rs512
+      use: digital-signature
+      protocol: JWS
       conditions:
         - Checking whether the actual RSA key meets the RFC 7518 minimum modulus bit length.
-    missing_information:
-      - The actual RSA public key modulus bit length. For an RSA public JWK, use the bit length of the integer represented by n.
-    claim_ids:
+    statement: The actual RSA public key modulus bit length. For an RSA public JWK, use the bit length of the
+      integer represented by n.
+    facts:
       - jose-rs512-key-minimum
       - jose-rs512-key-unknown
       - jose-rs512-jwk-modulus
-claims:
-  - claim_id: jose-rs512-registration
-    statement: IANA registers RS512 as a JOSE alg value.
-    basis: source_statement
+institutional_stances:
+  - institution: IANA JSON Web Signature and Encryption Algorithms
     scope:
-      usages:
-        - jws-signature
-    evidence_ids:
-      - iana-jose-rs512
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
-  - claim_id: jose-rs512-implementation-requirement
-    statement: IANA lists the JOSE Implementation Requirements for RS512 as Optional.
-    basis: source_statement
-    scope:
-      usages:
-        - jws-signature
-    evidence_ids:
-      - iana-jose-rs512
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
-  - claim_id: jose-rs512-binding
-    statement: JWS signing and verification with alg RS512 use RSASSA-PKCS1-v1_5 with SHA-512.
-    basis: source_statement
-    scope:
-      usages:
-        - jws-signature
-      parameters:
-        signature_hash:
-          value: SHA-512
-    evidence_ids:
-      - rfc7518-jose-rs
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
-  - claim_id: jose-rs512-key-minimum
-    statement: RFC 7518 §3.3 requires RSA keys of at least 2048 bits for the listed algorithms, including RS512.
-    basis: source_statement
-    scope:
-      usages:
-        - jws-signature
-      parameters:
-        minimum_rsa_modulus_length:
-          value: 2048
-          unit: bits
-    evidence_ids:
-      - rfc7518-jose-rs
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
-  - claim_id: jose-rs512-key-unknown
-    statement: RFC 9864 notes that RS512 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
-    basis: source_statement
-    scope:
-      usages:
-        - jws-signature
-    evidence_ids:
-      - rfc9864-rsa-signing
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
-  - claim_id: jose-rs512-jwk-modulus
-    statement: For an RSA public JWK, n encodes the actual modulus value as a Base64urlUInt.
-    basis: source_statement
-    scope:
-      usages:
-        - jws-signature
-      conditions:
-        - The actual RSA public key is represented as a JWK.
-    evidence_ids:
-      - rfc7518-jose-ps
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:37:05Z
+      entity: jose-rs512
+    original_status: "JOSE Implementation Requirements: Optional"
+    facts:
+      - jose-rs512-implementation-requirement
+operational_assumptions:
+  - statement: JWS signing or verification with RS512 requires an RSA key of at least 2048 bits.
+    violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.3.
+    facts:
+      - jose-rs512-key-minimum

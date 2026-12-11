@@ -1,104 +1,116 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ssh-dh-group14-sha1
 name: diffie-hellman-group14-sha1
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.ssh.kex
     value: diffie-hellman-group14-sha1
-    claim_ids:
+    facts:
       - ssh-dh-group14-sha1-iana-row
-registry:
-  name: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
-  original_status: "OK to implement: MAY"
-  claim_ids:
-    - ssh-dh-group14-sha1-iana-row
-  previous_statuses:
-    - original_status: "RFC 4253 §8.2: MUST"
-      claim_ids:
-        - ssh-dh-group14-sha1-binding
-parameters:
-  field_modulus_length:
-    value: 2048
-    unit: bits
-  modp_group:
-    value: MODP Group 14
-  kex_hash:
-    value: SHA-1
-parameter_claim_ids:
-  - ssh-dh-group14-sha1-binding
-targets:
-  - entity_ref: ffc-dh-modp-2048
-    claim_ids:
-      - ssh-dh-group14-sha1-binding
-  - entity_ref: ssh-kex-group14-sha1-method
-    claim_ids:
-      - ssh-dh-group14-sha1-binding
-claims:
-  - claim_id: ssh-dh-group14-sha1-iana-row
-    statement: IANA SSH Key Exchange Method Names (ssh-parameters-16, row updated 2021-09-14) registers diffie-hellman-group14-sha1 with OK to implement = MAY (RFC 4253 §8.2 / RFC 9142).
-    basis: source_statement
+facts:
+  - id: ssh-dh-group14-sha1-iana-row
     scope:
-      usages:
-        - ssh-key-exchange
-    evidence_ids:
+      entity: ssh-dh-group14-sha1
+      use: ssh-key-exchange
+    statement: IANA SSH Key Exchange Method Names (ssh-parameters-16, row updated 2021-09-14) registers
+      diffie-hellman-group14-sha1 with OK to implement = MAY (RFC 4253 §8.2 / RFC 9142).
+    evidence:
       - iana-ssh-parameters-kex
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-dh-group14-sha1-binding
-    statement: RFC 4253 §8.2 defines diffie-hellman-group14-sha1 as Diffie-Hellman key exchange with SHA-1 as HASH and Oakley Group 14 (RFC 3526 §3, 2048-bit MODP Group), originally MUST be supported.
-    basis: source_statement
+  - id: ssh-dh-group14-sha1-binding
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        modp_group:
-          value: MODP Group 14
-        kex_hash:
-          value: SHA-1
+      entity: ssh-dh-group14-sha1
+      use: ssh-key-exchange
       conditions:
-        - Separately links the 2048-bit MODP Group 14 component (ffc-dh-modp-2048, ~112 bits, not a short group) and the complete Group 14 + SHA-1 method (ssh-kex-group14-sha1-method, ~80 bits per RFC 9142 §1.2.2).
-    evidence_ids:
+        - Separately links the 2048-bit MODP Group 14 component (ffc-dh-modp-2048, ~112 bits, not a short
+          group) and the complete Group 14 + SHA-1 method (ssh-kex-group14-sha1-method, ~80 bits per RFC 9142
+          §1.2.2).
+    statement: RFC 4253 §8.2 defines diffie-hellman-group14-sha1 as Diffie-Hellman key exchange with SHA-1 as HASH
+      and Oakley Group 14 (RFC 3526 §3, 2048-bit MODP Group), originally MUST be supported.
+    evidence:
       - rfc4253-ssh-pubkey-and-kex
       - rfc3526-modp-group14
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-dh-group14-sha1-rfc9142-status
-    statement: RFC 9142 §3.4 and §4 Table 12 update diffie-hellman-group14-sha1 from MUST to MAY be implemented (for legacy interoperability, placed at the end of the negotiated list); this MAY status is an implementation permission distinct from the §1.2.2 ~80-bit combined security strength.
-    basis: source_statement
+    values:
+      L:
+        eq: 2048
+        unit: bits
+      modp_group: MODP Group 14
+      kex_hash: SHA-1
+  - id: ssh-dh-group14-sha1-rfc9142-status
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 2048
+      entity: ssh-dh-group14-sha1
+      use: ssh-key-exchange
+      when:
+        L:
+          eq: 2048
           unit: bits
-        modp_group:
-          value: MODP Group 14
-    evidence_ids:
+        modp_group: MODP Group 14
+    statement: RFC 9142 §3.4 and §4 Table 12 update diffie-hellman-group14-sha1 from MUST to MAY be implemented
+      (for legacy interoperability, placed at the end of the negotiated list); this MAY status is an
+      implementation permission distinct from the §1.2.2 ~80-bit combined security strength.
+    evidence:
       - rfc9142-ssh-kex-guidance
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+  - id: ssh-dh-group14-sha1-binds-ffc-dh-modp-2048
+    scope:
+      entity: ssh-dh-group14-sha1
+    evidence:
+      - rfc4253-ssh-pubkey-and-kex
+      - rfc3526-modp-group14
+    relation:
+      kind: binding
+      target: ffc-dh-modp-2048
+      reuse: false
+      role: binding
+  - id: ssh-dh-group14-sha1-binds-ssh-kex-group14-sha1-method
+    scope:
+      entity: ssh-dh-group14-sha1
+      use: ssh-key-exchange
+      property: key-exchange-security
+      protocol: SSH
+    evidence:
+      - rfc4253-ssh-pubkey-and-kex
+      - rfc3526-modp-group14
+    relation:
+      kind: binding
+      target: ssh-kex-group14-sha1-method
+      reuse: true
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: ssh-dh-group14-sha1
+    statement: "Three distinct scopes are preserved: (1) this identifier record carries IANA/RFC MAY
+      implementation guidance; (2) linked ffc-dh-modp-2048 records that MODP Group 14 is 2048 bits (~112
+      bits); (3) linked ssh-kex-group14-sha1-method records approximately 80 bits for the complete Group 14 +
+      SHA-1 pairing per RFC 9142 §1.2.2."
 institutional_stances:
   - institution: IETF
     document_version: RFC 9142 (2022-01)
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 2048
+      entity: ssh-dh-group14-sha1
+      use: ssh-key-exchange
+      when:
+        L:
+          eq: 2048
           unit: bits
-        modp_group:
-          value: MODP Group 14
+        modp_group: MODP Group 14
     original_status: MAY
-    claim_ids:
+    facts:
       - ssh-dh-group14-sha1-rfc9142-status
-gaps:
-  - "Three distinct scopes are preserved: (1) this identifier record carries IANA/RFC MAY implementation guidance; (2) linked ffc-dh-modp-2048 records that MODP Group 14 is 2048 bits (~112 bits, outside R16-A); (3) linked ssh-kex-group14-sha1-method carries R16-A weak (~80 bits) for the complete Group 14 + SHA-1 pairing per RFC 9142 §1.2.2."
+  - institution: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
+    scope:
+      entity: ssh-dh-group14-sha1
+    original_status: "OK to implement: MAY"
+    facts:
+      - ssh-dh-group14-sha1-iana-row
+  - institution: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
+    scope:
+      entity: ssh-dh-group14-sha1
+    original_status: "RFC 4253 §8.2: MUST"
+    facts:
+      - ssh-dh-group14-sha1-binding

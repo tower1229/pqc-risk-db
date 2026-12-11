@@ -1,0 +1,44 @@
+schema_version: 0.5.0
+record_type: entity
+id: tls-rsa-with-aes-256-cbc-sha
+name: TLS_RSA_WITH_AES_256_CBC_SHA
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers:
+  - namespace: iana.tls-cipher-suites
+    value: 0x00,0x35
+    facts:
+      - tls-rsa-with-aes-256-cbc-sha-definition
+  - namespace: openssl.cipher
+    value: AES256-SHA
+    facts:
+      - tls-rsa-with-aes-256-cbc-sha-definition
+facts:
+  - id: tls-rsa-with-aes-256-cbc-sha-definition
+    scope:
+      entity: tls-rsa-with-aes-256-cbc-sha
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+    statement: OpenSSL maps AES256-SHA to TLS_RSA_WITH_AES_256_CBC_SHA. RFC 5246 Appendix A.5 assigns 0x0035
+      with static RSA key exchange, AES-256-CBC and SHA-1 MAC.
+    evidence:
+      - openssl-ciphers-static-rsa-names
+      - rfc5246-tls12-rsa-null-anon
+  - id: tls-rsa-with-aes-256-cbc-sha-binding
+    scope:
+      entity: tls-rsa-with-aes-256-cbc-sha
+    evidence:
+      - openssl-ciphers-static-rsa-names
+      - rfc5246-tls12-rsa-null-anon
+    relation:
+      kind: binding
+      target: tls-rsa-key-transport
+      reuse: false
+      role: binding
+decisions: []
+synonyms:
+  - AES256-SHA

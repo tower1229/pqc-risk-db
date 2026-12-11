@@ -1,157 +1,313 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ffc-dh-mqv-sp80056a
 name: Finite Field DH and MQV (SP 800-56A scope)
-synonyms:
-- FFC DH and MQV
-- Finite-field Diffie-Hellman and MQV
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T03:31:41Z'
+review:
+  reviewed_at: 2026-12-09T03:31:41Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-claims:
-- claim_id: ffc-dh-mqv-definition
-  statement: SP 800-56A Rev. 3 specifies pair-wise key-agreement schemes based on the discrete logarithm problem over finite fields, including Diffie-Hellman and MQV variations in the FFC setting. This entity covers that finite-field family and does not include the elliptic-curve schemes in the same Recommendation.
-  basis: source_statement
-  scope:
-    usages:
-    - key-agreement
-    conditions:
-    - Finite-field (FFC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.
-    - Elliptic-curve DH and MQV schemes in SP 800-56A are a separate Table 4 row and a separate entity.
-  evidence_ids:
-  - nist-sp80056ar3-dh-mqv-scope
-  - nist-ir8547-key-establishment
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
-- claim_id: ffc-dh-mqv-crqc
-  statement: NIST identifies the SP 800-56A key-establishment algorithms, including finite-field Diffie-Hellman and MQV schemes, as vulnerable to Shor's algorithm on a CRQC.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - key-establishment-secrecy
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to Finite Field DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
-  evidence_ids:
-  - nist-ir8547-key-establishment
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
-- claim_id: ffc-dh-mqv-qv
-  statement: Finite Field DH and MQV schemes within the scope of SP 800-56A are quantum-vulnerable under the stated CRQC model.
-  basis: classification_mapping
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - key-establishment-secrecy
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to Finite Field DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
-  evidence_ids:
-  - nist-ir8547-key-establishment
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
-  source_claim_ids:
-  - ffc-dh-mqv-crqc
-  rule_id: M-QV-001
-  methodology_version: 0.2.0
-  risk_level: quantum-vulnerable
-  rationale: NIST IR 8547 §2.1.2 identifies the SP 800-56A key-establishment algorithms and the Shor/CRQC attack model; Table 4 separates the finite-field row from the elliptic-curve row.
-- claim_id: ffc-dh-mqv-nist-deprecated
-  statement: NIST plans to deprecate Finite Field DH and MQV as listed in Table 4 after 2030. Organizations may continue using these algorithms and parameter sets as they migrate to ML-KEM or other approved quantum-resistant techniques.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.
-    - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-key-establishment-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
-- claim_id: ffc-dh-mqv-nist-disallowed
-  statement: NIST plans to disallow Finite Field DH and MQV as listed in Table 4 for the specified uses after 2035.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.
-    - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-key-establishment-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
-- claim_id: ffc-dh-mqv-federal-deadline-ir8547
-  statement: NIST IR 8547 §4.1.2 states that federal agencies must comply with OMB Memorandum M-26-15, which requires high-value assets, high-impact systems, and other systems with highly sensitive data to transition to quantum-resistant key establishment by December 31, 2030.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase.
-  evidence_ids:
-  - nist-ir8547-key-establishment-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:31:41Z'
+facts:
+  - id: ffc-dh-mqv-definition
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      conditions:
+        - Finite-field (FFC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.
+        - Elliptic-curve DH and MQV schemes in SP 800-56A are a separate NIST IR 8547 Table 4 row and a separate entity.
+    statement: SP 800-56A Rev. 3 specifies pair-wise key-agreement schemes based on the discrete logarithm problem
+      over finite fields, including Diffie-Hellman and MQV variations in the FFC setting. This entity covers
+      that finite-field family and does not include the elliptic-curve schemes in the same Recommendation.
+    evidence:
+      - nist-sp80056ar3-dh-mqv-scope
+      - nist-ir8547-key-establishment
+  - id: ffc-dh-mqv-crqc
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to Finite Field DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
+    statement: NIST identifies the SP 800-56A key-establishment algorithms, including finite-field Diffie-Hellman
+      and MQV schemes, as vulnerable to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: ffc-dh-mqv-nist-deprecated
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      stage: applying-protection
+      conditions:
+        - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and
+          guidelines.
+        - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of
+          classical security strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to deprecate Finite Field DH and MQV as listed in Table 4 after 2030. Organizations may
+      continue using these algorithms and parameter sets as they migrate to ML-KEM or other approved
+      quantum-resistant techniques.
+    evidence:
+      - nist-ir8547-key-establishment-transition
+      - nist-ir8547-transition-status
+  - id: ffc-dh-mqv-nist-disallowed
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      stage: applying-protection
+      conditions:
+        - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and
+          guidelines.
+        - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of
+          classical security strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to disallow Finite Field DH and MQV as listed in Table 4 for the specified uses after 2035.
+    evidence:
+      - nist-ir8547-key-establishment-transition
+      - nist-ir8547-transition-status
+  - id: ffc-dh-mqv-federal-deadline-ir8547
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      conditions:
+        - Restatement in NIST IR 8547 of an OMB M-26-15 federal migration requirement. An institutional stance
+          attributed to OMB requires separate review of the OMB memorandum for the key-establishment phase.
+    statement: NIST IR 8547 §4.1.2 states that federal agencies must comply with OMB Memorandum M-26-15, which
+      requires high-value assets, high-impact systems, and other systems with highly sensitive data to
+      transition to quantum-resistant key establishment by December 31, 2030.
+    evidence:
+      - nist-ir8547-key-establishment-transition
+  - id: ffc-dh-short-sp80056a-fa
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      property: key-establishment-secrecy
+      when: &a1
+        L:
+          eq: 1024
+          unit: bits
+        N:
+          eq: 160
+          unit: bits
+      conditions:
+        - "SP 800-56A row in SP 800-131A Rev. 2 Table 4: legacy FA parameter set (len(p), len(q)) = (1024,
+          160)."
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 (p. 13) lists SP 800-56A finite-field DH and MQV schemes with
+      the legacy FA parameter set (len(p), len(q)) = (1024, 160) as < 112 bits of security strength and
+      Disallowed; SP 800-57 Part 1 Rev. 5 Table 2 estimates <= 80 bits for L = 1024, N = 160.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ffc-dh-short-noncompliant-range
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      property: key-establishment-secrecy
+      conditions:
+        - "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits
+          (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+      when:
+        L:
+          lt: 2048
+          unit: bits
+      except:
+        - when: *a1
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 (p. 13) and p. 14 separately list non-compliant finite-field DH
+      and MQV schemes with FIPS 186-type domain parameters where len(p) < 2048 or len(q) < 224 as < 112 bits
+      of security strength and Disallowed.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ffc-dh-short-crqc
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+    statement: NIST IR 8547 §2.1.2 identifies finite-field Diffie-Hellman key-establishment algorithms as
+      vulnerable to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: ffc-dh-short-noncompliant-range-subgroup
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      property: key-establishment-secrecy
+      conditions:
+        - "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits
+          (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+      when:
+        N:
+          lt: 224
+          unit: bits
+      except:
+        - when:
+            L:
+              lt: 2048
+              unit: bits
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 (p. 13) and p. 14 separately list non-compliant finite-field DH
+      and MQV schemes with FIPS 186-type domain parameters where len(p) < 2048 or len(q) < 224 as < 112 bits
+      of security strength and Disallowed.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+decisions:
+  - id: ffc-dh-mqv-qv
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to Finite Field DH and MQV as specified in SP 800-56A and discussed in NIST IR 8547 §2.1.2.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ffc-dh-mqv-crqc
+    reason: NIST IR 8547 §2.1.2 identifies the SP 800-56A key-establishment algorithms and the Shor/CRQC attack
+      model; Table 4 separates the finite-field row from the elliptic-curve row.
+  - id: ffc-dh-short-r16-a-legacy-fa
+    scope:
+      from: ffc-dh-short-sp80056a-fa
+    status: weak
+    criteria: &a2
+      - R16-A
+    reason: >-
+      This legacy FA decision applies to the fixed domain parameters (L, N) = (1024, 160).
+      NIST SP 800-131A Rev. 2 Table 4 lists this parameter set as providing less than 112 bits
+      of security strength and disallows its use for the listed SP 800-56A finite-field DH and
+      MQV schemes. NIST SP 800-57 Part 1 Rev. 5 Table 2 gives an estimated maximum security
+      strength of 80 bits or less for this pair. {{comparison}}
+  - id: ffc-dh-short-r16-a-modulus
+    scope:
+      from: ffc-dh-short-noncompliant-range
+    status: weak
+    criteria: *a2
+    reason: >-
+      The non-compliant finite-field row in SP 800-131A Rev. 2 Table 4 supplies the bound for len(p)
+      < 2048. The legacy FA row corroborates that bound. {{comparison}}
+  - id: ffc-dh-short-r16-a-subgroup
+    scope:
+      from: ffc-dh-short-noncompliant-range-subgroup
+    status: weak
+    criteria: *a2
+    reason: >-
+      The non-compliant finite-field row in SP 800-131A Rev. 2 Table 4 supplies the bound for len(q)
+      < 224. The legacy FA row corroborates that bound. {{comparison}}
+notes:
+  - scope:
+      entity: ffc-dh-mqv-sp80056a
+    statement: Table 4 does not authorize treating a TLS cipher suite name as evidence of the Finite Field DH or
+      MQV mechanism actually negotiated.
+  - scope:
+      entity: ffc-dh-mqv-sp80056a
+    statement: Specific domain parameters and classical security strength for a deployment need additional
+      applicable guidance beyond the ≥ 112-bit threshold in Table 4.
+  - scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      conditions:
+        - Applies only to determining whether a deployment's Finite Field DH or MQV parameters meet the NIST
+          IR 8547 §4.1.2 Table 4 requirement of at least 112 bits of classical security strength.
+    statement: Actual FFC domain parameters and classical security strength for the evaluated instance.
+    facts:
+      - ffc-dh-mqv-nist-deprecated
+      - ffc-dh-mqv-nist-disallowed
+  - scope:
+      entity: ffc-dh-mqv-sp80056a
+    statement: SP 800-131A Rev. 2 Table 4 separates SP 800-56A compliant groups/sets from non-compliant schemes;
+      knowing only len(p) = 2048 without verifying safe-prime group identity or len(q) >= 224 does not
+      establish 112-bit strength.
+  - scope:
+      entity: ffc-dh-mqv-sp80056a
+      property: key-establishment-secrecy
+    statement: Covers both the former SP 800-56A FA row ((len(p), len(q)) = (1024, 160)) and the separate
+      non-compliant FIPS 186-type row (len(p) < 2048 or len(q) < 224) in NIST SP 800-131A Rev. 2 §5 Table 4.
+      Does not infer the security strength of arbitrary 2048-bit groups without verifying group structure or
+      subgroup order len(q).
+    facts:
+      - ffc-dh-short-sp80056a-fa
+      - ffc-dh-short-noncompliant-range
+      - ffc-dh-short-crqc
+synonyms:
+  - FFC DH and MQV
+  - Finite-field Diffie-Hellman and MQV
+  - Short FFC DH parameters
 institutional_stances:
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.
-    - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Deprecated after 2030
-  claim_ids:
-  - ffc-dh-mqv-nist-deprecated
-  applies_from: '2031'
-  applies_until: '2035'
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and guidelines.
-    - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Disallowed after 2035
-  claim_ids:
-  - ffc-dh-mqv-nist-disallowed
-  applies_from: '2036'
-gaps:
-- Table 4 does not authorize treating a TLS cipher suite name as evidence of the Finite Field DH or MQV mechanism actually negotiated.
-- Specific domain parameters and classical security strength for a deployment need additional applicable guidance beyond the ≥ 112-bit threshold in Table 4.
-assessment_gaps:
-- assessment_status: needs_parameters
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Applies only to determining whether a deployment's Finite Field DH or MQV parameters meet the NIST IR 8547 §4.1.2 Table 4 requirement of at least 112 bits of classical security strength.
-  claim_ids:
-  - ffc-dh-mqv-nist-deprecated
-  - ffc-dh-mqv-nist-disallowed
-  missing_information:
-  - Actual FFC domain parameters and classical security strength for the evaluated instance.
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      stage: applying-protection
+      conditions:
+        - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and
+          guidelines.
+        - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of
+          classical security strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Deprecated after 2030
+    facts:
+      - ffc-dh-mqv-nist-deprecated
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-establishment
+      stage: applying-protection
+      conditions:
+        - Use of SP 800-56A Finite Field DH and MQV schemes to establish keys under NIST standards and
+          guidelines.
+        - The Finite Field DH and MQV row in Table 4 requires parameters providing at least 112 bits of
+          classical security strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Disallowed after 2035
+    facts:
+      - ffc-dh-mqv-nist-disallowed
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      stage: applying-protection
+      conditions:
+        - SP 800-56A legacy FA row ((len(p), len(q)) = (1024, 160)) in SP 800-131A Rev. 2 Table 4.
+    original_status: Disallowed
+    facts:
+      - ffc-dh-short-sp80056a-fa
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: ffc-dh-mqv-sp80056a
+      use: key-agreement
+      stage: applying-protection
+      conditions:
+        - Non-compliant FFC DH/MQV row (len(p) < 2048 or len(q) < 224) in SP 800-131A Rev. 2 Table 4.
+    original_status: Disallowed
+    facts:
+      - ffc-dh-short-noncompliant-range

@@ -1,140 +1,141 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ffc-dh-2048-224
 name: Finite Field DH (L=2048, N=224)
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: final
+identifiers: []
+facts:
+  - id: ffc-dh-2048-224-classical-strength
+    scope:
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      property: key-establishment-secrecy
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates 112 bits of classical security strength for
+      FFC (DSA, DH, MQV) with L = 2048 bits and N = 224 bits (SP 800-56A Rev. 3 parameter-size set FB).
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+      L:
+        eq: 2048
+        unit: bits
+      N:
+        eq: 224
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ffc-dh-2048-224-crqc
+    scope:
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 224
+          unit: bits
+    statement: NIST IR 8547 §2.1.2 identifies SP 800-56A finite-field Diffie-Hellman schemes as vulnerable to
+      Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: ffc-dh-2048-224-131a-acceptable
+    scope:
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 224
+          unit: bits
+      conditions:
+        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are
+          tracked separately on ffc-dh-mqv-sp80056a.
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 lists SP 800-56A finite-field DH with (len(p), len(q)) = (2048,
+      224) (FB, 112-bit security strength) as Acceptable.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+  - id: ffc-dh-2048-224-specialization
+    scope:
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      property: key-establishment-secrecy
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    relation:
+      kind: specialization
+      target: ffc-dh-mqv-sp80056a
+      reuse: false
+      role: specialization
+      fixed:
+        L: ffc-dh-2048-224-classical-strength
+        N: ffc-dh-2048-224-classical-strength
+decisions:
+  - id: ffc-dh-2048-224-qv
+    scope:
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 224
+          unit: bits
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ffc-dh-2048-224-crqc
+    reason: FFC DH (L=2048, N=224) provides 112 bits of classical security strength and falls within the SP
+      800-56A finite-field DH family assessed as vulnerable to Shor's algorithm on a CRQC.
+notes:
+  - scope:
+      entity: ffc-dh-2048-224
+    statement: Post-quantum transition schedules (deprecated after 2030, disallowed after 2035) remain recorded on
+      ffc-dh-mqv-sp80056a.
+  - scope:
+      entity: ffc-dh-2048-224
+      property: key-establishment-secrecy
+    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for FFC (L =
+      2048, N = 224). The cited strength table estimates work factor and does not establish the absence of
+      classical attacks.
+    facts:
+      - ffc-dh-2048-224-classical-strength
+      - ffc-dh-2048-224-crqc
 synonyms:
   - FFC DH 2048/224
   - DH-2048-224
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: final
-entity_type: configuration
-scheme_ref: ffc-dh-mqv-sp80056a
-identifiers: []
-parameter_set_fixed: true
-parameters:
-  field_modulus_length:
-    value: 2048
-    unit: bits
-  subgroup_order_length:
-    value: 224
-    unit: bits
-parameter_claim_ids:
-  - ffc-dh-2048-224-classical-strength
-cryptographic_analysis:
-  - security_property: key-establishment-secrecy
-    classical_status: unknown
-    quantum_status: known_vulnerability
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-      - NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for FFC (L = 2048, N = 224); exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.
-    claim_ids:
-      - ffc-dh-2048-224-classical-strength
-      - ffc-dh-2048-224-crqc
-claims:
-  - claim_id: ffc-dh-2048-224-classical-strength
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates 112 bits of classical security strength for FFC (DSA, DH, MQV) with L = 2048 bits and N = 224 bits (SP 800-56A Rev. 3 parameter-size set FB).
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        subgroup_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Exactly 112 bits of classical security strength is outside R16-A (< 112 bits).
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-2048-224-crqc
-    statement: NIST IR 8547 §2.1.2 identifies SP 800-56A finite-field Diffie-Hellman schemes as vulnerable to Shor's algorithm on a CRQC.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        subgroup_order_length:
-          value: 224
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-2048-224-qv
-    statement: Finite-field DH (L=2048, N=224) is quantum-vulnerable under the CRQC Shor's algorithm model and does not trigger R16-A.
-    basis: classification_mapping
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        subgroup_order_length:
-          value: 224
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    source_claim_ids:
-      - ffc-dh-2048-224-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: FFC DH (L=2048, N=224) provides 112 bits of classical security strength (outside R16-A) and falls within the SP 800-56A finite-field DH family assessed as vulnerable to Shor's algorithm on a CRQC.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-2048-224-131a-acceptable
-    statement: NIST SP 800-131A Rev. 2 §5 Table 4 lists SP 800-56A finite-field DH with (len(p), len(q)) = (2048, 224) (FB, 112-bit security strength) as Acceptable.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        subgroup_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are tracked separately on ffc-dh-mqv-sp80056a.
-    evidence_ids:
-      - nist-sp800-131ar2-table4-5-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - key-agreement
-      parameters:
-        field_modulus_length:
-          value: 2048
+      entity: ffc-dh-2048-224
+      use: key-agreement
+      when:
+        L:
+          eq: 2048
           unit: bits
-        subgroup_order_length:
-          value: 224
+        N:
+          eq: 224
           unit: bits
       conditions:
-        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are tracked separately on ffc-dh-mqv-sp80056a.
+        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are
+          tracked separately on ffc-dh-mqv-sp80056a.
     original_status: Acceptable
-    claim_ids:
+    facts:
       - ffc-dh-2048-224-131a-acceptable
-gaps:
-  - Post-quantum transition schedules (deprecated after 2030, disallowed after 2035) remain recorded on ffc-dh-mqv-sp80056a.

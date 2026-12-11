@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: iana-jose-eddsa
 publisher: Internet Assigned Numbers Authority (IANA)
@@ -6,7 +6,7 @@ title: JSON Object Signing and Encryption (JOSE)
 url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: registry[@id="web-signature-encryption-algorithms"]/record[value="EdDSA"]. The row has date="2016-08-22" and updated="2025-05-12", with description EdDSA signature algorithms, usage alg, requirements Deprecated, reference RFC 9864 section 2.2, and analysis RFC 8032. The registry group's updated child element reads 2026-11-16 and is separate from the record's updated attribute.
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="EdDSA"]. The row has date="2016-08-22" and updated="2025-05-12", with description EdDSA signature algorithms, usage alg, requirements Deprecated, reference RFC 9864 section 2.2, and analysis RFC 8032. The root registry updated child element reads 2026-11-16 and is separate from the record's updated attribute.
 accessed_at: 2026-12-08T12:06:48Z
 reviewed_at: 2026-12-08T12:26:55Z
 review_status: reviewed

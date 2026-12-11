@@ -1,91 +1,87 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: dsa-fips186-2-signature
 name: DSA (FIPS 186-2 scope, 512 <= L <= 1024, N = 160)
-synonyms:
-  - FIPS 186-2 DSA
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: withdrawn
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-parameters:
-  subgroup_order_length:
-    value: 160
-    unit: bits
-parameter_claim_ids:
-  - dsa-fips186-2-parameters
-cryptographic_analysis:
-  - security_property: signature-authenticity
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Classical finite-field discrete logarithm (<= 80 bits maximum security strength per NIST SP 800-57 Part 1 Rev. 5 Table 2 for L = 1024, N = 160, and < 112 bits for all FIPS 186-2 pairs 512 <= L <= 1024, N = 160 per SP 800-131A Rev. 2 Table 2).
-    conditions:
-      - Applies to FIPS 186-2 DSA (512 <= L <= 1024 in multiples of 64, N = 160), including SSH ssh-dss signatures per RFC 4253 §6.6.
-    claim_ids:
-      - dsa-fips186-2-parameters
-      - dsa-fips186-2-classical-strength
-claims:
-  - claim_id: dsa-fips186-2-parameters
-    statement: RFC 4253 §6.6 binds ssh-dss signing and verification to FIPS 186-2 DSS with 160-bit signature integers r and s (N = 160 bits); NIST SP 800-131A Rev. 2 §3 Table 2 footnote 32 and p. 10 confirm FIPS 186-2 DSA used L from 512 to 1024 bits and N = 160 bits.
-    basis: source_statement
+facts:
+  - id: dsa-fips186-2-parameters
     scope:
-      usages:
-        - digital-signature
-      parameters:
-        subgroup_order_length:
-          value: 160
-          unit: bits
+      entity: dsa-fips186-2-signature
+      use: digital-signature
       conditions:
         - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
-    evidence_ids:
+    statement: RFC 4253 §6.6 binds ssh-dss signing and verification to FIPS 186-2 DSS with 160-bit signature
+      integers r and s (N = 160 bits); NIST SP 800-131A Rev. 2 §3 Table 2 footnote 32 and p. 10 confirm FIPS
+      186-2 DSA used L from 512 to 1024 bits and N = 160 bits.
+    evidence:
       - rfc4253-ssh-pubkey-and-kex
       - nist-sp800-131ar2-table2-digital-signatures
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: dsa-fips186-2-classical-strength
-    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns FFC (L = 1024, N = 160) an estimated maximum classical security strength of <= 80 bits, and SP 800-131A Rev. 2 §3 Table 2 classifies all DSA parameters with 512 <= L < 2048 or 160 <= N < 224 as < 112 bits of security strength.
-    basis: source_statement
+    values:
+      N:
+        eq: 160
+        unit: bits
+  - id: dsa-fips186-2-classical-strength
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - signature-authenticity
-      parameters:
-        subgroup_order_length:
-          value: 160
+      entity: dsa-fips186-2-signature
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        N: &a2
+          eq: 160
+          unit: bits
+        L: &a1
+          ge: 512
+          le: 1024
           unit: bits
       conditions:
         - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
-    evidence_ids:
+    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns FFC (L = 1024, N = 160) an estimated maximum classical
+      security strength of <= 80 bits, and SP 800-131A Rev. 2 §3 Table 2 classifies all DSA parameters with
+      512 <= L < 2048 or 160 <= N < 224 as < 112 bits of security strength.
+    evidence:
       - nist-sp800-57pt1r5-table2-asymmetric-strengths
       - nist-sp800-131ar2-table2-digital-signatures
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: dsa-fips186-2-r16-a
-    statement: FIPS 186-2 DSA signatures (512 <= L <= 1024, N = 160) meet R16-A because every parameter pair permitted by FIPS 186-2 has classical security strength strictly below 112 bits (<= 80 bits).
-    basis: classification_mapping
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+decisions:
+  - id: dsa-fips186-2-r16-a
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - signature-authenticity
-      parameters:
-        subgroup_order_length:
-          value: 160
-          unit: bits
+      entity: dsa-fips186-2-signature
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        L: *a1
+        N: *a2
       conditions:
         - "FIPS 186-2 DSA parameter domain: 512 <= L <= 1024 bits, N = 160 bits."
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-      - nist-sp800-131ar2-table2-digital-signatures
-    source_claim_ids:
+    status: weak
+    criteria:
+      - R16-A
+    basis:
       - dsa-fips186-2-parameters
       - dsa-fips186-2-classical-strength
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: Under FIPS 186-2, DSA is bounded above by L = 1024 and N = 160 (<= 80 bits in SP 800-57 Part 1 Rev. 5 Table 2, < 112 bits in SP 800-131A Rev. 2 Table 2), strictly below the 112-bit R16-A threshold.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+    reason: >-
+      The FIPS 186-2 domain ends at L = 1024 and N = 160, so the upper bound comes from the
+      corresponding SP 800-57 table row and is consistent with the range in SP 800-131A Rev. 2.
+      {{comparison}}
+notes:
+  - scope:
+      entity: dsa-fips186-2-signature
+      property: signature-authenticity
+    statement: Applies to FIPS 186-2 DSA (512 <= L <= 1024 in multiples of 64, N = 160), including SSH ssh-dss
+      signatures per RFC 4253 §6.6.
+    facts:
+      - dsa-fips186-2-parameters
+      - dsa-fips186-2-classical-strength
+synonyms:
+  - FIPS 186-2 DSA

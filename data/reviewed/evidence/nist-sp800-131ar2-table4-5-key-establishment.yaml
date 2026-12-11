@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: nist-sp800-131ar2-table4-5-key-establishment
 publisher: National Institute of Standards and Technology

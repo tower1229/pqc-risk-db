@@ -1,118 +1,152 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
-entity_type: scheme
 id: hmac-md5
 name: HMAC-MD5
-identifiers: []
-parameter_set_fixed: false
-specification_status: final
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-underlying_primitives:
-  - entity_ref: md5
-    claim_ids:
-      - hmac-md5-rfc6151-mac-assessment
-claims:
-  - claim_id: hmac-md5-rfc6151-mac-assessment
-    basis: source_statement
-    statement: RFC 6151 (§2 and §2.3) distinguishes HMAC-MD5 from collision-dependent MD5 uses such as digital signatures. It reports that related-key attacks on NMAC-MD5 do not appear applicable to HMAC-MD5, and while Wang et al. (EUROCRYPT 2009) gave a distinguishing-H attack requiring 2^97 queries (probability 0.87), it cannot recover the inner key or form an obvious forgery attack; RFC 6151 concludes that attacks on HMAC-MD5 do not seem to indicate a practical vulnerability when used as a message authentication code.
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: final
+identifiers: []
+facts:
+  - id: hmac-md5-rfc6151-mac-assessment
     scope:
-      usages:
-        - message-authentication-code
-      security_properties:
+      entity: hmac-md5
+      use: message-authentication-code
+      property:
         - message-authentication
         - mac-unforgeability
       conditions:
-        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5.
-    evidence_ids:
+        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital
+          signatures do not directly transfer to HMAC-MD5.
+    statement: RFC 6151 (§2 and §2.3) distinguishes HMAC-MD5 from collision-dependent MD5 uses such as digital
+      signatures. It reports that related-key attacks on NMAC-MD5 do not appear applicable to HMAC-MD5, and
+      while Wang et al. (EUROCRYPT 2009) gave a distinguishing-H attack requiring 2^97 queries (probability
+      0.87), it cannot recover the inner key or form an obvious forgery attack; RFC 6151 concludes that
+      attacks on HMAC-MD5 do not seem to indicate a practical vulnerability when used as a message
+      authentication code.
+    evidence:
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: hmac-md5-rfc6151-prf-uncertainty
-    basis: source_statement
-    statement: RFC 6151 (§2.3) notes that because the 2^97-query distinguishing-H attack differs from a distinguishing-R attack, the practical impact on HMAC-MD5 usage as a pseudorandom function (PRF), such as in a key derivation function, is not well understood.
+  - id: hmac-md5-rfc6151-prf-uncertainty
     scope:
-      usages:
+      entity: hmac-md5
+      use:
         - key-derivation
         - pseudorandom-function
-      security_properties:
-        - pseudorandomness
+      property: pseudorandomness
       conditions:
         - Practical impact of distinguishing-H results on PRF/KDF uses remains unresolved in RFC 6151 §2.3.
-    evidence_ids:
+    statement: RFC 6151 (§2.3) notes that because the 2^97-query distinguishing-H attack differs from a
+      distinguishing-R attack, the practical impact on HMAC-MD5 usage as a pseudorandom function (PRF), such
+      as in a key derivation function, is not well understood.
+    evidence:
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: hmac-md5-rfc6151-new-protocol-stance
-    basis: source_statement
-    statement: RFC 6151 (§2 and §2.3, Informational) states that it may not be urgent to remove HMAC-MD5 from existing protocols, but since MD5 must not be used for digital signatures, new protocol designs should not employ HMAC-MD5 and should consider alternatives such as HMAC-SHA256 or AES-CMAC.
+  - id: hmac-md5-rfc6151-new-protocol-stance
     scope:
-      usages:
-        - message-authentication-code
-      lifecycle_stages:
-        - new-protocol-design
+      entity: hmac-md5
+      use: message-authentication-code
+      stage: new-protocol-design
       conditions:
-        - IETF Informational guidance updating RFC 2104 security considerations; policy avoidance for new protocol designs does not establish a practical MAC break.
-    evidence_ids:
+        - IETF Informational guidance updating RFC 2104 security considerations; policy avoidance for new
+          protocol designs does not establish a practical MAC break.
+    statement: RFC 6151 (§2 and §2.3, Informational) states that it may not be urgent to remove HMAC-MD5 from
+      existing protocols, but since MD5 must not be used for digital signatures, new protocol designs should
+      not employ HMAC-MD5 and should consider alternatives such as HMAC-SHA256 or AES-CMAC.
+    evidence:
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-cryptographic_analysis:
-  - security_property: mac-unforgeability
-    classical_status: no_known_attack
-    quantum_status: unknown
-    conditions:
-      - Per RFC 6151 §2.3, published attacks on HMAC-MD5 (including a 2^97-query distinguishing-H attack) do not indicate a practical vulnerability when used as a message authentication code.
-      - Does not inherit MD5's digital-signature R16-A or R16-B weak mappings.
-    claim_ids:
+  - id: hmac-md5-component-md5
+    scope:
+      entity: hmac-md5
+    evidence:
+      - rfc6151-md5-security-considerations
+    relation:
+      kind: component
+      target: md5
+      reuse: false
+      role: component
+decisions:
+  - id: hmac-md5-confirm-message-authentication-code-message-authentication
+    scope:
+      entity: hmac-md5
+      use: message-authentication-code
+      property: message-authentication
+      conditions: &a1
+        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital
+          signatures do not directly transfer to HMAC-MD5.
+    status: to-confirm
+    basis: &a2
       - hmac-md5-rfc6151-mac-assessment
-  - security_property: pseudorandomness
-    classical_status: unknown
-    quantum_status: unknown
-    conditions:
-      - Per RFC 6151 §2.3, practical impact of the distinguishing-H attack on PRF/KDF uses is not well understood.
-    claim_ids:
+    question: Does the reviewed evidence support a risk decision for message-authentication in this
+      message-authentication-code case?
+    resolution_needed: RFC 6151 §2.3 reports no practical MAC vulnerability. Resolving MAC unforgeability requires a
+      dedicated classical and quantum strength assessment that accounts for key length and tag truncation.
+    reason: The reviewed evidence does not settle the stated question for this use and property.
+  - id: hmac-md5-confirm-message-authentication-code-mac-unforgeability
+    scope:
+      entity: hmac-md5
+      use: message-authentication-code
+      property: mac-unforgeability
+      conditions: *a1
+    status: to-confirm
+    basis: *a2
+    question: Does the reviewed evidence support a risk decision for mac-unforgeability in this
+      message-authentication-code case?
+    resolution_needed: RFC 6151 §2.3 reports no practical MAC vulnerability. Resolving MAC unforgeability requires a
+      dedicated classical and quantum strength assessment that accounts for key length and tag truncation.
+    reason: The reviewed evidence does not settle the stated question for this use and property.
+notes:
+  - scope:
+      entity: hmac-md5
+    statement: MD5 collision evidence for digital signatures does not establish a result for HMAC-MD5
+      message authentication.
+  - scope:
+      entity: hmac-md5
+      use: message-authentication-code
+      property:
+        - message-authentication
+        - mac-unforgeability
+      conditions: *a1
+    statement: RFC 6151 §2.3 reports no practical MAC vulnerability. Resolving MAC unforgeability requires a
+      dedicated classical and quantum strength assessment that accounts for key length and tag truncation.
+    facts: *a2
+  - scope:
+      entity: hmac-md5
+      use:
+        - key-derivation
+        - pseudorandom-function
+      property: pseudorandomness
+      conditions:
+        - Practical impact of distinguishing-H results on PRF/KDF uses remains unresolved in RFC 6151 §2.3.
+    statement: Confirm key length, KDF/PRF construction, and applicable cryptographic analysis; RFC 6151 §2.3
+      notes the practical impact on PRF/KDF uses is not well understood.
+    facts:
+      - hmac-md5-rfc6151-prf-uncertainty
+  - scope:
+      entity: hmac-md5
+      property: mac-unforgeability
+    statement: Per RFC 6151 §2.3, published attacks on HMAC-MD5 (including a 2^97-query distinguishing-H attack)
+      do not indicate a practical vulnerability when used as a message authentication code. The digital-signature collision evidence
+      concerns a different construction and property.
+    facts:
+      - hmac-md5-rfc6151-mac-assessment
+  - scope:
+      entity: hmac-md5
+      property: pseudorandomness
+    statement: Per RFC 6151 §2.3, practical impact of the distinguishing-H attack on PRF/KDF uses is not well
+      understood.
+    facts:
       - hmac-md5-rfc6151-prf-uncertainty
 institutional_stances:
   - institution: IETF
     document_version: RFC 6151 (Informational, 2011-03)
     scope:
-      usages:
-        - message-authentication-code
-      lifecycle_stages:
-        - new-protocol-design
+      entity: hmac-md5
+      use: message-authentication-code
+      stage: new-protocol-design
       conditions:
-        - IETF Informational guidance updating RFC 2104 security considerations; policy avoidance for new protocol designs does not establish a practical MAC break.
+        - IETF Informational guidance updating RFC 2104 security considerations; policy avoidance for new
+          protocol designs does not establish a practical MAC break.
     original_status: Not urgent to remove from existing protocols; new protocol designs should not employ HMAC-MD5
-    stance_date: 2011-03
-    claim_ids:
+    facts:
       - hmac-md5-rfc6151-new-protocol-stance
-assessment_gaps:
-  - assessment_status: unassessed
-    scope:
-      usages:
-        - message-authentication-code
-      security_properties:
-        - message-authentication
-        - mac-unforgeability
-      conditions:
-        - Evaluated as a keyed message authentication code (HMAC-MD5); MD5 collision attacks against digital signatures do not directly transfer to HMAC-MD5.
-    missing_information:
-      - No R16-A or R16-B weak mapping applies to HMAC-MD5 MAC unforgeability based on RFC 6151 §2.3 (which reports no practical MAC vulnerability); a separate authoritative classical/quantum strength assessment (including key length and tag truncation) is needed before assigning a non-weak security rating.
-    claim_ids:
-      - hmac-md5-rfc6151-mac-assessment
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - key-derivation
-        - pseudorandom-function
-      security_properties:
-        - pseudorandomness
-      conditions:
-        - Practical impact of distinguishing-H results on PRF/KDF uses remains unresolved in RFC 6151 §2.3.
-    missing_information:
-      - Confirm key length, KDF/PRF construction, and applicable cryptographic analysis; RFC 6151 §2.3 notes the practical impact on PRF/KDF uses is not well understood.
-    claim_ids:
-      - hmac-md5-rfc6151-prf-uncertainty
-gaps:
-  - HMAC-MD5 is modeled separately from MD5 digital signatures so that R16-A/R16-B collision-resistance classifications for md5 are never inherited by HMAC-MD5.

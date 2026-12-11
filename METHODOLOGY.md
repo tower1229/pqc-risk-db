@@ -1,54 +1,54 @@
 # Classification methodology
 
-Version 0.2.0 · 2026-12-07
+Version 0.3.0 · 2026-12-10
 
-## 1. Assessment scope
+The [final design revision](docs/SCHEMA_0.5.0_REVISION.md) records the scoped decision and release review procedure. The [data contract](docs/DATA_CONTRACT.md) defines how to encode facts and decisions.
 
-Classify a defined object for the parameters, use, security property, attack model, and conditions the cited source supports. A conclusion for one use does not transfer to all uses of an algorithm. A component assessment does not automatically apply to the construction that uses it.
+## 1. Assessment scope and layers
 
-| Field | Meaning |
-| --- | --- |
-| `cryptographic_analysis` | A source's assessment of a cryptographic property, with its conditions and limits |
-| `institutional_stances` | An institution's or registry's stated position within its scope and time period |
-| `assessments` | The database's classification and gaps derived from reviewed claims |
+Assess a defined object for one use and security property within the parameters, protocol, threat and other conditions supported by the cited sources. Facts express what sources establish. A project decision cites the precise facts supporting its case and explains which criterion wins. Institutional stances retain the original policy scope and wording. Evidence for a component or a different use can be read separately. Only reviewed bindings with matching use and property can project a result.
 
-Record a `source_statement` for the source's finding. A separate `classification_mapping` cites the supporting statements through `source_claim_ids` and records the evidence, `rule_id`, `methodology_version`, and rationale. Reviewed mappings depend on reviewed statements.
-
-## 2. Rules
+## 2. Classification rules
 
 ### Weak today (`weak`)
 
-R16 defines three criteria for a weak assessment. Any one criterion can support a scoped assessment when the entry includes its use, parameters, rationale, source claims, and precise evidence.
+R16 defines three criteria for a classical `weak` assessment. Any one criterion supports a scoped `weak` decision when backed by reviewed facts covering the use, security property, applicable parameters or attack conditions, and primary evidence.
 
 | Rule | Criterion | Required evidence |
 | --- | --- | --- |
-| R16-A | Classical security strength below 112 bits for the evaluated use | Cite an applicable standard's table or row, or original analysis connecting the strength to the relevant parameters and property. Exactly 112 bits is outside this rule. A threshold comparison alone provides no evidence that a particular instance has been broken in practice. [NIST SP 800-57 Part 1 Rev. 5 §5.6.1, Tables 2 and 3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
-| R16-B | A design flaw with a publicly demonstrated practical attack | Cite the original research and define the broken property, construction, and conditions. Results specific to an implementation or deployment establish only that scope. |
-| R16-C | The scheme lacks the encryption or authentication protection being evaluated | Cite the specification that defines the construction and identify the missing protection, such as peer authentication for anonymous key exchange. The evaluated protection must be relevant to the scheme's purpose. |
+| `R16-A` | Classical security strength strictly below 112 bits for the evaluated use | Cite an applicable standard's table or row, or original cryptanalysis connecting the strength to the relevant parameters and property. Exactly 112 bits is outside `R16-A`. A threshold comparison alone does not establish practical compromise of a specific deployment. [NIST SP 800-57 Part 1 Rev. 5 §5.6.1, Tables 2 and 3](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
+| `R16-B` | A design flaw with a publicly demonstrated practical attack | Cite the original research and define the broken property, construction, attack model, and prerequisites. Results specific to an implementation or deployment establish only that scope. |
+| `R16-C` | The scheme lacks the encryption or authentication protection being evaluated | Cite the specification defining the construction and identify the missing protection (such as peer authentication in anonymous key exchange or bulk encryption in null cipher suites). The missing protection must be relevant to the evaluated use. |
 
-Deprecation, deadlines, and legacy names alone do not qualify. The SHA-1 signature assessment concerns collision resistance and leaves HMAC uses separately scoped. If a weak assessment needs missing information, retain applicable independently supported quantum findings and report the gap. Implementation, deployment, and migration information belongs in its own scope.
+Deprecation notices, migration deadlines, and legacy labels alone do not qualify for `weak`. For example, SHA-1's signature collision assessment stays scoped to collision resistance and does not transfer to HMAC uses. Implementation, deployment, and institutional policy belong in their own scopes.
 
-### M-QV-001 (`quantum-vulnerable`)
+### Quantum-vulnerable (`quantum-vulnerable`)
 
-A reviewed source supports a known effective quantum attack on the specified security property. Record the model, parameters, and attack conditions. An assessment under a CRQC assumption describes a modeled adversary and does not establish that such a machine is available today. A lower security margin or a generic search speedup alone is insufficient.
+`quantum-vulnerable` covers two distinct rules. Both use the `quantum-vulnerable` label, and scoped decisions expose `criteria` so consumers can separate an effective quantum break (`M-QV-001`) from a below-baseline post-quantum security margin (`M-QV-002`):
 
-### M-QS-001 (`quantum-safe`)
-
-A reviewed source supports resistance to known quantum attacks under the stated parameters, use, and assumptions. Preserve the scope, status of the source, and review date. A post-quantum name, listing, component, or absence of a published attack alone is insufficient.
-
-## 3. Risk labels and assessment status
-
-| `assessment_status` | `risk_level` | Interpretation |
+| Rule | Criterion | Required evidence |
 | --- | --- | --- |
-| `assessed` | `weak`, `quantum-vulnerable`, or `quantum-safe` | A reviewed mapping satisfies the applicable rule |
-| `needs_parameters` or `needs_context` | `unknown` | A parameter or use could change the result |
-| `unassessed` or `disputed` | `unknown` | There is insufficient evidence or an unresolved disagreement |
-| `not_applicable` | Omitted | The row itself has no assessable question, as with a pure registry identifier |
+| `M-QV-001` | Known effective quantum attack on the evaluated security property (e.g., Shor's algorithm against RSA, ECC, or finite-field discrete logarithms) | Cite a reviewed authoritative assessment or original quantum cryptanalysis defining the attack model, parameters, property, and conditions. A CRQC assumption describes a modeled adversary and does not establish that such a machine exists today. |
+| `M-QV-002` | Authoritative rating explicitly below the NIST PQC Category 1 minimum post-quantum baseline (e.g., NIST IR 8547 rating SHA-224 / SHA3-224 collision resistance as `< Category 1`) | Cite the authoritative assessment establishing the below-Category-1 rating for the specific security property and use, and record the objective strength in a fact with a typed `nist_security_category` bound. |
 
-Keep the known facts and missing information. When several gaps apply, choose the status for the direct blocker and retain the other reasons. Review status describes source checking. Specification status describes source maturity. Assessment status describes what the scoped evidence supports. Resolution results such as `unrecognized` and `ambiguous` are returned by lookup.
+**NIST PQC Category 1 baseline anchor:** `M-QV-002` is anchored strictly to the NIST PQC Category 1 minimum floor. A stricter institutional baseline (for example, CNSA 2.0 requiring Category 5 / AES-256) does not reclassify a Category 1 algorithm (such as AES-128) from `quantum-safe` to `quantum-vulnerable`; stricter agency baselines are preserved separately in `institutional_stances` and evaluated by consumers against the source-backed category facts. A generic search speedup or unratified margin commentary without an authoritative below-Category-1 rating does not qualify for `M-QV-001` or `M-QV-002`.
 
-## 4. Conflicting evidence
+### Quantum-safe (`quantum-safe`)
 
-Compare parameter values, uses, properties, versions, attack models, and policy scopes before declaring a conflict. Keep separately scoped results. In an identical scope a supported classical weakness takes precedence in the derived view while the quantum claims remain available. Opposing quantum assessments in that scope produce `disputed` with `unknown` and links to both claims. Preserve supersession and historical scope when a newer source replaces an older one. See the [data contract](docs/DATA_CONTRACT.md#derived-assessments) for grouping and precedence.
+| Rule | Criterion | Required evidence |
+| --- | --- | --- |
+| `M-QS-001` | Reviewed authoritative evidence supports resistance to known quantum attacks at or above the NIST PQC Category 1 floor under the stated parameters, use, and operating assumptions | Cite the governing standard or authoritative evaluation, preserve the attack model and decisive operating prerequisites (such as RBG strength or state persistence), and record objective strength in typed fact values when stated. |
 
-A change to a classification rule calls for a methodology version change and review of the affected mappings and regressions. Follow the [source policy](SOURCE_POLICY.md) for evidence review.
+A post-quantum name, standardization listing, quantum-resistant component in a composite, or mere absence of a published attack is insufficient on its own to assign `M-QS-001`.
+
+## 3. Final statuses
+
+A covered case has one status. Apply the Weak today tests first. If none applies, test for quantum vulnerability, then test for positive evidence of quantum safety. Use `to-confirm` only for a reviewed question whose evidence cannot settle the case. Specify the question, supporting sources and what would resolve it. A missing observation leaves a conditional case available for the reader. Some objects and uses have no decision.
+
+## 4. Evidence and changes
+
+Preserve separate facts about strength, attack prerequisites and resistance. Keep the exact type of estimate or bound. A changed criterion or source can invalidate a verdict even if a summary label is unchanged. Preserve conflicting sources and require a maintainer's stated decision. Partition overlapping final decisions by the supported use, property and premises. Scope distinctions conveyed only by prose require reviewer judgment.
+
+Compare the full old and proposed releases when a criterion, source or binding changes. Check the old scope, the new scope and the cases that depended on the prior basis. Rebuild each affected decision from its current evidence. Record replacements, withdrawals and individual review with their reasons.
+
+The machine-readable `R16-A` criterion in [criteria.json](methodology/criteria.json) uses a strict 112-bit threshold. The release regressions compare this methodology revision with independent hypothetical changes and verify the unchanged formal export separately.

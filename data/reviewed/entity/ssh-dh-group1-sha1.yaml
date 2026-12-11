@@ -1,99 +1,97 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ssh-dh-group1-sha1
 name: diffie-hellman-group1-sha1
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.ssh.kex
     value: diffie-hellman-group1-sha1
-    claim_ids:
+    facts:
       - ssh-dh-group1-sha1-iana-row
-registry:
-  name: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
-  original_status: "OK to implement: SHOULD NOT"
-  claim_ids:
-    - ssh-dh-group1-sha1-iana-row
-  previous_statuses:
-    - original_status: "RFC 4253 §8.1: MUST"
-      claim_ids:
-        - ssh-dh-group1-sha1-binding
-parameters:
-  field_modulus_length:
-    value: 1024
-    unit: bits
-  modp_group:
-    value: Oakley Group 2
-  kex_hash:
-    value: SHA-1
-parameter_claim_ids:
-  - ssh-dh-group1-sha1-binding
-targets:
-  - entity_ref: ffc-dh-modp-1024
-    claim_ids:
-      - ssh-dh-group1-sha1-binding
-claims:
-  - claim_id: ssh-dh-group1-sha1-iana-row
-    statement: IANA SSH Key Exchange Method Names (ssh-parameters-16, row updated 2021-09-14) registers diffie-hellman-group1-sha1 with OK to implement = SHOULD NOT (RFC 4253 §8.1 / RFC 9142).
-    basis: source_statement
+facts:
+  - id: ssh-dh-group1-sha1-iana-row
     scope:
-      usages:
-        - ssh-key-exchange
-    evidence_ids:
+      entity: ssh-dh-group1-sha1
+      use: ssh-key-exchange
+    statement: IANA SSH Key Exchange Method Names (ssh-parameters-16, row updated 2021-09-14) registers
+      diffie-hellman-group1-sha1 with OK to implement = SHOULD NOT (RFC 4253 §8.1 / RFC 9142).
+    evidence:
       - iana-ssh-parameters-kex
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-dh-group1-sha1-binding
-    statement: RFC 4253 §8.1 defines diffie-hellman-group1-sha1 as Diffie-Hellman key exchange with SHA-1 as HASH and Oakley Group 2 (RFC 2409 §6.2, 1024-bit MODP Group), originally MUST be supported.
-    basis: source_statement
+  - id: ssh-dh-group1-sha1-binding
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 1024
-          unit: bits
-        modp_group:
-          value: Oakley Group 2
-        kex_hash:
-          value: SHA-1
-    evidence_ids:
+      entity: ssh-dh-group1-sha1
+      use: ssh-key-exchange
+    statement: RFC 4253 §8.1 defines diffie-hellman-group1-sha1 as Diffie-Hellman key exchange with SHA-1 as HASH
+      and Oakley Group 2 (RFC 2409 §6.2, 1024-bit MODP Group), originally MUST be supported.
+    evidence:
       - rfc4253-ssh-pubkey-and-kex
       - rfc2409-oakley-group2
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-dh-group1-sha1-rfc9142-status
-    statement: RFC 9142 §3.4 and §4 Table 12 update diffie-hellman-group1-sha1 to SHOULD NOT be implemented, noting that the 1024-bit MODP group has approximately 80 bits of security and is too weak to be retained.
-    basis: source_statement
+    values:
+      L:
+        eq: 1024
+        unit: bits
+      modp_group: Oakley Group 2
+      kex_hash: SHA-1
+  - id: ssh-dh-group1-sha1-rfc9142-status
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 1024
+      entity: ssh-dh-group1-sha1
+      use: ssh-key-exchange
+      when:
+        L:
+          eq: 1024
           unit: bits
-        modp_group:
-          value: Oakley Group 2
-    evidence_ids:
+        modp_group: Oakley Group 2
+    statement: RFC 9142 §3.4 and §4 Table 12 update diffie-hellman-group1-sha1 to SHOULD NOT be implemented,
+      noting that the 1024-bit MODP group has approximately 80 bits of security and is too weak to be
+      retained.
+    evidence:
       - rfc9142-ssh-kex-guidance
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+  - id: ssh-dh-group1-sha1-binds-ffc-dh-modp-1024
+    scope:
+      entity: ssh-dh-group1-sha1
+    evidence:
+      - rfc4253-ssh-pubkey-and-kex
+      - rfc2409-oakley-group2
+    relation:
+      kind: binding
+      target: ffc-dh-modp-1024
+      reuse: false
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: ssh-dh-group1-sha1
+    statement: The linked target ffc-dh-modp-1024 records the strength and current decisions for the fixed
+      1024-bit MODP group; IANA/RFC implementation guidance is tracked separately from classical security
+      strength.
 institutional_stances:
   - institution: IETF
     document_version: RFC 9142 (2022-01)
     scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        field_modulus_length:
-          value: 1024
+      entity: ssh-dh-group1-sha1
+      use: ssh-key-exchange
+      when:
+        L:
+          eq: 1024
           unit: bits
-        modp_group:
-          value: Oakley Group 2
+        modp_group: Oakley Group 2
     original_status: SHOULD NOT
-    claim_ids:
+    facts:
       - ssh-dh-group1-sha1-rfc9142-status
-gaps:
-  - The linked target ffc-dh-modp-1024 carries the R16-A weak assessment for the fixed 1024-bit MODP group; IANA/RFC implementation guidance is tracked separately from classical security strength.
+  - institution: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
+    scope:
+      entity: ssh-dh-group1-sha1
+    original_status: "OK to implement: SHOULD NOT"
+    facts:
+      - ssh-dh-group1-sha1-iana-row
+  - institution: IANA Secure Shell (SSH) Protocol Parameters - Key Exchange Method Names
+    scope:
+      entity: ssh-dh-group1-sha1
+    original_status: "RFC 4253 §8.1: MUST"
+    facts:
+      - ssh-dh-group1-sha1-binding

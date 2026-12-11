@@ -1,0 +1,101 @@
+schema_version: 0.5.0
+record_type: entity
+id: rsa-key-establishment
+name: RSA key establishment
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+identifiers: []
+facts:
+  - id: rsa-short-ke-range-strength
+    scope:
+      entity: rsa-key-establishment
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length: &a1
+          lt: 2048
+          unit: bits
+    statement: NIST SP 800-131A Rev. 2 §6 (p. 14) states that SP 800-56B RSA key-establishment key lengths begin
+      at n = 2048 (estimated to support 112 bits of security strength), and NIST SP 800-57 Part 1 Rev. 5
+      §5.6.1.1 Table 2 lists k = 1024 at <= 80 bits and k = 2048 at 112 bits of classical security strength.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: project-inference
+  - id: rsa-short-ke-policy-disallowed
+    scope:
+      entity: rsa-key-establishment
+      use: key-establishment
+      stage: applying-protection
+      when:
+        observed_modulus_length:
+          lt: 2048
+          unit: bits
+      conditions:
+        - Federal Government RSA key agreement and key transport with len(n) < 2048 bits under SP 800-131A
+          Rev. 2 Table 5.
+    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) disallows both SP 800-56B and non-SP 800-56B RSA
+      key-agreement and key-transport schemes when len(n) < 2048 bits.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+  - id: rsa-short-ke-crqc
+    scope:
+      entity: rsa-key-establishment
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        observed_modulus_length: *a1
+    statement: NIST IR 8547 §2.1.2 identifies RSA key-establishment algorithms as vulnerable to Shor's algorithm
+      on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+decisions:
+  - id: rsa-sub2048-key-establishment-strength
+    scope:
+      from: rsa-short-ke-range-strength
+    status: weak
+    criteria:
+      - R16-A
+    reason: >-
+      SP 800-57 Table 2 anchors the estimate at 1024 and 2048 bits. SP 800-131A Rev. 2 §6 puts the
+      112-bit SP 800-56B starting point at 2048 bits, supporting the reviewed bound on the
+      intervening shorter moduli. {{comparison}}
+notes:
+  - scope:
+      entity: rsa-key-establishment
+    statement: TLS_RSA_* key-transport suites and padding oracle attacks (e.g., ROBOT) are tracked separately
+      outside this parameter-strength record.
+  - scope:
+      entity: rsa-key-establishment
+      property: key-establishment-secrecy
+    statement: Applies when the observed RSA modulus length satisfies len(n) < 2048 bits for key agreement or key
+      transport; len(n) = 2048 bits (112 bits) is excluded. Distinct from TLS_RSA_* padding oracle
+      vulnerabilities (e.g., ROBOT), which are tracked separately.
+    facts:
+      - rsa-short-ke-range-strength
+      - rsa-short-ke-crqc
+synonyms:
+  - Short RSA key establishment
+institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: rsa-key-establishment
+      use: key-establishment
+      stage: applying-protection
+      conditions:
+        - Federal Government RSA key agreement and key transport with len(n) < 2048 bits under SP 800-131A
+          Rev. 2 Table 5.
+    original_status: Disallowed
+    facts:
+      - rsa-short-ke-policy-disallowed

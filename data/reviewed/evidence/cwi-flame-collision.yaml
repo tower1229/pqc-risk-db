@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: cwi-flame-collision
+publisher: Centrum Wiskunde & Informatica
+title: CWI cryptanalyst discovers new cryptographic attack variant in Flame spy malware
+url: https://www.cwi.nl/en/news/2012/cwi-cryptanalist-discovers-new-cryptographic-attack-variant-in-flame-spy-malware/
+document_id: CWI cryptanalyst discovers new cryptographic attack variant in Flame spy malware
+document_version: 2012-06
+locator: CWI report of the forensic analysis by Marc Stevens.
+source_published_at: 2012-06
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

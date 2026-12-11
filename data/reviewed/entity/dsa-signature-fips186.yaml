@@ -1,88 +1,359 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: dsa-signature-fips186
 name: DSA (FIPS 186 scope)
-synonyms:
-  - Digital Signature Algorithm
-  - FIPS 186 DSA
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-assessment_gaps:
-  - assessment_status: needs_parameters
+facts:
+  - id: dsa-short-sig-range-strength
     scope:
-      usages:
-        - digital-signature
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
       conditions:
-        - Determining whether a DSA instance's domain parameters (L, N) provide < 112 bits of classical security strength (R16-A) or >= 112 bits.
-    missing_information:
-      - Actual DSA domain parameter bit lengths L = len(p) and N = len(q).
-    claim_ids:
+        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not
+          infer strength for arbitrary 2048-bit groups without knowing N.
+      when:
+        L:
+          lt: 2048
+          unit: bits
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 (p. 9) classifies DSA domain parameters with (512 <= L < 2048)
+      or (160 <= N < 224) (and smaller lengths) as < 112 bits of classical security strength, while (2048,
+      224), (2048, 256), and (3072, 256) provide >= 112 bits; SP 800-57 Part 1 Rev. 5 Table 2 lists (1024,
+      160) at <= 80 bits and (2048, 224) at 112 bits.
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: dsa-short-sig-verify-legacy-range
+    scope:
+      entity: dsa-signature-fips186
+      use: historical-signature-verification
+      stage: processing-protected-information
+      conditions:
+        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS
+          186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160);
+          partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
+        - "Additional policy prerequisite: applies only to verifying signatures generated prior to the
+          applicable FIPS 186-5 / SP 800-131A cutoff while the (L, N) pair was approved."
+      when:
+        N:
+          eq: 160
+          unit: bits
+        L:
+          in:
+            - 512
+            - 576
+            - 640
+            - 704
+            - 768
+            - 832
+            - 896
+            - 960
+            - 1024
+          unit: bits
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) restrict historical DSA signature
+      verification Legacy use to previously FIPS 186-approved (L, N) pairs (FIPS 186-2 L in {512, 576, 640,
+      704, 768, 832, 896, 960, 1024} with N = 160; FIPS 186-3/186-4 (1024, 160)) and note unacceptable risks
+      below those lower bounds; FIPS 186-5 §4 disallows new DSA signature generation and restricts legacy DSA
+      verification to signatures generated prior to FIPS 186-5 taking effect.
+    evidence:
+      - fips186-2-historical-dsa-parameters
+      - fips186-3-historical-dsa-parameters
+      - fips186-4-dsa-and-p192-parameters
+      - nist-sp800-131ar2-table2-digital-signatures
+      - fips186-5-dsa-rsa-ecdsa-scope
+  - id: dsa-fips186-4-definition
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+    statement: FIPS 186-4 §4.1–§4.2 defines DSA digital signatures over finite-field domain parameters (p, q, g)
+      with parameter-length pairs (L, N) of (1024, 160), (2048, 224), (2048, 256), and (3072, 256).
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+  - id: dsa-fips186-5-status
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself
+          establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
+    statement: FIPS 186-5 §4 no longer approves DSA for digital signature generation, while permitting DSA to
+      verify signatures generated prior to the implementation date of FIPS 186-5.
+    evidence:
+      - fips186-5-dsa-rsa-ecdsa-scope
+  - id: dsa-fips186-5-legacy-verify
+    scope:
+      entity: dsa-signature-fips186
+      use: historical-signature-verification
+      stage: processing-protected-information
+    statement: FIPS 186-5 §4 states that DSA may be used to verify signatures generated prior to the
+      implementation date of FIPS 186-5, referencing FIPS 186-4 for the specification.
+    evidence:
+      - fips186-5-dsa-rsa-ecdsa-scope
+  - id: dsa-2048-256-strength-floor
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    statement: SP 800-131A Rev. 2 Table 2 places this DSA parameter pair at or above 112 bits.
+    kind: strength
+    values:
+      classical_strength:
+        ge: 112
+        unit: bits
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+    valuation: source-estimate
+  - id: dsa-3072-256-strength-floor
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        L:
+          eq: 3072
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    statement: SP 800-131A Rev. 2 Table 2 places this DSA parameter pair at or above 112 bits.
+    kind: strength
+    values:
+      classical_strength:
+        ge: 112
+        unit: bits
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+    valuation: source-estimate
+  - id: dsa-short-sig-range-strength-subgroup
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      conditions:
+        - Observed DSA domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224 bits; does not
+          infer strength for arbitrary 2048-bit groups without knowing N.
+      when:
+        N:
+          lt: 224
+          unit: bits
+      except:
+        - when:
+            L:
+              lt: 2048
+              unit: bits
+    statement: NIST SP 800-131A Rev. 2 §3 Table 2 (p. 9) classifies DSA domain parameters with (512 <= L < 2048)
+      or (160 <= N < 224) (and smaller lengths) as < 112 bits of classical security strength, while (2048,
+      224), (2048, 256), and (3072, 256) provide >= 112 bits; SP 800-57 Part 1 Rev. 5 Table 2 lists (1024,
+      160) at <= 80 bits and (2048, 224) at 112 bits.
+    evidence:
+      - nist-sp800-131ar2-table2-digital-signatures
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: dsa-2048-256-discrete-log
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    statement: FIPS 186-4 §4.1 defines the DSA public key as a power of the domain generator. Solving its
+      discrete logarithm yields the signing key for this parameter set.
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+      - shor-quantum-discrete-logarithms
+    kind: quantum-attack
+  - id: dsa-3072-256-discrete-log
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 3072
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    statement: FIPS 186-4 §4.1 defines the DSA public key as a power of the domain generator. Solving its
+      discrete logarithm yields the signing key for this parameter set.
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+      - shor-quantum-discrete-logarithms
+    kind: quantum-attack
+decisions:
+  - id: dsa-2048-256-discrete-log-qv
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 2048
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - dsa-2048-256-discrete-log
+    reason: Under the stated quantum threat solving the DSA discrete logarithm recovers the signing key.
+  - id: dsa-3072-256-discrete-log-qv
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 3072
+          unit: bits
+        N:
+          eq: 256
+          unit: bits
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - dsa-3072-256-discrete-log
+    reason: Under the stated quantum threat solving the DSA discrete logarithm recovers the signing key.
+  - id: dsa-short-sig-r16-a-modulus
+    scope:
+      from: dsa-short-sig-range-strength
+    status: weak
+    criteria: &a1
+      - R16-A
+    reason: >-
+      SP 800-131A Rev. 2 Table 2 supplies the bound for the short-modulus branch (L < 2048).
+      {{comparison}}
+  - id: dsa-short-sig-r16-a-subgroup
+    scope:
+      from: dsa-short-sig-range-strength-subgroup
+    status: weak
+    criteria: *a1
+    reason: >-
+      SP 800-131A Rev. 2 Table 2 supplies the bound for the short-subgroup branch (N < 224).
+      {{comparison}}
+notes:
+  - scope:
+      entity: dsa-signature-fips186
+    statement: Observing only L = 2048 (for example, a bare label such as DSA-2048) does not determine N (224 vs
+      256, or a non-standard shorter N); both L and N must be observed.
+  - scope:
+      entity: dsa-signature-fips186
+    statement: Matching a historical (L, N) pair in dsa-verify-legacy-historic-pairs is only a necessary parameter
+      filter for Legacy use; verifying authorization also requires confirming the signature generation
+      timestamp under FIPS 186-5 §4.
+  - scope:
+      entity: dsa-signature-fips186
+      property: signature-authenticity
+    statement: Applies to DSA when observed domain parameters satisfy L = len(p) < 2048 bits or N = len(q) < 224
+      bits; does not apply when (L, N) is (2048, 224), (2048, 256), or (3072, 256), or when either L or N is
+      unknown.
+    facts:
+      - dsa-short-sig-range-strength
+  - scope:
+      entity: dsa-signature-fips186
+    statement: DSA strength depends on the observed parameter lengths (L, N). The fixed configurations
+      dsa-1024-160-signature and dsa-2048-224-signature record the corresponding estimates.
+  - scope:
+      entity: dsa-signature-fips186
+    statement: NIST IR 8547 §4.1.1 Table 2 omits DSA because FIPS 186-5 no longer approves DSA for new signature
+      generation; a separate CRQC quantum-vulnerability citation for DSA requires its own primary source claim
+      if needed.
+  - scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - Determining the classical security strength of a DSA instance requires both domain parameters (L, N).
+    statement: Actual DSA domain parameter bit lengths L = len(p) and N = len(q).
+    facts:
       - dsa-fips186-4-definition
       - dsa-fips186-5-status
-claims:
-  - claim_id: dsa-fips186-4-definition
-    statement: FIPS 186-4 §4.1–§4.2 defines DSA digital signatures over finite-field domain parameters (p, q, g) with parameter-length pairs (L, N) of (1024, 160), (2048, 224), (2048, 256), and (3072, 256).
-    basis: source_statement
-    scope:
-      usages:
-        - digital-signature
-    evidence_ids:
-      - fips186-4-dsa-and-p192-parameters
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: dsa-fips186-5-status
-    statement: FIPS 186-5 §4 no longer approves DSA for digital signature generation, while permitting DSA to verify signatures generated prior to the implementation date of FIPS 186-5.
-    basis: source_statement
-    scope:
-      usages:
-        - digital-signature
-      lifecycle_stages:
-        - applying-protection
-      conditions:
-        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
-    evidence_ids:
-      - fips186-5-dsa-rsa-ecdsa-scope
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: dsa-fips186-5-legacy-verify
-    statement: FIPS 186-5 §4 states that DSA may be used to verify signatures generated prior to the implementation date of FIPS 186-5, referencing FIPS 186-4 for the specification.
-    basis: source_statement
-    scope:
-      usages:
-        - historical-signature-verification
-      lifecycle_stages:
-        - processing-protected-information
-    evidence_ids:
-      - fips186-5-dsa-rsa-ecdsa-scope
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+synonyms:
+  - Short DSA digital signatures
+  - Digital Signature Algorithm
+  - FIPS 186 DSA
 institutional_stances:
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: dsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Federal Government DSA digital signature generation with < 112 bits of security strength under SP
+          800-131A Rev. 2 Table 2.
+    original_status: Disallowed
+    facts:
+      - dsa-short-sig-range-strength
+  - institution: NIST
+    document_version: SP 800-131A Rev. 2 (2019-03)
+    scope:
+      entity: dsa-signature-fips186
+      use: historical-signature-verification
+      stage: processing-protected-information
+      conditions:
+        - "Necessary parameter condition only: both L and N must be observed and form a historically FIPS
+          186-approved < 112-bit pair (L in {512, 576, 640, 704, 768, 832, 896, 960, 1024} and N = 160);
+          partial parameters or non-standard pairs such as (1024, 159) or (511, 160) are not authorized."
+        - "Additional policy prerequisite: applies only to verifying signatures generated prior to the
+          applicable FIPS 186-5 §4 / SP 800-131A Rev. 2 §3 cutoff while the (L, N) pair was approved."
+    original_status: Legacy use
+    facts:
+      - dsa-short-sig-verify-legacy-range
   - institution: NIST
     document_version: FIPS PUB 186-5 (2023-02-03)
     scope:
-      usages:
-        - digital-signature
-      lifecycle_stages:
-        - applying-protection
+      entity: dsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
       conditions:
-        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
+        - Removal from FIPS 186-5 approval is a standardization/policy decision and does not by itself
+          establish classical strength < 112 bits when (L, N) >= (2048, 224) or when (L, N) is unknown.
     original_status: No longer approved for digital signature generation
-    claim_ids:
+    facts:
       - dsa-fips186-5-status
   - institution: NIST
     document_version: FIPS PUB 186-5 (2023-02-03)
     scope:
-      usages:
-        - historical-signature-verification
-      lifecycle_stages:
-        - processing-protected-information
+      entity: dsa-signature-fips186
+      use: historical-signature-verification
+      stage: processing-protected-information
     original_status: May be used to verify signatures generated prior to the implementation date of FIPS 186-5
-    claim_ids:
+    facts:
       - dsa-fips186-5-legacy-verify
-gaps:
-  - Unknown DSA parameter lengths (L, N) do not trigger R16-A; evaluate fixed parameter configurations such as dsa-1024-160-signature (weak) or dsa-2048-224-signature (112-bit boundary, not R16-A).
-  - NIST IR 8547 §4.1.1 Table 2 omits DSA because FIPS 186-5 no longer approves DSA for new signature generation; a separate CRQC quantum-vulnerability citation for DSA requires its own primary source claim if needed.

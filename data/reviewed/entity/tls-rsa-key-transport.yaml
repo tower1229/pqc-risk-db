@@ -1,201 +1,226 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-rsa-key-transport
 name: TLS RSA key transport (static RSA, PKCS#1 v1.5)
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: tls-rsa-kt-pkcs1v15-definition
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+    statement: RFC 5246 §7.4.7.1 and Appendix F.1.1.2 define TLS static RSA key transport using RSAES-PKCS1-v1_5
+      encryption of the 48-byte PreMasterSecret under the server's static RSA public key (providing no forward
+      secrecy) and prescribe countermeasures against Bleichenbacher/Klima padding-oracle attacks.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+    kind: practical-attack
+  - id: tls-rsa-kt-robot-oracle
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property:
+        - key-transport-confidentiality
+        - rsa-private-key-signing-oracle
+      threat: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
+      conditions:
+        - Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server
+          implementation fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246
+          §7.4.7.1), leaking distinguishable padding-validity signals (such as alerts, TCP resets, or
+          timeouts).
+        - Merely supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a
+          specific implementation exposes a Bleichenbacher oracle.
+        - Does not apply to TLS_ECDHE_RSA_* cipher suites, where RSA is used only for handshake signature
+          authentication rather than premaster-secret encryption.
+    statement: Böck, Somorovsky, and Young (USENIX Security 2018, Abstract & §1) demonstrate ROBOT, a practical
+      adaptive chosen-ciphertext Bleichenbacher padding-oracle attack against TLS implementations that
+      improperly implement RFC 5246 §7.4.7.1 countermeasures (found across nine vendor and open-source
+      products via alerts, TCP resets, and timeouts, enabling RSA decryption and signature forgery); properly
+      hardened implementations are not vulnerable to the oracle.
+    evidence:
+      - robot-usenix2018-tls-rsa-oracle
+    kind: practical-attack
+  - id: tls-rsa-kt-rfc10015-prohibition
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      conditions:
+        - Offering or selecting static RSA key-transport cipher suites in (D)TLS 1.2 connections (updates RFC
+          9325 §4.1 from SHOULD NOT to MUST NOT).
+    statement: RFC 10015 §4 and §6 Table 6 require that clients MUST NOT offer and servers MUST NOT select static
+      RSA cipher suites in (D)TLS 1.2 connections, updating RFC 9325 §4.1 from SHOULD NOT to MUST NOT.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+      - rfc9325-tls-cipher-guidelines
+  - id: tls-rsa-kt-sp800131ar2-short-modulus-disallowed
+    scope:
+      entity: tls-rsa-key-transport
+      use: key-transport
+      conditions:
+        - RSA-based key-agreement and key-transport schemes with modulus length len(n) < 2048 bits (regardless
+          of padding scheme or SP 800-56B compliance).
+        - NIST SP 800-131A Rev. 2 §6 Table 5 records len(n) < 2048 as Disallowed; March 2019 is the
+          publication date of Revision 2 rather than the historical start date of the short-RSA prohibition.
+    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text list RSA-based key-agreement and
+      key-transport schemes with modulus length len(n) < 2048 bits as Disallowed (recording that status in
+      Revision 2 without treating March 2019 as the historical start date of the short-RSA prohibition).
+    evidence:
+      - nist-sp800-131ar2-rsa-key-transport
+  - id: tls-rsa-kt-sp800131ar2-deprecated
+    scope:
+      entity: tls-rsa-key-transport
+      use: key-transport
+      conditions:
+        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with
+          modulus length len(n) >= 2048 bits.
+        - Applies during the NIST SP 800-131A Rev. 2 §6 Table 5 transition period through December 31, 2023.
+    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text deprecate non-SP 800-56B-compliant
+      RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding that meet the len(n) >= 2048-bit
+      modulus threshold through December 31, 2023.
+    evidence:
+      - nist-sp800-131ar2-rsa-key-transport
+  - id: tls-rsa-kt-sp800131ar2-disallowed
+    scope:
+      entity: tls-rsa-key-transport
+      use: key-transport
+      conditions:
+        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with
+          modulus length len(n) >= 2048 bits.
+        - Disallowed after December 31, 2023 under NIST SP 800-131A Rev. 2 §6 Table 5.
+    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text disallow non-SP 800-56B-compliant
+      RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048
+      bits after December 31, 2023.
+    evidence:
+      - nist-sp800-131ar2-rsa-key-transport
+decisions:
+  - id: tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-key-transport-confidentiality
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+      threat: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
+      conditions: &a1
+        - Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server implementation
+          fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246 §7.4.7.1), leaking
+          distinguishable padding-validity signals (such as alerts, TCP resets, or timeouts).
+        - Merely supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a specific
+          implementation exposes a Bleichenbacher oracle.
+        - Does not apply to TLS_ECDHE_RSA_* cipher suites, where RSA is used only for handshake signature
+          authentication rather than premaster-secret encryption.
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-rsa-kt-pkcs1v15-definition
+      - tls-rsa-kt-robot-oracle
+    reason: ROBOT demonstrates practical Bleichenbacher padding-oracle attacks against vulnerable TLS PKCS#1 v1.5
+      implementations exposing an oracle. Mere support for
+      TLS_RSA_* without implementation evidence remains needs_context, and TLS_ECDHE_RSA_* uses RSA only for
+      signatures and is excluded.
+  - id: tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-rsa-private-key-signing-oracle
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property: rsa-private-key-signing-oracle
+      threat: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
+      conditions: *a1
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-rsa-kt-robot-oracle
+    reason: ROBOT demonstrates practical Bleichenbacher padding-oracle attacks against vulnerable TLS PKCS#1 v1.5
+      implementations exposing an oracle. Mere support for
+      TLS_RSA_* without implementation evidence remains needs_context, and TLS_ECDHE_RSA_* uses RSA only for
+      signatures and is excluded.
+notes:
+  - scope:
+      entity: tls-rsa-key-transport
+    statement: Lack of forward secrecy in static RSA key transport is a documented protocol property and policy
+      driver (RFC 5246 F.1.1.2, RFC 10015). The classical strength of a short RSA key and the presence of an
+      implementation-level Bleichenbacher oracle are separate findings with their own prerequisites.
+  - scope:
+      entity: tls-rsa-key-transport
+    statement: RSA digital signature authentication in TLS_ECDHE_RSA_* cipher suites is outside this entity's scope.
+  - scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property: bleichenbacher-oracle-resistance
+      conditions:
+        - Only support or negotiation of a TLS_RSA_* cipher suite is observed, without implementation-level
+          verification of RFC 5246 §7.4.7.1 Bleichenbacher countermeasures.
+    statement: Whether the specific TLS server implementation leaks distinguishable PKCS#1 v1.5 padding-validity
+      signals (alerts, TCP resets, timeouts, or timing side channels).
+    facts:
+      - tls-rsa-kt-pkcs1v15-definition
+      - tls-rsa-kt-robot-oracle
+  - scope:
+      entity: tls-rsa-key-transport
+      property: key-transport-confidentiality
+    statement: Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server
+      implementation fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246 §7.4.7.1),
+      leaking distinguishable padding-validity signals (such as alerts, TCP resets, or timeouts). Merely
+      supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a specific
+      implementation exposes a Bleichenbacher oracle. Does not apply to TLS_ECDHE_RSA_* cipher suites, where
+      RSA is used only for handshake signature authentication rather than premaster-secret encryption.
+    facts:
+      - tls-rsa-kt-pkcs1v15-definition
+      - tls-rsa-kt-robot-oracle
 synonyms:
   - TLS_RSA_WITH_*
   - Static RSA key exchange in TLS
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-cryptographic_analysis:
-  - security_property: key-transport-confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
-    conditions:
-      - Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server implementation fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246 §7.4.7.1), leaking distinguishable padding-validity signals (such as alerts, TCP resets, or timeouts).
-      - Merely supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a specific implementation exposes a Bleichenbacher oracle.
-      - Does not apply to TLS_ECDHE_RSA_* cipher suites, where RSA is used only for handshake signature authentication rather than premaster-secret encryption.
-    claim_ids:
-      - tls-rsa-kt-pkcs1v15-definition
-      - tls-rsa-kt-robot-oracle
 institutional_stances:
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-rsa-key-transport
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
       conditions:
-        - Offering or selecting static RSA key-transport cipher suites in (D)TLS 1.2 connections (updates RFC 9325 §4.1 from SHOULD NOT to MUST NOT).
+        - Offering or selecting static RSA key-transport cipher suites in (D)TLS 1.2 connections (updates RFC
+          9325 §4.1 from SHOULD NOT to MUST NOT).
     original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-rsa-kt-rfc10015-prohibition
   - institution: NIST
     document_version: NIST SP 800-131A Rev. 2 (March 2019)
     scope:
-      usages:
-        - key-transport
+      entity: tls-rsa-key-transport
+      use: key-transport
       conditions:
-        - RSA-based key-agreement and key-transport schemes with modulus length len(n) < 2048 bits (regardless of padding scheme or SP 800-56B compliance).
-        - NIST SP 800-131A Rev. 2 §6 Table 5 records len(n) < 2048 as Disallowed; March 2019 is the publication date of Revision 2 rather than the historical start date of the short-RSA prohibition.
+        - RSA-based key-agreement and key-transport schemes with modulus length len(n) < 2048 bits (regardless
+          of padding scheme or SP 800-56B compliance).
+        - NIST SP 800-131A Rev. 2 §6 Table 5 records len(n) < 2048 as Disallowed; March 2019 is the
+          publication date of Revision 2 rather than the historical start date of the short-RSA prohibition.
     original_status: Disallowed
-    stance_date: '2019-03'
-    claim_ids:
+    facts:
       - tls-rsa-kt-sp800131ar2-short-modulus-disallowed
   - institution: NIST
     document_version: NIST SP 800-131A Rev. 2 (March 2019)
     scope:
-      usages:
-        - key-transport
+      entity: tls-rsa-key-transport
+      use: key-transport
       conditions:
-        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048 bits.
+        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with
+          modulus length len(n) >= 2048 bits.
         - Applies during the NIST SP 800-131A Rev. 2 §6 Table 5 transition period through December 31, 2023.
     original_status: Deprecated through 2023
-    stance_date: '2019-03'
-    applies_until: '2023-12-31'
-    claim_ids:
+    facts:
       - tls-rsa-kt-sp800131ar2-deprecated
   - institution: NIST
     document_version: NIST SP 800-131A Rev. 2 (March 2019)
     scope:
-      usages:
-        - key-transport
+      entity: tls-rsa-key-transport
+      use: key-transport
       conditions:
-        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048 bits.
+        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with
+          modulus length len(n) >= 2048 bits.
         - Disallowed after December 31, 2023 under NIST SP 800-131A Rev. 2 §6 Table 5.
     original_status: Disallowed after 2023
-    stance_date: '2019-03'
-    applies_from: '2024-01-01'
-    claim_ids:
+    facts:
       - tls-rsa-kt-sp800131ar2-disallowed
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - bleichenbacher-oracle-resistance
-      conditions:
-        - Only support or negotiation of a TLS_RSA_* cipher suite is observed, without implementation-level verification of RFC 5246 §7.4.7.1 Bleichenbacher countermeasures.
-    missing_information:
-      - Whether the specific TLS server implementation leaks distinguishable PKCS#1 v1.5 padding-validity signals (alerts, TCP resets, timeouts, or timing side channels).
-    claim_ids:
-      - tls-rsa-kt-pkcs1v15-definition
-      - tls-rsa-kt-robot-oracle
-claims:
-  - claim_id: tls-rsa-kt-pkcs1v15-definition
-    statement: RFC 5246 §7.4.7.1 and Appendix F.1.1.2 define TLS static RSA key transport using RSAES-PKCS1-v1_5 encryption of the 48-byte PreMasterSecret under the server's static RSA public key (providing no forward secrecy) and prescribe countermeasures against Bleichenbacher/Klima padding-oracle attacks.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - key-transport-confidentiality
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-robot-oracle
-    statement: Böck, Somorovsky, and Young (USENIX Security 2018, Abstract & §1) demonstrate ROBOT, a practical adaptive chosen-ciphertext Bleichenbacher padding-oracle attack against TLS implementations that improperly implement RFC 5246 §7.4.7.1 countermeasures (found across nine vendor and open-source products via alerts, TCP resets, and timeouts, enabling RSA decryption and signature forgery); properly hardened implementations are not vulnerable to the oracle.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - key-transport-confidentiality
-        - rsa-private-key-signing-oracle
-      attack_model: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
-      conditions:
-        - Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server implementation fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246 §7.4.7.1), leaking distinguishable padding-validity signals (such as alerts, TCP resets, or timeouts).
-        - Merely supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a specific implementation exposes a Bleichenbacher oracle.
-        - Does not apply to TLS_ECDHE_RSA_* cipher suites, where RSA is used only for handshake signature authentication rather than premaster-secret encryption.
-    evidence_ids:
-      - robot-usenix2018-tls-rsa-oracle
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-robot-r16-b
-    statement: TLS static RSA key transport meets R16-B for key-transport confidentiality and RSA signing-oracle resistance strictly when the specific server implementation exposes a Bleichenbacher PKCS#1 v1.5 padding oracle as demonstrated by ROBOT.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      security_properties:
-        - key-transport-confidentiality
-        - rsa-private-key-signing-oracle
-      attack_model: Adaptive chosen-ciphertext Bleichenbacher PKCS#1 v1.5 padding-oracle attack (ROBOT).
-      conditions:
-        - Server supports TLS static RSA key transport (PKCS#1 v1.5) AND the specific TLS server implementation fails to enforce constant-behavior Bleichenbacher countermeasures (RFC 5246 §7.4.7.1), leaking distinguishable padding-validity signals (such as alerts, TCP resets, or timeouts).
-        - Merely supporting or negotiating a TLS_RSA_* cipher suite does not by itself establish that a specific implementation exposes a Bleichenbacher oracle.
-        - Does not apply to TLS_ECDHE_RSA_* cipher suites, where RSA is used only for handshake signature authentication rather than premaster-secret encryption.
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-      - robot-usenix2018-tls-rsa-oracle
-    source_claim_ids:
-      - tls-rsa-kt-pkcs1v15-definition
-      - tls-rsa-kt-robot-oracle
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: ROBOT demonstrates practical Bleichenbacher padding-oracle attacks against vulnerable TLS PKCS#1 v1.5 implementations, satisfying R16-B strictly within that implementation-flaw scope. Mere support for TLS_RSA_* without implementation evidence remains needs_context, and TLS_ECDHE_RSA_* uses RSA only for signatures and is excluded.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-rfc10015-prohibition
-    statement: RFC 10015 §4 and §6 Table 6 require that clients MUST NOT offer and servers MUST NOT select static RSA cipher suites in (D)TLS 1.2 connections, updating RFC 9325 §4.1 from SHOULD NOT to MUST NOT.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      conditions:
-        - Offering or selecting static RSA key-transport cipher suites in (D)TLS 1.2 connections (updates RFC 9325 §4.1 from SHOULD NOT to MUST NOT).
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-sp800131ar2-short-modulus-disallowed
-    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text list RSA-based key-agreement and key-transport schemes with modulus length len(n) < 2048 bits as Disallowed (recording that status in Revision 2 without treating March 2019 as the historical start date of the short-RSA prohibition).
-    basis: source_statement
-    scope:
-      usages:
-        - key-transport
-      conditions:
-        - RSA-based key-agreement and key-transport schemes with modulus length len(n) < 2048 bits (regardless of padding scheme or SP 800-56B compliance).
-        - NIST SP 800-131A Rev. 2 §6 Table 5 records len(n) < 2048 as Disallowed; March 2019 is the publication date of Revision 2 rather than the historical start date of the short-RSA prohibition.
-    evidence_ids:
-      - nist-sp800-131ar2-rsa-key-transport
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-sp800131ar2-deprecated
-    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text deprecate non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding that meet the len(n) >= 2048-bit modulus threshold through December 31, 2023.
-    basis: source_statement
-    scope:
-      usages:
-        - key-transport
-      conditions:
-        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048 bits.
-        - Applies during the NIST SP 800-131A Rev. 2 §6 Table 5 transition period through December 31, 2023.
-    evidence_ids:
-      - nist-sp800-131ar2-rsa-key-transport
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-kt-sp800131ar2-disallowed
-    statement: NIST SP 800-131A Rev. 2 §6 Table 5 (p. 15) and accompanying text disallow non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048 bits after December 31, 2023.
-    basis: source_statement
-    scope:
-      usages:
-        - key-transport
-      conditions:
-        - Non-SP 800-56B-compliant RSA key-agreement and key-transport schemes using PKCS1-v1_5 padding with modulus length len(n) >= 2048 bits.
-        - Disallowed after December 31, 2023 under NIST SP 800-131A Rev. 2 §6 Table 5.
-    evidence_ids:
-      - nist-sp800-131ar2-rsa-key-transport
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Lack of forward secrecy in static RSA key transport is a documented protocol property and policy driver (RFC 5246 F.1.1.2, RFC 10015), but does not by itself satisfy R16-A/B/C without either a short RSA key or an implementation-level Bleichenbacher oracle.
-  - RSA digital signature authentication in TLS_ECDHE_RSA_* cipher suites is outside this entity's scope.

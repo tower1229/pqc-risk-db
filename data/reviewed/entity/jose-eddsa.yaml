@@ -1,111 +1,115 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: jose-eddsa
 name: EdDSA
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-08T05:31:57Z'
+review:
+  reviewed_at: 2026-12-08T05:31:57Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
-- namespace: iana.jose.alg
-  value: EdDSA
-  claim_ids:
-  - jose-eddsa-registration
-registry:
-  name: IANA JSON Web Signature and Encryption Algorithms
-  original_status: 'JOSE Implementation Requirements: Deprecated'
-  claim_ids:
-  - jose-eddsa-registration
-  previous_statuses:
-  - original_status: 'JOSE Implementation Requirements: Optional'
-    claim_ids:
-    - jose-eddsa-original-registration
-targets:
-- entity_ref: eddsa-signature-fips186
-  claim_ids:
-  - jose-eddsa-key-subtype
-assessment_gaps:
-- assessment_status: needs_parameters
-  scope:
-    usages:
-    - jws-signature
-    conditions:
-    - Identify the EdDSA signature variant used by the legacy identifier.
-  missing_information:
-  - The crv value of the actual OKP key.
-  claim_ids:
-  - jose-eddsa-key-subtype
-migration_candidates:
-- target_ref: jose-ed25519
-  usages:
-  - jws-signature
-  limitations:
-  - The original OKP key has crv Ed25519 and the same signature variant is needed.
-  claim_ids:
-  - jose-eddsa-replacement-ed25519
-- target_ref: jose-ed448
-  usages:
-  - jws-signature
-  limitations:
-  - The original OKP key has crv Ed448 and the same signature variant is needed.
-  claim_ids:
-  - jose-eddsa-replacement-ed448
-claims:
-- claim_id: jose-eddsa-registration
-  statement: IANA registers EdDSA as a JOSE alg value with current implementation requirements of Deprecated.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - iana-jose-eddsa
-  - rfc9864-jose-eddsa-deprecation
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
-- claim_id: jose-eddsa-original-registration
-  statement: RFC 8037 of January 2017 registered EdDSA for alg usage with implementation requirements of Optional.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - rfc8037-jose-eddsa-registration
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
-- claim_id: jose-eddsa-key-subtype
-  statement: RFC 8037 defines the polymorphic alg value EdDSA for JWS signatures. The OKP key's crv determines the signature variant. Ed25519 and Ed448 select the corresponding named variants.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - rfc8037-jose-eddsa-key-subtypes
-  - rfc9864-jose-eddsa-parameters
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
-- claim_id: jose-eddsa-replacement-ed25519
-  statement: The fully specified replacement identifier Ed25519 in RFC 9864 binds the Ed25519 parameter set and can represent the signature variant selected by the key subtype of the same name in RFC 8037.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-    conditions:
-    - The original OKP key has crv Ed25519 and the same signature variant is needed.
-  evidence_ids:
-  - rfc8037-jose-eddsa-key-subtypes
-  - rfc9864-jose-eddsa-parameters
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
-- claim_id: jose-eddsa-replacement-ed448
-  statement: The fully specified replacement identifier Ed448 in RFC 9864 binds the Ed448 parameter set and can represent the signature variant selected by the key subtype of the same name in RFC 8037.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-    conditions:
-    - The original OKP key has crv Ed448 and the same signature variant is needed.
-  evidence_ids:
-  - rfc8037-jose-eddsa-key-subtypes
-  - rfc9864-jose-eddsa-parameters
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
+  - namespace: iana.jose.alg
+    value: EdDSA
+    facts:
+      - jose-eddsa-registration
+facts:
+  - id: jose-eddsa-registration
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+    statement: IANA registers EdDSA as a JOSE alg value with current implementation requirements of Deprecated.
+    evidence:
+      - iana-jose-eddsa
+      - rfc9864-jose-eddsa-deprecation
+  - id: jose-eddsa-original-registration
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+    statement: RFC 8037 of January 2017 registered EdDSA for alg usage with implementation requirements of Optional.
+    evidence:
+      - rfc8037-jose-eddsa-registration
+  - id: jose-eddsa-key-subtype
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+    statement: RFC 8037 defines the polymorphic alg value EdDSA for JWS signatures. The OKP key's crv determines
+      the signature variant. Ed25519 and Ed448 select the corresponding named variants.
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+  - id: jose-eddsa-replacement-ed25519
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+      conditions:
+        - The original OKP key has crv Ed25519 and the same signature variant is needed.
+    statement: The fully specified replacement identifier Ed25519 in RFC 9864 binds the Ed25519 parameter set and
+      can represent the signature variant selected by the key subtype of the same name in RFC 8037.
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+    relation:
+      kind: replacement
+      target: jose-ed25519
+      reuse: false
+      role: conditional successor
+  - id: jose-eddsa-replacement-ed448
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+      conditions:
+        - The original OKP key has crv Ed448 and the same signature variant is needed.
+    statement: The fully specified replacement identifier Ed448 in RFC 9864 binds the Ed448 parameter set and can
+      represent the signature variant selected by the key subtype of the same name in RFC 8037.
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+    relation:
+      kind: replacement
+      target: jose-ed448
+      reuse: false
+      role: conditional successor
+  - id: jose-eddsa-binds-eddsa-signature-fips186
+    scope:
+      entity: jose-eddsa
+      use: digital-signature
+      property: signature-authenticity
+      protocol: JWS
+    evidence:
+      - rfc8037-jose-eddsa-key-subtypes
+      - rfc9864-jose-eddsa-parameters
+    relation:
+      kind: binding
+      target: eddsa-signature-fips186
+      reuse: false
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: jose-eddsa
+      use: digital-signature
+      protocol: JWS
+      conditions:
+        - Identify the EdDSA signature variant used by the legacy identifier.
+    statement: The crv value of the actual OKP key.
+    facts:
+      - jose-eddsa-key-subtype
+institutional_stances:
+  - institution: IANA JSON Web Signature and Encryption Algorithms
+    scope:
+      entity: jose-eddsa
+    original_status: "JOSE Implementation Requirements: Deprecated"
+    facts:
+      - jose-eddsa-registration
+  - institution: IANA JSON Web Signature and Encryption Algorithms
+    scope:
+      entity: jose-eddsa
+    original_status: "JOSE Implementation Requirements: Optional"
+    facts:
+      - jose-eddsa-original-registration

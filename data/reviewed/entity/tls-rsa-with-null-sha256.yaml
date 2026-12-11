@@ -1,109 +1,121 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-rsa-with-null-sha256
 name: TLS_RSA_WITH_NULL_SHA256
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.tls-cipher-suites
     value: 0x00,0x3B
-    claim_ids:
+    facts:
       - tls-003b-registration
-registry:
-  name: IANA TLS Cipher Suites
-  original_status: 'Recommended: D'
-  claim_ids:
-    - tls-003b-registration
-    - tls-003b-rfc10015-deprecated
-targets:
-  - entity_ref: tls-null-encryption-record-protection
-    claim_ids:
-      - tls-003b-definition
-  - entity_ref: tls-rsa-key-transport
-    claim_ids:
+facts:
+  - id: tls-003b-registration
+    scope:
+      entity: tls-rsa-with-null-sha256
+    statement: IANA assigns 0x00,0x3B to TLS_RSA_WITH_NULL_SHA256 with DTLS-OK set to Y and Recommended set to D
+      (updated 2026-01-13).
+    evidence:
+      - iana-tls-cipher-suites-003b
+  - id: tls-003b-definition
+    scope:
+      entity: tls-rsa-with-null-sha256
+      use:
+        - tls-null-record-protection
+        - tls-rsa-key-transport
+    statement: RFC 5246 Appendix A.5 and Appendix C define TLS_RSA_WITH_NULL_SHA256 (0x00,0x3B) as a negotiable
+      TLS 1.2 cipher suite using static RSA key exchange/authentication, NULL bulk encryption (no record
+      confidentiality), and SHA-256 HMAC integrity.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+  - id: tls-003b-rfc9325-prohibition
+    scope:
+      entity: tls-rsa-with-null-sha256
+      use: tls-null-record-protection
+      conditions:
+        - Negotiating cipher suites with NULL encryption under RFC 9325 §4.1.
+    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites with NULL encryption.
+    evidence:
+      - rfc9325-tls-cipher-guidelines
+  - id: tls-003b-rfc10015-deprecated
+    scope:
+      entity: tls-rsa-with-null-sha256
+      use: tls-rsa-key-transport
+      conditions:
+        - Offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4
+          Table 4.
+    statement: RFC 10015 §4 and §5.4 Table 4 prohibit offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2
+      connections and set IANA Recommended to D.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+      - iana-tls-cipher-suites-003b
+  - id: tls-rsa-with-null-sha256-binds-tls-null-encryption-record-protection
+    scope:
+      entity: tls-rsa-with-null-sha256
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+    relation:
+      kind: binding
+      target: tls-null-encryption-record-protection
+      reuse: false
+      role: binding
+  - id: tls-rsa-with-null-sha256-binds-tls-rsa-key-transport
+    scope:
+      entity: tls-rsa-with-null-sha256
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+    relation:
+      kind: binding
+      target: tls-rsa-key-transport
+      reuse: false
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: tls-rsa-with-null-sha256
+    statement: Peer authentication (RSA) and integrity (HMAC-SHA256) remain present. The linked
+      tls-null-encryption-record-protection record describes the missing record confidentiality.
+  - scope:
+      entity: tls-rsa-with-null-sha256
+      use: tls-endpoint-configuration
+      property: record-confidentiality
+      conditions:
+        - Endpoint supports or lists 0x00,0x3B without evidence that the cipher suite is actually negotiated
+          on the evaluated connection.
+    statement: Whether TLS_RSA_WITH_NULL_SHA256 is actually negotiated on the evaluated connection rather than
+      merely supported for debugging or configuration.
+    facts:
       - tls-003b-definition
 institutional_stances:
   - institution: IETF
     document_version: RFC 9325 (BCP 195, November 2022)
     scope:
-      usages:
-        - tls-null-record-protection
+      entity: tls-rsa-with-null-sha256
+      use: tls-null-record-protection
       conditions:
         - Negotiating cipher suites with NULL encryption under RFC 9325 §4.1.
     original_status: MUST NOT negotiate cipher suites with NULL encryption
-    applies_from: 2022-11
-    claim_ids:
+    facts:
       - tls-003b-rfc9325-prohibition
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-rsa-key-transport
+      entity: tls-rsa-with-null-sha256
+      use: tls-rsa-key-transport
       conditions:
-        - Offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
+        - Offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4
+          Table 4.
     original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2; IANA Recommended set to D
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-003b-rfc10015-deprecated
-assessment_gaps:
-  - assessment_status: needs_context
+  - institution: IANA TLS Cipher Suites
     scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - record-confidentiality
-      conditions:
-        - Endpoint supports or lists 0x00,0x3B without evidence that the cipher suite is actually negotiated on the evaluated connection.
-    missing_information:
-      - Whether TLS_RSA_WITH_NULL_SHA256 is actually negotiated on the evaluated connection rather than merely supported for debugging or configuration.
-    claim_ids:
-      - tls-003b-definition
-claims:
-  - claim_id: tls-003b-registration
-    statement: IANA assigns 0x00,0x3B to TLS_RSA_WITH_NULL_SHA256 with DTLS-OK set to Y and Recommended set to D (updated 2026-01-13).
-    basis: source_statement
-    scope: {}
-    evidence_ids:
-      - iana-tls-cipher-suites-003b
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-003b-definition
-    statement: RFC 5246 Appendix A.5 and Appendix C define TLS_RSA_WITH_NULL_SHA256 (0x00,0x3B) as a negotiable TLS 1.2 cipher suite using static RSA key exchange/authentication, NULL bulk encryption (no record confidentiality), and SHA-256 HMAC integrity.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-null-record-protection
-        - tls-rsa-key-transport
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-003b-rfc9325-prohibition
-    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites with NULL encryption.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-null-record-protection
-      conditions:
-        - Negotiating cipher suites with NULL encryption under RFC 9325 §4.1.
-    evidence_ids:
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-003b-rfc10015-deprecated
-    statement: RFC 10015 §4 and §5.4 Table 4 prohibit offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2 connections and set IANA Recommended to D.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-key-transport
-      conditions:
-        - Offering or selecting TLS_RSA_WITH_NULL_SHA256 in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-      - iana-tls-cipher-suites-003b
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Peer authentication (RSA) and integrity (HMAC-SHA256) remain present; the linked R16-C weakness on tls-null-encryption-record-protection applies specifically to missing record confidentiality.
+      entity: tls-rsa-with-null-sha256
+    original_status: "Recommended: D"
+    facts:
+      - tls-003b-registration
+      - tls-003b-rfc10015-deprecated

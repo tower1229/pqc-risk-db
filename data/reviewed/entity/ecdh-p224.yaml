@@ -1,154 +1,151 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ecdh-p224
 name: ECDH over NIST P-224
-synonyms:
-  - ECDH P-224
-  - ECDH secp224r1
+kind: configuration
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: configuration
-scheme_ref: ecc-dh-mqv-sp80056a
 identifiers: []
-parameter_set_fixed: true
-parameters:
-  named_curve:
-    value: P-224
-  base_point_order_length:
-    value: 224
-    unit: bits
-parameter_claim_ids:
-  - ecdh-p224-curve-order
-cryptographic_analysis:
-  - security_property: key-establishment-secrecy
-    classical_status: unknown
-    quantum_status: known_vulnerability
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-      - NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security strength of 112 bits; exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.
-    claim_ids:
+facts:
+  - id: ecdh-p224-curve-order
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      conditions:
+        - Measured by the bit length of the base-point order n (len(n)), not certificate encoding or
+          key-encoding byte length.
+    statement: NIST SP 800-186 §3.2.1.2 (and FIPS 186-4 Appendix D.1.2.2) defines Curve P-224 over GF(p) with
+      cofactor h = 1 and a 224-bit prime base-point order n (len(n) = 224 bits).
+    evidence:
+      - nist-sp800-186-p192-p224
+      - fips186-4-dsa-and-p192-parameters
+    values:
+      named_curve: P-224
+      base_point_order_length:
+        eq: 224
+        unit: bits
+  - id: ecdh-p224-classical-strength
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: P-224
+        base_point_order_length:
+          eq: 224
+          unit: bits
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 assigns ECC key-establishment algorithms (DH, MQV)
+      with f = len(n) in 224-255 bits a classical security strength of 112 bits.
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ecdh-p224-crqc
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: P-224
+        base_point_order_length:
+          eq: 224
+          unit: bits
+    statement: NIST IR 8547 §2.1.2 identifies SP 800-56A elliptic-curve DH key-establishment schemes as vulnerable
+      to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: ecdh-p224-131a-acceptable
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      when:
+        named_curve: P-224
+        base_point_order_length:
+          eq: 224
+          unit: bits
+      conditions:
+        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are
+          tracked separately on ecc-dh-mqv-sp80056a.
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 lists SP 800-56A ECC DH and MQV schemes with >= 112 bits of
+      security strength using specified curves (including P-224) as Acceptable.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+  - id: ecdh-p224-specialization
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      property: key-establishment-secrecy
+    evidence:
+      - nist-sp800-186-p192-p224
+      - fips186-4-dsa-and-p192-parameters
+    relation:
+      kind: specialization
+      target: ecc-dh-mqv-sp80056a
+      reuse: false
+      role: specialization
+      fixed:
+        named_curve: ecdh-p224-curve-order
+        base_point_order_length: ecdh-p224-curve-order
+decisions:
+  - id: ecdh-p224-qv
+    scope:
+      entity: ecdh-p224
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: P-224
+        base_point_order_length:
+          eq: 224
+          unit: bits
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - ecdh-p224-crqc
+    reason: P-224 provides 112 bits of classical security strength and falls within the SP 800-56A elliptic-curve
+      DH family assessed as vulnerable to Shor's algorithm on a CRQC.
+notes:
+  - scope:
+      entity: ecdh-p224
+    statement: Post-quantum transition schedules (deprecated after 2030, disallowed after 2035) remain recorded on
+      ecc-dh-mqv-sp80056a.
+  - scope:
+      entity: ecdh-p224
+      property: key-establishment-secrecy
+    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security
+      strength of 112 bits. The cited strength table estimates work factor and does not establish the absence
+      of classical attacks.
+    facts:
       - ecdh-p224-curve-order
       - ecdh-p224-classical-strength
       - ecdh-p224-crqc
-claims:
-  - claim_id: ecdh-p224-curve-order
-    statement: NIST SP 800-186 §3.2.1.2 (and FIPS 186-4 Appendix D.1.2.2) defines Curve P-224 over GF(p) with cofactor h = 1 and a 224-bit prime base-point order n (len(n) = 224 bits).
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-224
-        base_point_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Measured by the bit length of the base-point order n (len(n)), not certificate encoding or key-encoding byte length.
-    evidence_ids:
-      - nist-sp800-186-p192-p224
-      - fips186-4-dsa-and-p192-parameters
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p224-classical-strength
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 assigns ECC key-establishment algorithms (DH, MQV) with f = len(n) in 224-255 bits a classical security strength of 112 bits.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-224
-        base_point_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Exactly 112 bits of classical security strength is outside R16-A (< 112 bits).
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p224-crqc
-    statement: NIST IR 8547 §2.1.2 identifies SP 800-56A elliptic-curve DH key-establishment schemes as vulnerable to Shor's algorithm on a CRQC.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-224
-        base_point_order_length:
-          value: 224
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p224-qv
-    statement: ECDH over P-224 is quantum-vulnerable under the CRQC Shor's algorithm model and does not trigger R16-A.
-    basis: classification_mapping
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-224
-        base_point_order_length:
-          value: 224
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    source_claim_ids:
-      - ecdh-p224-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: P-224 provides 112 bits of classical security strength (outside R16-A) and falls within the SP 800-56A elliptic-curve DH family assessed as vulnerable to Shor's algorithm on a CRQC.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p224-131a-acceptable
-    statement: NIST SP 800-131A Rev. 2 §5 Table 4 lists SP 800-56A ECC DH and MQV schemes with >= 112 bits of security strength using specified curves (including P-224) as Acceptable.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-224
-        base_point_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are tracked separately on ecc-dh-mqv-sp80056a.
-    evidence_ids:
-      - nist-sp800-131ar2-table4-5-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+synonyms:
+  - ECDH P-224
+  - ECDH secp224r1
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-224
+      entity: ecdh-p224
+      use: key-agreement
+      when:
+        named_curve: P-224
         base_point_order_length:
-          value: 224
+          eq: 224
           unit: bits
       conditions:
-        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are tracked separately on ecc-dh-mqv-sp80056a.
+        - Classical transition baseline in SP 800-131A Rev. 2 Table 4; post-quantum transition schedules are
+          tracked separately on ecc-dh-mqv-sp80056a.
     original_status: Acceptable
-    claim_ids:
+    facts:
       - ecdh-p224-131a-acceptable
-gaps:
-  - Post-quantum transition schedules (deprecated after 2030, disallowed after 2035) remain recorded on ecc-dh-mqv-sp80056a.

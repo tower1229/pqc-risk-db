@@ -1,141 +1,140 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ssh-kex-gex-sha1-method
 name: SSH diffie-hellman-group-exchange-sha1 key exchange method (negotiated MODP group with SHA-1)
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-parameters:
-  kex_hash:
-    value: SHA-1
-parameter_claim_ids:
-  - ssh-kex-gex-sha1-method-definition
-assessment_gaps:
-  - assessment_status: needs_parameters
+facts:
+  - id: ssh-kex-gex-sha1-method-definition
     scope:
-      usages:
-        - ssh-key-exchange-group-size
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange
+    statement: RFC 4419 §3 defines diffie-hellman-group-exchange-sha1 as an SSH finite-field Diffie-Hellman key
+      exchange using SHA-1 where the client sends min || n || max and the server dynamically selects a safe
+      prime p and generator g; the method does not fix len(p) and is not bound to SP 800-56A or MQV.
+    evidence:
+      - rfc4419-ssh-dh-group-exchange
+    values:
+      kex_hash: SHA-1
+  - id: ssh-kex-gex-sha1-method-hash-cap
+    scope:
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange
+      property: key-exchange-security
+      when:
+        kex_hash: SHA-1
       conditions:
-        - Determining whether the dynamically negotiated safe-prime MODP modulus length len(p) is below 2048 bits (short-group R16-A assessment only).
-    missing_information:
-      - Actual negotiated MODP prime modulus bit length len(p) (RFC 4419 §3 min/n/max and server-selected p).
-    claim_ids:
-      - ssh-kex-gex-sha1-method-definition
-cryptographic_analysis:
-  - security_property: key-exchange-security
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Combined SSH FFC KEX strength is bounded above by the minimum of the MODP group strength and the hash strength per RFC 9142 §1.2.2; pairing with SHA-1 limits the combined method to approximately 80 bits even when a 2048-bit or larger group is negotiated.
-    conditions:
-      - Unknown negotiated modulus size len(p) blocks only the short-group determination (tracked via assessment_gaps); it does not prevent recording the RFC 9142 §1.2.2 SHA-1 hash cap (~80 bits) on the complete method.
-      - Does not assert SP 800-56A conformance or MQV applicability for SSH group exchange.
-    claim_ids:
+        - Complete method assessment limited by the SHA-1 hash cap (~80 bits < 112 bits) per RFC 9142 §1.2.2;
+          short-group status for len(p) remains separately gated by assessment_gaps until the negotiated
+          modulus is observed.
+    statement: RFC 9142 §1.2.2 (p. 5) states that the security strength of an SSH FFC key exchange and its hash
+      together is the minimum of those two values and that pairing a 2048-bit MODP group with SHA-1 yields
+      approximately 80 bits of security; §3.2.1 adds that MODP groups < 2048 bits MUST NOT be used.
+    evidence:
+      - rfc9142-ssh-kex-guidance
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ssh-kex-gex-sha1-method-crqc
+    scope:
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 regardless
+          of negotiated modulus size len(p), without asserting SP 800-56A conformance or MQV applicability.
+    statement: NIST IR 8105 §1 (p. 1) and Table 1 (p. 2) state that finite-field Diffie-Hellman key exchange
+      relies on the discrete logarithm problem, which Shor's algorithm on a large-scale quantum computer
+      (CRQC) solves efficiently, rendering finite-field key exchange no longer secure.
+    evidence:
+      - nist-ir8105-ffc-dh-key-exchange
+    kind: quantum-attack
+decisions:
+  - id: ssh-kex-gex-sha1-method-r16-a
+    scope:
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange
+      property: key-exchange-security
+      when:
+        kex_hash: SHA-1
+      conditions:
+        - Complete method assessment limited by the SHA-1 hash cap (~80 bits < 112 bits) per RFC 9142 §1.2.2;
+          short-group status for len(p) remains separately gated by assessment_gaps until the negotiated
+          modulus is observed.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
       - ssh-kex-gex-sha1-method-definition
       - ssh-kex-gex-sha1-method-hash-cap
-  - security_property: key-establishment-secrecy
-    classical_status: unknown
-    quantum_status: known_vulnerability
-    attack_model: Shor's algorithm on a large-scale quantum computer (CRQC) solving the finite-field discrete logarithm problem underlying Diffie-Hellman key exchange per NIST IR 8105 §1 and Table 1.
-    conditions:
-      - Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 under the CRQC attack model without inferring any specific negotiated modulus length len(p) or asserting SP 800-56A / MQV conformance.
-    claim_ids:
-      - ssh-kex-gex-sha1-method-definition
+    reason: >-
+      RFC 9142 §1.2.2 attributes the cap to SHA-1 in the combined FFC DH exchange, including when
+      the negotiated modulus reaches 2048 bits. {{comparison}} The negotiated modulus is still
+      needed to assess the short-group case.
+  - id: ssh-kex-gex-sha1-method-qv
+    scope:
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Conditional on the CRQC attack model; applies to the RFC 4419 §3 finite-field DH mechanism without
+          inferring negotiated modulus size len(p) or SP 800-56A conformance.
+        - Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 regardless
+          of negotiated modulus size len(p), without asserting SP 800-56A conformance or MQV applicability.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
       - ssh-kex-gex-sha1-method-crqc
-claims:
-  - claim_id: ssh-kex-gex-sha1-method-definition
-    statement: RFC 4419 §3 defines diffie-hellman-group-exchange-sha1 as an SSH finite-field Diffie-Hellman key exchange using SHA-1 where the client sends min || n || max and the server dynamically selects a safe prime p and generator g; the method does not fix len(p) and is not bound to SP 800-56A or MQV.
-    basis: source_statement
-    scope:
-      usages:
-        - ssh-key-exchange
-      parameters:
-        kex_hash:
-          value: SHA-1
-    evidence_ids:
-      - rfc4419-ssh-dh-group-exchange
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-kex-gex-sha1-method-hash-cap
-    statement: RFC 9142 §1.2.2 (p. 5) states that the security strength of an SSH FFC key exchange and its hash together is the minimum of those two values and that pairing a 2048-bit MODP group with SHA-1 yields approximately 80 bits of security; §3.2.1 adds that MODP groups < 2048 bits MUST NOT be used.
-    basis: source_statement
-    scope:
-      usages:
-        - ssh-key-exchange
-      security_properties:
-        - key-exchange-security
-      parameters:
-        kex_hash:
-          value: SHA-1
+    reason: RFC 4419 §3 establishes that SSH group exchange performs finite-field Diffie-Hellman key exchange, and
+      NIST IR 8105 §1 and Table 1 establish that finite-field Diffie-Hellman key exchange is broken by Shor's
+      algorithm on a CRQC; the short-group assessment requires the observed modulus, and the SHA-1 classical
+      cap has its own fact and decision.
+notes:
+  - scope:
+      entity: ssh-kex-gex-sha1-method
+    statement: Unknown negotiated modulus size len(p) blocks only the short-group determination; do not infer
+      len(p) < 2048 without observing the runtime group exchange, and do not bind RFC 4419 SSH group exchange
+      directly to SP 800-56A conformance or MQV.
+  - scope:
+      entity: ssh-kex-gex-sha1-method
+      use: ssh-key-exchange-group-size
       conditions:
-        - Complete method assessment limited by the SHA-1 hash cap (~80 bits < 112 bits) per RFC 9142 §1.2.2; short-group status for len(p) remains separately gated by assessment_gaps until the negotiated modulus is observed.
-    evidence_ids:
-      - rfc9142-ssh-kex-guidance
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-kex-gex-sha1-method-r16-a
-    statement: The complete diffie-hellman-group-exchange-sha1 method meets R16-A due to the RFC 9142 §1.2.2 SHA-1 hash cap (~80 bits < 112 bits), independent of whether the negotiated MODP modulus is short.
-    basis: classification_mapping
-    scope:
-      usages:
-        - ssh-key-exchange
-      security_properties:
-        - key-exchange-security
-      parameters:
-        kex_hash:
-          value: SHA-1
-      conditions:
-        - Complete method assessment limited by the SHA-1 hash cap (~80 bits < 112 bits) per RFC 9142 §1.2.2; short-group status for len(p) remains separately gated by assessment_gaps until the negotiated modulus is observed.
-    evidence_ids:
-      - rfc9142-ssh-kex-guidance
-    source_claim_ids:
+        - Determining whether the dynamically negotiated safe-prime MODP modulus length len(p) is below 2048
+          bits (short-group strength estimate only).
+    statement: Actual negotiated MODP prime modulus bit length len(p) (RFC 4419 §3 min/n/max and server-selected p).
+    facts:
+      - ssh-kex-gex-sha1-method-definition
+  - scope:
+      entity: ssh-kex-gex-sha1-method
+      property: key-exchange-security
+    statement: Unknown negotiated modulus size len(p) blocks only the short-group determination (tracked via
+      assessment_gaps); it does not prevent recording the RFC 9142 §1.2.2 SHA-1 hash cap (~80 bits) on the
+      complete method. Does not assert SP 800-56A conformance or MQV applicability for SSH group exchange.
+    facts:
       - ssh-kex-gex-sha1-method-definition
       - ssh-kex-gex-sha1-method-hash-cap
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: Under RFC 9142 §1.2.2, pairing FFC DH with SHA-1 caps the combined SSH KEX strength at approximately 80 bits (< 112 bits) regardless of whether the negotiated modulus reaches 2048 bits; unknown negotiated modulus size is preserved as a separate gap for short-group evaluation.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-kex-gex-sha1-method-crqc
-    statement: NIST IR 8105 §1 (p. 1) and Table 1 (p. 2) state that finite-field Diffie-Hellman key exchange relies on the discrete logarithm problem, which Shor's algorithm on a large-scale quantum computer (CRQC) solves efficiently, rendering finite-field key exchange no longer secure.
-    basis: source_statement
-    scope:
-      usages:
-        - ssh-key-exchange
-      security_properties:
-        - key-establishment-secrecy
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-      conditions:
-        - Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 regardless of negotiated modulus size len(p), without asserting SP 800-56A conformance or MQV applicability.
-    evidence_ids:
-      - nist-ir8105-ffc-dh-key-exchange
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-kex-gex-sha1-method-qv
-    statement: Because diffie-hellman-group-exchange-sha1 uses finite-field Diffie-Hellman key exchange (RFC 4419 §3), its key-establishment secrecy is quantum-vulnerable under the CRQC Shor's algorithm attack model.
-    basis: classification_mapping
-    scope:
-      usages:
-        - ssh-key-exchange
-      security_properties:
-        - key-establishment-secrecy
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-      conditions:
-        - Conditional on the CRQC attack model; applies to the RFC 4419 §3 finite-field DH mechanism without inferring negotiated modulus size len(p) or SP 800-56A conformance.
-    evidence_ids:
-      - rfc4419-ssh-dh-group-exchange
-      - nist-ir8105-ffc-dh-key-exchange
-    source_claim_ids:
+  - scope:
+      entity: ssh-kex-gex-sha1-method
+      property: key-establishment-secrecy
+    statement: Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 under the
+      CRQC attack model without inferring any specific negotiated modulus length len(p) or asserting SP
+      800-56A / MQV conformance.
+    facts:
       - ssh-kex-gex-sha1-method-definition
       - ssh-kex-gex-sha1-method-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: RFC 4419 §3 establishes that SSH group exchange performs finite-field Diffie-Hellman key exchange, and NIST IR 8105 §1 and Table 1 establish that finite-field Diffie-Hellman key exchange is broken by Shor's algorithm on a CRQC; short-group modulus size remains separately gated by assessment_gaps and the SHA-1 classical cap is tracked independently by R16-A.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Unknown negotiated modulus size len(p) blocks only the short-group determination; do not infer len(p) < 2048 without observing the runtime group exchange, and do not bind RFC 4419 SSH group exchange directly to SP 800-56A conformance or MQV.
+  - scope:
+      entity: ssh-kex-gex-sha1-method
+    statement: The cited construction definition records parameters separately from the assessment evidence.
+    facts:
+      - ssh-kex-gex-sha1-method-definition

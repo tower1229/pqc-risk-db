@@ -1,48 +1,31 @@
-// Deliberately synthetic software fixtures. They assert no cryptographic facts.
-export function evidence() {
-  return {
-    schema_version: '0.4.0', record_type: 'evidence', id: 'fixture-evidence',
-    publisher: 'FIXTURE publisher', title: 'FIXTURE source',
-    url: 'https://example.invalid/fixture', document_id: 'FIXTURE-1',
-    document_version: 'FIXTURE version', locator: 'FIXTURE section',
-    accessed_at: '2026-12-07T01:00:00Z', reviewed_at: '2026-12-07T02:00:00Z',
-    review_status: 'reviewed', specification_status: 'draft',
-    license_note: 'Synthetic fixture; no third-party material.',
-  };
-}
+export const bits = (op, n) => ({ [op]: n, unit: 'bits' });
+export const use = 'digital-signature';
+export const property = 'signature-authenticity';
+export const scope = { entity: 'fixture-signature', use, property };
+export const source = {
+  schema_version: '0.5.0', record_type: 'evidence', id: 'fixture-source',
+  publisher: 'Synthetic', title: 'FIXTURE source', url: 'https://fixture.invalid/spec',
+  document_id: 'synthetic', document_version: '1', locator: 'Table 1',
+  accessed_at: '2026-12-11T00:00:00Z', reviewed_at: '2026-12-11T00:00:00Z',
+  review_status: 'reviewed', specification_status: 'final', license_note: 'Synthetic fixture.',
+};
 
-export function entity() {
-  return {
-    schema_version: '0.4.0', record_type: 'entity', entity_type: 'scheme',
-    id: 'fixture-scheme', name: 'FIXTURE scheme',
-    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
-    specification_status: 'draft', parameter_set_fixed: false,
-    identifiers: [{ namespace: 'fixture', value: 'FIXTURE', claim_ids: ['fixture-identity'] }],
-    claims: [{
-      claim_id: 'fixture-identity', statement: 'FIXTURE identity statement.',
-      basis: 'source_statement', evidence_ids: ['fixture-evidence'], scope: {},
-      review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
-    }],
-  };
-}
+export const strength = {
+  id: 'fixture-strength', scope, evidence: [source.id], kind: 'strength',
+  values: { classical_strength: bits('le', 80) }, valuation: 'source-estimate',
+};
 
-export function classifiedEntity() {
-  const result = entity();
-  const scope = {
-    usages: ['FIXTURE usage'], security_properties: ['FIXTURE property'],
-    attack_model: 'FIXTURE model', conditions: ['FIXTURE condition'],
-  };
-  result.claims.push({
-    claim_id: 'fixture-classification', statement: 'FIXTURE mapping, no real security assertion.',
-    basis: 'classification_mapping', evidence_ids: ['fixture-evidence'],
-    source_claim_ids: ['fixture-identity'], scope,
-    review_status: 'reviewed', reviewed_at: '2026-12-07T02:00:00Z',
-    rule_id: 'M-QV-001', methodology_version: '0.2.0',
-    rationale: 'Synthetic fixture only.', risk_level: 'quantum-vulnerable',
-  });
-  return result;
-}
+export const weak = {
+  id: 'fixture-weak', scope: { from: strength.id }, status: 'weak', criteria: ['R16-A'],
+  reason: 'The reviewed estimate applies to the stated use and property. {{comparison}}',
+};
 
-export function doc(record, collection = record.review_status === 'reviewed' ? 'reviewed' : 'candidates') {
-  return { path: `data/${collection}/${record.id}.yaml`, collection, record };
+export const entity = {
+  schema_version: '0.5.0', record_type: 'entity', id: scope.entity, kind: 'scheme', name: 'FIXTURE signature',
+  identifiers: [], review_status: 'reviewed', review: { reviewer: 'Fixture reviewer', reviewed_at: source.reviewed_at },
+  facts: [strength], decisions: [weak],
+};
+
+export function docs(...records) {
+  return records.map((record) => ({ path: record.id, collection: record.review_status === 'reviewed' ? 'reviewed' : 'candidates', record }));
 }

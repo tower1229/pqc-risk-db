@@ -1,57 +1,62 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: rsassa-pkcs1-v1-5
 name: RSASSA-PKCS1-v1_5
+kind: scheme
 review_status: reviewed
-reviewed_at: 2026-12-08T10:26:22Z
+review:
+  reviewed_at: 2026-12-08T10:26:22Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
-parameter_set_fixed: false
 identifiers: []
-claims:
-  - claim_id: rsassa-pkcs1-v1-5-definition
-    statement: RSASSA-PKCS1-v1_5 combines the RSA signing primitive RSASP1, verification primitive RSAVP1, and EMSA-PKCS1-v1_5 encoding. The encoding uses the selected hash function.
-    basis: source_statement
+facts:
+  - id: rsassa-pkcs1-v1-5-definition
     scope:
-      usages:
-        - digital-signature
-    evidence_ids:
+      entity: rsassa-pkcs1-v1-5
+      use: digital-signature
+    statement: RSASSA-PKCS1-v1_5 combines the RSA signing primitive RSASP1, verification primitive RSAVP1, and
+      EMSA-PKCS1-v1_5 encoding. The encoding uses the selected hash function.
+    evidence:
       - rfc8017-rsassa-pkcs1-v1-5
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
-  - claim_id: rsassa-pkcs1-v1-5-rsa-family-quantum
-    statement: NIST lists RSA signatures as insecure under the large-scale quantum computer assumption and explains that Shor's algorithm efficiently solves integer factorization.
-    basis: source_statement
+  - id: rsassa-pkcs1-v1-5-rsa-family-quantum
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - signature-authenticity
-      attack_model: An adversary with a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
+      entity: rsassa-pkcs1-v1-5
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
       conditions:
         - NIST assesses the RSA signature family.
-    evidence_ids:
+    statement: NIST lists RSA signatures as insecure under the large-scale quantum computer assumption and
+      explains that Shor's algorithm efficiently solves integer factorization.
+    evidence:
       - nist-ir8105-rsa-signatures
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
-  - claim_id: rsassa-pkcs1-v1-5-qv
-    statement: This database maps RSASSA-PKCS1-v1_5 signature authenticity to quantum-vulnerable given a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
-    basis: classification_mapping
+    kind: quantum-attack
+  - id: rsassa-pkcs1-v1-5-sha1-collision-binding
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - signature-authenticity
-      attack_model: An adversary with a large-scale quantum computer that can run Shor's algorithm on the relevant RSA modulus.
-    evidence_ids:
+      entity: rsassa-pkcs1-v1-5
+      use: digital-signature
+      property: collision-resistance
+      when:
+        signature_hash: SHA-1
+    statement: RFC 8017 §8.2 ties same-signature collisions to the particular hash selected for EMSA-PKCS1-v1_5. Appendix A.2.4 includes SHA-1 among the supported hash choices.
+    evidence:
       - rfc8017-rsassa-pkcs1-v1-5
-      - nist-ir8105-rsa-signatures
-    source_claim_ids:
-      - rsassa-pkcs1-v1-5-definition
-      - rsassa-pkcs1-v1-5-rsa-family-quantum
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: RFC 8017 defines this scheme in terms of the RSA signing and verification primitives. NIST IR 8105 assesses the RSA signature family under the relevant quantum computer assumption. The mapping is limited to the authenticity of this scheme's signatures.
-    review_status: reviewed
-    reviewed_at: 2026-12-08T10:26:22Z
+    kind: definition
+    relation:
+      kind: binding
+      target: sha1-signature-hash
+      reuse: true
+      role: selected signature hash collision resistance
+  - id: rsassa-pkcs1-v1-5-rsa-binding
+    scope:
+      entity: rsassa-pkcs1-v1-5
+      use: digital-signature
+      property: signature-authenticity
+    evidence:
+      - rfc8017-rsassa-pkcs1-v1-5
+    relation:
+      kind: specialization
+      target: rsa-signatures
+      reuse: true
+      role: specialization
+decisions: []

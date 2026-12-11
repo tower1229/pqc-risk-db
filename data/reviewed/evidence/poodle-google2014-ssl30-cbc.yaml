@@ -1,9 +1,9 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: poodle-google2014-ssl30-cbc
 publisher: Google
 title: "This POODLE Bites: Exploiting The SSL 3.0 Fallback"
-url: https://www.openssl.org/~bodo/ssl-poodle.pdf
+url: https://openssl-library.org/files/ssl-poodle.pdf
 document_id: CVE-2014-3566
 document_version: Security Advisory, September 2014
 locator: Introduction (p. 1) and The POODLE Attack (pp. 1-3).

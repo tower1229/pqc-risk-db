@@ -1,0 +1,14 @@
+schema_version: 0.5.0
+record_type: evidence
+id: openssl-ciphers-static-rsa-names
+publisher: OpenSSL Project
+title: openssl-ciphers
+url: https://docs.openssl.org/3.6/man1/openssl-ciphers/
+document_id: openssl-ciphers
+document_version: OpenSSL 3.6
+locator: Cipher suite names, RSA suite TLS_RSA_WITH_AES_256_CBC_SHA.
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

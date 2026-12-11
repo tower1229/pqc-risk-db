@@ -22,6 +22,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -31,6 +32,8 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Validate data, queries, and documentation links
         run: npm run check
+      - name: Audit the 0.5.0 migration and complete comparison rehearsals
+        run: npm run check:release -- "$RUNNER_TEMP/pqc-release"
       - name: Check that the public snapshot is reproducible
         run: |
           npm run --silent export:public > "$RUNNER_TEMP/pqc-first.json"

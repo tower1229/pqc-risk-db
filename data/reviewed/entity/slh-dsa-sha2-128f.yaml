@@ -1,129 +1,135 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: slh-dsa-sha2-128f
 name: SLH-DSA-SHA2-128f
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T05:01:06Z'
+review:
+  reviewed_at: 2026-12-08T05:01:06Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
-parameter_set_fixed: true
-parameter_claim_ids:
-- slh-dsa-sha2-128f-sizes
-parameters:
-  public_key_size:
-    value: 32
-    unit: bytes
-  signature_size:
-    value: 17088
-    unit: bytes
 identifiers: []
-cryptographic_analysis:
-- security_property: signature-unforgeability
-  classical_status: unknown
-  quantum_status: assessed_resistant
-  nist_security_category: 1
-  conditions:
-  - The original message is signed directly using the standard's pure signature interface.
-  - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.
-  - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
-  claim_ids:
-  - slh-dsa-sha2-128f-category-1
-claims:
-- claim_id: slh-dsa-sha2-128f-sizes
-  statement: FIPS 205 Table 2 specifies a 32-byte public key encoding and a 17088-byte signature encoding for SLH-DSA-SHA2-128f.
-  basis: source_statement
-  scope:
-    parameters:
+facts:
+  - id: slh-dsa-sha2-128f-sizes
+    scope:
+      entity: slh-dsa-sha2-128f
+    statement: FIPS 205 Table 2 specifies a 32-byte public key encoding and a 17088-byte signature encoding for
+      SLH-DSA-SHA2-128f.
+    evidence:
+      - fips205-signature-parameter-sets
+    values:
       public_key_size:
-        value: 32
+        eq: 32
         unit: bytes
       signature_size:
-        value: 17088
+        eq: 17088
         unit: bytes
-  evidence_ids:
-  - fips205-signature-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: slh-dsa-sha2-128f-assessment
-  statement: NIST IR 8547 includes SLH-DSA-SHA2-128f among the post-quantum signature parameter sets. Its assessment of resistance to forgery assumes use under the conditions prescribed by the standard.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.
-    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
-  evidence_ids:
-  - nist-ir8547-pq-signatures-table3
-  - fips205-signature-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: slh-dsa-sha2-128f-prehash
-  statement: To retain the parameter set's security strength when using pre-hash signing or hashing the input at the application layer, the approved hash function or XOF needs at least 128 bits of classical security strength against both collision and second-preimage attacks.
-  basis: source_statement
-  scope:
-    usages:
-    - pre-hash-signature
-    - application-level-hashing
-  evidence_ids:
-  - fips205-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: slh-dsa-sha2-128f-category-1
-  statement: NIST gives security category 1 for SLH-DSA-SHA2-128f under the stated conditions.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.
-    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
-  evidence_ids:
-  - fips205-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: slh-dsa-sha2-128f-qs
-  statement: Under the stated direct-signing use and operating conditions, the assessment of SLH-DSA-SHA2-128f's quantum resistance maps to quantum-safe.
-  basis: classification_mapping
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of security strength.
-    - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability under chosen-message attack (EUF-CMA).
-  evidence_ids:
-  - fips205-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-  source_claim_ids:
-  - slh-dsa-sha2-128f-assessment
-  rule_id: M-QS-001
-  methodology_version: 0.2.0
-  risk_level: quantum-safe
-  rationale: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter set.
-assessment_gaps:
-- scope:
-    usages:
-    - pre-hash-signature
-    security_properties:
-    - signature-unforgeability
-  assessment_status: needs_context
-  claim_ids:
-  - slh-dsa-sha2-128f-prehash
-  missing_information:
-  - The actual pre-hash function or XOF and digest output length are needed to assess whether classical collision and second-preimage strength meet the requirements for the parameter set.
+  - id: slh-dsa-sha2-128f-assessment
+    scope:
+      entity: slh-dsa-sha2-128f
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of
+          security strength.
+        - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability
+          under chosen-message attack (EUF-CMA).
+      when:
+        rbg_strength: &a1
+          ge: 128
+          unit: bits
+        log2_messages_per_key: &a2
+          le: 64
+          unit: log2-count
+    statement: NIST IR 8547 includes SLH-DSA-SHA2-128f among the post-quantum signature parameter sets. Its
+      assessment of resistance to forgery assumes use under the conditions prescribed by the standard.
+    evidence:
+      - nist-ir8547-pq-signatures-table3
+      - fips205-signature-parameter-sets
+    kind: resistance
+  - id: slh-dsa-sha2-128f-prehash
+    scope:
+      entity: slh-dsa-sha2-128f
+      use:
+        - pre-hash-signature
+        - application-level-hashing
+    statement: To retain the parameter set's security strength when using pre-hash signing or hashing the input at
+      the application layer, the approved hash function or XOF needs at least 128 bits of classical security
+      strength against both collision and second-preimage attacks.
+    evidence:
+      - fips205-signature-parameter-sets
+      - nist-ir8547-pq-signatures-table3
+    values:
+      required_hash_classical_strength:
+        ge: 128
+        unit: bits
+  - id: slh-dsa-sha2-128f-category-1
+    scope:
+      entity: slh-dsa-sha2-128f
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of
+          security strength.
+        - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability
+          under chosen-message attack (EUF-CMA).
+      when:
+        rbg_strength:
+          ge: 128
+          unit: bits
+        log2_messages_per_key:
+          le: 64
+          unit: log2-count
+    statement: NIST gives security category 1 for SLH-DSA-SHA2-128f under the stated conditions.
+    evidence:
+      - fips205-signature-parameter-sets
+      - nist-ir8547-pq-signatures-table3
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+decisions:
+  - id: slh-dsa-sha2-128f-qs
+    scope:
+      entity: slh-dsa-sha2-128f
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 128 bits of
+          security strength.
+        - At most 2^64 messages are signed per key pair; the assessed property is existential unforgeability
+          under chosen-message attack (EUF-CMA).
+      when:
+        rbg_strength: *a1
+        log2_messages_per_key: *a2
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - slh-dsa-sha2-128f-assessment
+    reason: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter
+      set.
+notes:
+  - scope:
+      entity: slh-dsa-sha2-128f
+      use: pre-hash-signature
+      property: signature-unforgeability
+    statement: The actual pre-hash function or XOF and digest output length are needed to assess whether classical
+      collision and second-preimage strength meet the requirements for the parameter set.
+    facts:
+      - slh-dsa-sha2-128f-prehash
+  - scope:
+      entity: slh-dsa-sha2-128f
+      property: signature-unforgeability
+    statement: The original message is signed directly using the standard's pure signature interface. Key
+      generation uses an approved, standards-compliant random bit generator with at least 128 bits of security
+      strength. At most 2^64 messages are signed per key pair; the assessed property is existential
+      unforgeability under chosen-message attack (EUF-CMA).
+    facts:
+      - slh-dsa-sha2-128f-category-1

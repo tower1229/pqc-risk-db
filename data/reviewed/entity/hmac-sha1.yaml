@@ -1,0 +1,23 @@
+schema_version: 0.5.0
+record_type: entity
+id: hmac-sha1
+name: HMAC-SHA1
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: hmac-sha1-definition
+    scope:
+      entity: hmac-sha1
+      use: message-authentication-code
+      property: mac-unforgeability
+    statement: RFC 6194 §3.3 distinguishes the published SHA-1 collision results from attacks on the keyed
+      MAC. RFC 4253 §6.4 distinguishes the full SSH tag from the truncated SSH variant.
+    evidence:
+      - rfc6194-risk-review
+      - rfc4253-risk-review
+decisions: []

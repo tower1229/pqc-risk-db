@@ -1,106 +1,106 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-null-encryption-record-protection
 name: TLS NULL record encryption
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: tls-null-encryption-no-confidentiality
+    scope:
+      entity: tls-null-encryption-record-protection
+      use: tls-null-record-protection
+      property: record-confidentiality
+      threat: Passive network eavesdropping observing plaintext application data in TLS records.
+      conditions:
+        - A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is
+          actually negotiated for the connection.
+        - Applies specifically to record confidentiality; peer authentication (e.g., RSA) and MAC integrity
+          (e.g., HMAC-SHA256) are still present on authenticated NULL suites.
+        - Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection
+          state before handshake completion.
+    statement: RFC 5246 Appendix A.5 & Appendix C and RFC 9325 §4.1 specify that TLS cipher suites with NULL bulk
+      encryption do not encrypt application traffic and provide no record confidentiality against passive
+      eavesdroppers, even when peer authentication and MAC integrity are negotiated.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+      - rfc9325-tls-cipher-guidelines
+    kind: absence
+  - id: tls-null-encryption-rfc9325-prohibition
+    scope:
+      entity: tls-null-encryption-record-protection
+      use: tls-null-record-protection
+      conditions:
+        - Negotiation of cipher suites with NULL encryption (RFC 9325 §4.1 notes that implementing NULL suites
+          for testing/debugging is not discouraged, but negotiating them is prohibited).
+    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites with NULL encryption,
+      while noting that implementing them for testing and debugging is not discouraged.
+    evidence:
+      - rfc9325-tls-cipher-guidelines
+decisions:
+  - id: tls-null-encryption-r16-c
+    scope:
+      entity: tls-null-encryption-record-protection
+      use: tls-null-record-protection
+      property: record-confidentiality
+      threat: Passive network eavesdropping observing plaintext application data in TLS records.
+      conditions:
+        - A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is
+          actually negotiated for the connection.
+        - Applies specifically to record confidentiality; peer authentication (e.g., RSA) and MAC integrity
+          (e.g., HMAC-SHA256) are still present on authenticated NULL suites.
+        - Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection
+          state before handshake completion.
+    status: weak
+    criteria:
+      - R16-C
+    basis:
+      - tls-null-encryption-no-confidentiality
+    reason: RFC 5246 and RFC 9325 §4.1 confirm that NULL cipher suites transmit unencrypted plaintext records,
+      omitting encryption for record confidentiality. Peer authentication and MAC integrity remain
+      separately scoped and are not absent on authenticated NULL suites.
+notes:
+  - scope:
+      entity: tls-null-encryption-record-protection
+    statement: Peer authentication and message integrity remain present in authenticated NULL cipher suites such
+      as TLS_RSA_WITH_NULL_SHA256 and must not be conflated with anonymous suites.
+  - scope:
+      entity: tls-null-encryption-record-protection
+      use: tls-endpoint-configuration
+      property: record-confidentiality
+      conditions:
+        - Software implements or supports NULL encryption cipher suites (e.g., for testing or debugging)
+          without evidence that a NULL suite is actually negotiated on a production connection.
+    statement: Whether a NULL encryption cipher suite is actually negotiated on the evaluated connection rather
+      than merely implemented or available in configuration.
+    facts:
+      - tls-null-encryption-rfc9325-prohibition
+  - scope:
+      entity: tls-null-encryption-record-protection
+      property: record-confidentiality
+    statement: A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is
+      actually negotiated for the connection. Applies specifically to record confidentiality; peer
+      authentication (e.g., RSA) and MAC integrity (e.g., HMAC-SHA256) are still present on authenticated NULL
+      suites. Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection
+      state before handshake completion.
+    facts:
+      - tls-null-encryption-no-confidentiality
 synonyms:
   - TLS_*_WITH_NULL_*
   - Negotiable NULL encryption cipher suites in TLS
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-cryptographic_analysis:
-  - security_property: record-confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Passive network eavesdropping observing plaintext application data in TLS records.
-    conditions:
-      - A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is actually negotiated for the connection.
-      - Applies specifically to record confidentiality; peer authentication (e.g., RSA) and MAC integrity (e.g., HMAC-SHA256) are still present on authenticated NULL suites.
-      - Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection state before handshake completion.
-    claim_ids:
-      - tls-null-encryption-no-confidentiality
 institutional_stances:
   - institution: IETF
     document_version: RFC 9325 (BCP 195, November 2022)
     scope:
-      usages:
-        - tls-null-record-protection
+      entity: tls-null-encryption-record-protection
+      use: tls-null-record-protection
       conditions:
-        - Negotiation of cipher suites with NULL encryption (RFC 9325 §4.1 notes that implementing NULL suites for testing/debugging is not discouraged, but negotiating them is prohibited).
+        - Negotiation of cipher suites with NULL encryption (RFC 9325 §4.1 notes that implementing NULL suites
+          for testing/debugging is not discouraged, but negotiating them is prohibited).
     original_status: MUST NOT negotiate cipher suites with NULL encryption
-    applies_from: 2022-11
-    claim_ids:
+    facts:
       - tls-null-encryption-rfc9325-prohibition
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - record-confidentiality
-      conditions:
-        - Software implements or supports NULL encryption cipher suites (e.g., for testing or debugging) without evidence that a NULL suite is actually negotiated on a production connection.
-    missing_information:
-      - Whether a NULL encryption cipher suite is actually negotiated on the evaluated connection rather than merely implemented or available in configuration.
-    claim_ids:
-      - tls-null-encryption-rfc9325-prohibition
-claims:
-  - claim_id: tls-null-encryption-no-confidentiality
-    statement: RFC 5246 Appendix A.5 & Appendix C and RFC 9325 §4.1 specify that TLS cipher suites with NULL bulk encryption do not encrypt application traffic and provide no record confidentiality against passive eavesdroppers, even when peer authentication and MAC integrity are negotiated.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-null-record-protection
-      security_properties:
-        - record-confidentiality
-      attack_model: Passive network eavesdropping observing plaintext application data in TLS records.
-      conditions:
-        - A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is actually negotiated for the connection.
-        - Applies specifically to record confidentiality; peer authentication (e.g., RSA) and MAC integrity (e.g., HMAC-SHA256) are still present on authenticated NULL suites.
-        - Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection state before handshake completion.
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-null-encryption-r16-c
-    statement: Actual negotiation of a TLS NULL-encryption cipher suite meets R16-C for record confidentiality because the cipher specification omits traffic encryption altogether.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-null-record-protection
-      security_properties:
-        - record-confidentiality
-      attack_model: Passive network eavesdropping observing plaintext application data in TLS records.
-      conditions:
-        - A negotiable TLS cipher suite with NULL bulk encryption (such as TLS_RSA_WITH_NULL_SHA256) is actually negotiated for the connection.
-        - Applies specifically to record confidentiality; peer authentication (e.g., RSA) and MAC integrity (e.g., HMAC-SHA256) are still present on authenticated NULL suites.
-        - Distinct from TLS_NULL_WITH_NULL_NULL (0x00,0x00), which is the unnegotiable initial connection state before handshake completion.
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-      - rfc9325-tls-cipher-guidelines
-    source_claim_ids:
-      - tls-null-encryption-no-confidentiality
-    rule_id: R16-C
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: RFC 5246 and RFC 9325 §4.1 confirm that NULL cipher suites transmit unencrypted plaintext records, directly satisfying R16-C for record-confidentiality. Peer authentication and MAC integrity remain separately scoped and are not absent on authenticated NULL suites.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-null-encryption-rfc9325-prohibition
-    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites with NULL encryption, while noting that implementing them for testing and debugging is not discouraged.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-null-record-protection
-      conditions:
-        - Negotiation of cipher suites with NULL encryption (RFC 9325 §4.1 notes that implementing NULL suites for testing/debugging is not discouraged, but negotiating them is prohibited).
-    evidence_ids:
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Peer authentication and message integrity remain present in authenticated NULL cipher suites such as TLS_RSA_WITH_NULL_SHA256 and must not be conflated with anonymous suites.

@@ -1,207 +1,203 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: rsa-signature-fips186
 name: RSA signatures (FIPS 186 scope)
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T05:00:51Z'
+review:
+  reviewed_at: 2026-12-08T05:00:51Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-claims:
-- claim_id: rsa-signature-crqc
-  statement: NIST identifies RSA signatures as adopted by FIPS 186 as digital signatures vulnerable to Shor's algorithm on a CRQC.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
-  evidence_ids:
-  - nist-ir8547-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-- claim_id: rsa-signature-qv
-  statement: RSA signatures within the scope of FIPS 186 are quantum-vulnerable under the stated CRQC model.
-  basis: classification_mapping
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
-  evidence_ids:
-  - nist-ir8547-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-  source_claim_ids:
-  - rsa-signature-crqc
-  rule_id: M-QV-001
-  methodology_version: 0.2.0
-  risk_level: quantum-vulnerable
-  rationale: NIST explicitly identifies the applicable signature algorithm, the quantum attack, and the computing capability it requires.
-- claim_id: rsa-signature-nist-deprecated
-  statement: NIST plans to deprecate the RSA signatures listed in Table 2 after 2030. During the transition, data owners must assess the risks when deciding whether to continue use.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-signature-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: rsa-signature-nist-disallowed
-  statement: NIST plans to disallow the RSA signatures listed in Table 2 for the specified uses after 2035.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-signature-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: rsa-signature-priority-hva-deadline
-  statement: For priority migration relevant to RSA signatures, EO 14412 directs OMB to issue guidance that requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum digital signatures by 2031-12-31, inclusive.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
-    - System migration milestone for digital signatures.
-  evidence_ids:
-  - eo14412-priority-signatures
-  - omb-m2615-signature-phase
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: rsa-signature-priority-plan-phase
-  statement: For federal migration planning relevant to RSA signatures, OMB says agency plans should migrate high-value assets, high-impact systems, systems containing highly sensitive data, and systems the agency identifies as particularly susceptible to CRQC attacks to post-quantum signatures in the 2031 digital signature phase.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - US federal agency PQC migration planning, excluding national security systems.
-    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
-  evidence_ids:
-  - omb-m2615-signature-phase
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: rsa-signature-legacy-verification-scope
-  statement: NIST's definition of legacy use can include verification of previously generated signatures. The Table 2 status columns for RSA list deprecation and disallowance.
-  basis: source_statement
-  scope:
-    usages:
-    - historical-signature-verification
-    conditions:
-    - Definitions of terms and column values in Table 2.
-  evidence_ids:
-  - nist-ir8547-transition-status
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: rsa-signature-modulus-threshold
-  statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (k = 1024 vs k = 2048) and NIST SP 800-131A Rev. 2 §3 Table 2 (len(n) < 2048 vs len(n) >= 2048) establish that determining whether an RSA signature key meets the 112-bit classical security strength threshold requires knowing the actual modulus bit length len(n).
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Applies only to determining whether an RSA signature key's actual modulus length len(n) meets the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (>= 2048 bits).
-  evidence_ids:
-  - nist-sp800-57pt1r5-table2-asymmetric-strengths
-  - nist-sp800-131ar2-table2-digital-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-09T05:13:33Z'
+facts:
+  - id: rsa-signature-crqc
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
+    statement: NIST identifies RSA signatures as adopted by FIPS 186 as digital signatures vulnerable to Shor's
+      algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-signatures
+    kind: quantum-attack
+  - id: rsa-signature-nist-deprecated
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to deprecate the RSA signatures listed in Table 2 after 2030. During the transition,
+      data owners must assess the risks when deciding whether to continue use.
+    evidence:
+      - nist-ir8547-signature-transition
+      - nist-ir8547-transition-status
+  - id: rsa-signature-nist-disallowed
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to disallow the RSA signatures listed in Table 2 for the specified uses after 2035.
+    evidence:
+      - nist-ir8547-signature-transition
+      - nist-ir8547-transition-status
+  - id: rsa-signature-priority-hva-deadline
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation
+          memorandum excludes national security systems.
+        - System migration milestone for digital signatures.
+    statement: "For priority migration relevant to RSA signatures, EO 14412 directs OMB to issue guidance that requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum digital signatures by 2031-12-31, inclusive. OMB M-26-15 §3.D separately describes a 2031 signature migration phase using advisory language."
+    evidence:
+      - eo14412-priority-signatures
+      - omb-m2615-signature-phase
+      - nist-ir8547-signature-transition
+  - id: rsa-signature-priority-plan-phase
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - US federal agency PQC migration planning, excluding national security systems.
+        - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
+    statement: For federal migration planning relevant to RSA signatures, OMB says agency plans should migrate
+      high-value assets, high-impact systems, systems containing highly sensitive data, and systems the agency
+      identifies as particularly susceptible to CRQC attacks to post-quantum signatures in the 2031 digital
+      signature phase.
+    evidence:
+      - omb-m2615-signature-phase
+      - nist-ir8547-signature-transition
+  - id: rsa-signature-legacy-verification-scope
+    scope:
+      entity: rsa-signature-fips186
+      use: historical-signature-verification
+      conditions:
+        - Definitions of terms and column values in Table 2.
+    statement: NIST's definition of legacy use can include verification of previously generated signatures. The
+      Table 2 status columns for RSA list deprecation and disallowance.
+    evidence:
+      - nist-ir8547-transition-status
+      - nist-ir8547-signature-transition
+  - id: rsa-signature-modulus-threshold
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - Applies to determining an RSA signature key's strength or conformance with the FIPS 186-5
+          minimum (>= 2048 bits) from the actual modulus length len(n).
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (k = 1024 vs k = 2048) and NIST SP 800-131A Rev. 2 §3
+      Table 2 (len(n) < 2048 vs len(n) >= 2048) tie the institutional 112-bit strength boundary for RSA to
+      the modulus. Applying these estimates requires knowing the actual modulus bit length len(n).
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - nist-sp800-131ar2-table2-digital-signatures
+  - id: rsa-signature-fips186-rsa-binding
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+      conditions:
+        - The RSA signing operation uses parameters covered by FIPS 186.
+    statement: "FIPS 186-5 §5.1 requires an even RSA modulus bit length of at least 2048. SP 800-131A Rev. 2 Table 2 covers RSA signature generation at this lower bound, and SP 800-57 Part 1 Rev. 5 Table 2 gives comparative strength estimates. The specialization maps signatures using the FIPS parameters to the RSA signature family."
+    evidence:
+      - fips186-5-dsa-rsa-ecdsa-scope
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - nist-sp800-131ar2-table2-digital-signatures
+    relation:
+      kind: specialization
+      target: rsa-signatures
+      reuse: true
+      role: specialization
+decisions: []
+notes:
+  - scope:
+      entity: rsa-signature-fips186
+    statement: §4.1.1 Table 2 gives no separate authorization for verifying historical RSA signatures after 2035.
+      Specific verification cases require additional applicable guidance.
+  - scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - Applies to determining an RSA signature key's strength or conformance with the FIPS 186-5
+          minimum (>= 2048 bits) from the actual modulus length len(n).
+    statement: Actual RSA modulus bit length len(n) (cannot be inferred from a filename such as ssh_host_rsa_key
+      or an algorithm identifier alone).
+    facts:
+      - rsa-signature-modulus-threshold
 institutional_stances:
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Deprecated after 2030
-  claim_ids:
-  - rsa-signature-nist-deprecated
-  applies_from: '2031'
-  applies_until: '2035'
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Disallowed after 2035
-  claim_ids:
-  - rsa-signature-nist-disallowed
-  - rsa-signature-legacy-verification-scope
-  applies_from: '2036'
-- institution: Executive Office of the President of the United States
-  document_version: EO 14412, 2026-06-22
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
-    - System migration milestone for digital signatures.
-  original_status: PQC for digital signatures by December 31, 2031
-  claim_ids:
-  - rsa-signature-priority-hva-deadline
-  deadline: '2031-12-31'
-- institution: Office of Management and Budget
-  document_version: M-26-15, 2026-06-24
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - US federal agency PQC migration planning, excluding national security systems.
-    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
-  original_status: Phase 4 (Signature Migration – 2031)
-  claim_ids:
-  - rsa-signature-priority-plan-phase
-  applies_from: '2031'
-  applies_until: '2031'
-gaps:
-- §4.1.1 Table 2 gives no separate authorization for verifying historical RSA signatures after 2035. Specific verification cases require additional applicable guidance.
-assessment_gaps:
-- assessment_status: needs_parameters
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Applies only to determining whether an RSA signature key's actual modulus length len(n) meets the >= 112-bit classical security strength threshold (R16-A) or FIPS 186-5 minimum (>= 2048 bits).
-  claim_ids:
-  - rsa-signature-modulus-threshold
-  missing_information:
-  - Actual RSA modulus bit length len(n) (cannot be inferred from a filename such as ssh_host_rsa_key or an algorithm identifier alone).
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Deprecated after 2030
+    facts:
+      - rsa-signature-nist-deprecated
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The RSA row in Table 2 requires parameters providing at least 112 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Disallowed after 2035
+    facts:
+      - rsa-signature-nist-disallowed
+      - rsa-signature-legacy-verification-scope
+  - institution: Executive Office of the President of the United States
+    document_version: EO 14412, 2026-06-22
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation
+          memorandum excludes national security systems.
+        - System migration milestone for digital signatures.
+    original_status: PQC for digital signatures by December 31, 2031
+    facts:
+      - rsa-signature-priority-hva-deadline
+  - institution: Office of Management and Budget
+    document_version: M-26-15, 2026-06-24
+    scope:
+      entity: rsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - US federal agency PQC migration planning, excluding national security systems.
+        - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
+    original_status: Phase 4 (Signature Migration – 2031)
+    facts:
+      - rsa-signature-priority-plan-phase

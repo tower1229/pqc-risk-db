@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: ml-kem
+name: ML-KEM
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: '2026-12-11T08:37:39Z'
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: ml-kem-parameter-set-domain
+    scope:
+      entity: ml-kem
+    kind: definition
+    statement: FIPS 203 specifies three parameter sets for the ML-KEM family.
+    parameter_domain:
+      parameter: parameter_set
+      allowed_values:
+        - ML-KEM-512
+        - ML-KEM-768
+        - ML-KEM-1024
+      exhaustive: true
+    evidence:
+      - fips203-parameter-sets
+decisions: []

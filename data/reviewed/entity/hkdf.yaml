@@ -1,0 +1,43 @@
+schema_version: 0.5.0
+record_type: entity
+id: hkdf
+name: HKDF
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: hkdf-definition
+    scope:
+      entity: hkdf
+      use: key-derivation
+      property: derived-key-secrecy
+    statement: "RFC 5869 §2 defines HMAC-based extract and expand. Section 4 explains that extraction cannot amplify input entropy; section 3.3 discusses when extraction may be skipped."
+    evidence:
+      - rfc5869-risk-review
+  - id: hkdf-hmac-md5-evidence-limit
+    scope:
+      entity: hkdf
+      use: key-derivation
+      property: derived-key-secrecy
+      conditions:
+        - The selected PRF is HMAC-MD5.
+    statement: RFC 6151 §2.3 leaves the practical effect of the cited distinguishing result on HMAC-MD5 as a
+      PRF unresolved. A signature collision result alone does not establish compromise of derived keys.
+    evidence:
+      - rfc6151-md5-security-considerations
+  - id: hkdf-sha1-test-vectors
+    scope:
+      entity: hkdf
+      use: key-derivation
+      property: derived-key-secrecy
+      conditions:
+        - HMAC-SHA-1 is selected.
+    statement: RFC 5869 Appendix A.4–A.7 supplies HMAC-SHA-1 test vectors. These vectors establish the
+      specified instantiation; they provide no attack cost or post-quantum category.
+    evidence:
+      - rfc5869-risk-review
+decisions: []

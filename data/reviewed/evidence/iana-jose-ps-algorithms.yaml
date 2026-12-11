@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: iana-jose-ps-algorithms
 publisher: Internet Assigned Numbers Authority (IANA)
@@ -6,7 +6,7 @@ title: JSON Object Signing and Encryption (JOSE)
 url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: registry[@id="web-signature-encryption-algorithms"]/record[value="PS256" or value="PS384" or value="PS512"]. All three rows have date="2015-01-23", updated="2015-01-30", usage alg, requirements Optional, reference RFC 7518 section 3.5, and analysis n/a. Their descriptions are RSASSA-PSS using SHA-256 and MGF1 with SHA-256, RSASSA-PSS using SHA-384 and MGF1 with SHA-384, and RSASSA-PSS using SHA-512 and MGF1 with SHA-512, respectively. The group updated child element reads 2026-11-16 and does not supply source_updated_at.
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="PS256" or value="PS384" or value="PS512"]. All three rows have date="2015-01-23", updated="2015-01-30", usage alg, requirements Optional, reference RFC 7518 section 3.5, and analysis n/a. Their descriptions are RSASSA-PSS using SHA-256 and MGF1 with SHA-256, RSASSA-PSS using SHA-384 and MGF1 with SHA-384, and RSASSA-PSS using SHA-512 and MGF1 with SHA-512, respectively. The root registry updated child element reads 2026-11-16 and does not supply source_updated_at.
 accessed_at: 2026-12-08T12:06:48Z
 reviewed_at: 2026-12-08T12:42:44Z
 review_status: reviewed

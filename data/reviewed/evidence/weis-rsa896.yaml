@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: weis-rsa896
+publisher: Stephen A. Weis
+title: RSA-896
+url: https://saweis.net/posts/rsa-896
+document_id: RSA-896
+document_version: 2026-09
+locator: September 2026 result and reported compute estimate.
+source_published_at: 2026-09
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

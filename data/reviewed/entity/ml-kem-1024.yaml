@@ -1,185 +1,206 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ml-kem-1024
 name: ML-KEM-1024
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T04:50:08Z'
+review:
+  reviewed_at: 2026-12-08T04:50:08Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: true
-parameter_claim_ids:
-- ml-kem-1024-parameters
-parameters:
-  n:
-    value: 256
-  q:
-    value: 3329
-  k:
-    value: 4
-  eta1:
-    value: 2
-  eta2:
-    value: 2
-  du:
-    value: 11
-  dv:
-    value: 5
-operational_assumptions:
-- statement: ML-KEM-1024 KeyGen and Encaps must use an approved random bit generator with at least 256 bits of security strength when generating randomness.
-  violation_effect: Using a weaker random bit generator fails the FIPS 203 randomness generation requirement for this parameter set.
-  claim_ids:
-  - ml-kem-1024-rbg
-cryptographic_analysis:
-- security_property: shared-secret-confidentiality
-  classical_status: unknown
-  quantum_status: assessed_resistant
-  nist_security_category: 5
-  conditions:
-  - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203.
-  - NIST IR 8547 §4.1.2 Table 5 reports 256 bits of classical security strength and Security Category 5 for ML-KEM-1024; this classical strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
-  claim_ids:
-  - ml-kem-1024-ir8547-table5
-  - ml-kem-1024-assumption
-claims:
-- claim_id: ml-kem-1024-parameters
-  statement: The FIPS 203 §8 Table 2 row for ML-KEM-1024 gives fixed values for k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.
-  basis: source_statement
-  scope:
-    parameters:
+facts:
+  - id: ml-kem-1024-parameter-set
+    scope:
+      entity: ml-kem-1024
+    kind: definition
+    statement: FIPS 203 §8 Table 2 identifies ML-KEM-1024 as a parameter set of ML-KEM.
+    evidence:
+      - fips203-parameter-sets
+    values:
+      parameter_set: ML-KEM-1024
+    relation:
+      kind: specialization
+      target: ml-kem
+      reuse: false
+      role: FIPS 203 parameter-set variant
+      fixed:
+        parameter_set: ml-kem-1024-parameter-set
+  - id: ml-kem-1024-parameters
+    scope:
+      entity: ml-kem-1024
+    statement: The FIPS 203 §8 Table 2 row for ML-KEM-1024 gives fixed values for k, η1, η2, du, and dv, and the
+      constants n and q shared by all parameter sets.
+    evidence:
+      - fips203-parameter-sets
+    values:
       n:
-        value: 256
+        eq: 256
+        unit: count
       q:
-        value: 3329
+        eq: 3329
+        unit: count
       k:
-        value: 4
+        eq: 4
+        unit: count
       eta1:
-        value: 2
+        eq: 2
+        unit: count
       eta2:
-        value: 2
+        eq: 2
+        unit: count
       du:
-        value: 11
+        eq: 11
+        unit: count
       dv:
-        value: 5
-  evidence_ids:
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-- claim_id: ml-kem-1024-rbg
-  statement: ML-KEM-1024 KeyGen and Encaps must use an approved random bit generator with at least 256 bits of security strength when generating randomness.
-  basis: source_statement
-  scope:
-    usages:
-    - randomness-generation
-  evidence_ids:
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-- claim_id: ml-kem-1024-assumption
-  statement: NIST lists ML-KEM-1024 as one of three standardized ML-KEM parameter sets and states that ML-KEM is currently believed to be secure against quantum adversaries. The assessment relates to the computational hardness of Module-LWE.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    attack_model: An adversary with access to a quantum computer.
-    conditions:
-    - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE.
-  evidence_ids:
-  - fips203-csrc-abstract
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-- claim_id: ml-kem-1024-qs
-  statement: Under the stated assumptions and conditions of use, NIST's assessment supports ML-KEM-1024 for quantum-resistant key establishment.
-  basis: classification_mapping
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    attack_model: An adversary with access to a quantum computer.
-    conditions:
-    - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE.
-  evidence_ids:
-  - fips203-csrc-abstract
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-  source_claim_ids:
-  - ml-kem-1024-assumption
-  - ml-kem-1024-parameters
-  rule_id: M-QS-001
-  methodology_version: 0.2.0
-  risk_level: quantum-safe
-  rationale: The FIPS 203 assessment of ML-KEM and the named row in §8 jointly establish the scope for ML-KEM-1024.
-- claim_id: ml-kem-1024-ir8547-table5
-  statement: NIST IR 8547 §4.1.2 Table 5 lists ML-KEM-1024 under ML-KEM [FIPS203] with 256 bits of classical security strength and Security Category 5. This reported classical security strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    parameters:
-      classical_security_strength:
-        value: 256
+        eq: 5
+        unit: count
+  - id: ml-kem-1024-rbg
+    scope:
+      entity: ml-kem-1024
+      use:
+        - randomness-generation
+        - key-establishment
+    statement: ML-KEM-1024 KeyGen and Encaps must use an approved random bit generator with at least 256 bits of
+      security strength when generating randomness.
+    evidence:
+      - fips203-parameter-sets
+    values:
+      required_rbg_strength:
+        ge: 256
+        unit: bits
+  - id: ml-kem-1024-assumption
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with access to a quantum computer.
+      conditions:
+        - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment
+          depends on cryptographic assumptions including Module-LWE.
+    statement: NIST lists ML-KEM-1024 as one of three standardized ML-KEM parameter sets and states that ML-KEM is
+      currently believed to be secure against quantum adversaries. The assessment relates to the computational
+      hardness of Module-LWE.
+    evidence:
+      - fips203-csrc-abstract
+      - fips203-parameter-sets
+    kind: resistance
+  - id: ml-kem-1024-ir8547-table5
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      property: shared-secret-confidentiality
+      conditions:
+        - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203.
+        - Table 5 reports classical security strength (256 bits) and NIST PQC Security Category 5 separately
+          from RBG requirements and quantum attack work estimates.
+    statement: NIST IR 8547 §4.1.2 Table 5 lists ML-KEM-1024 under ML-KEM [FIPS203] with 256 bits of classical
+      security strength and Security Category 5. This reported classical security strength is distinct from
+      the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
+    evidence:
+      - nist-ir8547-pq-key-establishment-table5
+    values:
+      classical_strength:
+        eq: 256
         unit: bits
       nist_security_category:
-        value: 5
-        unit: null
-    conditions:
-    - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203.
-    - Table 5 reports classical security strength (256 bits) and NIST PQC Security Category 5 separately from RBG requirements and quantum attack work estimates.
-  evidence_ids:
-  - nist-ir8547-pq-key-establishment-table5
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
-- claim_id: ml-kem-1024-ir8547-approved-kem
-  statement: At the time of NIST IR 8547 (October 2026 Final), NIST states that ML-KEM is the only approved post-quantum key-establishment scheme based on public-key cryptography. HQC was selected for standardization as a future alternative and is tracked separately.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
-  evidence_ids:
-  - nist-ir8547-ml-kem-guidance
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
-- claim_id: ml-kem-1024-ir8547-parameter-selection
-  statement: NIST IR 8547 §4.1.2 recommends ML-KEM-768 as the default parameter set and states that in cases where ML-KEM-768 is impractical or when higher security is required, other parameter sets such as ML-KEM-1024 may be used. ML-KEM-1024 is not the default recommended parameter set.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Applies when ML-KEM-768 is impractical or when higher security is required, as stated in NIST IR 8547 §4.1.2.
-    - ML-KEM-768 is NIST's default recommended parameter set; ML-KEM-1024 is a permitted alternative under the stated conditions.
-  evidence_ids:
-  - nist-ir8547-ml-kem-guidance
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
+        eq: 5
+        unit: category
+    kind: strength
+    valuation: source-estimate
+  - id: ml-kem-1024-ir8547-approved-kem
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      conditions:
+        - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked
+          separately upon standardization.
+    statement: At the time of NIST IR 8547 (October 2026 Final), NIST states that ML-KEM is the only approved
+      post-quantum key-establishment scheme based on public-key cryptography. HQC was selected for
+      standardization as a future alternative and is tracked separately.
+    evidence:
+      - nist-ir8547-ml-kem-guidance
+  - id: ml-kem-1024-ir8547-parameter-selection
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      conditions:
+        - Applies when ML-KEM-768 is impractical or when higher security is required, as stated in NIST IR
+          8547 §4.1.2.
+        - ML-KEM-768 is NIST's default recommended parameter set; ML-KEM-1024 is a permitted alternative under
+          the stated conditions.
+    statement: NIST IR 8547 §4.1.2 recommends ML-KEM-768 as the default parameter set and states that in cases
+      where ML-KEM-768 is impractical or when higher security is required, other parameter sets such as
+      ML-KEM-1024 may be used. ML-KEM-1024 is not the default recommended parameter set.
+    evidence:
+      - nist-ir8547-ml-kem-guidance
+decisions:
+  - id: ml-kem-1024-qs
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with access to a quantum computer.
+      conditions:
+        - Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. The security assessment
+          depends on cryptographic assumptions including Module-LWE.
+      when:
+        rbg_strength:
+          ge: 256
+          unit: bits
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - ml-kem-1024-assumption
+      - ml-kem-1024-rbg
+    reason: The FIPS 203 assessment of ML-KEM and the named row in §8 jointly establish the scope for ML-KEM-1024.
+notes:
+  - scope:
+      entity: ml-kem-1024
+      property: shared-secret-confidentiality
+    statement: Uses the ML-KEM-1024 parameter set and operating requirements in FIPS 203. NIST IR 8547 §4.1.2
+      Table 5 reports 256 bits of classical security strength and Security Category 5 for ML-KEM-1024; this
+      classical strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work
+      factor.
+    facts:
+      - ml-kem-1024-ir8547-table5
+      - ml-kem-1024-assumption
+  - scope:
+      entity: ml-kem-1024
+    statement: The cited construction definition records parameters separately from the assessment evidence.
+    facts:
+      - ml-kem-1024-parameters
 institutional_stances:
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
-  original_status: Approved post-quantum key-establishment scheme (only approved public-key PQC key-establishment scheme at publication)
-  claim_ids:
-  - ml-kem-1024-ir8547-approved-kem
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Applies when ML-KEM-768 is impractical or when higher security is required, as stated in NIST IR 8547 §4.1.2.
-    - ML-KEM-768 is NIST's default recommended parameter set; ML-KEM-1024 is a permitted alternative under the stated conditions.
-  original_status: Permitted alternative parameter set when ML-KEM-768 is impractical or higher security is required
-  claim_ids:
-  - ml-kem-1024-ir8547-parameter-selection
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      conditions:
+        - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked
+          separately upon standardization.
+    original_status: Approved post-quantum key-establishment scheme (only approved public-key PQC
+      key-establishment scheme at publication)
+    facts:
+      - ml-kem-1024-ir8547-approved-kem
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ml-kem-1024
+      use: key-establishment
+      conditions:
+        - Applies when ML-KEM-768 is impractical or when higher security is required, as stated in NIST IR
+          8547 §4.1.2.
+        - ML-KEM-768 is NIST's default recommended parameter set; ML-KEM-1024 is a permitted alternative under
+          the stated conditions.
+    original_status: Permitted alternative parameter set when ML-KEM-768 is impractical or higher security is required
+    facts:
+      - ml-kem-1024-ir8547-parameter-selection
+operational_assumptions:
+  - statement: ML-KEM-1024 KeyGen and Encaps must use an approved random bit generator with at least 256 bits of
+      security strength when generating randomness.
+    violation_effect: Using a weaker random bit generator fails the FIPS 203 randomness generation requirement for
+      this parameter set.
+    facts:
+      - ml-kem-1024-rbg

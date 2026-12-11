@@ -1,99 +1,137 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: dsa-2048-224-signature
 name: DSA (L=2048, N=224) digital signatures
-synonyms:
-  - DSA 2048/224
+kind: configuration
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: configuration
-scheme_ref: dsa-signature-fips186
 identifiers: []
-parameter_set_fixed: true
-parameters:
-  field_modulus_length:
-    value: 2048
-    unit: bits
-  subgroup_order_length:
-    value: 224
-    unit: bits
-parameter_claim_ids:
-  - dsa-2048-224-classical-strength
-cryptographic_analysis:
-  - security_property: signature-authenticity
-    classical_status: unknown
-    quantum_status: unknown
-    attack_model: Classical finite-field discrete logarithm (112 bits estimated maximum security strength per NIST SP 800-57 Part 1 Rev. 5 Table 2 for L = 2048, N = 224; outside R16-A).
-    conditions:
-      - Exactly 112 bits of classical security strength excludes R16-A (< 112 bits), while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.
-      - FIPS 186-5 §4 no longer approves DSA for new signature generation, which is a policy status rather than an R16-A classical weakness.
-    claim_ids:
-      - dsa-2048-224-classical-strength
-claims:
-  - claim_id: dsa-2048-224-classical-strength
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates 112 bits of classical security strength for FFC (DSA, DH, MQV) with L = 2048 bits and N = 224 bits (defined in FIPS 186-4 §4.2).
-    basis: source_statement
+facts:
+  - id: dsa-2048-224-classical-strength
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - signature-authenticity
-      parameters:
-        field_modulus_length:
-          value: 2048
-          unit: bits
-        subgroup_order_length:
-          value: 224
-          unit: bits
-      conditions:
-        - Exactly 112 bits of classical security strength is outside R16-A (< 112 bits).
-    evidence_ids:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates 112 bits of classical security strength for
+      FFC (DSA, DH, MQV) with L = 2048 bits and N = 224 bits (defined in FIPS 186-4 §4.2).
+    evidence:
       - nist-sp800-57pt1r5-table2-asymmetric-strengths
       - fips186-4-dsa-and-p192-parameters
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: dsa-2048-224-fips186-5-status
-    statement: FIPS 186-5 §4 no longer approves DSA for digital signature generation, while permitting verification of signatures generated prior to the implementation date of FIPS 186-5.
-    basis: source_statement
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+      L:
+        eq: 2048
+        unit: bits
+      N:
+        eq: 224
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: dsa-2048-224-fips186-5-status
     scope:
-      usages:
-        - digital-signature
-      parameters:
-        field_modulus_length:
-          value: 2048
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      stage: applying-protection
+      when:
+        L:
+          eq: 2048
           unit: bits
-        subgroup_order_length:
-          value: 224
+        N:
+          eq: 224
           unit: bits
-      lifecycle_stages:
-        - applying-protection
       conditions:
-        - Policy removal in FIPS 186-5 does not make DSA (2048, 224) classically weak under R16-A.
-    evidence_ids:
+        - FIPS 186-5 removes approval for new DSA signatures. The policy change does not provide a new
+          strength estimate for this parameter set.
+    statement: FIPS 186-5 §4 no longer approves DSA for digital signature generation, while permitting
+      verification of signatures generated prior to the implementation date of FIPS 186-5.
+    evidence:
       - fips186-5-dsa-rsa-ecdsa-scope
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+  - id: dsa-2048-224-signature-specialization
+    scope:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+    evidence:
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - fips186-4-dsa-and-p192-parameters
+    relation:
+      kind: specialization
+      target: dsa-signature-fips186
+      reuse: false
+      role: specialization
+      fixed:
+        L: dsa-2048-224-classical-strength
+        N: dsa-2048-224-classical-strength
+  - id: dsa-2048-224-signature-quantum-discrete-log
+    scope:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L: {eq: 2048, unit: bits}
+        N: {eq: 224, unit: bits}
+    statement: FIPS 186-4 §4.1 defines the DSA public key as a power of the domain generator. Solving its
+      discrete logarithm yields the signing key for this parameter set.
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+      - shor-quantum-discrete-logarithms
+    kind: quantum-attack
+decisions:
+  - id: dsa-2048-224-signature-quantum-discrete-log-decision
+    scope:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L: {eq: 2048, unit: bits}
+        N: {eq: 224, unit: bits}
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - dsa-2048-224-signature-quantum-discrete-log
+    reason: Recovery of the signing key defeats signature authenticity under the
+      stated quantum threat.
+notes:
+  - scope: {entity: dsa-2048-224-signature}
+    statement: The separate quantum assessment uses the DSA public-key equation and a quantum discrete logarithm algorithm under a CRQC premise.
+    facts: [dsa-2048-224-signature-quantum-discrete-log]
+  - scope:
+      entity: dsa-2048-224-signature
+    statement: The L = 2048, N = 224 parameter set is rated at 112 bits of classical security strength.
+  - scope:
+      entity: dsa-2048-224-signature
+      property: signature-authenticity
+    statement: The cited table estimates 112 bits of classical security strength and does not establish the
+      absence of classical attacks. FIPS 186-5 §4 removes approval for new DSA signatures.
+    facts:
+      - dsa-2048-224-classical-strength
+synonyms:
+  - DSA 2048/224
 institutional_stances:
   - institution: NIST
     document_version: FIPS PUB 186-5 (2023-02-03)
     scope:
-      usages:
-        - digital-signature
-      parameters:
-        field_modulus_length:
-          value: 2048
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      stage: applying-protection
+      when:
+        L:
+          eq: 2048
           unit: bits
-        subgroup_order_length:
-          value: 224
+        N:
+          eq: 224
           unit: bits
-      lifecycle_stages:
-        - applying-protection
       conditions:
-        - Policy removal in FIPS 186-5 does not make DSA (2048, 224) classically weak under R16-A.
+        - FIPS 186-5 removes approval for new DSA signatures. The policy change does not provide a new
+          strength estimate for this parameter set.
     original_status: No longer approved for digital signature generation
-    claim_ids:
+    facts:
       - dsa-2048-224-fips186-5-status
-gaps:
-  - Excluded from R16-A because L = 2048, N = 224 provides 112 bits of classical security strength.
-  - A direct CRQC quantum-vulnerability citation for DSA requires its own primary source claim outside NIST IR 8547 Table 2.

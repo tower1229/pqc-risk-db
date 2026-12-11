@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: iana-jose-rs384
 publisher: Internet Assigned Numbers Authority (IANA)
@@ -6,7 +6,7 @@ title: JSON Object Signing and Encryption (JOSE)
 url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: registry[@id="web-signature-encryption-algorithms"]/record[value="RS384"]. The row has date="2015-01-23" and updated="2015-05-06", with description RSASSA-PKCS1-v1_5 using SHA-384, usage alg, requirements Optional, reference RFC 7518 section 3.3, and analysis n/a. The group updated child element reads 2026-11-16 and is separate from the row attribute.
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="RS384"]. The row has date="2015-01-23" and updated="2015-05-06", with description RSASSA-PKCS1-v1_5 using SHA-384, usage alg, requirements Optional, reference RFC 7518 section 3.3, and analysis n/a. The root registry updated child element reads 2026-11-16 and is separate from the row attribute.
 accessed_at: 2026-12-08T12:06:48Z
 reviewed_at: 2026-12-08T12:26:55Z
 review_status: reviewed
