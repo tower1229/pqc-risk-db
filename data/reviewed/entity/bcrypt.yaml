@@ -5,8 +5,8 @@ name: bcrypt
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: '2026-12-11T12:28:56Z'
+  reviewer: Codex primary-source review of offline password recovery scope
 specification_status: unknown
 identifiers: []
 facts:
@@ -21,4 +21,32 @@ facts:
       explicitly accepted cost range in this interface is 4 through 31.
     evidence:
       - openbsd77-bcrypt-cost
-decisions: []
+  - id: bcrypt-openbsd-cost12-verifier
+    kind: definition
+    scope:
+      entity: bcrypt
+      use: password-hashing
+      property: offline-password-guessing-resistance
+      when:
+        implementation: OpenBSD 7.7 crypt_newhash
+        bcrypt_log_cost: {eq: 12, unit: log2-count}
+        salted_verifier_available: true
+        additional_secret_input_used: false
+        human_chosen_password: true
+    statement: OpenBSD crypt_newhash salts the password and accepts an explicit logarithmic bcrypt cost.
+      At cost 12 the round count is 4096. crypt_checkpass tests the hash of a supplied password against the
+      stored value.
+    evidence:
+      - openbsd77-bcrypt-cost
+decisions:
+  - id: bcrypt-openbsd-cost12-verifier-review
+    scope:
+      from: bcrypt-openbsd-cost12-verifier
+    status: to-confirm
+    question: What work is required for an offline adversary to recover a single user's password
+      with 50 percent probability in this configuration?
+    resolution_needed: Obtain the single-target guess-rank distribution for passwords as encoded by the application
+      and a measured or modeled cost per cost-12 evaluation on the relevant adversarial hardware. For a
+      quantum assessment include the resources required to evaluate bcrypt coherently.
+    reason: The configured rounds fix an algorithm parameter. The cited API provides no recovery-cost
+      estimate for this password population.

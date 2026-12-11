@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: tuak-etsi-tuak-catalog
@@ -24,4 +24,30 @@ facts:
     evidence:
       - osmocom-tuak-functions
     kind: definition
-decisions: []
+  - id: tuak-aka-f1-mac-a-64
+    kind: definition
+    scope:
+      entity: tuak
+      use: aka-network-authentication
+      property: mac-unforgeability
+      when:
+        variant: TUAK f1 MAC-A
+        tag_length:
+          eq: 64
+          unit: bits
+    statement: 3GPP TS 35.231 Table 3 and §6.2 specify 64-, 128- and 256-bit MAC-A outputs. This profile selects
+      the 64-bit f1 output. The evaluation summarized in TR 35.934 §9.1 considered known cryptanalysis and
+      reported confidence in its message authentication function.
+    evidence:
+      - etsi-ts135231-integrity
+      - etsi-tr135934-tuak-evaluation
+decisions:
+  - id: tuak-aka-f1-mac-a-64-decision
+    scope:
+      from: tuak-aka-f1-mac-a-64
+    status: to-confirm
+    reason: The specification sets the tag length and TR 35.934 provides a qualitative classical assessment. The
+      reviewed clauses do not assign the forgery strength for the selected 64-bit profile.
+    question: What strength against MAC forgery has been established for this exact authentication profile?
+    resolution_needed: An assessment of the 64-bit TUAK f1 configuration, including the applicable subscriber
+      key length, valid challenge and sequence state, and the retry budget.

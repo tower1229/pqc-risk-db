@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: siphash-linux615-siphash
@@ -17,4 +17,54 @@ facts:
     evidence:
       - linux615-siphash
     kind: definition
-decisions: []
+  - id: siphash-linux-keyed-hash-table-profile
+    kind: definition
+    scope:
+      entity: siphash
+      use: hash-table-indexing
+      property: hash-flooding-resistance
+      when:
+        implementation: Linux 6.15
+        variant: SipHash-2-4
+        key_length:
+          eq: 128
+          unit: bits
+        secret_key: true
+    statement: Linux documents a short-input keyed PRF whose 64-bit output can be masked to index a hash table.
+    evidence:
+      - linux615-siphash
+  - id: siphash-dns-cookie-on-path
+    kind: absence
+    scope:
+      entity: siphash
+      use: dns-server-cookie
+      property: client-request-authentication
+      when:
+        variant: RFC 9018 Server Cookie v1
+        adversary: on-path observer of plaintext DNS
+        observed_cookie_still_valid: true
+        independent_client_authentication: false
+        on_path_request_authentication_required: true
+    statement: RFC 9018 uses SipHash-2-4 to compute the v1 Server Cookie. Sections 4 and 8 explicitly state that
+      the cookie offers no protection against an on-path adversary who observed it and can impersonate that
+      client while the cookie remains valid.
+    evidence:
+      - rfc9018-dns-cookie-authentication
+decisions:
+  - id: siphash-linux-keyed-hash-table-decision
+    scope:
+      from: siphash-linux-keyed-hash-table-profile
+    status: to-confirm
+    question: What flooding resistance does the chosen Linux table configuration provide against
+      attacker-controlled keys?
+    resolution_needed: Identify the table size and bucket reduction, secret-key lifetime and input/output or
+      timing exposure. Seek a cost bound or measured flooding result for that configuration.
+    reason: Linux documents a short-input keyed PRF whose 64-bit output can be masked to index a hash table.
+  - id: siphash-dns-cookie-on-path-decision
+    scope:
+      from: siphash-dns-cookie-on-path
+    status: weak
+    criteria:
+      - R16-C
+    reason: RFC 9018 expressly excludes protection against the specified on-path observer. Where this cookie is
+      the sole client check, the required on-path request authentication is absent.

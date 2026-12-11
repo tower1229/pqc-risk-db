@@ -5,8 +5,8 @@ name: HKDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T06:53:12.730Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -40,4 +40,93 @@ facts:
       specified instantiation; they provide no attack cost or post-quantum category.
     evidence:
       - rfc5869-risk-review
-decisions: []
+  - id: hkdf-short-secret-input
+    scope:
+      entity: hkdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        input_key_material_length:
+          ge: 8
+          le: 104
+          unit: bits
+        salt_and_info_public: true
+        offline_verification_available: true
+    kind: definition
+    statement: RFC 5869 §4 explains that extraction cannot amplify existing input entropy and discusses dictionary
+      attacks. It does not give a work factor for this short-input configuration.
+    evidence:
+      - rfc5869-risk-review
+  - id: hkdf-tls13-ffdhe-handshake
+    scope:
+      entity: hkdf
+      use: tls-handshake-key-derivation
+      property: handshake-traffic-secret-confidentiality
+      protocol: TLS 1.3
+      threat: CRQC running Shor’s algorithm
+      when:
+        negotiated_key_share: ffdhe2048
+        pre_shared_key_selected: false
+        clienthello_through_serverhello_transcript_available: true
+    kind: definition
+    statement: RFC 9846 specifies the TLS 1.3 HKDF schedule and the treatment of an absent PSK. The Shor reference
+      covers discrete logarithms. Neither cited section rates the HKDF-derived handshake traffic secrets for
+      this exact exchange.
+    evidence:
+      - rfc9846-hkdf-key-schedule
+      - shor-quantum-discrete-logarithms
+  - id: hkdf-sha256-key-agreement
+    scope:
+      entity: hkdf
+      use: key-agreement-key-derivation
+      property: derived-key-secrecy
+      when:
+        hash_algorithm: SHA-256
+        construction: RFC 5869 Extract then Expand
+        input_shared_secret_length:
+          eq: 256
+          unit: bits
+        input_secret_origin: uniform key-agreement shared secret protected against the modeled quantum adversary
+        salt_origin: independent public random 256-bit salt
+        context_bound_to_single_purpose: true
+        derived_key_length:
+          eq: 256
+          unit: bits
+    kind: definition
+    statement: NIST SP 800-140D lists RFC 5869 for key-agreement derivation. SP 800-57 lists strengths for
+      hash-based applications and distinguishes sufficient secret entropy. RFC 5869 documents the extract and
+      expand inputs.
+    evidence:
+      - nist-approved-hkdf-key-agreement
+      - rfc5869-risk-review
+      - nist-sp80057-hash-based-strengths
+      - nist-ir8547-approved-symmetric-floor
+decisions:
+  - id: hkdf-short-secret-input-decision
+    scope:
+      from: hkdf-short-secret-input
+    status: to-confirm
+    question: What authoritative assessment establishes derived-key-secrecy for this HKDF configuration?
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    resolution_needed: A directly reported derived-key recovery work factor for this known-input-domain,
+      public-salt and offline-verification profile.
+  - id: hkdf-tls13-ffdhe-handshake-decision
+    scope:
+      from: hkdf-tls13-ffdhe-handshake
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes handshake-traffic-secret-confidentiality for this HKDF
+      configuration?
+    resolution_needed: An authoritative assessment explicitly covering confidentiality of the handshake traffic
+      secrets for this no-PSK ffdhe2048 profile under a CRQC.
+  - id: hkdf-sha256-key-agreement-decision
+    scope:
+      from: hkdf-sha256-key-agreement
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this HKDF configuration?
+    resolution_needed: An authoritative quantum-strength assessment of the RFC 5869 output for this SHA-256
+      key-agreement profile.

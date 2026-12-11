@@ -6,8 +6,8 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
-  reviewer: Codex primary-source review
+  reviewed_at: '2026-12-11T12:25:28Z'
+  reviewer: Codex primary-source review of conditional family assessment
 facts:
   - id: rsa-x931-openssl35-evp-signature-rsa
     scope:
@@ -17,4 +17,17 @@ facts:
     evidence:
       - openssl35-evp-signature-rsa
     kind: definition
+  - id: rsa-x931-rsa-signature-binding
+    scope:
+      entity: rsa-x931
+      use: digital-signature
+      property: signature-authenticity
+    evidence:
+      - openssl35-evp-signature-rsa
+      - nist-ir8105-rsa-signatures
+    relation:
+      kind: specialization
+      target: rsa-signatures
+      reuse: true
+      role: RSA signature encoding used by the verifier
 decisions: []

@@ -6,9 +6,9 @@ title: SPAKE2, a Password-Authenticated Key Exchange
 url: https://www.rfc-editor.org/rfc/rfc9382.html
 document_id: RFC 9382
 document_version: Published RFC
-locator: Abstract and §3 (SPAKE2).
-accessed_at: 2026-12-11T10:53:49Z
-reviewed_at: 2026-12-11T10:53:49Z
+locator: Abstract, §§3–4 (shares, transcript and key schedule), §6 (ciphersuite naming and masking points), and Appendix B (test vectors).
+accessed_at: 2026-12-11T12:25:28Z
+reviewed_at: 2026-12-11T12:25:28Z
 review_status: reviewed
 specification_status: final
 license_note: Project-authored factual summary with a locator to the original publication.

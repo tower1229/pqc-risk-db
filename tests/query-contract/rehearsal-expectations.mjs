@@ -9,11 +9,15 @@ const josePaths = [
   'jose-rs384-binding/rsassa-pkcs1-v1-5-rsa-binding',
   'jose-rs512-binding/rsassa-pkcs1-v1-5-rsa-binding',
 ];
-const generalSignaturePaths = ['rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding'];
+const generalSignaturePaths = ['rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding', 'rsa-x931-rsa-signature-binding'];
 export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-config-binding', 'rsa-signature-fips186-rsa-binding'];
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  'blake2-id-blake2s128-decision', 'blake2-id-blake2s160-decision', 'blake2-id-blake2b160-decision',
+  'cmac-ipsec-cmac-96-decision', 'md2-full-checksum-collision-decision', 'md2-preimage-decision',
+  'milenage-aka-f1-mac-a-decision', 'pbes2-des-cbc-pad-weak', 'ripemd-128-collision-estimate-decision',
+  'ripemd-160-generic-collision-decision', 'umac-openssh-umac-64-decision', 'zuc-lte-eia3-mac-decision',
   'a5-1-gsm-session-key-decision', 'cast5-short-key-decision', 'pbes1-cipher-key-bound-decision', 'rsaes-oaep-rsa1024-decision',
   'sha-1-collision-resistance-decision', 'ssh-rsa-signature-collision-weak',
   'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',

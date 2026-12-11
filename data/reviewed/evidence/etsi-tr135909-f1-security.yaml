@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-tr135909-f1-security
+publisher: ETSI
+title: "MILENAGE Document 5: Summary and results of design and evaluation"
+url: https://www.etsi.org/deliver/etsi_tr/135900_135999/135909/18.00.00_60/tr_135909v180000p.pdf
+document_id: ETSI TR 135 909
+document_version: V18.0.0 (Release 18)
+locator: §10.3.3.1, printed p. 20, theoretical f1 forgery, query and operation estimates, operational limits.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-05

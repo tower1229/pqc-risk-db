@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9879-pbmac1-short-derived-key
+publisher: RFC Editor
+title: "Use of Password-Based Message Authentication Code 1 (PBMAC1) in PKCS #12 Syntax"
+url: https://www.rfc-editor.org/rfc/rfc9879.html
+document_id: RFC 9879
+document_version: Published RFC
+locator: Sections 5 and 9 (KDF selection, encoded key length and short HMAC keys).
+accessed_at: 2026-12-11T12:27:59.214Z
+reviewed_at: 2026-12-11T12:27:59.214Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

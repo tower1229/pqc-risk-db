@@ -5,8 +5,8 @@ name: SSH-KDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -30,4 +30,29 @@ facts:
     statement: The OpenSSL 3.5 EVP_KDF API fetches the SSH key derivation implementation with the name SSHKDF.
     evidence:
       - openssl35-ssh-kdf
-decisions: []
+  - id: ssh-kdf-initial-group14-keys
+    scope:
+      entity: ssh-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        exchange: initial diffie-hellman-group14-sha1
+        complete_initial_kex_transcript_available: true
+      protocol: SSH
+      threat: CRQC running Shor’s algorithm
+    kind: definition
+    statement: RFC 4253 §§7.2 and 8 specify the initial SHA-1 group14 exchange and directional transport keys.
+      Shor’s result evaluates the discrete logarithm computation.
+    evidence:
+      - ssh-group14-initial-derivation
+      - shor-quantum-discrete-logarithms
+decisions:
+  - id: ssh-kdf-initial-group14-keys-decision
+    scope:
+      from: ssh-kdf-initial-group14-keys
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this SSH-KDF configuration?
+    resolution_needed: An authoritative quantum-recovery assessment for the transport keys derived by this exact
+      SSH key schedule.

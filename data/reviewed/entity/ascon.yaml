@@ -5,7 +5,7 @@ name: Ascon
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -29,4 +29,263 @@ facts:
       crypto_aead/asconaead128/ref.
     evidence:
       - ascon-c-aead128-implementation
-decisions: []
+  - id: ascon-ascon-aead128-confidentiality
+    kind: resistance
+    scope:
+      entity: ascon
+      use: authenticated-encryption
+      property: confidentiality
+      when:
+        variant: Ascon-AEAD128
+        single_key: true
+        nonce_unique_per_key: true
+        tag_length:
+          eq: 128
+          unit: bits
+        sp800_232_operating_limits_met: true
+        secret_key_generated_per_sp800_232: true
+    statement: NIST IR 8547 Table 7 rates Ascon-AEAD128 at 128 classical bits and Category 1. SP 800-232 §4.4.1
+      gives 128-bit confidentiality and integrity in the single-key, nonce-respecting setting with the full
+      tag and the specified operating limits. Under §§4.3–4.4.1, the 128-bit key is secret, data including
+      nonces totals at most 2^54 bytes per key, and decryption failures do not exceed 2^96 per key for the
+      full-length tag.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 1
+        unit: category
+  - id: ascon-ascon-aead128-integrity
+    kind: resistance
+    scope:
+      entity: ascon
+      use: authenticated-encryption
+      property: integrity
+      when:
+        variant: Ascon-AEAD128
+        single_key: true
+        nonce_unique_per_key: true
+        tag_length:
+          eq: 128
+          unit: bits
+        sp800_232_operating_limits_met: true
+        secret_key_generated_per_sp800_232: true
+    statement: NIST IR 8547 Table 7 rates Ascon-AEAD128 at 128 classical bits and Category 1. SP 800-232 §4.4.1
+      gives 128-bit confidentiality and integrity in the single-key, nonce-respecting setting with the full
+      tag and the specified operating limits. Under §§4.3–4.4.1, the 128-bit key is secret, data including
+      nonces totals at most 2^54 bytes per key, and decryption failures do not exceed 2^96 per key for the
+      full-length tag.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 1
+        unit: category
+  - id: ascon-ascon-hash256-collision-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: hashing
+      property: collision-resistance
+      when:
+        variant: Ascon-Hash256
+    statement: NIST IR 8547 Table 8 gives the standardized Ascon-Hash256 function 128 classical bits and
+      Category 2 for collision-resistance.
+    evidence:
+      - nist-ir8547-ascon-strengths
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: ascon-ascon-hash256-preimage-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: hashing
+      property: preimage-resistance
+      when:
+        variant: Ascon-Hash256
+        preimage_domain_not_restricted: true
+    statement: NIST IR 8547 Table 8 gives the standardized Ascon-Hash256 function 128 classical bits and
+      Category 2 for preimage-resistance. SP 800-232 §5.5 qualifies preimage strength when the message comes
+      from a known restricted set.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: ascon-ascon-xof128-preimage-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: extendable-output-function
+      property: preimage-resistance
+      when:
+        variant: Ascon-XOF128
+        output_length:
+          ge: 256
+          unit: bits
+        preimage_domain_not_restricted: true
+    statement: For sufficiently long outputs of Ascon-XOF128, NIST IR 8547 Table 8 specifies Category 2 for
+      preimage-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
+      256 bits for this property.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: ascon-ascon-xof128-collision-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: extendable-output-function
+      property: collision-resistance
+      when:
+        variant: Ascon-XOF128
+        output_length:
+          ge: 256
+          unit: bits
+    statement: For sufficiently long outputs of Ascon-XOF128, NIST IR 8547 Table 8 specifies Category 2 for
+      collision-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
+      256 bits for this property.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: ascon-ascon-cxof128-preimage-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: extendable-output-function
+      property: preimage-resistance
+      when:
+        variant: Ascon-CXOF128
+        output_length:
+          ge: 256
+          unit: bits
+        preimage_domain_not_restricted: true
+    statement: For sufficiently long outputs of Ascon-CXOF128, NIST IR 8547 Table 8 specifies Category 2 for
+      preimage-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
+      256 bits for this property.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+  - id: ascon-ascon-cxof128-collision-resistance
+    kind: resistance
+    scope:
+      entity: ascon
+      use: extendable-output-function
+      property: collision-resistance
+      when:
+        variant: Ascon-CXOF128
+        output_length:
+          ge: 256
+          unit: bits
+    statement: For sufficiently long outputs of Ascon-CXOF128, NIST IR 8547 Table 8 specifies Category 2 for
+      collision-resistance. SP 800-232 §5.5 Table 9 gives 128 classical bits at output lengths of at least
+      256 bits for this property.
+    evidence:
+      - nist-ir8547-ascon-strengths
+      - nist-sp800232-aead128-security
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+      nist_security_category:
+        eq: 2
+        unit: category
+decisions:
+  - id: ascon-ascon-aead128-confidentiality-decision
+    scope:
+      from: ascon-ascon-aead128-confidentiality
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST assessment meets the project’s Category 1 baseline for this variant and property.
+  - id: ascon-ascon-aead128-integrity-decision
+    scope:
+      from: ascon-ascon-aead128-integrity
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST assessment meets the project’s Category 1 baseline for this variant and property.
+  - id: ascon-ascon-hash256-collision-resistance-decision
+    scope:
+      from: ascon-ascon-hash256-collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST assessment meets the project’s Category 1 baseline for this variant and property.
+  - id: ascon-ascon-hash256-preimage-resistance-decision
+    scope:
+      from: ascon-ascon-hash256-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST assessment meets the project’s Category 1 baseline for this variant and property.
+  - id: ascon-ascon-xof128-preimage-resistance-decision
+    scope:
+      from: ascon-ascon-xof128-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
+      stated output length.
+  - id: ascon-ascon-xof128-collision-resistance-decision
+    scope:
+      from: ascon-ascon-xof128-collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
+      stated output length.
+  - id: ascon-ascon-cxof128-preimage-resistance-decision
+    scope:
+      from: ascon-ascon-cxof128-preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
+      stated output length.
+  - id: ascon-ascon-cxof128-collision-resistance-decision
+    scope:
+      from: ascon-ascon-cxof128-collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The NIST rating for the selected XOF and property meets the project’s Category 1 baseline at the
+      stated output length.

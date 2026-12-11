@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aivd-cwi-tno-pqc-handbook-symmetric
+publisher: AIVD, CWI and TNO
+title: "The PQC Migration Handbook: Guidelines for Migrating to Post-Quantum Cryptography"
+url: https://english.aivd.nl/site/binaries/site-content/collections/documents/2024/12/3/the-pqc-migration-handbook/The%2BPQC%2BMigration%2BHandbook%2B.pdf
+document_id: The PQC Migration Handbook
+document_version: 2nd edition
+locator: §4.2 Table 4.1, MAC and stream cipher recommendations, and §6.3.1 ChaCha20 entry on p. 91.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-11

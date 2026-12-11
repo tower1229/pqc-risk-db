@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-sage-uia2-security
+publisher: ETSI/SAGE
+title: "Specification of the 3GPP Confidentiality and Integrity Algorithms UEA2 & UIA2, Document 5: Design
+  and Evaluation Report"
+url: https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/uea2designevaluation.pdf
+document_id: UEA2/UIA2 Document 5
+document_version: Version 1.1
+locator: §9.3.2.2, upper bound on forgery probability, and §9.7.2.2, evaluation for the intended application.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2006-09-06

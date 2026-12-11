@@ -1,5 +1,7 @@
 # Coverage
 
+The [CycloneDX family review](reviews/cyclonedx-50-family-risk-review.zh-CN.md) reports identification, definite risk grades and unresolved cases across the pinned 98-family catalogue.
+
 The denominators below apply to the stated source or sample. Queries may resolve additional linked objects, and the surrounding protocols or registries may contain additional entries.
 
 | Source and scope | Coverage and known gaps |

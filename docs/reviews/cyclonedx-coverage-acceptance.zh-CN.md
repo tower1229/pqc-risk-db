@@ -1,5 +1,7 @@
 # CycloneDX 算法族补录验收
 
+后续的 [50 族场景裁决复核](cyclonedx-50-family-risk-review.zh-CN.md) 记录了按权威原文验收后的最新覆盖率。
+
 2026-12-11，对照 [98 族基线](cyclonedx-algorithm-family-coverage.zh-CN.md) 和 [72 项优先级](cyclonedx-missing-family-priorities.zh-CN.md)。以下数字来自工作区最终公开格式导出。一个族只计一次，有裁决表示至少一个有依据的成员、用途与参数场景有明确等级。
 
 | 指标 | 基线 18439ff | 本次验收 |

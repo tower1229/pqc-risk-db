@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-tr135934-tuak-evaluation
+publisher: ETSI
+title: "TUAK Document 4: Report on the design and evaluation"
+url: https://www.etsi.org/deliver/etsi_tr/135900_135999/135934/17.00.00_60/tr_135934v170000p.pdf
+document_id: ETSI TR 135 934
+document_version: V17.0.0 (Release 17)
+locator: §9.1, independent security evaluation conclusions concerning message authentication and key derivation.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2022-04

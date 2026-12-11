@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: libsodium-full-round-stream-confidentiality
+publisher: libsodium
+title: Stream ciphers
+url: https://doc.libsodium.org/advanced/stream_ciphers
+document_id: libsodium documentation
+document_version: Documentation as accessed
+locator: "Introduction, full-round stream ciphers: post-quantum confidentiality expectation, 256-bit secret
+  key and nonce uniqueness."
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

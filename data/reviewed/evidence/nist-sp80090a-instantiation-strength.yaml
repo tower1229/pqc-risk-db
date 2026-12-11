@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp80090a-instantiation-strength
+publisher: NIST
+title: Recommendation for Random Number Generation Using Deterministic Random Bit Generators
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf
+document_version: SP 800-90A Rev. 1
+locator: "§§8.4–8.6 and 10.1–10.2, Tables 2 and 3: supported mechanisms, entropy, nonce, reseed and request limits."
+source_published_at: 2015-06
+document_id: SP 800-90A Rev. 1
+accessed_at: 2026-12-11T12:27:41.099Z
+reviewed_at: 2026-12-11T12:27:41.099Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

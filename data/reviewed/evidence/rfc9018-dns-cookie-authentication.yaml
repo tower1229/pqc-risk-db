@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9018-dns-cookie-authentication
+publisher: RFC Editor
+title: Interoperable Domain Name System (DNS) Server Cookies
+url: https://www.rfc-editor.org/info/rfc9018/
+document_id: RFC 9018
+document_version: Published RFC
+locator: §4 v1 Server Cookie authentication, §4.4 SipHash-2-4 binding, and §8 limits against an on-path observer.
+source_published_at: 2021-04
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

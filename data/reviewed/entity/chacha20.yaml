@@ -5,7 +5,7 @@ name: ChaCha20
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -32,4 +32,38 @@ facts:
       provider.
     evidence:
       - openssl35-chacha20-cipher
-decisions: []
+  - id: chacha20-full-round-stream-profile
+    kind: definition
+    scope:
+      entity: chacha20
+      use: stream-encryption
+      property: confidentiality
+      when:
+        variant: IETF ChaCha20
+        implementation: libsodium
+        api: crypto_stream_chacha20_ietf_xor
+        key_length:
+          eq: 256
+          unit: bits
+        nonce_unique_per_key: true
+        stream_counter_within_limit: true
+        per_key_data_load: less than 256 GB
+    statement: NÚKIB v4.0 §2(b) calls its listed 256-bit ChaCha20 configuration quantum-resistant and requires a
+      per-key load below 256 GB. The AIVD/CWI/TNO handbook §6.3.1 assesses ChaCha20 as resistant to quantum attacks. The libsodium
+      manual specifies a securely established 256-bit key and distinct nonces.
+    evidence:
+      - libsodium-full-round-stream-confidentiality
+      - rfc8439-chacha20-definition
+      - libsodium-chacha20-ietf-api
+      - nukib-minimum-requirements-symmetric
+      - aivd-cwi-tno-pqc-handbook-symmetric
+decisions:
+  - id: chacha20-full-round-stream-decision
+    scope:
+      from: chacha20-full-round-stream-profile
+    status: to-confirm
+    question: Does this full-round stream construction meet the Category 1 work-factor floor for confidentiality?
+    resolution_needed: Obtain an authoritative floor comparison or concrete quantum confidentiality analysis
+      covering this variant, key, nonce and counter limits.
+    reason: Both national guidance documents give a positive qualitative assessment. Their ChaCha20 entries do
+      not assign a NIST category or a quantitative comparison to the Category 1 reference attack.

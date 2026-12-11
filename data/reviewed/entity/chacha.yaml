@@ -5,7 +5,7 @@ name: ChaCha
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: unknown
 identifiers: []
@@ -19,4 +19,28 @@ facts:
       respectively.
     evidence:
       - bernstein-chacha-definition
-decisions: []
+  - id: chacha-go-chacha8rand-profile
+    kind: definition
+    scope:
+      entity: chacha
+      use: random-generation
+      property: output-unpredictability
+      when:
+        implementation: Go math/rand/v2
+        variant: ChaCha8Rand
+        seed_generation: secret uniformly random 32 bytes
+    statement: Go implements ChaCha8Rand using an eight-round ChaCha core, 32-byte seed and a generator-specific
+      block arrangement and reseeding procedure.
+    evidence:
+      - go-chacha8rand
+      - bernstein-chacha-definition
+decisions:
+  - id: chacha-go-chacha8rand-decision
+    scope:
+      from: chacha-go-chacha8rand-profile
+    status: to-confirm
+    question: What quantum output-prediction resistance does the seeded Go generator provide?
+    resolution_needed: Obtain a concrete attack or strength assessment for the eight-round generator with its
+      specified state evolution, output exposure and secret seed.
+    reason: Go implements ChaCha8Rand using an eight-round ChaCha core, 32-byte seed and a generator-specific
+      block arrangement and reseeding procedure.

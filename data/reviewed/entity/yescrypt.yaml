@@ -5,8 +5,8 @@ name: yescrypt
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: '2026-12-11T12:28:56Z'
+  reviewer: Codex primary-source review of offline password recovery scope
 specification_status: unknown
 identifiers: []
 facts:
@@ -30,4 +30,32 @@ facts:
       hashes since v4.3.
     evidence:
       - fedora-yescrypt-libxcrypt
-decisions: []
+  - id: yescrypt-libxcrypt-cost5-verifier
+    kind: definition
+    scope:
+      entity: yescrypt
+      use: password-hashing
+      property: offline-password-guessing-resistance
+      when:
+        implementation: libxcrypt v4.4.38
+        yescrypt_cost_factor: {eq: 5, unit: count}
+        salted_verifier_available: true
+        additional_secret_input_used: false
+        human_chosen_password: true
+    statement: The libxcrypt setting generator maps yescrypt cost factor 5 to N=4096, r=32 and p=1,
+      using YESCRYPT_DEFAULTS flags. Its hash implementation supplies the password and setting to yescrypt_r
+      without a shared ROM or encryption key.
+    evidence:
+      - libxcrypt4438-yescrypt-default-cost
+decisions:
+  - id: yescrypt-libxcrypt-cost5-verifier-review
+    scope:
+      from: yescrypt-libxcrypt-cost5-verifier
+    status: to-confirm
+    question: What work is required for an offline adversary to recover a single user's password
+      with 50 percent probability in this configuration?
+    resolution_needed: Obtain representative password guess ranks and a single-target attack cost for this
+      libxcrypt setting, including the effect of memory bandwidth and time-memory tradeoffs. For a quantum
+      claim include the cost of implementing the memory operations in the verification circuit.
+    reason: The setting fixes the memory and work parameters. It does not quantify password recovery
+      probability at a given attack budget.

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4418-tag-guessing
+publisher: RFC Editor
+title: "UMAC: Message Authentication Code using Universal Hashing"
+url: https://www.rfc-editor.org/rfc/rfc4418.html
+document_id: RFC 4418
+document_version: Published RFC
+locator: §6.2, generic guessing probability for a t-bit tag, UMAC-64 example and the effect of repeated attempts.
+source_published_at: 2006-03
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

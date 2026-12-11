@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: zuc-etsi-zuc-catalog
@@ -25,4 +25,37 @@ facts:
     evidence:
       - open5gs-zuc-nas
     kind: definition
-decisions: []
+  - id: zuc-lte-eia3-mac
+    kind: strength
+    scope:
+      entity: zuc
+      use: lte-signalling-integrity
+      property: mac-unforgeability
+      when:
+        variant: 128-EIA3
+        tag_length:
+          eq: 32
+          unit: bits
+        model: ETSI/SAGE Theorem 7, case 1
+        zuc_keystream_indistinguishable_from_random: true
+        nonce_unique_per_key: true
+        new_message_has_more_32_bit_words: true
+    statement: For 128-EIA3 in the stated single-forgery model, Theorem 7 bounds success by 2^-32. Its first
+      case gives equality for a fresh message occupying more 32-bit words. This directly establishes a
+      32-bit online forgery ceiling in that case.
+    evidence:
+      - etsi-ts133401-integrity
+      - etsi-sage-eia3-security
+    values:
+      classical_strength:
+        le: 32
+        unit: bits
+decisions:
+  - id: zuc-lte-eia3-mac-decision
+    scope:
+      from: zuc-lte-eia3-mac
+    status: weak
+    reason: The evaluated work factor refers to a forgery in the specified MAC model. {{comparison}} LTE
+      receiver checks and attempt limits affect deployment exposure.
+    criteria:
+      - R16-A

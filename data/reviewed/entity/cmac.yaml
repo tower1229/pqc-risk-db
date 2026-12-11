@@ -5,7 +5,7 @@ name: CMAC
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -28,4 +28,66 @@ facts:
     statement: OpenSSL’s CMAC implementation selects the underlying block cipher through its cipher parameter.
     evidence:
       - openssl35-cmac-mac
-decisions: []
+  - id: cmac-ipsec-cmac-96
+    kind: strength
+    scope:
+      entity: cmac
+      use: ipsec-packet-authentication
+      property: mac-unforgeability
+      when:
+        variant: AES-CMAC-96
+        tag_length:
+          eq: 96
+          unit: bits
+        verification_model: online single-tag guessing
+        other_acceptance_checks: satisfied
+    statement: RFC 4494 §4 fixes the IPsec AES-CMAC-96 tag at 96 bits. For CMAC, NIST SP 800-38B Appendix A.1
+      states that a uniformly guessed tag verifies with probability 2^-Tlen per attempt. At the RFC’s Tlen
+      of 96 this is 2^-96, for the tag check alone.
+    evidence:
+      - rfc4494-aes-cmac-96
+      - nist-sp80038b-cmac-guessing
+    values:
+      classical_strength:
+        le: 96
+        unit: bits
+  - id: cmac-aes128-full-tag
+    kind: definition
+    scope:
+      entity: cmac
+      use: message-authentication-code
+      property: mac-unforgeability
+      when:
+        variant: AES-128-CMAC
+        tag_length:
+          eq: 128
+          unit: bits
+        key_message_span_limited: true
+        verification_attempts_limited: true
+    statement: SP 800-38B treats random guessing as one threat to CMAC authentication. Appendix B separately
+      addresses collisions and the number of messages authenticated under a key. The AIVD/CWI/TNO handbook
+      Table 4.1 recommends CMAC-AES for post-quantum migration without quantifying this full-tag forgery
+      case.
+    evidence:
+      - nist-sp80038b-cmac-guessing
+      - aivd-cwi-tno-pqc-handbook-symmetric
+decisions:
+  - id: cmac-ipsec-cmac-96-decision
+    scope:
+      from: cmac-ipsec-cmac-96
+    status: weak
+    criteria:
+      - R16-A
+    reason: The evaluated strength is the online tag-guessing work-factor ceiling. {{comparison}} Attempt limits
+      and other receiver checks govern actual deployment success.
+  - id: cmac-aes128-full-tag-decision
+    scope:
+      from: cmac-aes128-full-tag
+    status: to-confirm
+    question: Does full-tag AES-128-CMAC meet the quantum baseline for MAC unforgeability under explicit data
+      and verification budgets?
+    resolution_needed: An authoritative assessment of MAC unforgeability for these per-key budgets, or an
+      explicit applicable classical strength assessment for using the NIST transition rule. A single-attempt
+      random-tag probability only evaluates guessing.
+    reason: The CMAC standard specifies the tag-guessing probability and message-span limits separately. Its
+      cited analysis does not rate the full MAC at 128-bit classical strength for this use.

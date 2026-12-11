@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9807-opaque-alternate-ake-oprf
+publisher: RFC Editor
+title: The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol
+url: https://www.rfc-editor.org/rfc/rfc9807.html
+document_id: RFC 9807
+document_version: "Informational RFC"
+locator: Appendix B, the paragraph on a post-quantum alternate AKE, an OPRF break, application data and a harvested user envelope.
+source_published_at: '2025-07'
+accessed_at: '2026-12-11T12:33:59Z'
+reviewed_at: '2026-12-11T12:33:59Z'
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

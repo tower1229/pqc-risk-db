@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: milenage-etsi-milenage-catalog
@@ -24,4 +24,36 @@ facts:
     evidence:
       - open5gs-milenage
     kind: definition
-decisions: []
+  - id: milenage-aka-f1-mac-a
+    kind: strength
+    scope:
+      entity: milenage
+      use: aka-network-authentication
+      property: mac-unforgeability
+      when:
+        variant: MILENAGE f1 MAC-A
+        tag_length:
+          eq: 64
+          unit: bits
+        model: 3GPP TR 35.909 section 10.3.3.1
+        chosen_inputs_available: true
+        distinct_rand_outputs_available: approximately 2^64 under one subscriber key
+    statement: 3GPP TR 35.909 reports a theoretical forgery of MILENAGE f1 using about 2^64 distinct RAND
+      outputs and about 2^64 operations in its specified model. The evaluators explicitly consider this
+      infeasible in the operational 3GPP setting.
+    evidence:
+      - etsi-ts135206-integrity
+      - etsi-tr135909-f1-security
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+decisions:
+  - id: milenage-aka-f1-mac-a-decision
+    scope:
+      from: milenage-aka-f1-mac-a
+    status: weak
+    reason: The source estimates about 2^64 operations for f1 forgery in the specified high-query model. {{comparison}} The source excludes practical significance for normal 3GPP
+      operation.
+    criteria:
+      - R16-A

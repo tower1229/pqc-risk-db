@@ -5,8 +5,8 @@ name: PBKDF1
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:55:47.640Z
-  reviewer: Codex primary-source review
+  reviewed_at: '2026-12-11T12:28:56Z'
+  reviewer: Codex primary-source review of offline password recovery scope
 identifiers: []
 facts:
   - id: pbkdf1-definition
@@ -18,7 +18,35 @@ facts:
     evidence:
       - rfc8018-legacy-pbkdf1-pbes1
     kind: definition
-decisions: []
+  - id: pbkdf1-pbes1-sha1-des-password-recovery
+    kind: definition
+    scope:
+      entity: pbkdf1
+      use: password-based-key-derivation
+      property: offline-password-guessing-resistance
+      when:
+        pbes1_scheme: pbeWithSHA1AndDES-CBC
+        iteration_count: {eq: 1000, unit: count}
+        salt_and_ciphertext_available: true
+        matching_plaintext_known: true
+        human_chosen_password: true
+    statement: RFC 8018 PBES1 derives sixteen octets with PBKDF1 from the password, eight-octet salt and
+      iteration count. The SHA-1/DES-CBC variant uses the two halves for the DES key and IV, respectively.
+      The password can be checked offline against matching plaintext and ciphertext.
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+decisions:
+  - id: pbkdf1-pbes1-sha1-des-password-recovery-review
+    scope:
+      from: pbkdf1-pbes1-sha1-des-password-recovery
+    status: to-confirm
+    question: What work is required for an offline adversary to recover a single user's password
+      with 50 percent probability in this configuration?
+    resolution_needed: Obtain a representative guess-rank distribution, per-candidate PBKDF1-SHA-1 and
+      verification cost at 1000 iterations, and an estimate of false matches for the known plaintext.
+      A quantum claim requires the cost for recovering a password under the same observations.
+    reason: The DES key bound addresses message confidentiality. It does not bound the effort to
+      recover the original human-chosen password at the stated success probability.
 notes:
   - scope:
       entity: pbkdf1

@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: seed-rfc4269-catalog
@@ -23,4 +23,29 @@ facts:
     evidence:
       - rfc4162-catalog
     kind: definition
-decisions: []
+  - id: seed-tls-cbc-profile
+    kind: definition
+    scope:
+      entity: seed
+      use: tls-record-encryption
+      property: key-search-resistance
+      when:
+        variant: TLS_RSA_WITH_SEED_CBC_SHA
+        key_length:
+          eq: 128
+          unit: bits
+    statement: RFC 4269 defines SEED with 16 rounds and a 128-bit key. RFC 4162 specifies a CBC record cipher
+      using SEED in TLS.
+    evidence:
+      - rfc4269-catalog
+      - rfc4162-catalog
+decisions:
+  - id: seed-tls-cbc-decision
+    scope:
+      from: seed-tls-cbc-profile
+    status: to-confirm
+    question: Does full-round SEED meet the quantum key-search floor for the TLS bulk cipher?
+    resolution_needed: Obtain an authoritative rating or attack-cost analysis for full SEED-128. Static RSA
+      transport, record padding and HMAC require separate assessments.
+    reason: RFC 4269 defines SEED with 16 rounds and a 128-bit key. RFC 4162 specifies a CBC record cipher using
+      SEED in TLS.

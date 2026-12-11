@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: libxcrypt4438-yescrypt-default-cost
+publisher: libxcrypt
+title: lib/crypt-yescrypt.c
+url: https://raw.githubusercontent.com/besser82/libxcrypt/v4.4.38/lib/crypt-yescrypt.c
+document_id: lib/crypt-yescrypt.c
+document_version: libxcrypt v4.4.38
+locator: crypt_yescrypt_rn and gensalt_yescrypt_rn, in particular the count-to-N/r mapping and initialization of p.
+accessed_at: '2026-12-11T12:28:56Z'
+reviewed_at: '2026-12-11T12:28:56Z'
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

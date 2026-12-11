@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:27:41.099Z
   reviewer: Codex primary-source review
 facts:
   - id: whirlpool-veracrypt-whirlpool-pbkdf2
@@ -16,4 +16,25 @@ facts:
     evidence:
       - veracrypt-whirlpool-pbkdf2
     kind: definition
-decisions: []
+  - id: whirlpool-veracrypt-keyed-prf
+    scope:
+      entity: whirlpool
+      use: volume-header-key-derivation
+      property: prf-pseudorandomness
+      when:
+        implementation: VeraCrypt
+        construction: PBKDF2-HMAC-Whirlpool
+    kind: definition
+    statement: VeraCrypt lists Whirlpool as an HMAC PRF option for deriving header keys with PBKDF2. Its manual
+      establishes that binding.
+    evidence:
+      - veracrypt-whirlpool-pbkdf2
+decisions:
+  - id: whirlpool-veracrypt-keyed-prf-decision
+    scope:
+      from: whirlpool-veracrypt-keyed-prf
+    status: to-confirm
+    question: What strength does full HMAC-Whirlpool provide as the PRF in this header-key derivation?
+    resolution_needed: Obtain a full-round keyed PRF analysis with concrete key and query assumptions applicable
+      to this profile. Password-search costs require a separate assessment.
+    reason: An implementation choice and a 512-bit digest do not establish a keyed PRF bound.

@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-sage-eia3-security
+publisher: ETSI/SAGE
+title: "Specification of the 3GPP Confidentiality and Integrity Algorithms 128-EEA3 & 128-EIA3, Document 4:
+  Design and Evaluation Report"
+url: https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/EEA3_EIA3_Design_Evaluation_v2_0.pdf
+document_id: EEA3/EIA3 Document 4
+document_version: Version 2.0
+locator: Theorem 7 and its first case, pp. 28–29, forgery probability for the standardized 128-EIA3 construction.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2011-09-09

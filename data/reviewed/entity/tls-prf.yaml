@@ -5,8 +5,8 @@ name: TLS-PRF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:09:37Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -30,4 +30,35 @@ facts:
     evidence:
       - rfc5246-tls12-prf-definition
       - rfc9846-hkdf-key-schedule
-decisions: []
+  - id: tls-prf-full-static-rsa-key-block
+    scope:
+      entity: tls-prf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        key_exchange: full static RSA
+        extended_master_secret: false
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+        recorded_client_key_exchange_and_matching_rsa_public_key: true
+        both_hello_randoms_and_negotiated_suite_available: true
+      protocol: TLS 1.2
+      threat: CRQC running Shor’s algorithm
+    kind: definition
+    statement: RFC 5246 specifies static RSA premaster-secret transport and the PRF inputs for the master secret
+      and key block. The cited quantum assessments address RSA key establishment.
+    evidence:
+      - tls12-master-key-block
+      - nist-ir8547-key-establishment
+      - shor-quantum-discrete-logarithms
+decisions:
+  - id: tls-prf-full-static-rsa-key-block-decision
+    scope:
+      from: tls-prf-full-static-rsa-key-block
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this TLS-PRF configuration?
+    resolution_needed: An authoritative quantum assessment explicitly covering recovery of this TLS 1.2 PRF key
+      block under the stated full-handshake conditions.

@@ -5,8 +5,8 @@ name: IKE-PRF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -31,4 +31,63 @@ facts:
     statement: strongSwan documents prfsha384 as an IKEv2 proposal keyword for the SHA2-384 PRF.
     evidence:
       - strongswan-ike-prf
-decisions: []
+  - id: ike-prf-initial-modp-ike-sa
+    scope:
+      entity: ike-prf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        exchange: initial IKE_SA_INIT
+        dh_group: 2048-bit MODP group 14
+        only_classical_dh_secret: true
+        initial_exchange_transcript_available: true
+      protocol: IKEv2
+      threat: CRQC running Shor’s algorithm
+    kind: definition
+    statement: RFC 7296 §2.14 specifies SKEYSEED and PRF expansion. RFC 8784 addresses initial IKE SA decryption
+      and separately explains which later keys the PPK protects.
+    evidence:
+      - rfc7296-ikev2-prf-definition
+      - rfc8784-ike-prf-ppk-security
+  - id: ike-prf-rfc8784-ppk-sk-d
+    scope:
+      entity: ike-prf
+      protocol: IKEv2
+      use: post-quantum-preshared-key-derivation
+      property: sk-d-key-recovery-resistance
+      threat: Quantum key recovery with all non-PPK inputs known
+      when:
+        ppk_mixing: RFC 8784 prf+ for SK_d
+        ppk_secret_entropy:
+          ge: 256
+          unit: bits
+        derived_subkey_length:
+          ge: 256
+          unit: bits
+    kind: resistance
+    statement: RFC 8784 §6 explicitly assesses the new SK_d derived using the PPK. With sufficient PPK entropy it
+      considers quantum recovery of SK_d infeasible even if the other PRF inputs are recovered. It gives 256
+      bits of PPK entropy as its strongest practice and qualifies its treatment of derived keys by their
+      lengths.
+    evidence:
+      - rfc8784-ike-prf-ppk-security
+decisions:
+  - id: ike-prf-initial-modp-ike-sa-decision
+    scope:
+      from: ike-prf-initial-modp-ike-sa
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this IKE-PRF configuration?
+    resolution_needed: An authoritative assessment of the recovery of the specific IKE PRF-derived keys in this
+      original RFC 7296 profile, with scope distinguished from the PPK-protected subkeys.
+  - id: ike-prf-rfc8784-ppk-sk-d-decision
+    scope:
+      from: ike-prf-rfc8784-ppk-sk-d
+    status: to-confirm
+    reason: RFC 8784 explicitly describes the derived SK_d as resistant to quantum recovery under these
+      prerequisites. Its numeric category comparison applies to the PPK. The RFC does not assign a category to
+      SK_d.
+    question: Does the derived SK_d itself meet the project’s Category 1 floor in this RFC 8784 profile?
+    resolution_needed: An authoritative post-quantum strength evaluation of SK_d at or above the specified
+      category floor, distinct from the PPK input’s key-search rating.

@@ -5,8 +5,8 @@ name: Argon2
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: '2026-12-11T12:28:56Z'
+  reviewer: Codex primary-source review of offline password recovery scope
 specification_status: final
 identifiers: []
 facts:
@@ -29,4 +29,32 @@ facts:
     statement: libsodium documents Argon2id as the default for its password hashing interface since version 1.0.15.
     evidence:
       - libsodium-argon2id-default
-decisions: []
+  - id: argon2-argon2id-64mib-verifier
+    kind: definition
+    scope:
+      entity: argon2
+      use: password-hashing
+      property: offline-password-guessing-resistance
+      when:
+        profile: RFC 9106 second recommended Argon2id option
+        salted_verifier_available: true
+        additional_secret_input_used: false
+        associated_data_used: false
+        human_chosen_password: true
+    statement: RFC 9106 specifies a 64 MiB Argon2id profile with three passes, four lanes, a 128-bit salt
+      and a 256-bit tag. Its time-memory analysis evaluates the cost per computation. The record provides a
+      comparison value for an offline guess under the stated unkeyed configuration.
+    evidence:
+      - rfc9106-argon2-definition
+decisions:
+  - id: argon2-argon2id-64mib-verifier-review
+    scope:
+      from: argon2-argon2id-64mib-verifier
+    status: to-confirm
+    question: What work is required for an offline adversary to recover a single user's password
+      with 50 percent probability in this configuration?
+    resolution_needed: Obtain a guess-rank distribution representative of the password population and an adversarial
+      time-memory cost model for this exact four-lane profile. For a quantum assessment also account for
+      reversible memory access and the cost of each verification.
+    reason: The tag length and the RFC's per-call tradeoff analysis do not specify the number or total cost of
+      guesses needed at the stated recovery probability.

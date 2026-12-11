@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:36:14.424Z
   reviewer: Codex primary-source review
 facts:
   - id: hash-drbg-nist-sp800-90ar1-hash-drbg
@@ -24,4 +24,69 @@ facts:
     evidence:
       - openssl35-evp-rand-hash-drbg
     kind: definition
-decisions: []
+  - id: hash-drbg-128-bit-instantiation
+    scope:
+      entity: hash-drbg
+      use: random-bit-generation
+      property: output-unpredictability
+      when:
+        mechanism: SHA-256
+        instantiated_security_strength:
+          eq: 128
+          unit: bits
+        min_entropy_at_instantiation_and_reseed:
+          ge: 128
+          unit: bits
+        nonce_and_request_and_reseed_limits_met: true
+        internal_state_secret: true
+    kind: definition
+    statement: SP 800-90A Rev. 1 specifies the SHA-256 mechanism, the requested instance strength and the entropy,
+      reseed and request limits. IR 8547 §4.1.3 includes DRBGs in a general, conditional quantum assessment.
+    evidence:
+      - nist-sp800-90ar1-hash-drbg
+      - nist-sp80090a-instantiation-strength
+      - nist-ir8547-approved-symmetric-floor
+  - id: hash-drbg-nist-approved-strength-floor
+    scope:
+      entity: hash-drbg
+      use: random-bit-generation
+      property: approved-symmetric-primitive-strength
+      when:
+        approved_mechanism: Hash_DRBG with SHA-256
+        approval_scope: approved operation under SP 800-90A Rev. 1
+        assessed_classical_security_strength:
+          ge: 128
+          unit: bits
+        assessment_covers_actual_configuration_and_operating_conditions: true
+    kind: resistance
+    valuation: source-estimate
+    values:
+      nist_security_category:
+        ge: 1
+        unit: category
+    statement: NIST IR 8547 §4.1.3 explicitly includes SP 800-90A and assesses approved symmetric primitives
+      providing at least 128 bits of classical security at Category 1 or above. The scope requires a
+      documented strength assessment covering the actual approved primitive, its operating parameters and its
+      intended use.
+    evidence:
+      - nist-ir8547-approved-symmetric-floor
+      - nist-sp800-90ar1-hash-drbg
+      - nist-sp80090a-instantiation-strength
+decisions:
+  - id: hash-drbg-128-bit-instantiation-decision
+    scope:
+      from: hash-drbg-128-bit-instantiation
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes output-unpredictability for this Hash_DRBG configuration?
+    resolution_needed: An authoritative statement rating output unpredictability for this particular 128-bit
+      hash-drbg instance against the modeled quantum adversary.
+  - id: hash-drbg-nist-approved-strength-floor-decision
+    scope:
+      from: hash-drbg-nist-approved-strength-floor
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The observed approval and documented classical strength satisfy the two premises of NIST IR 8547
+      §4.1.3. The category applies to the assessed primitive in this operation.

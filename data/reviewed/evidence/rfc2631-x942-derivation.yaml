@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc2631-x942-derivation
+publisher: RFC Editor
+title: Diffie-Hellman Key Agreement Method
+url: https://www.rfc-editor.org/rfc/rfc2631.html
+document_id: RFC 2631
+document_version: Published RFC
+locator: §§2.1.1–2.1.2. Finite-field shared secret, X9.42-derived profile, and encoding of OtherInfo for key wrapping.
+source_published_at: 1999-06
+accessed_at: 2026-12-11T12:27:41.099Z
+reviewed_at: 2026-12-11T12:27:41.099Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary referencing the original source.

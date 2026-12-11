@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ecryptii-ripemd-collision-cost
+publisher: ECRYPT II
+title: ECRYPT II Yearly Report on Algorithms and Keysizes (2011–2012)
+url: https://cordis.europa.eu/docs/projects/cnect/6/216676/080/deliverables/002-DSPA20.pdf
+document_id: D.SPA.20
+document_version: September 2012
+locator: §§10.4–10.5, Security entries for RIPEMD-128 and RIPEMD-160. Collision-search costs are stated in
+  iterations of the corresponding compression function.
+source_published_at: 2012-09-30
+accessed_at: 2026-12-11T12:35:04.615Z
+reviewed_at: 2026-12-11T12:35:04.615Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

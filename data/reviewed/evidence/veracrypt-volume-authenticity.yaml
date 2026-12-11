@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: veracrypt-volume-authenticity
+publisher: VeraCrypt
+title: Authenticity and Integrity
+url: https://veracrypt.io/en/Authenticity%20and%20Integrity.html
+document_id: VeraCrypt User Guide
+document_version: Project manual as accessed
+locator: Security Requirements and Precautions, Authenticity and Integrity, volume data and independent
+  verification.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

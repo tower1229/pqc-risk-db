@@ -5,7 +5,7 @@ name: PBES2
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewed_at: 2026-12-11T12:27:59.214Z
   reviewer: Codex source review
 specification_status: final
 identifiers:
@@ -51,4 +51,32 @@ facts:
       version of the specification."
     evidence:
       - rfc8018-pbes2-definition
-decisions: []
+  - id: pbes2-des-cbc-pad-strength
+    scope:
+      entity: pbes2
+      use: password-based-encryption
+      property: key-search-resistance
+      when:
+        encryption_scheme: DES-CBC-Pad
+        known_plaintext_available: true
+    kind: strength
+    statement: RFC 8018 specifies single DES for this scheme. RFC 4772 section 4.1 places the worst-case exhaustive search for its cipher key at 2^56 DES operations and discusses recognizing the correct plaintext.
+    evidence: [rfc8018-pbes2-des-cbc-pad, rfc4772-des-search-cost]
+    valuation: source-estimate
+    values:
+      classical_strength:
+        le: 56
+        unit: bits
+decisions:
+  - id: pbes2-des-cbc-pad-weak
+    scope:
+      entity: pbes2
+      use: password-based-encryption
+      property: key-search-resistance
+      when:
+        encryption_scheme: DES-CBC-Pad
+        known_plaintext_available: true
+    status: weak
+    criteria: [R16-A]
+    basis: [pbes2-des-cbc-pad-strength]
+    reason: "The selected configuration bounds exhaustive key search. {{comparison}}"

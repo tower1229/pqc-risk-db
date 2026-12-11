@@ -5,7 +5,7 @@ name: PBKDF2
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewed_at: 2026-12-11T12:27:59.214Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -24,10 +24,49 @@ facts:
       entity: pbkdf2
       use: password-based-key-derivation
       property: derived-key-secrecy
-      conditions:
-        - The selected PRF is HMAC-MD5.
+      when:
+        prf: HMAC-MD5
     statement: RFC 6151 §2.3 leaves the practical effect of the cited distinguishing result on HMAC-MD5 as a
       PRF unresolved. A signature collision result alone does not establish compromise of derived keys.
     evidence:
       - rfc6151-md5-security-considerations
-decisions: []
+  - id: pbkdf2-pkcs12-short-key-guidance
+    scope:
+      entity: pbkdf2
+      use: password-based-key-derivation
+      property: key-search-resistance
+      when:
+        profile: PKCS12-PBMAC1
+        mac: HMAC-SHA-256
+        derived_key_used_as_mac_key: true
+        derived_key_length:
+          ge: 1
+          lt: 20
+          unit: bytes
+    kind: limit
+    statement: RFC 9879 section 9 warns that very small derived HMAC keys facilitate brute force and
+      recommends rejecting KDF parameters specifying fewer than 20 octets.
+    evidence: [rfc9879-pbmac1-short-derived-key]
+decisions:
+  - id: pbkdf2-pkcs12-short-key-review
+    scope:
+      from: pbkdf2-pkcs12-short-key-guidance
+    status: to-confirm
+    basis: [pbkdf2-pkcs12-short-key-guidance]
+    question: What classical key-search rating applies to the accepted HMAC key in this profile?
+    resolution_needed: Obtain an authoritative strength rating or work-factor assessment for the actual
+      derived-key size used in this PKCS 12 configuration.
+    reason: RFC 9879 gives a rejection recommendation and discusses brute force without assigning a
+      numerical work factor for each accepted size.
+  - id: pbkdf2-confirm-hmac-md5-prf
+    scope:
+      entity: pbkdf2
+      use: password-based-key-derivation
+      property: derived-key-secrecy
+      when:
+        prf: HMAC-MD5
+    status: to-confirm
+    basis: [pbkdf2-hmac-md5-evidence-limit]
+    question: Does the published HMAC-MD5 distinguisher compromise secrecy of PBKDF2 output in this construction?
+    resolution_needed: A construction-specific analysis relating the distinguishing result and its assumptions to recovery or prediction of derived key material.
+    reason: RFC 6151 section 2.3 leaves the practical effect on PRF uses unresolved.

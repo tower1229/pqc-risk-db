@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: go-chacha8rand
+publisher: The Go Authors
+title: Secure Randomness in Go 1.22
+url: https://go.dev/blog/chacha8rand
+document_id: Go Blog
+document_version: Go 1.22
+locator: The ChaCha8Rand Generator, 32-byte seed, eight-round core, output rearrangement and reseeding.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-05-02

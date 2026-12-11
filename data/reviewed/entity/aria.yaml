@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: aria-rfc5794-catalog
@@ -23,4 +23,27 @@ facts:
     evidence:
       - rfc6209-catalog
     kind: definition
-decisions: []
+  - id: aria-tls12-gcm-profile
+    kind: definition
+    scope:
+      entity: aria
+      use: tls-record-encryption
+      property: key-search-resistance
+      when:
+        variant: TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256
+        key_length:
+          eq: 128
+          unit: bits
+    statement: RFC 5794 specifies the ARIA block cipher and RFC 6209 defines a TLS suite using ARIA-128 in GCM mode.
+    evidence:
+      - rfc5794-catalog
+      - rfc6209-catalog
+decisions:
+  - id: aria-tls12-gcm-decision
+    scope:
+      from: aria-tls12-gcm-profile
+    status: to-confirm
+    question: Does ARIA-128 as the record cipher meet the quantum key-search baseline?
+    resolution_needed: Obtain a concrete quantum work factor or an authoritative category comparison for
+      full-round ARIA-128. Rate the ECDHE exchange and RSA signatures separately.
+    reason: RFC 5794 specifies the ARIA block cipher and RFC 6209 defines a TLS suite using ARIA-128 in GCM mode.

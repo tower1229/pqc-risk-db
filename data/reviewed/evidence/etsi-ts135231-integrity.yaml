@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-ts135231-integrity
+publisher: ETSI
+title: TUAK (3GPP Release 18)
+url: https://www.etsi.org/deliver/etsi_ts/135200_135299/135231/18.00.00_60/ts_135231v180000p.pdf
+document_id: ETSI TS 135 231
+document_version: V18.0.0 (Release 18)
+locator: §5 Table 3 and §6.2, f1 MAC-A output length options and bit extraction.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-05

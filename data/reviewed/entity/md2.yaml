@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:35:04.615Z
   reviewer: Codex primary-source review
 facts:
   - id: md2-rfc1319-catalog
@@ -30,4 +30,45 @@ facts:
     evidence:
       - openssl35-ossl-provider-legacy
     kind: definition
-decisions: []
+  - id: md2-full-checksum-collision
+    scope:
+      entity: md2
+      use: hashing
+      property: collision-resistance
+    kind: strength
+    statement: RFC 6149 §6 reports a collision attack on full MD2 including its checksum requiring about 2^63.3
+      operations and 2^50 memory.
+    evidence:
+      - rfc6149-full-md2-analysis
+    values:
+      classical_strength:
+        le: 63.3
+        unit: bits
+    valuation: source-estimate
+  - id: md2-preimage
+    scope:
+      entity: md2
+      use: hashing
+      property: preimage-resistance
+    kind: strength
+    statement: RFC 6149 §6 reports a preimage work factor of 2^73 MD2 operations for the complete hash.
+    evidence:
+      - rfc6149-full-md2-analysis
+    values:
+      classical_strength:
+        le: 73
+        unit: bits
+    valuation: source-estimate
+decisions:
+  - id: md2-full-checksum-collision-decision
+    scope:
+      from: md2-full-checksum-collision
+    status: weak
+    criteria:
+      - R16-A
+  - id: md2-preimage-decision
+    scope:
+      from: md2-preimage
+    status: weak
+    criteria:
+      - R16-A

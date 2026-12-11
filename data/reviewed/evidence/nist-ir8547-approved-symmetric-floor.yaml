@@ -1,0 +1,16 @@
+schema_version: 0.5.0
+record_type: evidence
+id: nist-ir8547-approved-symmetric-floor
+publisher: NIST
+title: Transition to Post-Quantum Cryptography Standards
+url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25
+document_id: NIST IR 8547
+document_version: October 2026 Final
+locator: §4.1.3, opening paragraphs, printed page 18. Listed KDF and DRBG standards and the Category 1
+  assessment for approved symmetric primitives at 128-bit classical strength or greater.
+source_published_at: 2026-10
+accessed_at: 2026-12-11T12:27:41.099Z
+reviewed_at: 2026-12-11T12:27:41.099Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

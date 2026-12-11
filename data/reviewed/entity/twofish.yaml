@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: twofish-veracrypt-xts-twofish
@@ -17,4 +17,30 @@ facts:
     evidence:
       - veracrypt-xts-twofish
     kind: definition
-decisions: []
+  - id: twofish-veracrypt-xts-volume-integrity
+    kind: absence
+    scope:
+      entity: twofish
+      use: volume-encryption
+      property: stored-data-integrity
+      when:
+        implementation: VeraCrypt
+        volume_cipher: Twofish-XTS
+        integrity_required: true
+        adversary_can_modify_volume: true
+        independent_integrity_verification: false
+    statement: VeraCrypt documents a single-cipher Twofish volume using XTS and states that the volume
+      encryption layer does not verify stored data integrity. The manual assigns verification to the user if
+      an adversary can modify the encrypted data.
+    evidence:
+      - veracrypt-xts-twofish
+      - veracrypt-volume-authenticity
+decisions:
+  - id: twofish-veracrypt-xts-volume-integrity-decision
+    scope:
+      from: twofish-veracrypt-xts-volume-integrity
+    status: weak
+    criteria:
+      - R16-C
+    reason: The selected volume layer leaves the required integrity check absent when no independent verifier is
+      present.

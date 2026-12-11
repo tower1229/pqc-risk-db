@@ -5,7 +5,7 @@ name: SM4
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -30,4 +30,29 @@ facts:
     statement: OpenSSL 3.5 lists SM4-GCM and SM4-CCM as separate cipher names in its default provider.
     evidence:
       - openssl35-sm4-cipher
-decisions: []
+  - id: sm4-tls13-gcm-profile
+    kind: definition
+    scope:
+      entity: sm4
+      use: block-encryption
+      property: key-search-resistance
+      when:
+        variant: TLS_SM4_GCM_SM3
+        key_length:
+          eq: 128
+          unit: bits
+    statement: RFC 8998 specifies the SM4-GCM TLS 1.3 record algorithm and OpenSSL documents a provider
+      implementation.
+    evidence:
+      - rfc8998-sm4-definition
+      - openssl35-sm4-cipher
+decisions:
+  - id: sm4-tls13-gcm-decision
+    scope:
+      from: sm4-tls13-gcm-profile
+    status: to-confirm
+    question: What quantum key-recovery resistance can be established for the full SM4-128 record cipher?
+    resolution_needed: Supply an authoritative Category 1 comparison or concrete quantum key-recovery assessment
+      of full SM4 at the specified key length. The GCM tag and SM3 transcript hash concern other properties.
+    reason: RFC 8998 specifies the SM4-GCM TLS 1.3 record algorithm and OpenSSL documents a provider
+      implementation.

@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:35:04.615Z
   reviewer: Codex primary-source review
 facts:
   - id: ripemd-160-ripemd-designers-160
@@ -23,4 +23,24 @@ facts:
     evidence:
       - bitcoin-script-hash160
     kind: definition
-decisions: []
+  - id: ripemd-160-generic-collision
+    scope:
+      entity: ripemd-160
+      use: hashing
+      property: collision-resistance
+    kind: strength
+    statement: ECRYPT II §10.5 reports a collision-search cost of 2^80 compression-function iterations for RIPEMD-160.
+    evidence:
+      - ecryptii-ripemd-collision-cost
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    valuation: source-estimate
+decisions:
+  - id: ripemd-160-generic-collision-decision
+    scope:
+      from: ripemd-160-generic-collision
+    status: weak
+    criteria:
+      - R16-A

@@ -5,8 +5,8 @@ name: J-PAKE
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: '2026-12-11T12:33:33Z'
+  reviewer: Codex primary-source review of conditional family assessment
 specification_status: final
 identifiers: []
 facts:
@@ -31,4 +31,30 @@ facts:
       and shared secret.
     evidence:
       - mbedtls363-ecjpake-api
-decisions: []
+  - id: j-pake-p256-recorded-key
+    kind: definition
+    scope:
+      entity: j-pake
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: RFC 8236
+      when:
+        named_curve: P-256
+        both_rounds_of_same_exchange_recorded: true
+    statement: RFC 8236 §3.2 specifies two rounds exchanging elliptic-curve points and gives the
+      computation of common keying material K. Mbed TLS 3.6.3 documents the P-256 EC J-PAKE configuration.
+    evidence:
+      - rfc8236-jpake-definition
+      - mbedtls363-ecjpake-api
+decisions:
+  - id: j-pake-p256-recorded-key-decision
+    scope:
+      from: j-pake-p256-recorded-key
+      narrow:
+        threat: CRQC running Shor’s algorithm
+    status: to-confirm
+    question: Does recording both rounds suffice for a CRQC to recover the RFC 8236 P-256 shared point K?
+    resolution_needed: Provide an authoritative assessment directly evaluating recovery of this shared point for the
+      named profile and passive transcript model.
+    reason: The protocol describes how peers derive K. The cited material does not assess passive quantum
+      recovery of K in this profile.

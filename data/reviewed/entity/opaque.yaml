@@ -5,8 +5,8 @@ name: OPAQUE
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T11:57:15Z'
-  reviewer: Codex maintainer, independent primary-source review of blind-audit additions
+  reviewed_at: '2026-12-11T12:33:33Z'
+  reviewer: Codex primary-source review of conditional family assessment
 specification_status: final
 identifiers: []
 facts:
@@ -54,29 +54,61 @@ facts:
     evidence:
       - rfc9807-opaque-3dh-session-key
   - id: opaque-3dh-session-key-quantum-premises
-    kind: quantum-attack
+    kind: definition
     scope:
       entity: opaque
       use: password-authenticated-key-exchange
       property: key-establishment-secrecy
       protocol: OPAQUE-3DH (RFC 9807)
-      threat: CRQC running Shor’s algorithm
       when:
         named_curve: [ristretto255, P-256]
         handshake_shares_recorded: true
         both_matching_static_public_keys_known: true
         preamble_inputs_known: true
-    statement: Given the two ephemeral public shares, both matching static public keys, and all
-      preamble inputs (including the configured context and identities), solving elliptic-curve
-      discrete logarithms exposes the DH inputs to the session-key derivation for this exchange.
-      This inference concerns key establishment in the named 3DH configurations. Password protection
-      and configurations with a different AKE require their own analysis.
+    statement: RFC 9807 §§6.4 and 7 specify the three Diffie-Hellman contributions, preamble and
+      recommended OPAQUE-3DH configurations. The inputs include static and ephemeral keys from both
+      parties. Appendix B discusses a separate instantiation using a post-quantum AKE.
     evidence:
       - rfc9807-opaque-3dh-session-key
-      - rfc9496-ristretto255-group
-      - proos-zalka-ecdlp
-    valuation: project-inference
-decisions: []
+  - id: opaque-alternate-pq-ake-harvested-envelope
+    kind: quantum-attack
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+      property: offline-dictionary-attack-resistance
+      protocol: OPAQUE alternate AKE (RFC 9807 Appendix B)
+      threat: Future quantum attacker able to break the configured OPRF
+      when:
+        ake_meets_appendix_b_pq_requirements: true
+        oprf_quantum_safe: false
+        user_envelope_harvested_while_in_use: true
+    statement: RFC 9807 Appendix B states that with an alternate AKE providing post-quantum protection, a future quantum break
+      of the OPRF permits exhaustive dictionary testing against the old password of a user whose envelope
+      was harvested during use. For a TLS channel to the server the RFC specifies targeted active
+      acquisition of the envelope.
+    evidence:
+      - rfc9807-opaque-alternate-ake-oprf
+decisions:
+  - id: opaque-alternate-pq-ake-dictionary-decision
+    scope:
+      from: opaque-alternate-pq-ake-harvested-envelope
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: RFC 9807 identifies loss of resistance to offline dictionary testing under these conditions.
+      Recovering the user's password still depends on the dictionary and work budget.
+  - id: opaque-3dh-session-key-quantum-premises-decision
+    scope:
+      from: opaque-3dh-session-key-quantum-premises
+      narrow:
+        threat: CRQC running Shor’s algorithm
+    status: to-confirm
+    question: Can a CRQC recover this recorded 3DH session key given both matching static public keys and
+      the complete preamble inputs?
+    resolution_needed: Provide an authoritative assessment directly evaluating OPAQUE-3DH session-key recovery
+      for these groups and observations.
+    reason: RFC 9807 specifies the inputs to the 3DH key schedule. Its explicit quantum discussion in
+      Appendix B concerns a different AKE.
 notes:
   - scope:
       entity: opaque

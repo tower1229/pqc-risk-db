@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: salsa20-libsodium-salsa20-api
@@ -31,4 +31,35 @@ facts:
     evidence:
       - libsodium-secretbox-xsalsa20
     kind: definition
-decisions: []
+  - id: salsa20-full-round-stream-profile
+    kind: definition
+    scope:
+      entity: salsa20
+      use: stream-encryption
+      property: confidentiality
+      when:
+        variant: Salsa20/20
+        implementation: libsodium
+        api: crypto_stream_salsa20_xor
+        key_length:
+          eq: 256
+          unit: bits
+        nonce_unique_per_key: true
+        stream_counter_within_limit: true
+    statement: The libsodium manual expects post-quantum confidentiality for the full-round stream cipher with a
+      securely established 256-bit key and distinct nonces. It gives no quantitative quantum work factor in
+      that guidance.
+    evidence:
+      - libsodium-full-round-stream-confidentiality
+      - libsodium-salsa20-api
+decisions:
+  - id: salsa20-full-round-stream-decision
+    scope:
+      from: salsa20-full-round-stream-profile
+    status: to-confirm
+    question: Does this full-round stream construction meet the Category 1 work-factor floor for confidentiality?
+    resolution_needed: Obtain an authoritative floor comparison or concrete quantum confidentiality analysis
+      covering this variant, key, nonce and counter limits.
+    reason: The libsodium manual expects post-quantum confidentiality for the full-round stream cipher with a
+      securely established 256-bit key and distinct nonces. It gives no quantitative quantum work factor in
+      that guidance.

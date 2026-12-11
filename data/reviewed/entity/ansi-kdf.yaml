@@ -5,8 +5,8 @@ name: ANSI-KDF
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: unknown
 identifiers: []
 facts:
@@ -34,4 +34,37 @@ facts:
       implementation accepts the names X942KDF-ASN1 and X942KDF.
     evidence:
       - openssl35-x942-kdf-definition
-decisions: []
+  - id: ansi-kdf-x942-cms-wrapping
+    scope:
+      entity: ansi-kdf
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        kdf_profile: RFC 2631 X9.42-derived KEK
+        ffdh_modulus_length:
+          ge: 2048
+          unit: bits
+        ffdh_subgroup_length:
+          ge: 224
+          unit: bits
+        ffdh_public_values_and_parameters_available: true
+        der_otherinfo_available: true
+      protocol: RFC 2631
+      threat: CRQC running Shor’s algorithm
+    kind: definition
+    statement: RFC 2631 specifies the X9.42-derived key-wrapping profile, including finite-field ZZ and DER
+      OtherInfo. The Shor result concerns the discrete logarithm.
+    evidence:
+      - rfc2631-x942-derivation
+      - openssl35-x942-kdf-definition
+      - shor-quantum-discrete-logarithms
+decisions:
+  - id: ansi-kdf-x942-cms-wrapping-decision
+    scope:
+      from: ansi-kdf-x942-cms-wrapping
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this ANSI-KDF configuration?
+    resolution_needed: An authoritative assessment that directly establishes a quantum compromise of wrapping-key
+      confidentiality in the RFC 2631 profile under the stated capture conditions.

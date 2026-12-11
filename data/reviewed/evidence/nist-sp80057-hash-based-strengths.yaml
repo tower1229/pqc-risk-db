@@ -1,0 +1,17 @@
+schema_version: 0.5.0
+record_type: evidence
+id: nist-sp80057-hash-based-strengths
+publisher: National Institute of Standards and Technology
+title: "Recommendation for Key Management: Part 1 – General"
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+document_id: NIST SP 800-57 Part 1
+document_version: Revision 5
+locator: §5.6.1.2, Table 3, printed page 56, right-hand column for HMAC, KDF and RBG and footnotes 69–73.
+  Account for secret key length and input entropy.
+source_published_at: 2020-05
+accessed_at: 2026-12-11T12:31:11.392Z
+reviewed_at: 2026-12-11T12:31:11.392Z
+review_status: reviewed
+specification_status: final
+content_sha256: cc32391022c1382ac7c91490f6bcc8838e0f889925270da23ef4e800e2ecb7ad
+license_note: U.S. government publication; this record provides a factual summary, brief quotation, and source locator.

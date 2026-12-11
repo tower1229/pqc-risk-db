@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-ts133401-integrity
+publisher: ETSI
+title: 3GPP System Architecture Evolution (SAE); Security architecture (3GPP Release 18)
+url: https://www.etsi.org/deliver/etsi_ts/133400_133499/133401/18.00.00_60/ts_133401v180000p.pdf
+document_id: ETSI TS 133 401
+document_version: V18.0.0 (Release 18)
+locator: §5.1.4.2, Annex B.2.1–B.2.4, 32-bit MAC-I/NAS-MAC and SNOW 3G/ZUC algorithm bindings.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-04

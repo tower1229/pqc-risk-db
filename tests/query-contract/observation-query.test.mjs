@@ -350,8 +350,8 @@ test('A5 X25519MLKEM768 has independent scoped component provenance and the unli
 });
 
 test('A6 zero-decisions expose definitions while reviewed to-confirm retains the open question', () => {
-  const pbkdf2 = query('PBKDF2', undefined, { use: 'password-based-key-derivation', property: 'derived-key-secrecy' });
-  assert.equal(first(pbkdf2).decision_coverage, 'no-decision');
+  const pbkdf2 = query('PBKDF2', undefined, { use: 'password-based-key-derivation', property: 'derived-key-secrecy', when: { prf: 'HMAC-SHA-256' } });
+  assert.equal(first(pbkdf2).decision_coverage, 'excluded');
   assert.deepEqual(first(pbkdf2).decisions, []);
   assert.deepEqual(first(pbkdf2).definitions.find((entry) => entry.fact === 'pbkdf2-definition'),
     { fact: 'pbkdf2-definition', applicability: 'matched' });
@@ -444,3 +444,18 @@ test('A8 validates and queries the unmodified 0.5.0 baseline',
     const args = ['--use', 'digital-signature', '--property', 'signature-authenticity', '--modulus', '1024', 'RS256', jose];
     assert.deepEqual(first(cli(beforePath, ...args)).decisions, first(cli(afterPath, ...args)).decisions);
   });
+
+test('PKCS #12 short-key guidance keeps the RFC rejection boundary and the open strength question', () => {
+  for (const name of ['PBMAC1', 'PBKDF2', 'scrypt']) {
+    const check = (length, used) => first(query(name, undefined, {
+      use: name === 'PBMAC1' ? 'message-authentication-code' : 'password-based-key-derivation',
+      property: 'key-search-resistance',
+      when: { profile: 'PKCS12-PBMAC1', mac: 'HMAC-SHA-256', derived_key_used_as_mac_key: used,
+        derived_key_length: { eq: length, unit: 'bytes' } },
+    }));
+    assert.equal(check(19, true).decisions[0].status, 'to-confirm');
+    assert.equal(check(19, true).decision_coverage, 'matched');
+    assert.equal(check(20, true).decision_coverage, 'excluded');
+    assert.equal(check(13, false).decision_coverage, 'excluded');
+  }
+});

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-approved-hmac-mac
+publisher: NIST
+title: Message Authentication Codes
+url: https://csrc.nist.gov/projects/message-authentication-codes
+document_id: Message Authentication Codes
+document_version: CSRC project page as accessed
+locator: Approved Algorithms, entry 1 (HMAC under FIPS 198-1 with an approved hash).
+accessed_at: 2026-12-11T12:31:11.392Z
+reviewed_at: 2026-12-11T12:31:11.392Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary referencing the original source.

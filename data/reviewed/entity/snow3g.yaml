@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex primary-source review
 facts:
   - id: snow3g-etsi-snow3g-catalog
@@ -24,4 +24,32 @@ facts:
     evidence:
       - open5gs-snow3g-nas
     kind: definition
-decisions: []
+  - id: snow3g-lte-eia1-mac
+    kind: definition
+    scope:
+      entity: snow3g
+      use: lte-signalling-integrity
+      property: mac-unforgeability
+      when:
+        variant: 128-EIA1
+        tag_length:
+          eq: 32
+          unit: bits
+    statement: 3GPP TS 33.401 Annex B specifies a 32-bit MAC-I for the SNOW 3G based 128-EIA1 signalling
+      integrity algorithm. TS 33.401 §B.2.2 specifies implementation as UIA2 with LTE parameters. The UIA2
+      design report bounds worst-case forgery probability from above as a function of message length; its
+      evaluators considered the tag adequate for the intended use.
+    evidence:
+      - etsi-ts133401-integrity
+      - etsi-sage-uia2-security
+decisions:
+  - id: snow3g-lte-eia1-mac-decision
+    scope:
+      from: snow3g-lte-eia1-mac
+    status: to-confirm
+    reason: The evaluated UIA2 probability bound limits adversarial success; it does not demonstrate an attack
+      attaining that bound for this LTE profile.
+    question: What strength against MAC forgery has been established for this exact authentication profile?
+    resolution_needed: An achievable forgery probability or strength estimate covering the stated LTE signalling
+      use, per-key traffic, bearer/count processing and receiver limits, or an authoritative quantum
+      assessment for the same property.

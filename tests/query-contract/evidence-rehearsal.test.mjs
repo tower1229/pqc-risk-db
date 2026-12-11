@@ -126,7 +126,7 @@ test('a source-only revision and a reason-only clarification require a dispositi
     assert.equal(unchangedState.status, 'weak');
     assert.deepEqual(before.basis, unchangedState.basis);
     assert.deepEqual(before.scope, unchangedState.scope);
-    assert.equal(caseChanges(receipt).length, 11);
+    assert.equal(caseChanges(receipt).length, 1 + rsa2048Paths.length);
     assert.ok(caseChanges(receipt).every((row) => row.fields.join() === field && row.action === 'replaced'));
     const query = lookup(after, '--modulus', '2048', 'RS512');
     assert.equal(query.entities[0].decisions.find((row) => row.decision === rsaDecision).reason, unchangedState.reason);

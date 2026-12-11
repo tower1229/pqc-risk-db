@@ -5,8 +5,8 @@ name: SP800-108
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:36:14.424Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -29,4 +29,66 @@ facts:
     statement: OpenSSL 3.5 implements counter and feedback modes of the key-based KDF and defaults to counter mode.
     evidence:
       - openssl35-kbkdf-modes
-decisions: []
+  - id: sp800-108-counter-hmac-sha256
+    scope:
+      entity: sp800-108
+      use: key-derivation
+      property: derived-key-secrecy
+      when:
+        mode: counter HMAC-SHA-256
+        uniform_independent_secret_kdk_length:
+          eq: 256
+          unit: bits
+        derived_key_length:
+          eq: 256
+          unit: bits
+        fixed_input_unambiguous_and_domain_separated: true
+    kind: definition
+    statement: SP 800-108 specifies counter mode, HMAC-based derivation and key-separation and input requirements.
+      IR 8547 §4.1.3 addresses approved symmetric primitives class-wide.
+    evidence:
+      - nist-sp800108-counter-security
+      - nist-ir8547-approved-symmetric-floor
+  - id: sp800-108-nist-approved-strength-floor
+    scope:
+      entity: sp800-108
+      use: key-derivation
+      property: approved-symmetric-primitive-strength
+      when:
+        approved_mechanism: counter-mode HMAC-SHA-256
+        approval_scope: approved operation under SP 800-108 Rev. 1 Update 1
+        assessed_classical_security_strength:
+          ge: 128
+          unit: bits
+        assessment_covers_actual_configuration_and_operating_conditions: true
+    kind: resistance
+    valuation: source-estimate
+    values:
+      nist_security_category:
+        ge: 1
+        unit: category
+    statement: NIST IR 8547 §4.1.3 explicitly includes SP 800-108 and assesses approved symmetric primitives
+      providing at least 128 bits of classical security at Category 1 or above. The scope requires a
+      documented strength assessment covering the actual approved primitive, its operating parameters and its
+      intended use.
+    evidence:
+      - nist-ir8547-approved-symmetric-floor
+      - nist-sp800108-counter-security
+decisions:
+  - id: sp800-108-counter-hmac-sha256-decision
+    scope:
+      from: sp800-108-counter-hmac-sha256
+    status: to-confirm
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    question: What authoritative assessment establishes derived-key-secrecy for this SP800-108 configuration?
+    resolution_needed: An authority’s post-quantum security assessment of the counter-mode HMAC-SHA-256 derived
+      key for these KDK, output and input conditions.
+  - id: sp800-108-nist-approved-strength-floor-decision
+    scope:
+      from: sp800-108-nist-approved-strength-floor
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    reason: The observed approval and documented classical strength satisfy the two premises of NIST IR 8547
+      §4.1.3. The category applies to the assessed primitive in this operation.

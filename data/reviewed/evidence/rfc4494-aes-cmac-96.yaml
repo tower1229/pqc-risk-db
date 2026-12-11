@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4494-aes-cmac-96
+publisher: RFC Editor
+title: The AES-CMAC-96 Algorithm and Its Use with IPsec
+url: https://www.rfc-editor.org/info/rfc4494/
+document_id: RFC 4494
+document_version: Published RFC
+locator: §§1 and 4, IPsec AH and ESP authenticator, 96-bit tag and truncation.
+source_published_at: 2006-06
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

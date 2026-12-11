@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-approved-hkdf-key-agreement
+publisher: NIST
+title: SP 800-140D Supplemental Information
+url: https://csrc.nist.gov/projects/cryptographic-module-validation-program/sp-800-140-series-supplemental-information/sp800-140d
+document_id: SP 800-140D Supplemental Information
+document_version: Current supplemental information as accessed
+locator: §6.2.7 Key Agreement Key Derivation, RFC 5869, and change log entry dated April 9, 2026.
+accessed_at: 2026-12-11T12:31:11.392Z
+reviewed_at: 2026-12-11T12:31:11.392Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored summary referencing the original source.

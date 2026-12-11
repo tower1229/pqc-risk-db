@@ -5,7 +5,7 @@ name: scrypt
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewed_at: 2026-12-11T12:27:59.214Z
   reviewer: Codex source review
 specification_status: final
 identifiers:
@@ -41,4 +41,31 @@ facts:
       block size, parallelization and an optional key length.
     evidence:
       - rfc7914-scrypt-asn1
-decisions: []
+  - id: scrypt-pkcs12-short-key-guidance
+    scope:
+      entity: scrypt
+      use: password-based-key-derivation
+      property: key-search-resistance
+      when:
+        profile: PKCS12-PBMAC1
+        mac: HMAC-SHA-256
+        derived_key_used_as_mac_key: true
+        derived_key_length:
+          ge: 1
+          lt: 20
+          unit: bytes
+    kind: limit
+    statement: RFC 9879 section 9 warns that very small derived HMAC keys facilitate brute force and
+      recommends rejecting KDF parameters specifying fewer than 20 octets.
+    evidence: [rfc9879-pbmac1-short-derived-key]
+decisions:
+  - id: scrypt-pkcs12-short-key-review
+    scope:
+      from: scrypt-pkcs12-short-key-guidance
+    status: to-confirm
+    basis: [scrypt-pkcs12-short-key-guidance]
+    question: What classical key-search rating applies to the accepted HMAC key in this profile?
+    resolution_needed: Obtain an authoritative strength rating or work-factor assessment for the actual
+      derived-key size used in this PKCS 12 configuration.
+    reason: RFC 9879 gives a rejection recommendation and discusses brute force without assigning a
+      numerical work factor for each accepted size.

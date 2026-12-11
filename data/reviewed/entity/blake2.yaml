@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:35:04.615Z
   reviewer: Codex primary-source review
 facts:
   - id: blake2-rfc7693-catalog
@@ -24,4 +24,70 @@ facts:
     evidence:
       - btrfs-blake2b-checksum
     kind: definition
-decisions: []
+  - id: blake2-id-blake2s128
+    scope:
+      entity: blake2
+      use: hashing
+      property: collision-resistance
+      when:
+        hash_identifier: id-blake2s128
+    kind: strength
+    statement: RFC 7693 §4 lists 64 bits of collision security for this unkeyed hash identifier.
+    evidence:
+      - rfc7693-unkeyed-size-strength
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+    valuation: source-estimate
+  - id: blake2-id-blake2s160
+    scope:
+      entity: blake2
+      use: hashing
+      property: collision-resistance
+      when:
+        hash_identifier: id-blake2s160
+    kind: strength
+    statement: RFC 7693 §4 lists 80 bits of collision security for this unkeyed hash identifier.
+    evidence:
+      - rfc7693-unkeyed-size-strength
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    valuation: source-estimate
+  - id: blake2-id-blake2b160
+    scope:
+      entity: blake2
+      use: hashing
+      property: collision-resistance
+      when:
+        hash_identifier: id-blake2b160
+    kind: strength
+    statement: RFC 7693 §4 lists 80 bits of collision security for this unkeyed hash identifier.
+    evidence:
+      - rfc7693-unkeyed-size-strength
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    valuation: source-estimate
+decisions:
+  - id: blake2-id-blake2s128-decision
+    scope:
+      from: blake2-id-blake2s128
+    status: weak
+    criteria:
+      - R16-A
+  - id: blake2-id-blake2s160-decision
+    scope:
+      from: blake2-id-blake2s160
+    status: weak
+    criteria:
+      - R16-A
+  - id: blake2-id-blake2b160-decision
+    scope:
+      from: blake2-id-blake2b160
+    status: weak
+    criteria:
+      - R16-A

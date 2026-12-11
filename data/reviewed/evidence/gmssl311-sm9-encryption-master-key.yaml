@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gmssl311-sm9-encryption-master-key
+publisher: GmSSL
+title: sm9_key.c
+url: https://raw.githubusercontent.com/guanzhi/GmSSL/v3.1.1/src/sm9_key.c
+document_id: sm9_key.c
+document_version: GmSSL v3.1.1
+locator: src/sm9_key.c, sm9_enc_master_key_generate and sm9_enc_master_key_extract_key.
+accessed_at: 2026-12-11T12:25:28Z
+reviewed_at: 2026-12-11T12:25:28Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

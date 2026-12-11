@@ -5,8 +5,8 @@ name: HMAC-SHA1
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T06:53:12.730Z
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T12:35:04.615Z
+  reviewer: Codex primary-source review
 specification_status: final
 identifiers: []
 facts:
@@ -20,4 +20,30 @@ facts:
     evidence:
       - rfc6194-risk-review
       - rfc4253-risk-review
-decisions: []
+  - id: hmac-sha1-short-secret-key
+    scope:
+      entity: hmac-sha1
+      use: message-authentication-code
+      property: key-search-resistance
+      when:
+        secret_key_length:
+          ge: 8
+          le: 104
+          unit: bits
+        known_message_and_full_tag: true
+    kind: definition
+    statement: NIST SP 800-107 Rev. 1 §5.3.4 describes effective HMAC key strength and gives an HMAC-SHA-1 example
+      for a key providing 128 bits of security. The example uses a different key profile.
+    evidence:
+      - rfc6194-risk-review
+      - nist-sp800107-hash-mac-strength
+decisions:
+  - id: hmac-sha1-short-secret-key-decision
+    scope:
+      from: hmac-sha1-short-secret-key
+    status: to-confirm
+    question: What authoritative assessment establishes key-search-resistance for this HMAC-SHA1 configuration?
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    resolution_needed: A published HMAC-SHA-1 key-recovery estimate for the actual short-key profile, or a
+      directly applicable tabulated strength range for those keys.

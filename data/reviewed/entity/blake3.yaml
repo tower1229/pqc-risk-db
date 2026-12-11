@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:35:04.615Z
   reviewer: Codex primary-source review
 facts:
   - id: blake3-blake3-reference-readme
@@ -24,4 +24,28 @@ facts:
     evidence:
       - openzfs-blake3-feature
     kind: definition
-decisions: []
+  - id: blake3-unkeyed-128-bit-output
+    scope:
+      entity: blake3
+      use: hashing
+      property: collision-resistance
+      when:
+        hash_mode: unkeyed
+        output_length:
+          eq: 128
+          unit: bits
+    kind: definition
+    statement: The BLAKE3 reference implementation exposes extendable unkeyed hashing. The general guidance on
+      truncated digests in SP 800-107 does not assess BLAKE3 specifically.
+    evidence:
+      - blake3-reference-readme
+      - nist-sp800107-hash-mac-strength
+decisions:
+  - id: blake3-unkeyed-128-bit-output-decision
+    scope:
+      from: blake3-unkeyed-128-bit-output
+    status: to-confirm
+    question: What authoritative assessment establishes collision-resistance for this BLAKE3 configuration?
+    reason: The cited sources specify the construction or its components. They do not give a risk conclusion for
+      this complete use and property.
+    resolution_needed: An authoritative collision work factor applying to unkeyed BLAKE3 with a 16-byte output.

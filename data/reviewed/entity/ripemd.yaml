@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:01:48.995Z
+  reviewed_at: 2026-12-11T12:36:14.424Z
   reviewer: Codex primary-source review
 facts:
   - id: ripemd-cyclonedx-family
@@ -25,4 +25,27 @@ facts:
     evidence:
       - ripemd-designers-160
       - cyclonedx-ripemd-family
-decisions: []
+  - id: ripemd-128-collision-estimate
+    scope:
+      entity: ripemd
+      use: hashing
+      property: collision-resistance
+      when:
+        variant: RIPEMD-128
+    kind: strength
+    valuation: source-estimate
+    statement: ECRYPT II §10.4 reports a collision-search cost of 2^64 iterations of the compression function for
+      RIPEMD-128.
+    evidence:
+      - ecryptii-ripemd-collision-cost
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+decisions:
+  - id: ripemd-128-collision-estimate-decision
+    scope:
+      from: ripemd-128-collision-estimate
+    status: weak
+    criteria:
+      - R16-A

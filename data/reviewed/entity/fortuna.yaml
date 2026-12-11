@@ -6,7 +6,7 @@ kind: scheme
 identifiers: []
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewed_at: 2026-12-11T12:27:41.099Z
   reviewer: Codex primary-source review
 facts:
   - id: fortuna-fortuna-authors-overview
@@ -24,4 +24,27 @@ facts:
     evidence:
       - freebsd15-fortuna
     kind: definition
-decisions: []
+  - id: fortuna-freebsd-reseed
+    scope:
+      entity: fortuna
+      use: random-bit-generation
+      property: post-compromise-output-unpredictability
+      when:
+        implementation: FreeBSD 15 random_fortuna
+        state_compromise_before_reseed: true
+    kind: definition
+    statement: The Fortuna design accepts external entropy and the FreeBSD manual identifies the Fortuna reseed
+      control. The amount of fresh secret entropy included by a particular reseed determines whether output
+      can recover after state compromise.
+    evidence:
+      - fortuna-authors-overview
+      - freebsd15-fortuna
+decisions:
+  - id: fortuna-freebsd-reseed-decision
+    scope:
+      from: fortuna-freebsd-reseed
+    status: to-confirm
+    question: At which reseed is recovery supported for this FreeBSD Fortuna profile after a state compromise?
+    resolution_needed: Establish the source min-entropy conditional on attacker knowledge, the pool schedule and
+      inclusion at the assessed reseed, and a recovery bound for that configuration.
+    reason: A reseed interval alone does not establish the unpredictability of the newly incorporated data.

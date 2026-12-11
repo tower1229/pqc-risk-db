@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8784-ike-prf-ppk-security
+publisher: RFC Editor
+title: Mixing Preshared Keys in the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-quantum Security
+url: https://www.rfc-editor.org/rfc/rfc8784.html
+document_id: RFC 8784
+document_version: Published RFC
+locator: §3 (new SK_d from prf+) and §6 (256-bit PPK entropy, quantum recovery of SK_d, length prerequisites
+  for its subkeys and initial IKE SA exception).
+accessed_at: 2026-12-11T12:35:04.615Z
+reviewed_at: 2026-12-11T12:35:04.615Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2020-06

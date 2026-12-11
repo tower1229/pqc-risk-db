@@ -5,7 +5,7 @@ name: UMAC
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -31,4 +31,36 @@ facts:
       variants, in its MACs configuration.
     evidence:
       - openbsd77-openssh-umac
-decisions: []
+  - id: umac-openssh-umac-64
+    kind: strength
+    scope:
+      entity: umac
+      use: ssh-packet-authentication
+      property: mac-unforgeability
+      when:
+        variant: umac-64-etm@openssh.com
+        tag_length:
+          eq: 64
+          unit: bits
+        verification_model: online single-tag guessing
+        other_acceptance_checks: satisfied
+    statement: OpenSSH lists this 64-bit UMAC packet authentication mode. RFC 4418 gives the single random-guess
+      success probability for UMAC-64. For an otherwise eligible fresh message, a uniformly random candidate
+      matches its valid tag with probability 2^-64. This bounds the online tag-guessing work factor
+      independently of the secret key size.
+    evidence:
+      - openbsd77-openssh-umac
+      - rfc4418-tag-guessing
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+decisions:
+  - id: umac-openssh-umac-64-decision
+    scope:
+      from: umac-openssh-umac-64
+    status: weak
+    criteria:
+      - R16-A
+    reason: The evaluated strength is the online tag-guessing work-factor ceiling. {{comparison}} Attempt
+      limits and other receiver checks govern actual deployment success.

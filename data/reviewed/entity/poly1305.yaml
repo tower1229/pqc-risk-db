@@ -5,7 +5,7 @@ name: Poly1305
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
+  reviewed_at: 2026-12-11T12:29:25.742Z
   reviewer: Codex source review
 specification_status: final
 identifiers: []
@@ -28,4 +28,30 @@ facts:
     statement: OpenSSL 3.5 provides Poly1305 through EVP_MAC in the default provider.
     evidence:
       - openssl35-poly1305-mac
-decisions: []
+  - id: poly1305-rfc8439-one-time-profile
+    kind: definition
+    scope:
+      entity: poly1305
+      use: message-authentication-code
+      property: mac-unforgeability
+      when:
+        variant: RFC 8439 Poly1305
+        one_time_key: true
+        tag_length:
+          eq: 128
+          unit: bits
+    statement: RFC 8439 requires full tags and fresh one-time keys. Its bound for classical forgery depends on
+      message length.
+    evidence:
+      - rfc8439-poly1305-forgery
+decisions:
+  - id: poly1305-rfc8439-one-time-decision
+    scope:
+      from: poly1305-rfc8439-one-time-profile
+    status: to-confirm
+    question: What quantum forgery resistance can be substantiated for one-time Poly1305 tags?
+    resolution_needed: Assess the specified message-length and query limits, fresh key generation and classical
+      access to the verifier under a quantum attacker. A classical proof upper-bounding success does not
+      give an achievable forgery attack.
+    reason: RFC 8439 requires full tags and fresh one-time keys. Its bound for classical forgery depends on
+      message length.

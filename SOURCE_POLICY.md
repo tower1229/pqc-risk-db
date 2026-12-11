@@ -13,6 +13,13 @@ The [data contract](docs/DATA_CONTRACT.md) defines facts, evidence links and sco
 
 Blogs, search summaries, secondary databases, and AI outputs may help discover primary sources, but published claims require direct, applicable primary evidence. Preserve source maturity, original terminology, and normative distinctions (`MUST`, `MAY`, `Deprecated`, `Disallowed`, `Legacy use`, `draft`, `final`). Retain exact official titles, brief source-language quotations, and exact protocol values where needed for traceability; label any separate English translation explicitly.
 
+For a new or revised risk grade, cite an authoritative source that states the security conclusion for the
+same mechanism, property and threat model. A second source can establish that the observed configuration
+uses that exact mechanism. Apply the project criterion to the published conclusion or work factor.
+If the grade would require a new security argument, retain the documented facts and record the specific
+unresolved question as `to-confirm`. A component rating, output length or deprecation notice alone
+does not establish a protocol-level security conclusion.
+
 ## Record precise evidence
 
 Split independently correctable facts into separate groups. Keep each fact focused on what the source establishes, the conditions that matter and the supported bound with its unit. Use a decision to record the applicable criterion, complete basis and reason. See the [data contract](docs/DATA_CONTRACT.md#reviewed-yaml).

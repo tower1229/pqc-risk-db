@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-ts135206-integrity
+publisher: ETSI
+title: MILENAGE (3GPP Release 18)
+url: https://www.etsi.org/deliver/etsi_ts/135200_135299/135206/18.00.00_60/ts_135206v180000p.pdf
+document_id: ETSI TS 135 206
+document_version: V18.0.0 (Release 18)
+locator: §§3–4 and §4.1, Table 3 and extraction of 64-bit MAC-A from f1.
+accessed_at: 2026-12-11T12:29:25.742Z
+reviewed_at: 2026-12-11T12:29:25.742Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-05
