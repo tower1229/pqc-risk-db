@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: rfc7748-risk-review
+publisher: RFC Editor
+title: Elliptic Curves for Security
+url: https://www.rfc-editor.org/rfc/rfc7748.html
+document_id: RFC 7748
+document_version: Published RFC
+locator: §§4.1, 5, 6.1, 7.
+source_published_at: 2016-01
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

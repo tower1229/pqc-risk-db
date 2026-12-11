@@ -1,0 +1,91 @@
+schema_version: 0.5.0
+record_type: entity
+id: sha-1
+name: SHA-1
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: sha-1-collision-resistance
+    scope:
+      entity: sha-1
+      use: hashing
+      property: collision-resistance
+    statement: NIST IR 8547 Table 8 rates SHA-1 collision resistance below 80 classical bits and below Category 1.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+    kind: strength
+    values:
+      nist_security_category:
+        lt: 1
+        unit: category
+      classical_strength:
+        lt: 80
+        unit: bits
+  - id: sha-1-preimage-resistance
+    scope:
+      entity: sha-1
+      use: hashing
+      property: preimage-resistance
+    statement: Table 8 rates SHA-1 preimage resistance at 160 classical bits and Category 1.
+    evidence:
+      - nist-ir8547-symmetric-strengths
+    kind: resistance
+    values:
+      nist_security_category:
+        eq: 1
+        unit: category
+      classical_strength:
+        eq: 160
+        unit: bits
+  - id: sha-1-stevens-sha1-collision
+    scope:
+      entity: sha-1
+      use: hashing
+      property: collision-resistance
+    statement: Stevens and colleagues demonstrated a collision for full SHA-1.
+    evidence:
+      - stevens-sha1-collision
+  - id: sha-1-leurent-peyrin-shambles
+    scope:
+      entity: sha-1
+      use: pgp-certification
+      property: collision-resistance
+    statement: Leurent and Peyrin demonstrated a chosen-prefix SHA-1 collision and its application to PGP
+      identity certification.
+    evidence:
+      - leurent-peyrin-shambles
+decisions:
+  - id: sha-1-collision-resistance-decision
+    scope:
+      entity: sha-1
+      use: hashing
+      property: collision-resistance
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - sha-1-collision-resistance
+  - id: sha-1-preimage-resistance-decision
+    scope:
+      entity: sha-1
+      use: hashing
+      property: preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - sha-1-preimage-resistance
+    reason: The reviewed NIST category for this primitive and property meets the project’s post-quantum baseline.
+notes:
+  - scope:
+      entity: sha-1
+      use: hashing
+    statement: Collision and preimage resistance are distinct properties in Table 8.
+    facts:
+      - sha-1-collision-resistance
+      - sha-1-preimage-resistance

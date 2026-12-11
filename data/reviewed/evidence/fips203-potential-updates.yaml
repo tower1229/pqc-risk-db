@@ -6,7 +6,7 @@ title: Potential Updates (Errata) — NIST FIPS 203
 url: https://csrc.nist.gov/files/pubs/fips/203/final/docs/fips-203-potential-updates.xlsx
 document_id: FIPS 203 Potential Updates
 document_version: null
-locator: Sheet1, rows 16–17 and the statement above the table on the status of potential corrections.
+locator: "Sheet1 rows 16–17. The publisher supplies no separate revision identifier. Reviewed XLSX SHA-256: edf899c89762449f43d7713883caeefc2e4ae9ae98d5a76b339547db22cb3ac7."
 accessed_at: '2026-12-08T04:44:12Z'
 reviewed_at: '2026-12-08T04:47:30Z'
 review_status: reviewed

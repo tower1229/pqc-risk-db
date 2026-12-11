@@ -14,6 +14,7 @@ export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-c
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  'sha-1-collision-resistance-decision', 'ssh-rsa-signature-collision-weak',
   'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',
   'dsa-short-sig-r16-a-subgroup', 'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
   'ffc-dh-modp-1024-r16-a', 'ffc-dh-short-r16-a-legacy-fa', 'ffc-dh-short-r16-a-modulus', 'ffc-dh-short-r16-a-subgroup',
@@ -29,7 +30,8 @@ const alreadyWeakPaths = [
   'dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature',
 ];
 const newlyWeak = [
-  'dsa-2048-224-classical-strength-weak', 'ecdh-p224-qv', 'ecdsa-p224-qv', 'ffc-dh-2048-224-qv',
+  'sha-224-collision-resistance-decision', 'sha3-224-collision-resistance-decision',
+  'dsa-2048-224-signature-quantum-discrete-log-decision', 'ecdh-p224-qv', 'ecdsa-p224-qv', 'ffc-dh-2048-224-qv',
   'ffc-dh-modp-2048-qv', rsaDecision, 'tdea-3des-3tdea-strength-112-weak', 'tdea-3key-strength-112-weak',
 ];
 const individual = ['dsa-2048-256-strength-floor', 'dsa-3072-256-strength-floor'];

@@ -67,15 +67,45 @@ facts:
       fixed:
         L: dsa-2048-224-classical-strength
         N: dsa-2048-224-classical-strength
-decisions: []
+  - id: dsa-2048-224-signature-quantum-discrete-log
+    scope:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L: {eq: 2048, unit: bits}
+        N: {eq: 224, unit: bits}
+    statement: FIPS 186-4 §4.1 defines the DSA public key as a power of the domain generator. Solving its
+      discrete logarithm yields the signing key for this parameter set.
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+      - shor-quantum-discrete-logarithms
+    kind: quantum-attack
+decisions:
+  - id: dsa-2048-224-signature-quantum-discrete-log-decision
+    scope:
+      entity: dsa-2048-224-signature
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      when:
+        L: {eq: 2048, unit: bits}
+        N: {eq: 224, unit: bits}
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - dsa-2048-224-signature-quantum-discrete-log
+    reason: Recovery of the signing key defeats signature authenticity under the
+      stated quantum threat.
 notes:
+  - scope: {entity: dsa-2048-224-signature}
+    statement: The separate quantum assessment uses the DSA public-key equation and a quantum discrete logarithm algorithm under a CRQC premise.
+    facts: [dsa-2048-224-signature-quantum-discrete-log]
   - scope:
       entity: dsa-2048-224-signature
     statement: The L = 2048, N = 224 parameter set is rated at 112 bits of classical security strength.
-  - scope:
-      entity: dsa-2048-224-signature
-    statement: A direct CRQC quantum-vulnerability citation for DSA requires its own primary source claim outside
-      NIST IR 8547 Table 2.
   - scope:
       entity: dsa-2048-224-signature
       property: signature-authenticity

@@ -16,7 +16,7 @@ facts:
       use: key-agreement
       conditions:
         - Elliptic-curve (ECC) Diffie-Hellman and MQV schemes as specified in SP 800-56A Rev. 3.
-        - Finite-field DH and MQV schemes in SP 800-56A are a separate Table 4 row and a separate entity.
+        - Finite-field DH and MQV schemes in SP 800-56A are a separate NIST IR 8547 Table 4 row and a separate entity.
     statement: SP 800-56A Rev. 3 specifies pair-wise key-agreement schemes based on the discrete logarithm problem
       over elliptic curves, including Diffie-Hellman and MQV variations in the ECC setting. This entity covers
       that elliptic-curve family and does not include the finite-field schemes in the same Recommendation.

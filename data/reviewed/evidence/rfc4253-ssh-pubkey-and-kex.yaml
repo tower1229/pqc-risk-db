@@ -3,7 +3,7 @@ record_type: evidence
 id: rfc4253-ssh-pubkey-and-kex
 publisher: Internet Engineering Task Force
 title: "The Secure Shell (SSH) Transport Layer Protocol"
-url: https://www.rfc-editor.org/rfc/rfc4253
+url: https://www.rfc-editor.org/rfc/rfc4253.html
 document_id: RFC 4253
 document_version: Proposed Standard
 locator: §6.6 (pp. 13–15, ssh-dss and ssh-rsa public key and signature formats), §8.1 (p. 23, diffie-hellman-group1-sha1), and §8.2 (p. 23, diffie-hellman-group14-sha1).

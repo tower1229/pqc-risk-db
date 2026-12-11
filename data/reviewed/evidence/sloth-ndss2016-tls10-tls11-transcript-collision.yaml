@@ -3,10 +3,10 @@ record_type: evidence
 id: sloth-ndss2016-tls10-tls11-transcript-collision
 publisher: Network and Distributed System Security Symposium (NDSS 2016)
 title: "Transcript Collision Attacks: Breaking Authentication in TLS, IKE, and SSH"
-url: https://inria.hal.science/hal-01244855/document
+url: "https://who.paris.inria.fr/Gaetan.Leurent/files/SLOTH_NDSS16.pdf"
 document_id: doi:10.14722/ndss.2016.23418
-document_version: NDSS 2016 (HAL v1, March 2016)
-locator: Abstract (p. 1) and §V-D (Downgrading TLS 1.0-1.1 to Weak Ciphersuites using a Chosen-Prefix Transcript Collision, p. 10).
+document_version: "NDSS 2016, author-hosted conference paper"
+locator: "Abstract and §V-D, Downgrading TLS 1.0-1.1 to Weak Ciphersuites Using a Chosen-Prefix Transcript Collision."
 source_published_at: 2016-02
 accessed_at: '2026-12-09T04:26:55Z'
 reviewed_at: '2026-12-10T03:02:00Z'

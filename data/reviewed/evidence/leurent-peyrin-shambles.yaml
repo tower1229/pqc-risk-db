@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: leurent-peyrin-shambles
+publisher: USENIX / Leurent and Peyrin
+title: SHA-1 is a Shambles
+url: https://www.usenix.org/conference/usenixsecurity20/presentation/leurent
+document_id: SHA-1 is a Shambles
+document_version: 2020-08
+locator: Publication abstract, chosen-prefix collision and PGP certification application.
+source_published_at: 2020-08
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

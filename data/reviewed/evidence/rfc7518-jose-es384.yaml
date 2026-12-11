@@ -5,7 +5,7 @@ publisher: Internet Engineering Task Force (IETF)
 title: JSON Web Algorithms (JWA)
 url: https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4
 document_id: RFC 7518
-document_version: May 2015
+document_version: May 2015 (updated by RFC 9864)
 locator: §3.4, definition of ECDSA with P-384 and SHA-384 and reference to [DSS]; ES384 row of the alg table, ECDSA using P-384 and SHA-384; subsequent encoding instructions specify 384 bits each for R and S and a 96-octet result. The [DSS] reference is FIPS PUB 186-4, July 2013.
 accessed_at: 2026-12-08T11:32:35Z
 reviewed_at: 2026-12-08T11:32:35Z

@@ -6,7 +6,7 @@ title: Report on Post-Quantum Cryptography
 url: https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6
 document_id: NIST IR 8105
 document_version: April 2016 Final
-locator: §1 Introduction (printed page 1, PDF page 6), paragraphs stating that Diffie-Hellman key exchange relies on the Discrete Log Problem and that Shor's algorithm on a sufficiently powerful quantum computer efficiently solves it; Table 1 (printed page 2, PDF page 7), Finite Field Cryptography row (Purpose = Signatures, key exchange; Impact from large-scale quantum computer = No longer secure).
+locator: §1 Introduction (printed page 1, PDF page 6), paragraphs stating that Diffie-Hellman key exchange relies on the Discrete Log Problem and that Shor's algorithm on a sufficiently powerful quantum computer efficiently solves it; Table 1 (printed page 2, PDF page 7), DSA (Finite Field Cryptography) row (Purpose = Signatures, key exchange; Impact from large-scale quantum computer = No longer secure).
 source_published_at: 2016-04
 accessed_at: '2026-12-09T05:00:00Z'
 specification_status: final

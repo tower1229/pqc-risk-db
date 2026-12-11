@@ -15,7 +15,7 @@ import { parseYaml } from '../../scripts/validate-data.mjs';
 const dir = mkdtempSync(join(tmpdir(), 'pqc-p1-release-'));
 after(() => rmSync(dir, { recursive: true }));
 const root = new URL('../../', import.meta.url);
-const cli = (script, args = []) => JSON.parse(execFileSync(process.execPath, [`scripts/${script}.mjs`, ...args], { cwd: root }));
+const cli = (script, args = []) => JSON.parse(execFileSync(process.execPath, [`scripts/${script}.mjs`, ...args], { cwd: root, maxBuffer: 20 * 1024 * 1024 }));
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const json = (name, value) => {
   const path = join(dir, name);
@@ -57,7 +57,7 @@ test('P1-1 disk query explains every published exact 112-bit estimate against th
   assertPublicSnapshot(official);
   assertPublicSnapshot(trial);
   const boundary = official.criterion_checks.filter((row) => row.criterion === 'R16-A' && row.strength?.eq === 112);
-  assert.equal(boundary.length, 8);
+  assert.equal(boundary.length, 10);
   assert.ok(boundary.some((row) => row.scope.entity === 'ecdsa-p224'));
   assert.ok(boundary.some((row) => row.scope.entity === dsa));
   for (const row of boundary) {

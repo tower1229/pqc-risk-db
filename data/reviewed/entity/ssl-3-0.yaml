@@ -20,6 +20,7 @@ facts:
     statement: RFC 6101 §5.2.3.2 and RFC 7568 §4.1 specify that SSL 3.0 CBC block cipher padding is
       non-deterministic (padding bytes before padding_length are arbitrary) and is not covered by the MAC.
     evidence:
+      - poodle-google2014-ssl30-cbc
       - rfc6101-ssl30-cbc-padding
       - rfc7568-deprecating-ssl30
     kind: practical-attack

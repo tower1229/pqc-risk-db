@@ -8,7 +8,7 @@ import { auditMigration } from '../../scripts/audit-migration.mjs';
 import { assertPublicSnapshot, publicAuthorRecords, publicDataRevision, publicDataset } from '../../scripts/export-public.mjs';
 import { casesFor } from '../../scripts/lookup.mjs';
 import { assembleDataset } from '../../scripts/export-data.mjs';
-import { quantumPremise, rehearse } from '../../scripts/rehearse-release.mjs';
+import { quantumPremise, receiptFor, rehearse } from '../../scripts/rehearse-release.mjs';
 import { assertReceipt, evaluateCriterionChange } from '../../scripts/review-release.mjs';
 import { compareBound, scopeMatch } from '../../scripts/scope.mjs';
 
@@ -20,7 +20,7 @@ const exportPath = join(dir, 'public.json');
 const snapshots = new Map();
 function setup() {
   if (snapshots.size) return;
-  writeFileSync(exportPath, execFileSync(process.execPath, ['scripts/export-public.mjs'], { cwd: root }));
+  writeFileSync(exportPath, execFileSync(process.execPath, ['scripts/export-public.mjs'], { cwd: root, maxBuffer: 20 * 1024 * 1024 }));
   for (const run of rehearse(exportPath, dir)) snapshots.set(run.name, {
     before: read(run.before), after: read(run.after), receipt: read(join(dir, `${run.name}.review.json`)),
   });
@@ -181,11 +181,7 @@ test('release acceptance detects missing cases, dangling references and stale ev
   const configuration = docs.find((doc) => doc.record.id === 'dsa-2048-224-signature');
   configuration.record.decisions = [];
   const coherentButIncomplete = publicDataset(assembleDataset(docs, { criteria: after.criteria, methodologyRevision: after.release.methodology_revision }));
-  const withoutCase = structuredClone(receipt);
-  withoutCase.to = coherentButIncomplete.release;
-  withoutCase.inventory.decisions.after--;
-  withoutCase.inventory.decisions.union--;
-  withoutCase.changes = withoutCase.changes.filter((row) => row.id !== 'dsa-2048-224-classical-strength-weak');
+  const withoutCase = receiptFor(before, coherentButIncomplete, 'Review the changed threshold.');
   assert.throws(() => assertReceipt(before, coherentButIncomplete, withoutCase), /newly settled fact lacks a decision/);
 });
 

@@ -34,8 +34,7 @@ facts:
       conditions:
         - Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.
         - The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function.
-    statement: IR 8547 Table 3 assigns LMS/HSS parameter sets with SHA-256/192 or SHAKE256/192 a classical
-      security strength of 192 bits and NIST security category 3.
+    statement: "IR 8547 Table 3 assigns LMS/HSS parameter sets with SHA-256/192 or SHAKE256/192 a classical security strength of 192 bits and NIST security category 3. SP 800-208 defines the approved stateful signature constructions and hash parameter scope used for this table lookup."
     evidence:
       - nist-ir8547-pq-signatures-table3-stateful-hbs
       - nist-sp800-208-scope-and-applications

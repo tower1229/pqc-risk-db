@@ -5,7 +5,7 @@ publisher: Internet Engineering Task Force (IETF)
 title: Prohibiting Secure Sockets Layer (SSL) Version 2.0
 url: https://www.rfc-editor.org/rfc/rfc6176.txt
 document_id: RFC 6176
-document_version: March 2011
+document_version: March 2011 (updated by RFC 8996)
 locator: §2 (SSL 2.0 Deficiencies, p. 2) and §3 (Changes to TLS, p. 3).
 source_published_at: 2011-03
 accessed_at: '2026-12-09T04:26:08Z'

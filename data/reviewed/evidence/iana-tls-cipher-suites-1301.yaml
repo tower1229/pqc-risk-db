@@ -6,7 +6,7 @@ title: Transport Layer Security (TLS) Parameters
 url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
 document_id: TLS Cipher Suites
 document_version: null
-locator: TLS Cipher Suites table, row with Value 0x13,0x01. In the official XML, registry[@id="tls-parameters-4"]/record[value="0x13,0x01"] has date="2018-05-29" and updated="2025-08-12". The earlier snapshot recorded the group Last Updated value of 2026-11-05.
+locator: TLS Cipher Suites table, row with Value 0x13,0x01. In the official XML, registry[@id="tls-parameters-4"]/record[value="0x13,0x01"] has date="2018-05-29" and updated="2025-08-12". The earlier snapshot recorded the root registry Last Updated value of 2026-11-05.
 accessed_at: '2026-12-08T04:44:12Z'
 reviewed_at: '2026-12-08T04:47:30Z'
 review_status: reviewed

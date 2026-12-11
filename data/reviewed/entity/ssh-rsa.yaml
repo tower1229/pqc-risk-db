@@ -1,0 +1,49 @@
+schema_version: 0.5.0
+record_type: entity
+id: ssh-rsa
+name: ssh-rsa
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: ssh-rsa-signature-collision
+    scope:
+      entity: ssh-rsa
+      use: digital-signature
+      property: collision-resistance
+      protocol: SSH
+      conditions:
+        - The negotiated signature algorithm is ssh-rsa. Observing the public key encoding alone is
+          insufficient.
+    kind: strength
+    valuation: source-estimate
+    statement: RFC 4253 §6.6 specifies SHA-1 in ssh-rsa signatures. NIST SP 800-57 Part 1 Rev. 5 Table 3
+      footnote 74 rates SHA-1 below 80 bits for digital signatures depending on collision resistance. RFC
+      8332 §§2–3 allows the same RSA key encoding with SHA-2 signatures.
+    values:
+      classical_strength:
+        lt: 80
+        unit: bits
+    evidence:
+      - rfc4253-ssh-pubkey-and-kex
+      - rfc8332-rsa-key-format
+      - nist-sp800-57pt1r5-sha1-signature-strength
+decisions:
+  - id: ssh-rsa-signature-collision-weak
+    scope:
+      entity: ssh-rsa
+      use: digital-signature
+      property: collision-resistance
+      protocol: SSH
+      conditions:
+        - The negotiated signature algorithm is ssh-rsa. Observing the public key encoding alone is
+          insufficient.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - ssh-rsa-signature-collision

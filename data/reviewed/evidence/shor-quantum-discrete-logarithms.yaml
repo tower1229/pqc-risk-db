@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: shor-quantum-discrete-logarithms
+publisher: Peter W. Shor
+title: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer
+url: https://arxiv.org/abs/quant-ph/9508027
+document_id: arXiv:quant-ph/9508027
+document_version: Revised 1996
+locator: Abstract and discrete logarithms section.
+source_published_at: 1995-08
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -6,7 +6,7 @@ title: "Digital Signature Standard (DSS)"
 url: https://doi.org/10.6028/NIST.FIPS.186-5
 document_id: FIPS PUB 186-5
 document_version: Final
-locator: §4 (printed p. 16, PDF p. 25, DSA no longer approved for generation), §5.1 (printed p. 16, PDF p. 25, RSA even modulus >= 2048 bits), and §6.1 Table 1 (printed pp. 20–21, PDF pp. 29–30, ECDSA len(n) >= 224 bits).
+locator: §4 (printed p. 16, PDF p. 25, DSA no longer approved for generation), §5.1 (printed p. 16, PDF p. 25, RSA modulus with even bit length >= 2048), and §6.1 Table 1 (printed pp. 20–21, PDF pp. 29–30, ECDSA len(n) >= 224 bits).
 source_published_at: '2023-02-03'
 accessed_at: '2026-12-09T04:25:00Z'
 specification_status: final

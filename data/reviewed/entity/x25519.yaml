@@ -1,0 +1,39 @@
+schema_version: 0.5.0
+record_type: entity
+id: x25519
+name: X25519
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: x25519-ecdh
+    scope:
+      entity: x25519
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+    statement: RFC 7748 specifies X25519 Diffie-Hellman over Curve25519 at approximately the 128-bit classical
+      level. A quantum discrete logarithm algorithm applied to the public group elements defeats the
+      shared-secret assumption.
+    evidence:
+      - rfc7748-risk-review
+      - proos-zalka-ecdlp
+    kind: quantum-attack
+decisions:
+  - id: x25519-ecdh-decision
+    scope:
+      entity: x25519
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - x25519-ecdh
+    reason: A quantum adversary able to solve the group discrete logarithm can reconstruct the Diffie-Hellman
+      secret.

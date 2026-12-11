@@ -3,7 +3,7 @@ record_type: evidence
 id: rfc2409-oakley-group2
 publisher: Internet Engineering Task Force
 title: "The Internet Key Exchange (IKE)"
-url: https://www.rfc-editor.org/rfc/rfc2409
+url: https://www.rfc-editor.org/rfc/rfc2409.html
 document_id: RFC 2409
 document_version: Proposed Standard (obsoleted by RFC 4306; group definition referenced by RFC 4253)
 locator: §6.2 (p. 22, Second Oakley Group, 1024-bit MODP prime and generator 2).

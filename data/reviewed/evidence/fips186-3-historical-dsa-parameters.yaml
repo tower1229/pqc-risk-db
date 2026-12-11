@@ -1,0 +1,14 @@
+schema_version: 0.5.0
+record_type: evidence
+id: fips186-3-historical-dsa-parameters
+publisher: National Institute of Standards and Technology
+title: Digital Signature Standard (DSS)
+url: https://csrc.nist.gov/files/pubs/fips/186-3/final/docs/fips_186-3.pdf
+document_id: FIPS 186-3
+document_version: June 2009
+locator: "Section 4.2, Selection of Parameter Sizes and Hash Functions for DSA: (1024, 160) parameter pair."
+accessed_at: '2026-12-11T07:49:03+00:00'
+reviewed_at: '2026-12-11T07:49:03+00:00'
+review_status: reviewed
+specification_status: withdrawn
+license_note: Project-authored locator to an archived U.S. government standard.

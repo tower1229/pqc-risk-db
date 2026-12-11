@@ -72,7 +72,7 @@ facts:
       entity: jose-ps384
       use: digital-signature
       protocol: JWS
-    statement: PS384 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
+    statement: "RFC 9864 §6.1 discusses the variability of RSA key sizes. The PS384 identifier alone does not supply the modulus. For an RSA public JWK, RFC 7518 §6.3.1.1 defines n as the modulus value."
     evidence:
       - rfc9864-rsa-signing
       - rfc7518-jose-ps

@@ -3,7 +3,7 @@ record_type: evidence
 id: rfc4419-ssh-dh-group-exchange
 publisher: Internet Engineering Task Force
 title: "Diffie-Hellman Group Exchange for the Secure Shell (SSH) Transport Layer Protocol"
-url: https://www.rfc-editor.org/rfc/rfc4419
+url: https://www.rfc-editor.org/rfc/rfc4419.html
 document_id: RFC 4419
 document_version: Proposed Standard
 locator: §1 (pp. 1–2) and §3 (pp. 2–3, Diffie-Hellman Group and Key Exchange negotiation of min, n, max and server-selected safe prime p and generator g).

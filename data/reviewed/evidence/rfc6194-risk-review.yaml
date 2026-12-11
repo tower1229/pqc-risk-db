@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: rfc6194-risk-review
+publisher: RFC Editor
+title: Security Considerations for the SHA-0 and SHA-1 Message-Digest Algorithms
+url: https://www.rfc-editor.org/rfc/rfc6194.html
+document_id: RFC 6194
+document_version: Published RFC
+locator: §3.3 HMAC-SHA-1.
+source_published_at: 2011-03
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

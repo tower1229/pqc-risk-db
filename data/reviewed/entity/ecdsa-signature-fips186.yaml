@@ -64,9 +64,7 @@ facts:
         - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation
           memorandum excludes national security systems.
         - System migration milestone for digital signatures.
-    statement: For priority migration relevant to ECDSA signatures, EO 14412 directs OMB to issue guidance that
-      requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum
-      digital signatures by 2031-12-31, inclusive.
+    statement: "For priority migration relevant to ECDSA signatures, EO 14412 directs OMB to issue guidance that requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum digital signatures by 2031-12-31, inclusive. OMB M-26-15 §3.D separately describes a 2031 signature migration phase using advisory language."
     evidence:
       - eo14412-priority-signatures
       - omb-m2615-signature-phase

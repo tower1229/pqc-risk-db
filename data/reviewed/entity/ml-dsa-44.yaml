@@ -96,7 +96,7 @@ facts:
           ge: 128
           lt: 192
           unit: bits
-    statement: NIST gives security category 1 for ML-DSA-44 under the stated conditions.
+    statement: "FIPS 204 Table 1 identifies ML-DSA-44 at Category 2. IR 8547 Table 3 footnote 2 assigns Category 1 under the narrower random-bit-generator condition recorded here."
     evidence:
       - fips204-signature-parameter-sets
       - nist-ir8547-pq-signatures-table3

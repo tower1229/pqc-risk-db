@@ -46,9 +46,7 @@ facts:
         block_size:
           eq: 64
           unit: bits
-    statement: NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an
-      estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply
-      to different constructions.
+    statement: "NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply to different constructions. SP 800-67 Rev. 2 defines the TDEA construction, its key bundle and 64-bit block size."
     evidence:
       - nist-sp800-57pt1r5-symmetric-strength
       - nist-sp800-67r2-tdea-specification
@@ -98,13 +96,7 @@ facts:
           volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable
           plaintext blocks.
-    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a
-      practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies
-      over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable
-      plaintext is present. While ciphertext collisions arise at the 64-bit block birthday scale (~2^32
-      blocks, about 32 GiB), their §4.5 HTTPS recovery setup had an expected transfer volume of about 785 GB
-      (~2^36.6 blocks) and experimentally recovered a two-block cookie from a 610 GB trace; neither 32 GiB nor
-      those demonstration volumes are universal recovery thresholds.
+    statement: "Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable plaintext is present. While ciphertext collisions arise at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.5 HTTPS recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally recovered a two-block cookie from a 610 GB trace; neither 32 GiB nor those demonstration volumes are universal recovery thresholds. SP 800-67 Rev. 2 defines the TDEA construction, its key bundle and 64-bit block size."
     evidence:
       - bhargavan-leurent-2016-sweet32
       - nist-sp800-67r2-tdea-specification
@@ -129,6 +121,7 @@ facts:
       measurements for SSH or IPsec, and note that frequent rekeying well below 2^32 64-bit blocks mitigates
       the birthday-bound attack.
     evidence:
+      - nist-sp800-67r2-tdea-specification
       - bhargavan-leurent-2016-sweet32
   - id: tdea-3key-sp800131ar2-deprecated
     scope:

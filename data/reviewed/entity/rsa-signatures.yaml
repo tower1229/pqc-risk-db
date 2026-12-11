@@ -121,6 +121,15 @@ facts:
       - nist-ir8547-signatures
       - nist-ir8105-rsa-signatures
     kind: quantum-attack
+  - id: rsa-signatures-weis-rsa896
+    scope:
+      entity: rsa-signatures
+      use: factoring-benchmark
+      property: modulus-factorization
+    statement: Weis reports factoring the RSA-896 challenge modulus in September 2026. The experiment measures
+      that modulus and does not measure the cost of factoring RSA-1024.
+    evidence:
+      - weis-rsa896
 decisions:
   - id: rsa-short-sig-r16-a
     scope:

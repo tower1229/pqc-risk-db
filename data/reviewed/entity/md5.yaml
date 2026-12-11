@@ -110,7 +110,32 @@ facts:
       provide sufficient reason to eliminate MD5 in such applications.
     evidence:
       - rfc6151-md5-security-considerations
+  - id: md5-cwi-flame-collision
+    scope:
+      entity: md5
+      use: code-signing-certificate
+      property: certificate-authenticity
+      conditions:
+        - The documented Flame certificate issuance and validation conditions apply.
+    statement: CWI reports forensic evidence of a chosen-prefix MD5 collision in the Flame certificate forgery
+      involving the Microsoft update trust chain.
+    evidence:
+      - cwi-flame-collision
+    kind: practical-attack
 decisions:
+  - id: md5-flame-certificate-forgery
+    scope:
+      entity: md5
+      use: code-signing-certificate
+      property: certificate-authenticity
+      conditions:
+        - The documented Flame certificate issuance and validation conditions apply.
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - md5-cwi-flame-collision
+    reason: The documented forgery defeated certificate authenticity in the affected trust chain.
   - id: md5-signature-r16-a
     scope:
       entity: md5
@@ -186,9 +211,7 @@ notes:
       signature classifications.
   - scope:
       entity: md5
-    statement: Non-signature collision-dependent uses such as APOP challenge-response (mentioned in RFC 6151 §2.1
-      via Leurent 2007) and Flame (2012) code-signing analysis are outside this record's primary evidence
-      scope and require separate primary-source collection if needed.
+    statement: The Flame certificate forgery has separate forensic evidence. The APOP challenge-response case mentioned by RFC 6151 §2.1 requires its own primary-source review.
   - scope:
       entity: md5
       use: unspecified

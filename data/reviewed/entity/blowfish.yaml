@@ -45,14 +45,7 @@ facts:
           volumes are universal recovery thresholds).
         - Repeated transmission of a target secret (such as HTTP BasicAuth credentials) alongside known or
           predictable plaintext blocks.
-    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.2, §4.4) demonstrated a practical
-      CBC ciphertext-collision attack compromising confidentiality of repeated HTTP BasicAuth credentials over
-      an OpenVPN tunnel using Blowfish-CBC without frequent rekeying (demonstrated in pre-shared-key mode, and
-      analyzed for OpenVPN TLS mode when high traffic crosses infrequent rekey intervals). While ciphertext
-      collisions begin at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.4 OpenVPN
-      recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally
-      recovered the 16-byte token after 705 GB; neither 32 GiB nor those demonstration volumes are universal
-      recovery thresholds.
+    statement: "Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.2, §4.4) demonstrated a practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTP BasicAuth credentials over an OpenVPN tunnel using Blowfish-CBC without frequent rekeying (demonstrated in pre-shared-key mode, and analyzed for OpenVPN TLS mode when high traffic crosses infrequent rekey intervals). While ciphertext collisions begin at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.4 OpenVPN recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally recovered the 16-byte token after 705 GB; neither 32 GiB nor those demonstration volumes are universal recovery thresholds. Schneier specifies the 64-bit block size of the Blowfish primitive used in the demonstrated construction."
     evidence:
       - bhargavan-leurent-2016-sweet32
       - schneier-1994-blowfish-specification

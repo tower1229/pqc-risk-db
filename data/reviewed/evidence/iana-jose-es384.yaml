@@ -6,7 +6,7 @@ title: JSON Object Signing and Encryption (JOSE)
 url: https://www.iana.org/assignments/jose/jose.xml
 document_id: JSON Web Signature and Encryption Algorithms
 document_version: null
-locator: registry[@id="web-signature-encryption-algorithms"]/record[value="ES384"]. The row has date="2015-01-23" and updated="2015-01-30", with description ECDSA using P-384 and SHA-384, usage alg, requirements Optional, reference RFC 7518 section 3.4, and analysis n/a. The group date is 2026-11-16 in the updated child element and is separate from the row attribute.
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="ES384"]. The row has date="2015-01-23" and updated="2015-01-30", with description ECDSA using P-384 and SHA-384, usage alg, requirements Optional, reference RFC 7518 section 3.4, and analysis n/a. The root registry date is 2026-11-16 in the updated child element and is separate from the row attribute.
 accessed_at: 2026-12-08T11:32:35Z
 reviewed_at: 2026-12-08T11:32:35Z
 review_status: reviewed

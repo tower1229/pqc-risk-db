@@ -3,7 +3,7 @@ record_type: evidence
 id: rfc3526-modp-group14
 publisher: Internet Engineering Task Force
 title: "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)"
-url: https://www.rfc-editor.org/rfc/rfc3526
+url: https://www.rfc-editor.org/rfc/rfc3526.html
 document_id: RFC 3526
 document_version: Proposed Standard
 locator: §3 (p. 3, 2048-bit MODP Group assigned id 14, prime and generator 2).

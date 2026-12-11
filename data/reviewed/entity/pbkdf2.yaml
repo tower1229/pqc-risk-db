@@ -1,0 +1,33 @@
+schema_version: 0.5.0
+record_type: entity
+id: pbkdf2
+name: PBKDF2
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T06:53:12.730Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: pbkdf2-definition
+    scope:
+      entity: pbkdf2
+      use: password-based-key-derivation
+      property: derived-key-secrecy
+    statement: RFC 8018 §5.2 parameterizes PBKDF2 by password, salt, iteration count, output length and PRF.
+      Appendix A.2 specifies HMAC-SHA-1 as the default PRF for its ASN.1 parameters.
+    evidence:
+      - rfc8018-risk-review
+  - id: pbkdf2-hmac-md5-evidence-limit
+    scope:
+      entity: pbkdf2
+      use: password-based-key-derivation
+      property: derived-key-secrecy
+      conditions:
+        - The selected PRF is HMAC-MD5.
+    statement: RFC 6151 §2.3 leaves the practical effect of the cited distinguishing result on HMAC-MD5 as a
+      PRF unresolved. A signature collision result alone does not establish compromise of derived keys.
+    evidence:
+      - rfc6151-md5-security-considerations
+decisions: []

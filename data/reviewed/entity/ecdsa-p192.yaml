@@ -97,8 +97,7 @@ facts:
           unit: bits
       conditions:
         - Verification of previously generated ECDSA signatures on P-192 under NIST SP 800-131A Rev. 2 Table 2.
-    statement: NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) allow ECDSA signature verification
-      with 160 <= len(n) < 224 bits, explicitly naming P-192, for legacy use only.
+    statement: "NIST SP 800-131A Rev. 2 §3 Table 2 and accompanying text (p. 10) allow ECDSA signature verification with 160 <= len(n) < 224 bits, explicitly naming P-192, for legacy use only. SP 800-186 §3.2.1.1 identifies the P-192 domain parameters to which this verification policy applies."
     evidence:
       - nist-sp800-131ar2-table2-digital-signatures
       - nist-sp800-186-p192-p224

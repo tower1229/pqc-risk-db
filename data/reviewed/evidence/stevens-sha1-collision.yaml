@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: stevens-sha1-collision
+publisher: CWI / Stevens et al.
+title: The first collision for full SHA-1
+url: https://ir.cwi.nl/pub/26763
+document_id: The first collision for full SHA-1
+document_version: 2017-08
+locator: Publication abstract.
+source_published_at: 2017-08
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

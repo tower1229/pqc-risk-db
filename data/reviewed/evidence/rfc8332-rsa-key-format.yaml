@@ -1,0 +1,15 @@
+schema_version: 0.5.0
+record_type: evidence
+id: rfc8332-rsa-key-format
+publisher: RFC Editor
+title: Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol
+url: https://www.rfc-editor.org/rfc/rfc8332.html
+document_id: RFC 8332
+document_version: Published RFC
+locator: §§2–3, public key format and RSA signature algorithms.
+source_published_at: 2018-03
+accessed_at: 2026-12-11T06:53:12.730Z
+reviewed_at: 2026-12-11T06:53:12.730Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

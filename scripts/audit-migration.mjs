@@ -139,7 +139,13 @@ export function auditMigration(snapshot, legacy = legacyRecords(), ledger = migr
   const errors = [];
   for (const source of legacy.evidence) {
     const current = maps.evidence.get(source.id);
-    required(current && same(current, publicEvidence(source)),
+    const expected = publicEvidence(source);
+    const corrections = ledger.evidence_corrections?.[source.id] ?? {};
+    for (const [field, change] of Object.entries(corrections)) {
+      required(same(expected[field], change.before) && change.reason, `invalid evidence correction at ${source.id}/${field}`);
+      expected[field] = change.after;
+    }
+    required(current && same(current, expected),
       `evidence removed or changed at ${source.id}`);
   }
   for (const previous of legacy.entities) {
