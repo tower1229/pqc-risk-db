@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8017-rsaes-oaep-encryption
+publisher: RFC Editor
+title: "PKCS #1: RSA Cryptography Specifications Version 2.2"
+url: https://www.rfc-editor.org/rfc/rfc8017.html
+document_id: RFC 8017
+document_version: Published RFC
+locator: §§5.1, 7.1 and Appendix A.2.1, RSA encryption and decryption primitives, OAEP operations and parameters.
+source_published_at: 2016-11
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,70 @@
+schema_version: 0.6.0
+record_type: entity
+id: elgamal
+name: ElGamal
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:55:47.640Z
+  reviewer: Codex primary-source review
+identifiers: []
+facts:
+  - id: elgamal-definition
+    scope:
+      entity: elgamal
+    statement: OpenPGP describes finite-field Elgamal encryption of a session key. The recipient public key is a
+      power of the group generator and the corresponding private exponent is used for decryption.
+    evidence:
+      - rfc9580-elgamal-encryption
+    kind: definition
+  - id: elgamal-openpgp-ffc
+    scope:
+      entity: elgamal
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: OpenPGP
+      when:
+        public_key_algorithm: Elgamal (Encrypt-Only)
+      conditions:
+        - A valid large finite-field group and recipient public key are available with the encrypted session
+          key.
+      threat: CRQC running Shor’s algorithm
+    statement: For the finite-field Elgamal PKESK, a quantum discrete-logarithm solver recovers the recipient
+      private exponent from the public group elements. This enables decryption of the recorded session key.
+    evidence:
+      - rfc9580-elgamal-encryption
+      - shor-quantum-discrete-logarithms
+    kind: quantum-attack
+  - id: elgamal-openpgp-policy
+    scope:
+      entity: elgamal
+      protocol: OpenPGP
+    statement: RFC 9580 prohibits generating Elgamal keys and encrypting with them. On legacy decryption it
+      recommends a deprecation warning.
+    evidence:
+      - rfc9580-elgamal-encryption
+    kind: policy
+decisions:
+  - id: elgamal-openpgp-ffc-decision
+    scope:
+      from: elgamal-openpgp-ffc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The recovered private exponent suffices to decrypt the Elgamal-encrypted session key in the
+      specified OpenPGP packet.
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 9580 (2024-07)
+    scope:
+      entity: elgamal
+      protocol: OpenPGP
+    original_status: MUST NOT generate keys or encrypt using Elgamal. Legacy decryption SHOULD generate a
+      deprecation warning.
+    facts:
+      - elgamal-openpgp-policy
+notes:
+  - scope:
+      entity: elgamal
+    statement: Other ElGamal constructions, signatures and classic strength of undersized or malformed group
+      parameters require separate evidence.

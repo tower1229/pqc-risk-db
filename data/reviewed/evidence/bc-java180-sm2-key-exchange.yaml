@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bc-java180-sm2-key-exchange
+publisher: The Bouncy Castle Project
+title: SM2KeyExchange.java
+url: https://github.com/bcgit/bc-java/blob/r1rv80/core/src/main/java/org/bouncycastle/crypto/agreement/SM2KeyExchange.java
+document_id: bc-java SM2KeyExchange
+document_version: r1rv80
+locator: SM2KeyExchange class, init, calculateKey, calculateU, kdf and getZ. Static and ephemeral public key
+  derivations and final KDF inputs.
+accessed_at: 2026-12-11T11:09:55.321Z
+reviewed_at: 2026-12-11T11:09:55.321Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original implementation.

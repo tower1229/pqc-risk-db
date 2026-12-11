@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: libsodium-argon2id-default
+publisher: libsodium
+title: The pwhash* API
+url: https://doc.libsodium.org/password_hashing/default_phf
+document_id: The pwhash* API
+document_version: null
+locator: Notes, paragraph identifying the default since version 1.0.15.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

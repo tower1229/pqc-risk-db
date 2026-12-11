@@ -1,0 +1,106 @@
+schema_version: 0.6.0
+record_type: entity
+id: rc2
+name: RC2
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:51:45.168Z
+  reviewer: Codex source review (independent calibration)
+specification_status: final
+identifiers: []
+facts:
+  - id: rc2-key-expansion-definition
+    scope:
+      entity: rc2
+    kind: definition
+    statement: RC2 is a 64-bit block cipher. Its key expansion uses both the supplied key bytes and a separate
+      effective key length in bits.
+    evidence:
+      - rfc2268-rc2-effective-key
+  - id: rc2-parameter-version-definition
+    scope:
+      entity: rc2
+    kind: definition
+    statement: In the RFC 8018 RC2-CBC-Pad ASN.1 parameter sequence, versions 160, 120 and 58 encode 40, 64 and
+      128 effective bits respectively. An omitted version in a parsed sequence denotes 32 effective bits. A
+      missing observation does not identify an omitted field.
+    evidence:
+      - rfc8018-rc2-cbc-parameters
+  - id: rc2-short-effective-key-strength
+    scope:
+      entity: rc2
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        effective_key_length:
+          ge: 1
+          lt: 112
+          unit: bits
+    kind: strength
+    statement: RFC 2268 bounds the expanded key search space by the smaller of the input-key space and the space
+      allowed by the effective length T1. For 1 through 111 effective bits, classical strength is strictly
+      below 112 bits.
+    evidence:
+      - rfc2268-rc2-effective-key
+      - nist-sp800-57pt1r5-symmetric-strength
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    valuation: project-inference
+  - id: rc2-short-input-key-strength
+    scope:
+      entity: rc2
+      use: symmetric-encryption
+      property: key-search-resistance
+      when:
+        input_key_length:
+          ge: 1
+          le: 13
+          unit: bytes
+    kind: strength
+    statement: The T-byte source key in RFC 2268 bounds the key space by 2^(8T), even when T1 is unknown or
+      greater than 8T. An actual input key of one to thirteen bytes bounds classical strength by 104 bits.
+    evidence:
+      - rfc2268-rc2-effective-key
+      - nist-sp800-57pt1r5-symmetric-strength
+    values:
+      classical_strength:
+        le: 104
+        unit: bits
+    valuation: project-inference
+decisions:
+  - id: rc2-short-effective-key-decision
+    scope:
+      entity: rc2
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        effective_key_length:
+          ge: 1
+          lt: 112
+          unit: bits
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - rc2-short-effective-key-strength
+    reason: The effective key space bounds exhaustive-search cost. {{comparison}}
+  - id: rc2-short-input-key-decision
+    scope:
+      entity: rc2
+      use: symmetric-encryption
+      property: key-search-resistance
+      when:
+        input_key_length:
+          ge: 1
+          le: 13
+          unit: bytes
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - rc2-short-input-key-strength
+    reason: The observed source-key byte length bounds the key space independently of the effective length
+      setting. {{comparison}}

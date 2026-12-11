@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: wang-2005-md4-collisions
+publisher: Springer
+title: Cryptanalysis of the Hash Functions MD4 and RIPEMD
+url: https://doi.org/10.1007/11426639_1
+document_id: 10.1007/11426639_1
+document_version: EUROCRYPT 2005 proceedings
+locator: Abstract, MD4 collision result; full MD4 example collision in the paper.
+source_published_at: "2005"
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

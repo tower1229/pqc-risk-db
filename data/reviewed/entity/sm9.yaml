@@ -1,0 +1,32 @@
+schema_version: 0.6.0
+record_type: entity
+id: sm9
+name: SM9
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: sm9-definition
+    kind: definition
+    scope:
+      entity: sm9
+      use: public-key-encryption
+    statement: ISO/IEC 18033-5:2015 Amendment 1 specifies an SM9 mechanism within the standard for identity-based
+      ciphers.
+    evidence:
+      - iso18033-5-sm9-mechanism
+  - id: sm9-gmssl-sm9-encrypt-api
+    kind: definition
+    scope:
+      entity: sm9
+      use: public-key-encryption
+      when:
+        implementation: GmSSL v3.1.1
+    statement: GmSSL declares sm9_encrypt with an encryption master key and recipient identity among its inputs.
+    evidence:
+      - gmssl-sm9-encrypt-api
+decisions: []

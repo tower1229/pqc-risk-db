@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc3713-catalog
+publisher: RFC Editor
+title: A Description of the Camellia Encryption Algorithm
+url: https://www.rfc-editor.org/rfc/rfc3713.html
+document_version: RFC 3713
+locator: §1 Introduction
+source_published_at: 2004-04
+document_id: RFC 3713
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

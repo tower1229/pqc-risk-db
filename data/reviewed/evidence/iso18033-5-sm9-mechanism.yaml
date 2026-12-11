@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iso18033-5-sm9-mechanism
+publisher: ISO/IEC
+title: "Information technology — Security techniques — Encryption algorithms — Part 5: Identity-based ciphers
+  — Amendment 1: SM9 mechanism"
+url: https://www.iso.org/standard/78751.html
+document_id: ISO/IEC 18033-5:2015/Amd 1:2021
+document_version: Amendment 1:2021
+locator: Catalogue entry title and document designation (identity-based cipher amendment).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2021-02

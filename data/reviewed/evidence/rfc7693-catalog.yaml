@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7693-catalog
+publisher: RFC Editor
+title: The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)
+url: https://www.rfc-editor.org/rfc/rfc7693.html
+document_version: RFC 7693
+locator: §§1–2.1, parameter table
+source_published_at: 2015-11
+document_id: RFC 7693
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

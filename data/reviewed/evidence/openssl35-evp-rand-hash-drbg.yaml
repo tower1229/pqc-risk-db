@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-evp-rand-hash-drbg
+publisher: OpenSSL Project
+title: EVP_RAND-HASH-DRBG
+url: https://docs.openssl.org/3.5/man7/EVP_RAND-HASH-DRBG/
+document_version: OpenSSL 3.5
+locator: DESCRIPTION and Supported parameters, digest
+document_id: EVP_RAND-HASH-DRBG
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ascon-c-aead128-implementation
+publisher: Ascon Team
+title: ascon-c
+url: https://github.com/ascon/ascon-c
+document_id: ascon-c
+document_version: null
+locator: README, Reference implementations, Ascon-AEAD128 directory.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

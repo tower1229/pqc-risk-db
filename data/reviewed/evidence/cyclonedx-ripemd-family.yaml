@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: cyclonedx-ripemd-family
+publisher: OWASP CycloneDX
+title: Cryptography Registry
+url: https://cyclonedx.org/registry/cryptography/
+document_id: CycloneDX cryptography registry
+document_version: Algorithm catalogue snapshot 2026-02-24
+locator: Algorithms table, RIPEMD family, hash naming template
+accessed_at: 2026-12-11T11:01:48.995Z
+reviewed_at: 2026-12-11T11:01:48.995Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored summary referencing a registry row.

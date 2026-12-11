@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: barkan-biham-keller-gsm-a5
+publisher: Elad Barkan, Eli Biham and Nathan Keller
+title: Instant Ciphertext-Only Cryptanalysis of GSM Encrypted Communication
+url: https://u.math.biu.ac.il/~nkeller/biham_gsm.pdf
+document_id: CRYPTO 2003, LNCS 2729
+document_version: Conference paper
+locator: §§2, 4.1 and 6, common GSM session key and use of A5/1 for GSM air-interface encryption.
+source_published_at: "2003"
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

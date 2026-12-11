@@ -14,16 +14,19 @@ export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-c
 export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
 
 const alreadyWeak = [
+  'a5-1-gsm-session-key-decision', 'cast5-short-key-decision', 'pbes1-cipher-key-bound-decision', 'rsaes-oaep-rsa1024-decision',
   'sha-1-collision-resistance-decision', 'ssh-rsa-signature-collision-weak',
   'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',
   'dsa-short-sig-r16-a-subgroup', 'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
   'ffc-dh-modp-1024-r16-a', 'ffc-dh-short-r16-a-legacy-fa', 'ffc-dh-short-r16-a-modulus', 'ffc-dh-short-r16-a-subgroup',
   'md5-signature-r16-a', 'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
+  'rc2-short-effective-key-decision', 'rc2-short-input-key-decision', 'md4-unrestricted-preimage-decision',
   'rsa-short-sig-r16-a', 'sha1-signature-r16-a', 'ssh-kex-gex-sha1-method-r16-a',
   'ssh-kex-group14-sha1-method-r16-a', 'tdea-2key-r16-a', 'tdea-3des-2tdea-r16-a',
   'tls10-handshake-integrity-r16-a', 'tls11-handshake-integrity-r16-a', 'tls-dhe-export-r16-a', 'tls-rsa-export-r16-a',
 ];
 const alreadyWeakPaths = [
+  'rc2-short-effective-key-decision@rc2-40-cbc-effective-length',
   ...[...josePaths, ...generalSignaturePaths, 'rsa-1024-signature-rsa-binding'].map((path) => `rsa-short-sig-r16-a@${path}`),
   'ssh-kex-gex-sha1-method-r16-a@ssh-dh-group-exchange-sha1-binds-ssh-kex-gex-sha1-method',
   'ssh-kex-group14-sha1-method-r16-a@ssh-dh-group14-sha1-binds-ssh-kex-group14-sha1-method',
@@ -31,6 +34,7 @@ const alreadyWeakPaths = [
   'sha1-signature-r16-a@rsassa-pkcs1-v1-5-sha1-collision-binding',
 ];
 const newlyWeak = [
+  'rsaes-oaep-rsa2048-decision',
   'sha-224-collision-resistance-decision', 'sha3-224-collision-resistance-decision',
   'dsa-2048-224-signature-quantum-discrete-log-decision', 'ecdh-p224-qv', 'ecdsa-p224-qv', 'ffc-dh-2048-224-qv',
   'ffc-dh-modp-2048-qv', rsaDecision, 'tdea-3des-3tdea-strength-112-weak', 'tdea-3key-strength-112-weak',
@@ -45,7 +49,8 @@ const threshold = {
 const evidence = { direct: [rsaDecision], projected: rsa2048Projections, individual: [] };
 export const expectedReviews = {
   '01-scope': {
-    direct: ['rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
+    direct: ['rsaes-oaep-rsa1024-decision', 'rsaes-oaep-rsa1024-crqc-verdict',
+      'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
       'rsa-1024-key-establishment-crqc-verdict', 'rsa-sub2048-key-establishment-crqc-verdict'],
     projected: [],
     individual: [],

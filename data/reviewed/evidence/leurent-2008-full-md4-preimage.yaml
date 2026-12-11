@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: leurent-2008-full-md4-preimage
+publisher: Gaëtan Leurent / IACR FSE
+title: MD4 is Not One-Way
+url: https://www.iacr.org/archive/fse2008/50860419/50860419.pdf
+document_id: FSE 2008, LNCS 5086, pp. 412–428
+document_version: Published proceedings
+locator: Abstract and §1.1 (Our results), full MD4 preimages with unrestricted message length and substantial memory.
+source_published_at: "2008"
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

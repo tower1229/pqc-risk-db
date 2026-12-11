@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: ctr-drbg
+name: CTR_DRBG
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: ctr-drbg-nist-sp800-90ar1-ctr-drbg
+    scope:
+      entity: ctr-drbg
+    statement: SP 800-90A Rev. 1 defines CTR_DRBG using a block cipher in counter mode and specifies separate
+      instantiation, reseeding and output-generation procedures.
+    evidence:
+      - nist-sp800-90ar1-ctr-drbg
+    kind: definition
+  - id: ctr-drbg-openssl35-evp-rand-ctr-drbg
+    scope:
+      entity: ctr-drbg
+    statement: The CTR-DRBG implementation exposes the cipher and a switch controlling use of the derivation function.
+    evidence:
+      - openssl35-evp-rand-ctr-drbg
+    kind: definition
+decisions: []

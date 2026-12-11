@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7914-scrypt-asn1
+publisher: RFC Editor
+title: The scrypt Password-Based Key Derivation Function
+url: https://www.rfc-editor.org/rfc/rfc7914.html
+document_id: RFC 7914
+document_version: Published RFC
+locator: §7 (ASN.1 Syntax, id-scrypt and scrypt-params).
+accessed_at: 2026-12-11T11:02:16.786Z
+reviewed_at: 2026-12-11T11:02:16.786Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2016-08

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: gmssl-sm9-encrypt-api
+publisher: GmSSL
+title: sm9.h
+url: https://raw.githubusercontent.com/guanzhi/GmSSL/v3.1.1/include/gmssl/sm9.h
+document_id: sm9.h
+document_version: GmSSL v3.1.1
+locator: include/gmssl/sm9.h, sm9_encrypt declaration.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

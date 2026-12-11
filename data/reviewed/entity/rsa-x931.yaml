@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: rsa-x931
+name: RSA-X931
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: rsa-x931-openssl35-evp-signature-rsa
+    scope:
+      entity: rsa-x931
+    statement: OpenSSL's RSA signature API exposes X9.31 padding as x931. The 3.5 FIPS provider documents legacy
+      signature verification with this mode and excludes signature generation.
+    evidence:
+      - openssl35-evp-signature-rsa
+    kind: definition
+decisions: []

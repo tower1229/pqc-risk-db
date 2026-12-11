@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: tuak
+name: TUAK
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: tuak-etsi-tuak-catalog
+    scope:
+      entity: tuak
+    statement: TUAK is a Keccak-based alternative set of authentication and key generation algorithms for mobile AKA.
+    evidence:
+      - etsi-tuak-catalog
+    kind: definition
+  - id: tuak-osmocom-tuak-functions
+    scope:
+      entity: tuak
+    statement: The Osmocom library exposes TUAK functions for generating the AKA response, cipher key, integrity
+      key and authentication token.
+    evidence:
+      - osmocom-tuak-functions
+    kind: definition
+decisions: []

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4418-umac-definition
+publisher: RFC Editor
+title: "UMAC: Message Authentication Code using Universal Hashing"
+url: https://www.rfc-editor.org/rfc/rfc4418.html
+document_id: RFC 4418
+document_version: Published RFC
+locator: §1 (four variants and their tag lengths).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2006-03

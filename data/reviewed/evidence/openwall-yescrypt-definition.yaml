@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openwall-yescrypt-definition
+publisher: Openwall
+title: yescrypt - scalable KDF and password hashing scheme
+url: https://www.openwall.com/yescrypt/
+document_id: yescrypt project overview
+document_version: null
+locator: Opening paragraph under the yescrypt heading.
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bitcoin-script-hash160
+publisher: Bitcoin developer documentation
+title: Transactions
+url: https://developer.bitcoin.org/reference/transactions.html
+document_version: Developer reference as accessed
+locator: Script, Opcodes, OP_HASH160
+document_id: Transactions
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

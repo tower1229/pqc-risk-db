@@ -1,0 +1,82 @@
+schema_version: 0.6.0
+record_type: entity
+id: ecies
+name: ECIES
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: ecies-definition
+    scope:
+      entity: ecies
+    statement: SEC 1 ECIES combines ephemeral elliptic-curve key agreement with key derivation, symmetric
+      encryption and a MAC. Its setup selects algorithms and the parties may use shared information.
+    evidence:
+      - sec1-v2-ecies
+    kind: definition
+  - id: ecies-prime-curve
+    scope:
+      entity: ecies
+      use: public-key-encryption
+      property: confidentiality
+      when:
+        scheme_profile: SEC 1 v2 ECIES
+        named_curve: secp256r1
+      conditions:
+        - The ECIES ciphertext, recipient public key, agreed algorithms and all auxiliary shared information
+          used for decryption are available.
+      threat: CRQC running Shor’s algorithm
+    statement: For ECIES with secp256r1, a discrete logarithm on the recipient public key recovers its private
+      scalar. The specified recipient decryption procedure then reconstructs the symmetric key material from
+      the transmitted ephemeral point.
+    evidence:
+      - sec1-v2-ecies
+      - proos-zalka-ecdlp
+    kind: quantum-attack
+  - id: ecies-suci-profiles
+    scope:
+      entity: ecies
+      use: public-key-encryption
+      property: confidentiality
+      protocol: 5G SUCI (TS 33.501 Release 18)
+      when:
+        scheme_profile:
+          - Profile A
+          - Profile B
+        scheme_output_and_home_network_public_key_available: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Profile A uses X25519 and Profile B uses cofactor ECDH on secp256r1. In both, the ephemeral
+      public encoding is SharedInfo1. A CRQC solving the home network public-key discrete logarithm can
+      reconstruct the KDF input and the key for the encrypted subscription identifier field.
+    evidence:
+      - 3gpp-ts33501-v1890-suci
+      - sec1-v2-ecies
+      - proos-zalka-ecdlp
+decisions:
+  - id: ecies-prime-curve-decision
+    scope:
+      from: ecies-prime-curve
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The ECIES decryption inputs become available when the recipient scalar is recovered on the
+      identified prime curve.
+  - id: ecies-suci-profiles-decision
+    scope:
+      from: ecies-suci-profiles
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: In these two profiles the transmitted public material and recovered home network private scalar
+      suffice to decrypt the concealed identifier field.
+synonyms:
+  - Elliptic Curve Integrated Encryption Scheme
+notes:
+  - scope:
+      entity: ecies
+    statement: Other ECIES profiles may use different symmetric mechanisms or shared information. Identifying an
+      EC key alone leaves both the operation and ECIES profile unresolved.

@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: ripemd-160
+name: RIPEMD-160
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: ripemd-160-ripemd-designers-160
+    scope:
+      entity: ripemd-160
+    statement: RIPEMD-160 is a 160-bit hash function derived from the earlier RIPEMD design.
+    evidence:
+      - ripemd-designers-160
+    kind: definition
+  - id: ripemd-160-bitcoin-script-hash160
+    scope:
+      entity: ripemd-160
+    statement: Bitcoin Script's OP_HASH160 applies RIPEMD-160 to the SHA-256 digest of the stack item.
+    evidence:
+      - bitcoin-script-hash160
+    kind: definition
+decisions: []

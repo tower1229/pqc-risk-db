@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc2268-rc2-effective-key
+publisher: RFC Editor
+title: A Description of the RC2(r) Encryption Algorithm
+url: https://www.rfc-editor.org/rfc/rfc2268.html#section-2
+document_id: RFC 2268
+document_version: Published RFC
+locator: §2, Key Expansion, final effective-key masking step and resulting search space; §5 test vectors.
+source_published_at: 1998-03
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

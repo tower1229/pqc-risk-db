@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fortuna-authors-overview
+publisher: Bruce Schneier
+title: Fortuna
+url: https://www.schneier.com/academic/fortuna/
+document_version: Authors' design overview as accessed
+locator: About Fortuna
+document_id: Fortuna
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

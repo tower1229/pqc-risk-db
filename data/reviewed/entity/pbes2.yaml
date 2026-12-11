@@ -1,0 +1,54 @@
+schema_version: 0.6.0
+record_type: entity
+id: pbes2
+name: PBES2
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewer: Codex source review
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.113549.1.5.13
+    facts:
+      - pbes2-object-identifier
+facts:
+  - id: pbes2-definition
+    kind: definition
+    scope:
+      entity: pbes2
+      use: password-based-encryption
+    statement: PBES2 first derives a key from the password, then uses the derived key with the selected encryption
+      scheme. Its ASN.1 parameters identify the KDF and encryption scheme separately.
+    evidence:
+      - rfc8018-pbes2-definition
+  - id: pbes2-object-identifier
+    kind: definition
+    scope:
+      entity: pbes2
+    statement: RFC 8018 assigns 1.2.840.113549.1.5.13 to id-PBES2.
+    evidence:
+      - rfc8018-pbes2-definition
+  - id: pbes2-openssl35-pkcs8-pbes2
+    kind: definition
+    scope:
+      entity: pbes2
+      use: password-based-encryption
+      when:
+        implementation: OpenSSL 3.5
+    statement: "OpenSSL documents a PKCS #5 v2 encryption configuration for PKCS #8 private keys using AES-256-CBC
+      and the hmacWithSHA512 PRF."
+    evidence:
+      - openssl35-pkcs8-pbes2
+  - id: pbes2-pkcs5-v21-kdf
+    kind: definition
+    scope:
+      entity: pbes2
+      when:
+        specification: "PKCS #5 v2.1 (RFC 8018)"
+    statement: "PKCS #5 v2.1 requires PBKDF2 as the password-based key derivation function for PBES2 in this
+      version of the specification."
+    evidence:
+      - rfc8018-pbes2-definition
+decisions: []

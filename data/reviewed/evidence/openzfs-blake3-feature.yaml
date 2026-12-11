@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openzfs-blake3-feature
+publisher: OpenZFS
+title: zpool-features(7)
+url: https://openzfs.github.io/openzfs-docs/man/master/7/zpool-features.7.html
+document_version: master manual as accessed
+locator: Feature descriptions, org.openzfs:blake3
+document_id: zpool-features(7)
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: ripemd
+name: RIPEMD
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:01:48.995Z
+  reviewer: Codex primary-source review
+facts:
+  - id: ripemd-cyclonedx-family
+    kind: definition
+    scope:
+      entity: ripemd
+    statement: The CycloneDX RIPEMD family template lists RIPEMD-128, RIPEMD-160, RIPEMD-256 and RIPEMD-320.
+    evidence:
+      - cyclonedx-ripemd-family
+  - id: ripemd-name-ambiguity
+    kind: definition
+    scope:
+      entity: ripemd
+    statement: The designers distinguish the original 128-bit RIPEMD from the strengthened RIPEMD-160 design. The
+      bare family label does not determine the deployed variant.
+    evidence:
+      - ripemd-designers-160
+      - cyclonedx-ripemd-family
+decisions: []

@@ -1,0 +1,31 @@
+schema_version: 0.6.0
+record_type: entity
+id: poly1305
+name: Poly1305
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: poly1305-definition
+    kind: definition
+    scope:
+      entity: poly1305
+      use: message-authentication-code
+    statement: Poly1305 authenticates a message with a one-time 32-byte key and produces a 16-byte tag.
+    evidence:
+      - rfc8439-poly1305-definition
+  - id: poly1305-openssl35-poly1305-mac
+    kind: definition
+    scope:
+      entity: poly1305
+      use: message-authentication-code
+      when:
+        implementation: OpenSSL 3.5
+    statement: OpenSSL 3.5 provides Poly1305 through EVP_MAC in the default provider.
+    evidence:
+      - openssl35-poly1305-mac
+decisions: []

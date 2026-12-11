@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-90ar1-hmac-drbg
+publisher: NIST
+title: Recommendation for Random Number Generation Using Deterministic Random Bit Generators
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf
+document_version: SP 800-90A Rev. 1
+locator: §10.1.2 HMAC_DRBG, instantiation, reseeding and generation
+source_published_at: 2015-06
+document_id: SP 800-90A Rev. 1
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

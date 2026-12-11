@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc7296-ikev2-prf-definition
+publisher: RFC Editor
+title: Internet Key Exchange Protocol Version 2 (IKEv2)
+url: https://www.rfc-editor.org/rfc/rfc7296.html
+document_id: RFC 7296
+document_version: Published RFC
+locator: §§2.13–2.14 (prf+ and keying material for the IKE SA).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2014-10

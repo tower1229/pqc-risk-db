@@ -1,0 +1,58 @@
+schema_version: 0.6.0
+record_type: entity
+id: gost
+name: GOST
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: gost-definition
+    scope:
+      entity: gost
+    statement: The GOST algorithms in RFC 9367 include signature schemes, key exchange mechanisms and record
+      ciphers. Its digital signature profile identifies specific GOST R 34.10-2012 curves and keys.
+    evidence:
+      - rfc9367-tls13-signature-schemes
+      - rfc7091-digital-signature
+    kind: definition
+  - id: gost-r3410-2012-signing-key
+    scope:
+      entity: gost
+      use: digital-signature
+      property: signature-authenticity
+      when:
+        signature_scheme:
+          - GOST R 34.10-2012
+          - gostr34102012_256a
+          - gostr34102012_256b
+          - gostr34102012_256c
+          - gostr34102012_256d
+          - gostr34102012_512a
+          - gostr34102012_512b
+          - gostr34102012_512c
+      threat: CRQC running Shor’s algorithm
+    statement: RFC 7091 defines the GOST R 34.10-2012 verification key as a public base-point multiple of the
+      signing scalar for its valid prime-field parameters. The corresponding discrete logarithm reveals that
+      scalar. RFC 9367 Tables 3 and 4 identify seven TLS signature schemes using this construction.
+    evidence:
+      - rfc9367-tls13-signature-schemes
+      - rfc7091-digital-signature
+      - proos-zalka-ecdlp
+    kind: quantum-attack
+decisions:
+  - id: gost-r3410-2012-signing-key-decision
+    scope:
+      from: gost-r3410-2012-signing-key
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The recovered GOST R 34.10-2012 scalar can generate signatures that verify for the corresponding
+      public key.
+notes:
+  - scope:
+      entity: gost
+    statement: A bare GOST family label does not resolve the signature algorithm, the hash, a block cipher or
+      the negotiated TLS signature scheme.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "密码资产取证与裁决复核"
+  short_description: "依据公开标准核验密码资产、工程绑定和有条件风险裁决，并验收查询边界"
+  default_prompt: "使用 $crypto-evidence-review 核验本批密码资产的证据、适用范围与查询结果。"

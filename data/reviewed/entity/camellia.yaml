@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: camellia
+name: Camellia
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: camellia-rfc3713-catalog
+    scope:
+      entity: camellia
+    statement: Camellia is a 128-bit block cipher supporting 128-, 192- and 256-bit keys.
+    evidence:
+      - rfc3713-catalog
+    kind: definition
+  - id: camellia-veracrypt-xts-camellia
+    scope:
+      entity: camellia
+    statement: VeraCrypt lists a single-cipher Camellia option using XTS and a 256-bit component key.
+    evidence:
+      - veracrypt-xts-camellia
+    kind: definition
+decisions: []

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: btrfs-blake2b-checksum
+publisher: Btrfs project
+title: Checksumming
+url: https://btrfs.readthedocs.io/en/stable/Checksumming.html
+document_version: stable documentation
+locator: Checksum algorithms, BLAKE2b (256 bits digest)
+document_id: Checksumming
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

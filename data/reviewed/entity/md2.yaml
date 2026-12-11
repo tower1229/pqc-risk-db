@@ -1,0 +1,33 @@
+schema_version: 0.6.0
+record_type: entity
+id: md2
+name: MD2
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: md2-rfc1319-catalog
+    scope:
+      entity: md2
+    statement: MD2 produces a 128-bit message digest.
+    evidence:
+      - rfc1319-catalog
+    kind: definition
+  - id: md2-rfc6149-catalog
+    scope:
+      entity: md2
+    statement: RFC 6149 moved the MD2 specification, RFC 1319, to Historic status.
+    evidence:
+      - rfc6149-catalog
+    kind: definition
+  - id: md2-openssl35-ossl-provider-legacy
+    scope:
+      entity: md2
+    statement: OpenSSL 3.5 lists MD2 in the legacy provider and requires the enable-md2 build option.
+    evidence:
+      - openssl35-ossl-provider-legacy
+    kind: definition
+decisions: []

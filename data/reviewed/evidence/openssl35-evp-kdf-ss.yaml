@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-evp-kdf-ss
+publisher: OpenSSL Project
+title: EVP_KDF-SS
+url: https://docs.openssl.org/3.5/man7/EVP_KDF-SS/
+document_version: OpenSSL 3.5
+locator: DESCRIPTION and Supported parameters, key and info
+document_id: EVP_KDF-SS
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

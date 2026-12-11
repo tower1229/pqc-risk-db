@@ -1,0 +1,31 @@
+schema_version: 0.6.0
+record_type: entity
+id: cmac
+name: CMAC
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: cmac-definition
+    kind: definition
+    scope:
+      entity: cmac
+      use: message-authentication-code
+    statement: CMAC uses a symmetric block cipher to compute a message authentication code for binary data.
+    evidence:
+      - nist-sp80038b-cmac-definition
+  - id: cmac-openssl35-cmac-mac
+    kind: definition
+    scope:
+      entity: cmac
+      use: message-authentication-code
+      when:
+        implementation: OpenSSL 3.5
+    statement: OpenSSL’s CMAC implementation selects the underlying block cipher through its cipher parameter.
+    evidence:
+      - openssl35-cmac-mac
+decisions: []

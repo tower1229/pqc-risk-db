@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: aws-cognito-user-srp-auth
+publisher: Amazon Web Services
+title: InitiateAuth
+url: https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html
+document_id: Amazon Cognito User Pools API Reference
+document_version: InitiateAuth API reference
+locator: AuthFlow and AuthParameters, USER_SRP_AUTH, USERNAME and SRP_A.
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

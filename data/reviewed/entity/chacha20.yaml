@@ -1,0 +1,35 @@
+schema_version: 0.6.0
+record_type: entity
+id: chacha20
+name: ChaCha20
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: chacha20-definition
+    kind: definition
+    scope:
+      entity: chacha20
+      use: stream-encryption
+      when:
+        variant: IETF ChaCha20
+    statement: The IETF ChaCha20 block function takes a 256-bit key, a 96-bit nonce and a 32-bit counter. After 20
+      rounds it returns a 64-byte block.
+    evidence:
+      - rfc8439-chacha20-definition
+  - id: chacha20-openssl35-chacha20-cipher
+    kind: definition
+    scope:
+      entity: chacha20
+      use: stream-encryption
+      when:
+        implementation: OpenSSL 3.5
+    statement: OpenSSL 3.5 lists ChaCha20 and ChaCha20-Poly1305 as separate cipher implementations in its default
+      provider.
+    evidence:
+      - openssl35-chacha20-cipher
+decisions: []

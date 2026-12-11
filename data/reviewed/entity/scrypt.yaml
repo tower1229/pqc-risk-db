@@ -1,0 +1,44 @@
+schema_version: 0.6.0
+record_type: entity
+id: scrypt
+name: scrypt
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewer: Codex source review
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.3.6.1.4.1.11591.4.11
+    facts:
+      - scrypt-object-identifier
+facts:
+  - id: scrypt-definition
+    kind: definition
+    scope:
+      entity: scrypt
+      use: password-based-key-derivation
+    statement: scrypt derives a key from a password and salt using cost N, block size r, parallelization p and an
+      output length in octets.
+    evidence:
+      - rfc7914-scrypt-definition
+  - id: scrypt-openssl35-scrypt-kdf
+    kind: definition
+    scope:
+      entity: scrypt
+      use: password-based-key-derivation
+      when:
+        implementation: OpenSSL 3.5
+    statement: OpenSSL provides an SCRYPT implementation through EVP_KDF and identifies RFC 7914 as its specification.
+    evidence:
+      - openssl35-scrypt-kdf
+  - id: scrypt-object-identifier
+    kind: definition
+    scope:
+      entity: scrypt
+    statement: The ASN.1 object identifier id-scrypt is 1.3.6.1.4.1.11591.4.11. Its parameters encode salt, cost,
+      block size, parallelization and an optional key length.
+    evidence:
+      - rfc7914-scrypt-asn1
+decisions: []

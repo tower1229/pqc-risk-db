@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: blake3-reference-readme
+publisher: BLAKE3 team
+title: BLAKE3
+url: https://github.com/BLAKE3-team/BLAKE3
+document_version: Repository README as accessed
+locator: README, Usage examples for hash, finalize_xof, keyed_hash and derive_key
+document_id: BLAKE3
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

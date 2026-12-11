@@ -1,0 +1,102 @@
+schema_version: 0.6.0
+record_type: entity
+id: md4
+name: MD4
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:51:45.168Z
+  reviewer: Codex source review (independent calibration)
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: md4-digest-definition
+    scope:
+      entity: md4
+    kind: definition
+    statement: MD4 computes a 128-bit message digest.
+    evidence:
+      - rfc1320-md4-definition
+  - id: md4-practical-collision
+    scope:
+      entity: md4
+      use: hashing
+      property: collision-resistance
+    kind: practical-attack
+    statement: Published full-round MD4 collision research demonstrates practical construction of distinct
+      inputs with equal digests. RFC 6150 assesses collision resistance separately from preimage resistance
+      and keyed applications.
+    evidence:
+      - wang-2005-md4-collisions
+      - rfc6150-md4-collision-assessment
+  - id: md4-ntlmv2-use
+    scope:
+      entity: md4
+      use: password-hashing
+      protocol: NTLMv2
+    kind: definition
+    statement: The NTOWFv2 construction uses the MD4 digest of the Unicode password as the key for an HMAC-MD5
+      computation incorporating the username and domain. The MD4 password digest and the resulting v2
+      response key are different values.
+    evidence:
+      - ms-nlmp-ntlmv2-ntowf
+  - id: md4-rfc1320-historic
+    scope:
+      entity: md4
+    statement: RFC 6150 reclassifies RFC 1320 as Historic. This document status and the practical collision
+      evidence are recorded separately.
+    evidence:
+      - rfc6150-md4-collision-assessment
+  - id: md4-unrestricted-preimage-strength
+    scope:
+      entity: md4
+      use: hashing
+      property: preimage-resistance
+      when:
+        md4_preimage_domain: unrestricted-multiblock
+    kind: strength
+    statement: Leurent reports a full-MD4 preimage algorithm with about 2^102 work and substantial memory,
+      allowing the algorithm to choose the returned message and its length. This gives a conservative work
+      upper bound below 112 bits under those conditions.
+    evidence:
+      - leurent-2008-full-md4-preimage
+      - rfc6150-md4-collision-assessment
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    valuation: project-inference
+decisions:
+  - id: md4-hash-collision-decision
+    scope:
+      entity: md4
+      use: hashing
+      property: collision-resistance
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - md4-practical-collision
+    reason: Practical full-round collisions break the collision-resistance property when the adversary can
+      choose both messages.
+  - id: md4-unrestricted-preimage-decision
+    scope:
+      entity: md4
+      use: hashing
+      property: preimage-resistance
+      when:
+        md4_preimage_domain: unrestricted-multiblock
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - md4-unrestricted-preimage-strength
+    reason: The published full-hash work bound applies when a multiblock preimage of unrestricted form is
+      acceptable. {{comparison}}
+institutional_stances:
+  - institution: IETF
+    scope:
+      entity: md4
+    original_status: Historic
+    facts:
+      - md4-rfc1320-historic

@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: zuc
+name: ZUC
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: zuc-etsi-zuc-catalog
+    scope:
+      entity: zuc
+    statement: TS 35.222 specifies ZUC for the LTE EEA3 confidentiality and EIA3 integrity algorithm set defined
+      in TS 35.221.
+    evidence:
+      - etsi-zuc-catalog
+    kind: definition
+  - id: zuc-open5gs-zuc-nas
+    scope:
+      entity: zuc
+    statement: Open5GS dispatches NAS encryption to zuc_eea3 when 128-EEA3 is selected, using the NAS key, count,
+      bearer and direction.
+    evidence:
+      - open5gs-zuc-nas
+    kind: definition
+decisions: []

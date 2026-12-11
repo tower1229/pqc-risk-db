@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc4162-catalog
+publisher: RFC Editor
+title: Addition of SEED Cipher Suites to Transport Layer Security (TLS)
+url: https://www.rfc-editor.org/rfc/rfc4162.html
+document_version: RFC 4162
+locator: §2 Proposed Cipher Suites
+source_published_at: 2005-08
+document_id: RFC 4162
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

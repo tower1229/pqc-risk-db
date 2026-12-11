@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: siphash
+name: SipHash
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: siphash-linux615-siphash
+    scope:
+      entity: siphash
+    statement: Linux documents a SipHash-2-4 short-input PRF with a 128-bit secret key and a 64-bit result.
+      HalfSipHash has separate interfaces.
+    evidence:
+      - linux615-siphash
+    kind: definition
+decisions: []

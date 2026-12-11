@@ -1,0 +1,32 @@
+schema_version: 0.6.0
+record_type: entity
+id: argon2
+name: Argon2
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: argon2-definition
+    kind: definition
+    scope:
+      entity: argon2
+      use: password-hashing
+    statement: RFC 9106 specifies Argon2d, Argon2i and Argon2id. The variant, memory size in KiB, pass count,
+      parallelism and output length are separate inputs.
+    evidence:
+      - rfc9106-argon2-definition
+  - id: argon2-libsodium-argon2id-default
+    kind: definition
+    scope:
+      entity: argon2
+      use: password-hashing
+      when:
+        implementation: libsodium
+    statement: libsodium documents Argon2id as the default for its password hashing interface since version 1.0.15.
+    evidence:
+      - libsodium-argon2id-default
+decisions: []

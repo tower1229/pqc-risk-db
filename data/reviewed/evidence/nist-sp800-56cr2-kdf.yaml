@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-56cr2-kdf
+publisher: NIST
+title: Recommendation for Key-Derivation Methods in Key-Establishment Schemes
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Cr2.pdf
+document_version: SP 800-56C Rev. 2
+locator: §4 One-Step Key Derivation and §5 Two-Step Key Derivation
+source_published_at: 2020-08
+document_id: SP 800-56C Rev. 2
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

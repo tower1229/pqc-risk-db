@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: bls
+name: BLS
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:55:47.640Z
+  reviewer: Codex primary-source review
+identifiers: []
+facts:
+  - id: bls-definition
+    scope:
+      entity: bls
+    statement: The Ethereum Phase 0 consensus specification v1.5.0 fixes a BLS12-381 proof-of-possession
+      ciphersuite for validator signatures. Its public keys are in G1 and signatures are in G2.
+    evidence:
+      - ethereum-phase0-bls-v150
+      - cfrg-bls-signature-v04
+    kind: definition
+  - id: bls-beacon-validator
+    scope:
+      entity: bls
+      use: digital-signature
+      property: signature-authenticity
+      protocol: Ethereum Beacon Chain
+      when:
+        bls_ciphersuite: BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_
+      threat: CRQC running Shor’s algorithm
+    statement: The public-key generation operation multiplies a G1 generator by the validator signing scalar.
+      Solving that prime-field curve discrete logarithm yields the scalar used to sign new messages for this
+      validator.
+    evidence:
+      - ethereum-phase0-bls-v150
+      - cfrg-bls-signature-v04
+      - proos-zalka-ecdlp
+    kind: quantum-attack
+decisions:
+  - id: bls-beacon-validator-decision
+    scope:
+      from: bls-beacon-validator
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: With the recovered validator key an adversary can sign a message that verifies for that public key
+      under the specified ciphersuite.
+synonyms:
+  - Boneh-Lynn-Shacham signatures
+notes:
+  - scope:
+      entity: bls
+    statement: The scope is individual validator signature authenticity. Consensus thresholds, compromise of
+      other keys, and unrelated uses of the BLS12-381 curve require separate evidence.

@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: sp800-56c
+name: SP800-56C
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: sp800-56c-nist-sp800-56cr2-kdf
+    scope:
+      entity: sp800-56c
+    statement: SP 800-56C Rev. 2 specifies one-step and extraction-then-expansion methods for deriving keying
+      material from a key-establishment shared secret.
+    evidence:
+      - nist-sp800-56cr2-kdf
+    kind: definition
+  - id: sp800-56c-openssl35-evp-kdf-ss
+    scope:
+      entity: sp800-56c
+    statement: OpenSSL exposes the one-step construction as SSKDF. Its inputs include the shared secret and fixed
+      information.
+    evidence:
+      - openssl35-evp-kdf-ss
+    kind: definition
+decisions: []

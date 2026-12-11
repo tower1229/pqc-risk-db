@@ -1,0 +1,33 @@
+schema_version: 0.6.0
+record_type: entity
+id: opaque
+name: OPAQUE
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: opaque-definition
+    kind: definition
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+    statement: OPAQUE is an augmented password-authenticated key exchange protocol with separate registration and
+      authenticated key exchange procedures.
+    evidence:
+      - rfc9807-opaque-definition
+  - id: opaque-opaque-ke30-registration
+    kind: definition
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+      when:
+        implementation: opaque-ke 3.0.0
+    statement: The opaque-ke 3.0.0 Rust library exposes RegistrationRequest, RegistrationResponse and
+      RegistrationUpload message types.
+    evidence:
+      - opaque-ke30-registration
+decisions: []

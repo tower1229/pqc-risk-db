@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: veracrypt-whirlpool-pbkdf2
+publisher: VeraCrypt
+title: Header Key Derivation, Salt, and Iteration Count
+url: https://veracrypt.io/en/Header%20Key%20Derivation.html
+document_version: Project manual as accessed
+locator: PBKDF2 method, list of HMAC hash algorithms
+document_id: Header Key Derivation, Salt, and Iteration Count
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

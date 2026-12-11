@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-x3dh-rev1
+publisher: Signal
+title: The X3DH Key Agreement Protocol
+url: https://signal.org/docs/specifications/x3dh/
+document_id: Signal X3DH
+document_version: Revision 1
+locator: §§2.1, 2.4 and 3.2–3.4, curve choices, prekey bundle and initial secret derivation.
+source_published_at: 2016-11-04
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

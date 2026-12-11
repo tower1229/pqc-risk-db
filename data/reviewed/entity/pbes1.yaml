@@ -1,0 +1,91 @@
+schema_version: 0.6.0
+record_type: entity
+id: pbes1
+name: PBES1
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: pbes1-definition
+    scope:
+      entity: pbes1
+    statement: "PKCS #5 PBES1 derives a 16-octet value with PBKDF1 and splits it into the CBC key and IV.
+      Appendix A.3 enumerates six hash and cipher combinations."
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+    kind: definition
+    parameter_domain:
+      parameter: block_cipher
+      allowed_values:
+        - DES
+        - RC2
+      exhaustive: true
+  - id: pbes1-des-key-bound
+    scope:
+      entity: pbes1
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        block_cipher: DES
+    statement: "For the PKCS #5 PBES1 DES branch, RFC 8018 fixes the effective cipher key at 56 bits. Exhaustive
+      search bounds confidentiality at or below this value even with a high-entropy password."
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+      - nist-sp800-57pt1r5-symmetric-strength
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 56
+        unit: bits
+  - id: pbes1-rc2-key-bound
+    scope:
+      entity: pbes1
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        block_cipher: RC2
+    statement: "For the PKCS #5 PBES1 RC2 branch, RFC 8018 fixes the effective cipher key at 64 bits. Exhaustive
+      search bounds confidentiality at or below this value even with a high-entropy password."
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+      - nist-sp800-57pt1r5-symmetric-strength
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+  - id: pbes1-cipher-key-bound
+    scope:
+      entity: pbes1
+      use: symmetric-encryption
+      property: confidentiality
+    statement: RFC 8018 defines only single DES and 64-effective-bit RC2 for PBES1. The greater of these two
+      effective key lengths is 64 bits, bounding exhaustive key search for every specified PBES1 encryption
+      instance.
+    evidence:
+      - rfc8018-legacy-pbkdf1-pbes1
+      - nist-sp800-57pt1r5-symmetric-strength
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+decisions:
+  - id: pbes1-cipher-key-bound-decision
+    scope:
+      from: pbes1-cipher-key-bound
+    status: weak
+    criteria:
+      - R16-A
+    reason: Exhaustive key search is bounded by the larger of the two cipher key spaces specified for PBES1. {{comparison}}
+notes:
+  - scope:
+      entity: pbes1
+    statement: "Distinguish legacy decryption from new encryption. PBES2 and PKCS #12 PBE have their own
+      combinations and parameters."

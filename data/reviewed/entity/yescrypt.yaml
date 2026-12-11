@@ -1,0 +1,33 @@
+schema_version: 0.6.0
+record_type: entity
+id: yescrypt
+name: yescrypt
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: unknown
+identifiers: []
+facts:
+  - id: yescrypt-definition
+    kind: definition
+    scope:
+      entity: yescrypt
+      use: password-based-key-derivation
+    statement: Openwall describes yescrypt as a password-based key derivation and password hashing scheme built
+      upon scrypt.
+    evidence:
+      - openwall-yescrypt-definition
+  - id: yescrypt-fedora-yescrypt-libxcrypt
+    kind: definition
+    scope:
+      entity: yescrypt
+      use: password-based-key-derivation
+      when:
+        implementation: libxcrypt
+    statement: Fedora's yescrypt change record reports that libxcrypt has supported computing yescrypt password
+      hashes since v4.3.
+    evidence:
+      - fedora-yescrypt-libxcrypt
+decisions: []

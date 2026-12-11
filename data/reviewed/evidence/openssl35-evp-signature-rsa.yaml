@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-evp-signature-rsa
+publisher: OpenSSL Project
+title: EVP_SIGNATURE-RSA
+url: https://docs.openssl.org/3.5/man7/EVP_SIGNATURE-RSA/
+document_version: OpenSSL 3.5
+locator: Signature parameters, pad-mode, x931 (OSSL_PKEY_RSA_PAD_MODE_X931)
+document_id: EVP_SIGNATURE-RSA
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

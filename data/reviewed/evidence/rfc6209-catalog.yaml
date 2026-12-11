@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc6209-catalog
+publisher: RFC Editor
+title: Addition of the ARIA Cipher Suites to Transport Layer Security (TLS)
+url: https://www.rfc-editor.org/rfc/rfc6209.html
+document_version: RFC 6209
+locator: §2 Cipher Suites
+source_published_at: 2011-04
+document_id: RFC 6209
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

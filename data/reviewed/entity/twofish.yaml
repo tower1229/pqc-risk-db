@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: twofish
+name: Twofish
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: twofish-veracrypt-xts-twofish
+    scope:
+      entity: twofish
+    statement: VeraCrypt lists Twofish as a single-cipher volume encryption option with XTS, 128-bit blocks and
+      256-bit component keys. Its multi-cipher cascades appear in separate rows.
+    evidence:
+      - veracrypt-xts-twofish
+    kind: definition
+decisions: []

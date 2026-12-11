@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: sec1-v2-ecies
+publisher: Certicom Research
+title: "SEC 1: Elliptic Curve Cryptography"
+url: https://www.secg.org/sec1-v2.pdf
+document_id: SEC 1
+document_version: Version 2.0
+locator: §§3.2.1, 5.1.1–5.1.4, recipient key pair, optional shared information, ECIES encryption and decryption.
+source_published_at: 2009-05-21
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

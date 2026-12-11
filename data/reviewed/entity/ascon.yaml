@@ -1,0 +1,32 @@
+schema_version: 0.6.0
+record_type: entity
+id: ascon
+name: Ascon
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: ascon-definition
+    kind: definition
+    scope:
+      entity: ascon
+    statement: NIST SP 800-232 specifies Ascon-AEAD128 for authenticated encryption, Ascon-Hash256 for hashing,
+      Ascon-XOF128 for extendable output, and Ascon-CXOF128 for customizable extendable output.
+    evidence:
+      - nist-sp800232-ascon-functions
+  - id: ascon-ascon-c-aead128-implementation
+    kind: definition
+    scope:
+      entity: ascon
+      when:
+        implementation: ascon-c
+        variant: Ascon-AEAD128
+    statement: The Ascon team publishes a C reference implementation for Ascon-AEAD128 under
+      crypto_aead/asconaead128/ref.
+    evidence:
+      - ascon-c-aead128-implementation
+decisions: []

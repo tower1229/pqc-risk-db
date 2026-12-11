@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9807-opaque-definition
+publisher: RFC Editor
+title: The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol
+url: https://www.rfc-editor.org/rfc/rfc9807.html
+document_id: RFC 9807
+document_version: Published RFC
+locator: §§3.2–3.3 and 5–6 (registration and authenticated key exchange).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2025-07

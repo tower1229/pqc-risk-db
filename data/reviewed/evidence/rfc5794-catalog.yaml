@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5794-catalog
+publisher: RFC Editor
+title: A Description of the ARIA Encryption Algorithm
+url: https://www.rfc-editor.org/rfc/rfc5794.html
+document_version: RFC 5794
+locator: §1 Introduction
+source_published_at: 2010-03
+document_id: RFC 5794
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

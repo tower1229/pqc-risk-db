@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ripemd-designers-160
+publisher: KU Leuven COSIC
+title: The hash function RIPEMD-160
+url: https://homes.esat.kuleuven.be/~bosselae/ripemd160.html
+document_version: Designers' technical description as accessed
+locator: What is RIPEMD-160?
+document_id: The hash function RIPEMD-160
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

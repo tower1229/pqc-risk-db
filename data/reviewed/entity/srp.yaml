@@ -1,0 +1,64 @@
+schema_version: 0.6.0
+record_type: entity
+id: srp
+name: SRP
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: srp-definition
+    scope:
+      entity: srp
+    statement: RFC 5054 defines TLS authentication with finite-field SRP, a salt and a password-derived server
+      verifier. Both peers contribute ephemeral values to the premaster secret.
+    evidence:
+      - rfc5054-tls-srp
+    kind: definition
+  - id: srp-cognito-flow
+    scope:
+      entity: srp
+    statement: The Amazon Cognito InitiateAuth API accepts USER_SRP_AUTH with USERNAME and SRP_A. This
+      establishes a concrete service interface without fixing every cryptographic parameter from the API
+      name.
+    evidence:
+      - aws-cognito-user-srp-auth
+    kind: definition
+  - id: srp-tls-verifier-compromise
+    scope:
+      entity: srp
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: TLS-SRP (RFC 5054)
+      when:
+        srp_group: RFC 5054 Appendix A 2048-bit group
+        handshake_shares_recorded: true
+        matching_verifier_obtained: true
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: The recorded TLS-SRP server share combines a public ephemeral group value with the matching
+      account verifier. Given this verifier, a quantum discrete-logarithm solver also supplies the ephemeral
+      secret needed by the RFC 5054 server premaster calculation. The client share and the remaining session
+      inputs are in the recorded handshake.
+    evidence:
+      - rfc5054-tls-srp
+      - shor-quantum-discrete-logarithms
+decisions:
+  - id: srp-tls-verifier-compromise-decision
+    scope:
+      from: srp-tls-verifier-compromise
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Later disclosure of the matching verifier allows a CRQC to recover the premaster secret of the
+      recorded exchange under this TLS-SRP profile.
+synonyms:
+  - Secure Remote Password
+notes:
+  - scope:
+      entity: srp
+    statement: Separate TLS-SRP and Cognito profiles. Specify the group, client or server role, secret or
+      verifier exposure, transcript and relevant password assumptions before evaluating authentication,
+      guessing cost or established-key secrecy.

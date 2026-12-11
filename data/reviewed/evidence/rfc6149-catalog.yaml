@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc6149-catalog
+publisher: RFC Editor
+title: MD2 to Historic Status
+url: https://www.rfc-editor.org/rfc/rfc6149.html
+document_version: RFC 6149
+locator: §1 Introduction
+source_published_at: 2011-03
+document_id: RFC 6149
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: final

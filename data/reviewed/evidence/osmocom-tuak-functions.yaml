@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: osmocom-tuak-functions
+publisher: Osmocom
+title: tuak.h
+url: https://downloads.osmocom.org/api/latest/libosmocore/gsm/html/tuak_8h_source.html
+document_version: libosmocore API as accessed
+locator: tuak_f1, tuak_f2345 and tuak_generate
+document_id: tuak.h
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

@@ -1,0 +1,32 @@
+schema_version: 0.6.0
+record_type: entity
+id: spake2
+name: SPAKE2
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: spake2-definition
+    kind: definition
+    scope:
+      entity: spake2
+      use: password-authenticated-key-exchange
+    statement: SPAKE2 is a password-authenticated key exchange between two parties that share a password. RFC 9382
+      specifies how each party computes its group element and derives shared keys.
+    evidence:
+      - rfc9382-spake2-definition
+  - id: spake2-rfc9588-kerberos-spake-derivation
+    kind: definition
+    scope:
+      entity: spake2
+      use: password-authenticated-key-exchange
+      protocol: Kerberos
+    statement: RFC 9588 describes the Kerberos SPAKE pre-authentication mechanism as using a final-key derivation
+      similar to SPAKE2.
+    evidence:
+      - rfc9588-kerberos-spake-derivation
+decisions: []

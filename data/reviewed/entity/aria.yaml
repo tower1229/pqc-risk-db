@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: aria
+name: ARIA
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: aria-rfc5794-catalog
+    scope:
+      entity: aria
+    statement: ARIA operates on 128-bit blocks and supports 128-, 192- and 256-bit keys.
+    evidence:
+      - rfc5794-catalog
+    kind: definition
+  - id: aria-rfc6209-catalog
+    scope:
+      entity: aria
+    statement: RFC 6209 defines TLS cipher suites using ARIA in CBC or GCM mode.
+    evidence:
+      - rfc6209-catalog
+    kind: definition
+decisions: []

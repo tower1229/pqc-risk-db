@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ms-nlmp-ntlmv2-ntowf
+publisher: Microsoft
+title: "[MS-NLMP]: NT LAN Manager (NTLM) Authentication Protocol"
+url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/5e550938-91d4-459f-b67d-75d70009e3f3
+document_id: "[MS-NLMP]"
+document_version: Published NTLM v2 Authentication section
+locator: §3.3.2, NTLM v2 Authentication, NTOWFv2 and ResponseKeyNT.
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

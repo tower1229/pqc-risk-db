@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: matter-v1400-pase-spake2plus
+publisher: Project CHIP
+title: PASESession.cpp
+url: https://github.com/project-chip/connectedhomeip/blob/v1.4.0.0/src/protocols/secure_channel/PASESession.cpp
+document_id: connectedhomeip
+document_version: v1.4.0.0
+locator: PASESession::HandleMsg1_and_SendMsg2 and PASESession::HandleMsg2_and_SendMsg3. Verifier setup with
+  P-256 element sizes, round computation and key confirmation.
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

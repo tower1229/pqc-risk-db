@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-cmac-mac
+publisher: OpenSSL Project
+title: EVP_MAC-CMAC
+url: https://docs.openssl.org/3.5/man7/EVP_MAC-CMAC/
+document_id: EVP_MAC-CMAC
+document_version: OpenSSL 3.5
+locator: DESCRIPTION and Supported parameters, cipher.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

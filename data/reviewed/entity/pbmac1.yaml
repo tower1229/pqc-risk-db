@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: pbmac1
+name: PBMAC1
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:02:16.786Z
+  reviewer: Codex source review
+specification_status: final
+identifiers:
+  - namespace: asn1.oid
+    value: 1.2.840.113549.1.5.14
+    facts:
+      - pbmac1-object-identifier
+facts:
+  - id: pbmac1-definition
+    kind: definition
+    scope:
+      entity: pbmac1
+      use: message-authentication-code
+    statement: PBMAC1 derives a key from a password and applies the specified message authentication scheme. Its
+      ASN.1 parameters identify the KDF and the MAC scheme separately.
+    evidence:
+      - rfc8018-pbmac1-definition
+  - id: pbmac1-object-identifier
+    kind: definition
+    scope:
+      entity: pbmac1
+    statement: RFC 8018 assigns 1.2.840.113549.1.5.14 to id-PBMAC1.
+    evidence:
+      - rfc8018-pbmac1-definition
+  - id: pbmac1-openssl35-pkcs12-pbmac1
+    kind: definition
+    scope:
+      entity: pbmac1
+      use: message-authentication-code
+      when:
+        implementation: OpenSSL 3.5
+    statement: "OpenSSL’s PKCS #12 export option -pbmac1_pbkdf2 selects PBMAC1 with PBKDF2 to authenticate the file."
+    evidence:
+      - openssl35-pkcs12-pbmac1
+  - id: pbmac1-pkcs5-v21-kdf
+    kind: definition
+    scope:
+      entity: pbmac1
+      when:
+        specification: "PKCS #5 v2.1 (RFC 8018)"
+    statement: "PKCS #5 v2.1 requires PBKDF2 as the password-based key derivation function for PBMAC1 in this
+      version of the specification."
+    evidence:
+      - rfc8018-pbmac1-definition
+decisions: []

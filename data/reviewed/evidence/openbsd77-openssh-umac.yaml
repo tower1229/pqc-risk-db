@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openbsd77-openssh-umac
+publisher: OpenBSD
+title: sshd_config — OpenSSH daemon configuration file
+url: https://man.openbsd.org/OpenBSD-7.7/sshd_config.5
+document_id: sshd_config — OpenSSH daemon configuration file
+document_version: OpenBSD 7.7
+locator: MACs, supported algorithm names and default list.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-zuc-catalog
+publisher: ETSI
+title: Algorithms and codes
+url: https://www.etsi.org/expertise/algorithms-codes/
+document_version: ETSI algorithm catalogue as accessed
+locator: EEA3 & EIA3, TS 35.221 and TS 35.222
+document_id: Algorithms and codes
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

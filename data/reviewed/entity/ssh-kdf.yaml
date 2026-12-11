@@ -1,0 +1,33 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-kdf
+name: SSH-KDF
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: ssh-kdf-definition
+    kind: definition
+    scope:
+      entity: ssh-kdf
+      use: key-derivation
+      protocol: SSH
+    statement: SSH derives direction-specific IVs, encryption keys and integrity keys using the shared secret K,
+      exchange hash H, session identifier and distinct single-letter labels.
+    evidence:
+      - rfc4253-ssh-kdf-definition
+  - id: ssh-kdf-openssl35-ssh-kdf
+    kind: definition
+    scope:
+      entity: ssh-kdf
+      use: key-derivation
+      when:
+        implementation: OpenSSL 3.5
+    statement: The OpenSSL 3.5 EVP_KDF API fetches the SSH key derivation implementation with the name SSHKDF.
+    evidence:
+      - openssl35-ssh-kdf
+decisions: []

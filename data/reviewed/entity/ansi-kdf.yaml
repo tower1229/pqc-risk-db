@@ -1,0 +1,37 @@
+schema_version: 0.6.0
+record_type: entity
+id: ansi-kdf
+name: ANSI-KDF
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: unknown
+identifiers: []
+facts:
+  - id: ansi-kdf-definition
+    kind: definition
+    scope:
+      entity: ansi-kdf
+      use: key-derivation
+      when:
+        variant: ANSI X9.63
+        implementation: OpenSSL 3.5
+    statement: OpenSSL 3.5 exposes X963KDF for ANSI X9.63. The implementation accepts a digest, a shared secret
+      and shared information for key derivation.
+    evidence:
+      - openssl35-x963-kdf-definition
+  - id: ansi-kdf-openssl35-x942-kdf-definition
+    kind: definition
+    scope:
+      entity: ansi-kdf
+      use: key-derivation
+      when:
+        implementation: OpenSSL 3.5
+        variant: ANSI X9.42 ASN.1
+    statement: OpenSSL’s X942KDF-ASN1 takes a DH shared secret and DER-encoded OtherInfo containing a counter. The
+      implementation accepts the names X942KDF-ASN1 and X942KDF.
+    evidence:
+      - openssl35-x942-kdf-definition
+decisions: []

@@ -1,0 +1,81 @@
+schema_version: 0.6.0
+record_type: entity
+id: cast5
+name: CAST5
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:55:47.640Z
+  reviewer: Codex primary-source review
+identifiers: []
+facts:
+  - id: cast5-definition
+    scope:
+      entity: cast5
+    statement: RFC 2144 defines a 64-bit block cipher with key lengths from 40 through 128 bits in eight-bit
+      steps. CAST-128 and CAST5 name the same algorithm.
+    evidence:
+      - rfc2144-cast5-key-lengths
+    kind: definition
+  - id: cast5-short-key
+    scope:
+      entity: cast5
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        key_length:
+          in:
+            - 40
+            - 48
+            - 56
+            - 64
+            - 72
+            - 80
+            - 88
+            - 96
+            - 104
+          unit: bits
+    statement: Every listed RFC 2144 key space contains at most 2^104 candidates. The upper bound holds for
+      exhaustive key search independently of the selected number of rounds.
+    evidence:
+      - rfc2144-cast5-key-lengths
+      - nist-sp800-57pt1r5-symmetric-strength
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 104
+        unit: bits
+  - id: cast5-openpgp-policy
+    scope:
+      entity: cast5
+      protocol: OpenPGP
+    statement: RFC 9580 lists CAST5 with a 128-bit key. It prohibits new CAST5 encryption and permits decryption
+      for compatibility with older messages or implementations.
+    evidence:
+      - rfc9580-cast5-usage
+    kind: policy
+decisions:
+  - id: cast5-short-key-decision
+    scope:
+      from: cast5-short-key
+    status: weak
+    criteria:
+      - R16-A
+    reason: The largest key in this branch is 104 bits. {{comparison}}
+synonyms:
+  - CAST-128
+institutional_stances:
+  - institution: IETF
+    document_version: RFC 9580 (2024-07)
+    scope:
+      entity: cast5
+      protocol: OpenPGP
+    original_status: MUST NOT encrypt with CAST5. MAY decrypt for compatibility with older messages or implementations.
+    facts:
+      - cast5-openpgp-policy
+notes:
+  - scope:
+      entity: cast5
+    statement: The short-key case excludes 112-, 120- and 128-bit keys. Mode and message volume require a
+      separate confidentiality analysis for the 64-bit block size.

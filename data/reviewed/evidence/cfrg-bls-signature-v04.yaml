@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: cfrg-bls-signature-v04
+publisher: Dan Boneh, Sergey Gorbunov, Riad S. Wahby, Hoeteck Wee and Zhenfei Zhang
+title: BLS Signatures
+url: https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bls-signature-04
+document_id: draft-irtf-cfrg-bls-signature-04
+document_version: -04 as referenced by Ethereum consensus-specs v1.5.0
+locator: §§2.4, 2.6, 2.7 and 4.2.3, SkToPk, CoreSign and minimal-pubkey-size ciphersuites.
+source_published_at: 2020-09-10
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: draft
+license_note: Project-authored factual summary with a locator to the original publication.

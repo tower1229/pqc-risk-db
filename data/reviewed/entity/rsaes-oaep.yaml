@@ -1,0 +1,157 @@
+schema_version: 0.6.0
+record_type: entity
+id: rsaes-oaep
+name: RSAES-OAEP
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: rsaes-oaep-definition
+    scope:
+      entity: rsaes-oaep
+    statement: RSAES-OAEP combines an RSA encryption primitive with OAEP encoding. Its hash function, mask
+      generation function and label are scheme parameters.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+    kind: definition
+  - id: rsaes-oaep-rsa1024
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length:
+          eq: 1024
+          unit: bits
+    statement: NIST rates a 1024-bit RSA modulus at no more than 80 bits of classical strength. Factoring the
+      modulus exposes the private operation used to decrypt an OAEP-transported key.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+  - id: rsaes-oaep-rsa1024-crqc
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        observed_modulus_length:
+          eq: 1024
+          unit: bits
+    statement: A CRQC capable of factoring this RSA modulus recovers the private operation used by RSAES-OAEP to
+      decrypt the transported key.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: rsaes-oaep-rsa2048-classical
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length:
+          eq: 2048
+          unit: bits
+    statement: NIST Table 2 gives a 112-bit classical strength estimate for a 2048-bit RSA modulus. This is the
+      modulus-strength estimate for OAEP key transport using that RSA key.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    kind: strength
+    valuation: source-estimate
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+  - id: rsaes-oaep-rsa2048
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length:
+          eq: 2048
+          unit: bits
+      threat: CRQC running Shor’s algorithm
+    statement: For a 2048-bit RSA modulus, NIST gives a 112-bit classical estimate. A CRQC capable of factoring
+      the public modulus can reconstruct the RSA private operation and recover the OAEP-transported key.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: rsaes-oaep-rsa3072
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length:
+          eq: 3072
+          unit: bits
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: The NIST table gives 3072-bit RSA a classical estimate of 128 bits. Factoring the OAEP recipient
+      modulus on a CRQC reveals the private operation used to decrypt the transported key.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+      - nist-ir8547-key-establishment
+  - id: rsaes-oaep-rsa3072-classical
+    scope:
+      entity: rsaes-oaep
+      use: key-establishment
+      property: key-establishment-secrecy
+      when:
+        observed_modulus_length:
+          eq: 3072
+          unit: bits
+    statement: NIST SP 800-57 Part 1 Table 2 gives a 128-bit classical modulus-strength estimate for RSA at 3072 bits.
+    evidence:
+      - rfc8017-rsaes-oaep-encryption
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    kind: strength
+    valuation: source-estimate
+    values:
+      classical_strength:
+        eq: 128
+        unit: bits
+decisions:
+  - id: rsaes-oaep-rsa1024-decision
+    scope:
+      from: rsaes-oaep-rsa1024
+    status: weak
+    criteria:
+      - R16-A
+    reason: The RSA trapdoor bounds the security of this key transport regardless of the OAEP hash or MGF.
+      {{comparison}}
+  - id: rsaes-oaep-rsa2048-decision
+    scope:
+      from: rsaes-oaep-rsa2048
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Factoring the RSA modulus restores the private operation needed to decrypt the transported key, even
+      with OAEP encoding.
+  - id: rsaes-oaep-rsa3072-decision
+    scope:
+      from: rsaes-oaep-rsa3072
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: With the RSA private operation restored a CRQC can decrypt the OAEP-wrapped key at this modulus size.
+notes:
+  - scope:
+      entity: rsaes-oaep
+    statement: "The reviewed cases concern OAEP key transport. A PKCS #1 v1.5 padding oracle or an RSA signature
+      observation does not establish this configuration."

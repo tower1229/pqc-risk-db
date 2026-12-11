@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl350-sm2-encryption
+publisher: OpenSSL Project
+title: SM2 encryption and decryption
+url: https://github.com/openssl/openssl/blob/openssl-3.5.0/crypto/sm2/sm2_crypt.c
+document_id: OpenSSL crypto/sm2/sm2_crypt.c
+document_version: openssl-3.5.0
+locator: ossl_sm2_encrypt and ossl_sm2_decrypt, recipient public point and private scalar, ciphertext point,
+  X9.63 KDF and message recovery.
+accessed_at: 2026-12-11T11:08:19.923Z
+reviewed_at: 2026-12-11T11:08:19.923Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

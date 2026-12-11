@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-pkcs8-pbes2
+publisher: OpenSSL Project
+title: openssl-pkcs8
+url: https://docs.openssl.org/3.5/man1/openssl-pkcs8/
+document_id: openssl-pkcs8
+document_version: OpenSSL 3.5
+locator: "EXAMPLES, PKCS #5 v2.0 example with aes-256-cbc and hmacWithSHA512."
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

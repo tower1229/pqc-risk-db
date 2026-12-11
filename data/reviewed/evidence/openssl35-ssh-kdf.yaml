@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-ssh-kdf
+publisher: OpenSSL Project
+title: EVP_KDF-SSHKDF
+url: https://docs.openssl.org/3.5/man7/EVP_KDF-SSHKDF/
+document_id: EVP_KDF-SSHKDF
+document_version: OpenSSL 3.5
+locator: DESCRIPTION and EXAMPLES, EVP_KDF_fetch.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

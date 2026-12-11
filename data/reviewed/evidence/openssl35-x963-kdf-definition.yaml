@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-x963-kdf-definition
+publisher: OpenSSL Project
+title: EVP_KDF-X963
+url: https://docs.openssl.org/3.5/man7/EVP_KDF-X963/
+document_id: EVP_KDF-X963(7)
+document_version: OpenSSL 3.5
+locator: DESCRIPTION, Identity and Supported parameters (digest, secret and info).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

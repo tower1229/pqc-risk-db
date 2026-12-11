@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl-35-rc2-40-pkcs12
+publisher: OpenSSL Project
+title: openssl-pkcs12
+url: https://docs.openssl.org/3.5/man1/openssl-pkcs12/
+document_id: openssl-pkcs12(1)
+document_version: "3.5"
+locator: DESCRIPTION, legacy RC2-40-CBC example; NOTES, PBE-SHA1-RC2-40 option.
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

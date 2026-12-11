@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800108-kdf-definition
+publisher: NIST
+title: Recommendation for Key Derivation Using Pseudorandom Functions
+url: https://doi.org/10.6028/NIST.SP.800-108r1-upd1
+document_id: NIST SP 800-108 Rev. 1
+document_version: Update 1
+locator: Abstract (secret key input and supported pseudorandom functions).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2022-08
+source_updated_at: 2024-02-02

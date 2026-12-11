@@ -10,6 +10,7 @@ import { covers, overlaps } from './scope.mjs';
 const quantumPremise = 'CRQC running Shor’s algorithm';
 const selectedRsa = 'rsa-2048-signature-authenticity';
 const outgoing = [
+  { decision: 'rsaes-oaep-rsa1024-decision', replacement: 'rsaes-oaep-rsa1024-crqc-verdict', fact: 'rsaes-oaep-rsa1024-crqc' },
   { decision: 'rsa-1024-key-establishment-strength', replacement: 'rsa-1024-key-establishment-crqc-verdict', fact: 'rsa-1024-ke-crqc' },
   { decision: 'rsa-sub2048-key-establishment-strength', replacement: 'rsa-sub2048-key-establishment-crqc-verdict', fact: 'rsa-short-ke-crqc' },
 ];

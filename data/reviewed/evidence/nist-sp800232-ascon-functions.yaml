@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800232-ascon-functions
+publisher: NIST
+title: "Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption,
+  Hash, and Extendable Output Functions"
+url: https://doi.org/10.6028/NIST.SP.800-232
+document_id: NIST SP 800-232
+document_version: Final, August 2025
+locator: §1 (list of the four standardized functions).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2025-08

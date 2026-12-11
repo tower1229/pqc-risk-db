@@ -1,0 +1,19 @@
+schema_version: 0.6.0
+record_type: entity
+id: whirlpool
+name: Whirlpool
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: whirlpool-veracrypt-whirlpool-pbkdf2
+    scope:
+      entity: whirlpool
+    statement: VeraCrypt offers Whirlpool as the underlying hash of an HMAC PRF for PBKDF2 volume-header key derivation.
+    evidence:
+      - veracrypt-whirlpool-pbkdf2
+    kind: definition
+decisions: []

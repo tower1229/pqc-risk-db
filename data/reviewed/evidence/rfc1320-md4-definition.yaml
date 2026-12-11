@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc1320-md4-definition
+publisher: RFC Editor
+title: The MD4 Message-Digest Algorithm
+url: https://www.rfc-editor.org/rfc/rfc1320.html#section-1
+document_id: RFC 1320
+document_version: Published RFC
+locator: §1, Introduction, digest size and intended use.
+source_published_at: 1992-04
+accessed_at: 2026-12-11T10:51:45.168Z
+review_status: reviewed
+reviewed_at: 2026-12-11T10:51:45.168Z
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: etsi-milenage-catalog
+publisher: ETSI
+title: Algorithms and codes
+url: https://www.etsi.org/expertise/algorithms-codes/
+document_version: ETSI algorithm catalogue as accessed
+locator: Milenage, TS 35.206
+document_id: Algorithms and codes
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

@@ -1,0 +1,32 @@
+schema_version: 0.6.0
+record_type: entity
+id: sp800-108
+name: SP800-108
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: final
+identifiers: []
+facts:
+  - id: sp800-108-definition
+    kind: definition
+    scope:
+      entity: sp800-108
+      use: key-derivation
+    statement: NIST SP 800-108 Rev. 1 Update 1 specifies deriving additional keying material from a secret key
+      using pseudorandom functions based on HMAC, CMAC or KMAC.
+    evidence:
+      - nist-sp800108-kdf-definition
+  - id: sp800-108-openssl35-kbkdf-modes
+    kind: definition
+    scope:
+      entity: sp800-108
+      use: key-derivation
+      when:
+        implementation: OpenSSL 3.5
+    statement: OpenSSL 3.5 implements counter and feedback modes of the key-based KDF and defaults to counter mode.
+    evidence:
+      - openssl35-kbkdf-modes
+decisions: []

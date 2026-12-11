@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8018-pbmac1-definition
+publisher: RFC Editor
+title: "PKCS #5: Password-Based Cryptography Specification Version 2.1"
+url: https://www.rfc-editor.org/rfc/rfc8018.html
+document_id: RFC 8018
+document_version: Published RFC
+locator: §7.1 and Appendix A.5 (PBMAC1 message authentication and ASN.1 parameters). Appendix A (pkcs-5 OID
+  arc) and Appendix A.5 (algorithm identifier).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2017-01

@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: chacha
+name: ChaCha
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:49Z
+  reviewer: Codex source review
+specification_status: unknown
+identifiers: []
+facts:
+  - id: chacha-definition
+    kind: definition
+    scope:
+      entity: chacha
+      use: stream-encryption
+    statement: The ChaCha stream cipher family includes ChaCha8, ChaCha12 and ChaCha20 with 8, 12 and 20 rounds,
+      respectively.
+    evidence:
+      - bernstein-chacha-definition
+decisions: []

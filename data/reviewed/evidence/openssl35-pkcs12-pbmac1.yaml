@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-pkcs12-pbmac1
+publisher: OpenSSL Project
+title: openssl-pkcs12
+url: https://docs.openssl.org/3.5/man1/openssl-pkcs12/
+document_id: openssl-pkcs12
+document_version: OpenSSL 3.5
+locator: PKCS#12 File Creation Options, -pbmac1_pbkdf2.
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

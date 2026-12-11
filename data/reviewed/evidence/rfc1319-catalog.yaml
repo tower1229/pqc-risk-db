@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc1319-catalog
+publisher: RFC Editor
+title: The MD2 Message-Digest Algorithm
+url: https://www.rfc-editor.org/rfc/rfc1319.html
+document_version: RFC 1319
+locator: §§1 and 3
+source_published_at: 1992-04
+document_id: RFC 1319
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: deprecated

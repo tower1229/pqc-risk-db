@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl35-idea-provider
+publisher: OpenSSL Project
+title: EVP_CIPHER-IDEA
+url: https://docs.openssl.org/3.5/man7/EVP_CIPHER-IDEA/
+document_version: OpenSSL 3.5
+locator: Algorithm Names, IDEA-CBC
+document_id: EVP_CIPHER-IDEA
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

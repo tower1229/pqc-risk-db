@@ -1,0 +1,58 @@
+schema_version: 0.6.0
+record_type: entity
+id: x3dh
+name: X3DH
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T11:08:19.923Z
+  reviewer: Codex independent review of Muse C against primary sources
+identifiers: []
+facts:
+  - id: x3dh-definition
+    scope:
+      entity: x3dh
+    statement: Signal X3DH derives an initial shared secret from three Diffie-Hellman outputs or four when a
+      one-time prekey is used.
+    evidence:
+      - signal-x3dh-rev1
+    kind: definition
+  - id: x3dh-classical-dh
+    scope:
+      entity: x3dh
+      use: key-establishment
+      property: key-establishment-secrecy
+      protocol: X3DH Revision 1
+      when:
+        named_curve:
+          - X25519
+          - X448
+      conditions:
+        - The adversary has the public inputs to every DH contribution, including the relevant one-time
+          prekey if used.
+      threat: CRQC running Shor’s algorithm
+    statement: X3DH Revision 1 uses either X25519 or X448 for every DH contribution. Given the public inputs to
+      all of them, a quantum curve discrete-logarithm solver can reconstruct every secret DH input used by
+      the initial KDF. The construction adds no independent secret contribution.
+    evidence:
+      - signal-x3dh-rev1
+      - rfc7748-risk-review
+      - proos-zalka-ecdlp
+      - rfc7748-x448-dh
+    kind: quantum-attack
+decisions:
+  - id: x3dh-classical-dh-decision
+    scope:
+      from: x3dh-classical-dh
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: All three or four DH inputs that protect the initial shared secret can be reconstructed under the
+      stated public-input and CRQC assumptions.
+synonyms:
+  - Extended Triple Diffie-Hellman
+notes:
+  - scope:
+      entity: x3dh
+    statement: PQXDH adds a further encapsulated secret. Subsequent ratchet states and later message
+      confidentiality require their own protocol and key-update evidence.

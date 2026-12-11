@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: open5gs-milenage
+publisher: Open5GS
+title: lib/crypt/milenage.c
+url: https://github.com/open5gs/open5gs/blob/main/lib/crypt/milenage.c
+document_version: main as accessed
+locator: milenage_f1 and milenage_f2345
+document_id: lib/crypt/milenage.c
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

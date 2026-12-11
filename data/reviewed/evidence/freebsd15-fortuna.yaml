@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: freebsd15-fortuna
+publisher: FreeBSD
+title: random(4)
+url: https://man.freebsd.org/cgi/man.cgi?query=random&sektion=4&manpath=FreeBSD+15.0-RELEASE
+document_version: FreeBSD 15.0-RELEASE
+locator: DESCRIPTION, kern.random.fortuna.minpoolsize, and CAVEATS, random_fortuna
+document_id: random(4)
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

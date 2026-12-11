@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bernstein-chacha-definition
+publisher: Daniel J. Bernstein
+title: ChaCha, a variant of Salsa20
+url: https://cr.yp.to/chacha/chacha-20080128.pdf
+document_id: ChaCha design paper
+document_version: 2008-01-28
+locator: Abstract and §1 (round-count variants).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2008-01-28

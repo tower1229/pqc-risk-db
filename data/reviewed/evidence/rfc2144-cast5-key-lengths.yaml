@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc2144-cast5-key-lengths
+publisher: RFC Editor
+title: The CAST-128 Encryption Algorithm
+url: https://www.rfc-editor.org/rfc/rfc2144.html
+document_id: RFC 2144
+document_version: Published RFC
+locator: §§2.5–2.6 variable key sizes, synonyms and identifiers.
+source_published_at: 1997-05
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

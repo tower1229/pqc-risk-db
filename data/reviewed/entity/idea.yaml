@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: idea
+name: IDEA
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: idea-rfc9580-catalog
+    scope:
+      entity: idea
+    statement: OpenPGP assigns IDEA the symmetric algorithm ID 1. Implementations must not use IDEA for encryption
+      and may decrypt existing messages for the specified compatibility cases.
+    evidence:
+      - rfc9580-catalog
+    kind: definition
+  - id: idea-openssl35-idea-provider
+    scope:
+      entity: idea
+    statement: OpenSSL documents IDEA-CBC in its legacy provider.
+    evidence:
+      - openssl35-idea-provider
+    kind: definition
+decisions: []

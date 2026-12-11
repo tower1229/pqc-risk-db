@@ -1,0 +1,52 @@
+schema_version: 0.6.0
+record_type: entity
+id: a5-1
+name: A5/1
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:55:47.640Z
+  reviewer: Codex primary-source review
+identifiers: []
+facts:
+  - id: a5-1-definition
+    scope:
+      entity: a5-1
+    statement: A5/1 is a stream cipher used for confidentiality on the GSM radio interface, using the GSM
+      session key and public frame number.
+    evidence:
+      - barkan-biham-keller-gsm-a5
+    kind: definition
+  - id: a5-1-gsm-session-key
+    scope:
+      entity: a5-1
+      use: symmetric-encryption
+      property: confidentiality
+      protocol: GSM
+      when:
+        air_interface_cipher: A5/1
+    statement: The GSM session key Kc provided to A5/1 has 64 bits. The key space therefore bounds classical
+      exhaustive search at 64 bits even when all key bits are unpredictable.
+    evidence:
+      - barkan-biham-keller-gsm-a5
+      - nist-sp800-57pt1r5-symmetric-strength
+    kind: strength
+    valuation: project-inference
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+decisions:
+  - id: a5-1-gsm-session-key-decision
+    scope:
+      from: a5-1-gsm-session-key
+    status: weak
+    criteria:
+      - R16-A
+    reason: A confirmed A5/1-protected radio link uses the 64-bit GSM session key. {{comparison}}
+notes:
+  - scope:
+      entity: a5-1
+    statement: Cipher support, a fallback setting, and the cipher selected on an active GSM link are distinct
+      observations. The decision covers the radio link; higher-layer protection has its own keys and
+      security properties.

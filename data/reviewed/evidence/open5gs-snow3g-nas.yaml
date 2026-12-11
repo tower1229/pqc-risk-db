@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: open5gs-snow3g-nas
+publisher: Open5GS
+title: lib/nas/common/security.c
+url: https://github.com/open5gs/open5gs/blob/main/lib/nas/common/security.c
+document_version: main as accessed
+locator: ogs_nas_encrypt, OGS_NAS_SECURITY_ALGORITHMS_128_EEA1 and SNOW_init
+document_id: lib/nas/common/security.c
+accessed_at: 2026-12-11T10:53:53.704Z
+reviewed_at: 2026-12-11T10:53:53.704Z
+review_status: reviewed
+license_note: Project-authored summary referencing the original source.
+specification_status: not_applicable

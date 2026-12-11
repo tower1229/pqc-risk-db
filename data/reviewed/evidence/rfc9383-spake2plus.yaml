@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9383-spake2plus
+publisher: RFC Editor
+title: SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol
+url: https://www.rfc-editor.org/rfc/rfc9383.html
+document_id: RFC 9383
+document_version: Published RFC
+locator: §§3.1–3.4, 4 and 6. Registration, exchange, key confirmation, ciphersuites and security considerations.
+source_published_at: 2023-09
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

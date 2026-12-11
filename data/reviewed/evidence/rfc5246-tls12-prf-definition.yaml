@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5246-tls12-prf-definition
+publisher: RFC Editor
+title: The Transport Layer Security (TLS) Protocol Version 1.2
+url: https://www.rfc-editor.org/rfc/rfc5246.html
+document_id: RFC 5246
+document_version: Published RFC
+locator: §5 (HMAC, P_hash, labels and PRF).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2008-08

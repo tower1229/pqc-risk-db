@@ -49,10 +49,12 @@ test('formal export reconciles every c16ee07 entity, fact, judgment, parameter a
   }
 });
 
-test('trial 1 covers both outgoing case ranges, including the two independent withdrawals', () => {
+test('trial 1 covers all three outgoing RSA case ranges and independent withdrawals', () => {
   const { before, after, receipt } = trial('01-scope');
   const outgoing = receipt.partitions.decisions.filter((entry) => entry.parts.some((part) => part.action === 'withdrawn'));
-  assert.equal(outgoing.length, 2);
+  assert.deepEqual(outgoing.map(({ id }) => id).sort(), [
+    'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength', 'rsaes-oaep-rsa1024-decision',
+  ]);
   for (const entry of outgoing) {
     const [replacement, withdrawal] = entry.parts;
     assert.equal(replacement.action, 'replaced');
@@ -61,7 +63,7 @@ test('trial 1 covers both outgoing case ranges, including the two independent wi
     assert.equal(after.decisions.find((row) => row.id === replacement.replacement).status, 'quantum-vulnerable');
   }
   const count = (n) => outgoing.filter(({ parts }) => scopeMatch(parts[0].scope, { when: modulus(n), threat: quantumPremise }) !== 'excluded').length;
-  assert.deepEqual([1024, 1536, 2048].map(count), [2, 1, 0]);
+  assert.deepEqual([1024, 1536, 2048].map(count), [3, 1, 0]);
   for (const { parts } of outgoing) {
     const row = parts[0];
     const withThreat = { ...row.scope };

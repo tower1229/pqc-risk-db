@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc8236-jpake-definition
+publisher: RFC Editor
+title: "J-PAKE: Password-Authenticated Key Exchange by Juggling"
+url: https://www.rfc-editor.org/rfc/rfc8236.html
+document_id: RFC 8236
+document_version: Published RFC
+locator: Abstract and §§2–3 (finite-field and elliptic-curve descriptions).
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2017-09

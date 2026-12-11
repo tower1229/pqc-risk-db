@@ -1,0 +1,134 @@
+schema_version: 0.6.0
+record_type: entity
+id: hpke
+name: Hybrid Public Key Encryption
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:51:45.168Z
+  reviewer: Codex source review (independent calibration)
+specification_status: final
+identifiers: []
+facts:
+  - id: hpke-suite-definition
+    scope:
+      entity: hpke
+    kind: definition
+    statement: HPKE combines a KEM, a KDF and an AEAD with a mode. RFC 9180 assigns KEM ID 0x0020 to
+      DHKEM(X25519, HKDF-SHA256). PSK modes additionally depend on independent pre-shared secret material.
+    evidence:
+      - rfc9180-hpke-dhkem-base
+  - id: hpke-ech-config-definition
+    scope:
+      entity: hpke
+      protocol: ECH
+    kind: definition
+    statement: RFC 9849 constructs real ECH encryption using HPKE Base mode. Unless an application profile
+      specifies otherwise, the X25519 DHKEM, HKDF-SHA256 and AES-128-GCM suite must be implemented. GREASE
+      is a distinct procedure.
+    evidence:
+      - rfc9849-ech-base-suite
+  - id: hpke-ech-base-dhkem-crqc
+    scope:
+      entity: hpke
+      use: ech-clienthello-encryption
+      property: clienthello-inner-confidentiality
+      protocol: ECH
+      threat: CRQC running Shor’s algorithm
+      when:
+        hpke_mode: Base
+        hpke_kem:
+          - DHKEM(X25519, HKDF-SHA256)
+          - DHKEM(P-256, HKDF-SHA256)
+          - DHKEM(P-384, HKDF-SHA384)
+          - DHKEM(P-521, HKDF-SHA512)
+          - DHKEM(X448, HKDF-SHA512)
+        hpke_kdf:
+          - HKDF-SHA256
+          - HKDF-SHA384
+          - HKDF-SHA512
+        hpke_aead:
+          - AES-128-GCM
+          - AES-256-GCM
+          - ChaCha20Poly1305
+    kind: quantum-attack
+    statement: For each of the five RFC 9180 prime-field elliptic-curve DHKEMs, a quantum adversary able to
+      solve the underlying discrete logarithm can recover the shared secret. In actual ECH Base-mode
+      encryption, that secret and public context suffice to derive the key protecting ClientHelloInner.
+    evidence:
+      - rfc9849-ech-base-suite
+      - rfc9180-hpke-dhkem-base
+      - rfc7748-risk-review
+      - proos-zalka-ecdlp
+  - id: hpke-auth-x25519-sender-crqc
+    scope:
+      entity: hpke
+      use: sender-authentication
+      property: sender-authenticity
+      protocol: RFC 9180 HPKE
+      threat: CRQC running Shor’s algorithm
+      when:
+        hpke_mode: Auth
+        hpke_kem: DHKEM(X25519, HKDF-SHA256)
+        hpke_kdf: HKDF-SHA256
+        hpke_aead: AES-128-GCM
+    kind: quantum-attack
+    statement: In RFC 9180 Auth mode the sender proves possession of its static DHKEM private key without a PSK.
+      A quantum adversary able to recover the X25519 static scalar from its public key can act as that
+      sender.
+    evidence:
+      - rfc9180-hpke-dhkem-base
+      - rfc7748-risk-review
+      - proos-zalka-ecdlp
+decisions:
+  - id: hpke-ech-base-dhkem-confidentiality
+    scope:
+      entity: hpke
+      use: ech-clienthello-encryption
+      property: clienthello-inner-confidentiality
+      protocol: ECH
+      threat: CRQC running Shor’s algorithm
+      when:
+        hpke_mode: Base
+        hpke_kem:
+          - DHKEM(X25519, HKDF-SHA256)
+          - DHKEM(P-256, HKDF-SHA256)
+          - DHKEM(P-384, HKDF-SHA384)
+          - DHKEM(P-521, HKDF-SHA512)
+          - DHKEM(X448, HKDF-SHA512)
+        hpke_kdf:
+          - HKDF-SHA256
+          - HKDF-SHA384
+          - HKDF-SHA512
+        hpke_aead:
+          - AES-128-GCM
+          - AES-256-GCM
+          - ChaCha20Poly1305
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - hpke-ech-base-dhkem-crqc
+    reason: Recovery of the negotiated classical DHKEM secret defeats confidentiality of the encrypted inner
+      ClientHello in this observed Base-mode ECH operation.
+  - id: hpke-auth-x25519-sender-authenticity
+    scope:
+      entity: hpke
+      use: sender-authentication
+      property: sender-authenticity
+      protocol: RFC 9180 HPKE
+      threat: CRQC running Shor’s algorithm
+      when:
+        hpke_mode: Auth
+        hpke_kem: DHKEM(X25519, HKDF-SHA256)
+        hpke_kdf: HKDF-SHA256
+        hpke_aead: AES-128-GCM
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - hpke-auth-x25519-sender-crqc
+    reason: The sender authentication property of this RFC 9180 Auth suite relies on a static elliptic-curve
+      private key vulnerable to the stated CRQC.
+synonyms:
+  - HPKE

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9588-kerberos-spake-derivation
+publisher: RFC Editor
+title: Kerberos Simple Password-Authenticated Key Exchange (SPAKE) Pre-authentication
+url: https://www.rfc-editor.org/rfc/rfc9588.html
+document_id: RFC 9588
+document_version: Published RFC
+locator: §2 (Document Conventions, SPAKE and SPAKE2).
+accessed_at: 2026-12-11T10:55:45Z
+reviewed_at: 2026-12-11T10:55:45Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
+source_published_at: 2024-08

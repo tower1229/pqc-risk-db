@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: seed
+name: SEED
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: seed-rfc4269-catalog
+    scope:
+      entity: seed
+    statement: SEED uses a 128-bit key and a 128-bit block with 16 Feistel rounds.
+    evidence:
+      - rfc4269-catalog
+    kind: definition
+  - id: seed-rfc4162-catalog
+    scope:
+      entity: seed
+    statement: RFC 4162 defines TLS cipher suites with SEED in CBC mode.
+    evidence:
+      - rfc4162-catalog
+    kind: definition
+decisions: []

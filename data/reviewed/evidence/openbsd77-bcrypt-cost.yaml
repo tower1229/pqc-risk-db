@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openbsd77-bcrypt-cost
+publisher: OpenBSD
+title: crypt_checkpass, crypt_newhash — password hashing
+url: https://man.openbsd.org/OpenBSD-7.7/crypt_newhash.3
+document_id: crypt_newhash(3)
+document_version: OpenBSD 7.7
+locator: DESCRIPTION, crypt_newhash preference bcrypt,<rounds>.
+accessed_at: 2026-12-11T10:53:49Z
+reviewed_at: 2026-12-11T10:53:49Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9580-cast5-usage
+publisher: RFC Editor
+title: OpenPGP
+url: https://www.rfc-editor.org/rfc/rfc9580.html
+document_id: RFC 9580
+document_version: Published RFC
+locator: §9.3 Table 21, CAST5 row and following requirements on encryption and legacy decryption.
+source_published_at: 2024-07
+accessed_at: 2026-12-11T10:55:47.640Z
+reviewed_at: 2026-12-11T10:55:47.640Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

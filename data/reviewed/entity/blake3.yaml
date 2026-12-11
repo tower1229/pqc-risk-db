@@ -1,0 +1,27 @@
+schema_version: 0.6.0
+record_type: entity
+id: blake3
+name: BLAKE3
+kind: scheme
+identifiers: []
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T10:53:53.704Z
+  reviewer: Codex primary-source review
+facts:
+  - id: blake3-blake3-reference-readme
+    scope:
+      entity: blake3
+    statement: The reference implementation exposes ordinary hashing, extended output, keyed hashing with a
+      256-bit key and a distinct key derivation mode.
+    evidence:
+      - blake3-reference-readme
+    kind: definition
+  - id: blake3-openzfs-blake3-feature
+    scope:
+      entity: blake3
+    statement: OpenZFS exposes BLAKE3 as a dataset checksum and deduplication option under the blake3 pool feature.
+    evidence:
+      - openzfs-blake3-feature
+    kind: definition
+decisions: []
