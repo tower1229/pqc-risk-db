@@ -65,7 +65,7 @@ The database uses three classification `risk_level` labels (`weak`, `quantum-vul
 
 Keep known facts, objective strengths, and gaps distinct:
 
-- **Gap classification (`gap_kind`):** Express measurable parameter prerequisites as `parameter_rules` whenever possible so findings publish conditionally instead of turning `unknown`. For remaining `assessment_gaps`, distinguish `gap_kind: prerequisite` (blocks a same-scope conclusion at `unknown` while retaining claim links) from `gap_kind: independent` (reported alongside an already supported conclusion without suppressing it).
+- **Gap classification (`gap_kind`):** Express measurable parameter prerequisites as `parameter_rules` whenever possible so findings publish conditionally instead of turning `unknown`. For remaining `assessment_gaps`, distinguish `gap_kind: prerequisite` (blocks a same-scope conclusion at `unknown` while retaining claim links, optionally restricted via `blocked_dimensions` to `classical` or `quantum` so one dimension does not suppress the other) from `gap_kind: independent` (always reported as a sibling entry without suppressing supported conclusions).
 - **Objective strength (`security_level`):** Record exact classical bits, exact quantum bits, and NIST PQC security category on `source_statement` when explicitly stated by the source. Never round inequalities (such as `< 112` or `<= 80`) into exact bit counts.
 - **Orthogonal status fields:** `review_status` describes evidence verification; `specification_status` describes source maturity; `assessment_status` describes what scoped evidence supports; lookup status (`matched`, `ambiguous`, `unrecognized`) describes identifier resolution.
 
@@ -75,7 +75,7 @@ Scope equivalence is evaluated strictly on the six structured scope fields—`us
 
 - **Different scopes:** Remain separate assessments.
 - **Same scope, classical vs. quantum:** Classical `weak` assessments and quantum assessments (`quantum-vulnerable`, `quantum-safe`, or `disputed`) are emitted independently so neither dimension obscures the other.
-- **Same scope, opposing quantum assessments:** Reviewed `quantum-safe` and `quantum-vulnerable` mappings in the same effective grouping key yield `assessment_status: disputed` and `risk_level: unknown`, linked to both sets of claims.
+- **Same scope and `parameter_rule_ids`, opposing quantum assessments:** Reviewed `quantum-safe` and `quantum-vulnerable` mappings in the same effective grouping key and `parameter_rule_ids` bucket yield `assessment_status: disputed` and `risk_level: unknown`, linked to both sets of claims. Opposing quantum mappings conditioned on distinct `parameter_rule_ids` remain separate conditional assessments.
 - **Supersession:** Preserve historical scope and source versions when a newer authoritative source revises an earlier assessment.
 
 See the [data contract](docs/DATA_CONTRACT.md#derived-assessments) for the exact grouping, gap precedence, and materialization algorithm. Any change to a classification rule requires a methodology version increment, re-verification of affected mappings, and updated regression tests. Follow the [source policy](SOURCE_POLICY.md) for primary-source verification.
