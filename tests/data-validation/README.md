@@ -1,3 +1,3 @@
 # Data validation tests
 
-`npm test` covers schemas, claim and evidence references, reviewed and candidate boundaries, structured gaps, and date precision. The offline IANA JOSE fixture tests row identity and dates. The synthetic records in [fixtures.mjs](fixtures.mjs) test software behavior only.
+Run `npm test` with Node.js 24. The synthetic records exercise authoring validation, reference integrity, bounds, decisions, conflicting evidence and bindings. The checked-in IANA XML fixture verifies row-level dates and registration provenance independently of current remote state.

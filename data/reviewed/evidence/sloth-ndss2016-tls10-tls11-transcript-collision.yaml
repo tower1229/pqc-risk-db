@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: sloth-ndss2016-tls10-tls11-transcript-collision
 publisher: Network and Distributed System Security Symposium (NDSS 2016)

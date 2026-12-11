@@ -1,185 +1,178 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: eddsa-signature-fips186
 name: EdDSA (FIPS 186 scope)
-synonyms:
-- EdDSA
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T05:00:51Z'
+review:
+  reviewed_at: 2026-12-08T05:00:51Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: false
-claims:
-- claim_id: eddsa-signature-crqc
-  statement: NIST identifies RFC 8032 EdDSA, as adopted by FIPS 186, as a digital signature algorithm vulnerable to Shor's algorithm on a CRQC.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to RFC 8032 EdDSA as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
-  evidence_ids:
-  - nist-ir8547-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-- claim_id: eddsa-signature-qv
-  statement: EdDSA signatures within the scope of FIPS 186 are quantum-vulnerable under the stated CRQC model.
-  basis: classification_mapping
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    conditions:
-    - Applies to RFC 8032 EdDSA as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
-  evidence_ids:
-  - nist-ir8547-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:50:08Z'
-  source_claim_ids:
-  - eddsa-signature-crqc
-  rule_id: M-QV-001
-  methodology_version: 0.2.0
-  risk_level: quantum-vulnerable
-  rationale: NIST identifies the signature algorithm and the quantum computing capability required by Shor's algorithm.
-- claim_id: eddsa-signature-nist-deprecated
-  statement: NIST plans to deprecate the EdDSA signatures listed in Table 2 after 2030. During the transition, data owners must assess the risks when deciding whether to continue use.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-signature-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: eddsa-signature-nist-disallowed
-  statement: NIST plans to disallow the EdDSA signatures listed in Table 2 for the specified uses after 2035.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  evidence_ids:
-  - nist-ir8547-signature-transition
-  - nist-ir8547-transition-status
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: eddsa-signature-priority-hva-deadline
-  statement: For priority migration relevant to EdDSA signatures, EO 14412 directs OMB to issue guidance that requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum digital signatures by 2031-12-31, inclusive.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
-    - System migration milestone for digital signatures.
-  evidence_ids:
-  - eo14412-priority-signatures
-  - omb-m2615-signature-phase
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: eddsa-signature-priority-plan-phase
-  statement: For federal migration planning relevant to EdDSA signatures, OMB says agency plans should migrate high-value assets, high-impact systems, systems containing highly sensitive data, and systems the agency identifies as particularly susceptible to CRQC attacks to post-quantum signatures in the 2031 digital signature phase.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - US federal agency PQC migration planning, excluding national security systems.
-    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
-  evidence_ids:
-  - omb-m2615-signature-phase
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
-- claim_id: eddsa-signature-legacy-verification-scope
-  statement: NIST's definition of legacy use can include verification of previously generated signatures. The Table 2 status columns for EdDSA list deprecation and disallowance.
-  basis: source_statement
-  scope:
-    usages:
-    - historical-signature-verification
-    conditions:
-    - Definitions of terms and column values in Table 2.
-  evidence_ids:
-  - nist-ir8547-transition-status
-  - nist-ir8547-signature-transition
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:51Z'
+facts:
+  - id: eddsa-signature-crqc
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to RFC 8032 EdDSA as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
+    statement: NIST identifies RFC 8032 EdDSA, as adopted by FIPS 186, as a digital signature algorithm vulnerable
+      to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-signatures
+    kind: quantum-attack
+  - id: eddsa-signature-nist-deprecated
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to deprecate the EdDSA signatures listed in Table 2 after 2030. During the transition,
+      data owners must assess the risks when deciding whether to continue use.
+    evidence:
+      - nist-ir8547-signature-transition
+      - nist-ir8547-transition-status
+  - id: eddsa-signature-nist-disallowed
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    statement: NIST plans to disallow the EdDSA signatures listed in Table 2 for the specified uses after 2035.
+    evidence:
+      - nist-ir8547-signature-transition
+      - nist-ir8547-transition-status
+  - id: eddsa-signature-priority-hva-deadline
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation
+          memorandum excludes national security systems.
+        - System migration milestone for digital signatures.
+    statement: For priority migration relevant to EdDSA signatures, EO 14412 directs OMB to issue guidance that
+      requires all high-value assets and high-impact systems of federal agencies to transition to post-quantum
+      digital signatures by 2031-12-31, inclusive.
+    evidence:
+      - eo14412-priority-signatures
+      - omb-m2615-signature-phase
+      - nist-ir8547-signature-transition
+  - id: eddsa-signature-priority-plan-phase
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - US federal agency PQC migration planning, excluding national security systems.
+        - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
+    statement: For federal migration planning relevant to EdDSA signatures, OMB says agency plans should migrate
+      high-value assets, high-impact systems, systems containing highly sensitive data, and systems the agency
+      identifies as particularly susceptible to CRQC attacks to post-quantum signatures in the 2031 digital
+      signature phase.
+    evidence:
+      - omb-m2615-signature-phase
+      - nist-ir8547-signature-transition
+  - id: eddsa-signature-legacy-verification-scope
+    scope:
+      entity: eddsa-signature-fips186
+      use: historical-signature-verification
+      conditions:
+        - Definitions of terms and column values in Table 2.
+    statement: NIST's definition of legacy use can include verification of previously generated signatures. The
+      Table 2 status columns for EdDSA list deprecation and disallowance.
+    evidence:
+      - nist-ir8547-transition-status
+      - nist-ir8547-signature-transition
+decisions:
+  - id: eddsa-signature-qv
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - Applies to RFC 8032 EdDSA as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1.
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    basis:
+      - eddsa-signature-crqc
+    reason: NIST identifies the signature algorithm and the quantum computing capability required by Shor's
+      algorithm.
+notes:
+  - scope:
+      entity: eddsa-signature-fips186
+    statement: §4.1.1 Table 2 gives no separate authorization for verifying historical EdDSA signatures after
+      2035. Specific verification cases require additional applicable guidance.
+synonyms:
+  - EdDSA
 institutional_stances:
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Deprecated after 2030
-  claim_ids:
-  - eddsa-signature-nist-deprecated
-  applies_from: '2031'
-  applies_until: '2035'
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST standards and guidelines.
-    - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security strength.
-    - Earlier migration requirements apply separately to systems subject to the federal priority-system deadline.
-    lifecycle_stages:
-    - applying-protection
-  original_status: Disallowed after 2035
-  claim_ids:
-  - eddsa-signature-nist-disallowed
-  - eddsa-signature-legacy-verification-scope
-  applies_from: '2036'
-- institution: Executive Office of the President of the United States
-  document_version: EO 14412, 2026-06-22
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation memorandum excludes national security systems.
-    - System migration milestone for digital signatures.
-  original_status: PQC for digital signatures by December 31, 2031
-  claim_ids:
-  - eddsa-signature-priority-hva-deadline
-  deadline: '2031-12-31'
-- institution: Office of Management and Budget
-  document_version: M-26-15, 2026-06-24
-  scope:
-    usages:
-    - digital-signature
-    conditions:
-    - US federal agency PQC migration planning, excluding national security systems.
-    - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
-  original_status: Phase 4 (Signature Migration – 2031)
-  claim_ids:
-  - eddsa-signature-priority-plan-phase
-  applies_from: '2031'
-  applies_until: '2031'
-gaps:
-- §4.1.1 Table 2 gives no separate authorization for verifying historical EdDSA signatures after 2035. Specific verification cases require additional applicable guidance.
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Deprecated after 2030
+    facts:
+      - eddsa-signature-nist-deprecated
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      stage: applying-protection
+      conditions:
+        - Generation of new signatures with FIPS 186 algorithms to apply cryptographic protection under NIST
+          standards and guidelines.
+        - The EdDSA row in Table 2 requires parameters providing at least 128 bits of classical security
+          strength.
+        - Earlier migration requirements apply separately to systems subject to the federal priority-system
+          deadline.
+    original_status: Disallowed after 2035
+    facts:
+      - eddsa-signature-nist-disallowed
+      - eddsa-signature-legacy-verification-scope
+  - institution: Executive Office of the President of the United States
+    document_version: EO 14412, 2026-06-22
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - High-value assets or high-impact systems at US federal agencies. The cited OMB implementation
+          memorandum excludes national security systems.
+        - System migration milestone for digital signatures.
+    original_status: PQC for digital signatures by December 31, 2031
+    facts:
+      - eddsa-signature-priority-hva-deadline
+  - institution: Office of Management and Budget
+    document_version: M-26-15, 2026-06-24
+    scope:
+      entity: eddsa-signature-fips186
+      use: digital-signature
+      conditions:
+        - US federal agency PQC migration planning, excluding national security systems.
+        - The planning language for Phase 4 is “should migrate,” with 2031 specified at year precision.
+    original_status: Phase 4 (Signature Migration – 2031)
+    facts:
+      - eddsa-signature-priority-plan-phase

@@ -1,53 +1,60 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-null-with-null-null
 name: TLS_NULL_WITH_NULL_NULL
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.tls-cipher-suites
     value: 0x00,0x00
-    claim_ids:
+    facts:
       - tls-0000-registration
-registry:
-  name: IANA TLS Cipher Suites
-  original_status: 'Recommended: N'
-  claim_ids:
-    - tls-0000-registration
-targets: []
-gaps:
-  - TLS_NULL_WITH_NULL_NULL (0x00,0x00) is the unnegotiable initial connection state before handshake completion (RFC 5246 Appendix A.5) rather than a negotiable cryptographic scheme; it has no target scheme binding and must not be conflated with negotiable NULL-encryption or anonymous suites.
-assessment_gaps:
-  - assessment_status: not_applicable
+facts:
+  - id: tls-0000-registration
     scope:
-      usages:
-        - tls-initial-connection-state
-      conditions:
-        - Initial unnegotiated cipher suite state during the first TLS handshake before ChangeCipherSpec (RFC 5246 Appendix A.5).
-    missing_information:
-      - TLS_NULL_WITH_NULL_NULL is an initial protocol state that MUST NOT be negotiated; evaluating negotiated cipher-suite security is not applicable unless a non-conformant peer actually negotiates 0x00,0x00.
-    claim_ids:
-      - tls-0000-initial-state
-claims:
-  - claim_id: tls-0000-registration
-    statement: IANA assigns 0x00,0x00 to TLS_NULL_WITH_NULL_NULL with DTLS-OK set to Y and Recommended set to N (Reference RFC 5246; no row-level date or updated attributes in XML).
-    basis: source_statement
-    scope: {}
-    evidence_ids:
+      entity: tls-null-with-null-null
+    statement: IANA assigns 0x00,0x00 to TLS_NULL_WITH_NULL_NULL with DTLS-OK set to Y and Recommended set to N
+      (Reference RFC 5246; no row-level date or updated attributes in XML).
+    evidence:
       - iana-tls-cipher-suites-0000
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-0000-initial-state
-    statement: RFC 5246 Appendix A.5 specifies TLS_NULL_WITH_NULL_NULL as the initial state of a TLS connection during the first handshake on that channel and requires that it MUST NOT be negotiated, as it provides no more protection than an unsecured connection.
-    basis: source_statement
+  - id: tls-0000-initial-state
     scope:
-      usages:
-        - tls-initial-connection-state
+      entity: tls-null-with-null-null
+      use: tls-initial-connection-state
       conditions:
-        - Initial unnegotiated cipher suite state during the first TLS handshake before ChangeCipherSpec (RFC 5246 Appendix A.5).
-    evidence_ids:
+        - Initial unnegotiated cipher suite state during the first TLS handshake before ChangeCipherSpec (RFC
+          5246 Appendix A.5).
+    statement: RFC 5246 Appendix A.5 specifies TLS_NULL_WITH_NULL_NULL as the initial state of a TLS connection
+      during the first handshake on that channel and requires that it MUST NOT be negotiated, as it provides
+      no more protection than an unsecured connection.
+    evidence:
       - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+decisions: []
+notes:
+  - scope:
+      entity: tls-null-with-null-null
+    statement: TLS_NULL_WITH_NULL_NULL (0x00,0x00) is the unnegotiable initial connection state before handshake
+      completion (RFC 5246 Appendix A.5) rather than a negotiable cryptographic scheme; it has no target
+      scheme binding and must not be conflated with negotiable NULL-encryption or anonymous suites.
+  - scope:
+      entity: tls-null-with-null-null
+      use: tls-initial-connection-state
+      conditions:
+        - Initial unnegotiated cipher suite state during the first TLS handshake before ChangeCipherSpec (RFC
+          5246 Appendix A.5).
+    statement: TLS_NULL_WITH_NULL_NULL is an initial protocol state that MUST NOT be negotiated; evaluating
+      negotiated cipher-suite security is not applicable unless a non-conformant peer actually negotiates
+      0x00,0x00.
+    facts:
+      - tls-0000-initial-state
+institutional_stances:
+  - institution: IANA TLS Cipher Suites
+    scope:
+      entity: tls-null-with-null-null
+    original_status: "Recommended: N"
+    facts:
+      - tls-0000-registration

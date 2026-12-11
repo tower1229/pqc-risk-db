@@ -1,112 +1,102 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: jose-ps512
 name: PS512
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-08T05:22:22Z'
+review:
+  reviewed_at: 2026-12-08T05:22:22Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
-- namespace: iana.jose.alg
-  value: PS512
-  claim_ids:
-  - jose-ps512-registration
-parameters:
-  signature_hash:
-    value: SHA-512
-  mask_generation_function:
-    value: MGF1
-  mask_generation_hash:
-    value: SHA-512
-  salt_length:
-    value: 64
-    unit: bytes
-  minimum_rsa_modulus_length:
-    value: 2048
-    unit: bits
-parameter_claim_ids:
-- jose-ps512-settings
-- jose-ps512-key-requirement
-registry:
-  name: IANA JSON Web Signature and Encryption Algorithms
-  original_status: 'JOSE Implementation Requirements: Optional'
-  claim_ids:
-  - jose-ps512-registration
-targets:
-- entity_ref: rsassa-pss
-  claim_ids:
-  - jose-ps512-settings
-operational_assumptions:
-- statement: The RSA modulus must have at least 2048 bits.
-  violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.5.
-  claim_ids:
-  - jose-ps512-key-requirement
-assessment_gaps:
-- assessment_status: needs_parameters
-  scope:
-    usages:
-    - jws-signature
-    conditions:
-    - Checking whether the actual RSA key meets the JOSE minimum modulus bit length.
-  missing_information:
-  - The actual RSA public key modulus bit length.
-  claim_ids:
-  - jose-ps512-key-requirement
-  - jose-ps512-key-unknown
-claims:
-- claim_id: jose-ps512-registration
-  statement: IANA registers PS512 for the JOSE alg field, with JOSE Implementation Requirements of Optional.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - iana-jose-ps-algorithms
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
-- claim_id: jose-ps512-settings
-  statement: PS512 specifies RSASSA-PSS with SHA-512 for both the signature hash and MGF1. The salt length equals the hash output length of 64 bytes.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-    parameters:
-      signature_hash:
-        value: SHA-512
-      mask_generation_function:
-        value: MGF1
-      mask_generation_hash:
-        value: SHA-512
+  - namespace: iana.jose.alg
+    value: PS512
+    facts:
+      - jose-ps512-registration
+facts:
+  - id: jose-ps512-registration
+    scope:
+      entity: jose-ps512
+      use: digital-signature
+      protocol: JWS
+    statement: IANA registers PS512 for the JOSE alg field, with JOSE Implementation Requirements of Optional.
+    evidence:
+      - iana-jose-ps-algorithms
+  - id: jose-ps512-settings
+    scope:
+      entity: jose-ps512
+      use: digital-signature
+      protocol: JWS
+      property: signature-authenticity
+    statement: PS512 specifies RSASSA-PSS with SHA-512 for both the signature hash and MGF1. The salt length
+      equals the hash output length of 64 bytes.
+    evidence:
+      - rfc7518-jose-ps
+      - fips180-4-sha2-digest-sizes
+    values:
+      signature_hash: SHA-512
+      mask_generation_function: MGF1
+      mask_generation_hash: SHA-512
       salt_length:
-        value: 64
+        eq: 64
         unit: bytes
-  evidence_ids:
-  - rfc7518-jose-ps
-  - fips180-4-sha2-digest-sizes
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
-- claim_id: jose-ps512-key-requirement
-  statement: RFC 7518 §3.5 requires an RSA key of at least 2048 bits for PS512, measured by the actual RSA modulus bit length.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-    parameters:
-      minimum_rsa_modulus_length:
-        value: 2048
+    relation:
+      kind: binding
+      target: rsassa-pss
+      reuse: true
+      role: registered JWS algorithm
+      fixed:
+        signature_hash: jose-ps512-settings
+        mask_generation_function: jose-ps512-settings
+        mask_generation_hash: jose-ps512-settings
+        salt_length: jose-ps512-settings
+  - id: jose-ps512-key-requirement
+    scope:
+      entity: jose-ps512
+      use: digital-signature
+      protocol: JWS
+      when:
+        minimum_rsa_modulus_length:
+          eq: 2048
+          unit: bits
+    statement: RFC 7518 §3.5 requires an RSA key of at least 2048 bits for PS512, measured by the actual RSA
+      modulus bit length.
+    evidence:
+      - rfc7518-jose-ps
+    values:
+      required_modulus_length:
+        ge: 2048
         unit: bits
-  evidence_ids:
-  - rfc7518-jose-ps
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
-- claim_id: jose-ps512-key-unknown
-  statement: PS512 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - rfc9864-rsa-signing
-  - rfc7518-jose-ps
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
+  - id: jose-ps512-key-unknown
+    scope:
+      entity: jose-ps512
+      use: digital-signature
+      protocol: JWS
+    statement: PS512 can use RSA keys of different sizes. Determining the actual modulus bit length requires the key.
+    evidence:
+      - rfc9864-rsa-signing
+      - rfc7518-jose-ps
+decisions: []
+notes:
+  - scope:
+      entity: jose-ps512
+      use: digital-signature
+      protocol: JWS
+      conditions:
+        - Checking whether the actual RSA key meets the JOSE minimum modulus bit length.
+    statement: The actual RSA public key modulus bit length.
+    facts:
+      - jose-ps512-key-requirement
+      - jose-ps512-key-unknown
+institutional_stances:
+  - institution: IANA JSON Web Signature and Encryption Algorithms
+    scope:
+      entity: jose-ps512
+    original_status: "JOSE Implementation Requirements: Optional"
+    facts:
+      - jose-ps512-registration
+operational_assumptions:
+  - statement: The RSA modulus must have at least 2048 bits.
+    violation_effect: A shorter key fails the minimum key size requirement in RFC 7518 §3.5.
+    facts:
+      - jose-ps512-key-requirement

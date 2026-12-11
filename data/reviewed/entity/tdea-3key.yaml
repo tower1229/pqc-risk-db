@@ -1,387 +1,423 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
-entity_type: configuration
 id: tdea-3key
 name: Three-Key Triple Data Encryption Algorithm (3TDEA)
-scheme_ref: tdea-3des
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-10T03:02:00Z
+  imported_from: c16ee07
+specification_status: withdrawn
+identifiers: []
+facts:
+  - id: tdea-3key-sp80067r2-definition
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+    statement: "NIST SP 800-67 Rev. 2 (§2, §3.1) defines three-key TDEA (3TDEA, Keying Option 1: three distinct
+      64-bit DEA keys) as a 64-bit block cipher with 168 independent effective key bits (192 encoded bits
+      including 24 unused odd-parity bits). SP 800-67 Rev. 2 was withdrawn effective January 1, 2024."
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+    values:
+      keying_option: 3TDEA
+      effective_key_length:
+        eq: 168
+        unit: bits
+      encoded_key_length:
+        eq: 192
+        unit: bits
+      block_size:
+        eq: 64
+        unit: bits
+  - id: tdea-3key-strength-112
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        effective_key_length:
+          eq: 168
+          unit: bits
+        encoded_key_length:
+          eq: 192
+          unit: bits
+        block_size:
+          eq: 64
+          unit: bits
+    statement: NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an
+      estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply
+      to different constructions.
+    evidence:
+      - nist-sp800-57pt1r5-symmetric-strength
+      - nist-sp800-67r2-tdea-specification
+    values:
+      classical_strength:
+        eq: 112
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: tdea-3key-sp80067r2-block-limit
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions:
+        - Per-key data-volume limit for applying cryptographic protection with a single 3TDEA key bundle under
+          SP 800-67 Rev. 2 (prior to its 2024-01-01 withdrawal).
+    statement: NIST SP 800-67 Rev. 2 (§3.4) restricts a single 3TDEA key bundle to applying cryptographic
+      protection to no more than 2^20 64-bit data blocks (8 MiB), tightening the 2012 Rev. 1 limit of 2^32
+      blocks.
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+  - id: tdea-3key-sweet32-https-tls-attack
+    scope:
+      entity: tdea-3key
+      use: https-over-tls
+      property: confidentiality
+      threat: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block /
+        ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration;
+        neither is a universal recovery threshold).
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+        cipher_mode: CBC
+      conditions:
+        - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
+        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision
+          scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32
+          §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration
+          volumes are universal recovery thresholds).
+        - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable
+          plaintext blocks.
+    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a
+      practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies
+      over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable
+      plaintext is present. While ciphertext collisions arise at the 64-bit block birthday scale (~2^32
+      blocks, about 32 GiB), their §4.5 HTTPS recovery setup had an expected transfer volume of about 785 GB
+      (~2^36.6 blocks) and experimentally recovered a two-block cookie from a 610 GB trace; neither 32 GiB nor
+      those demonstration volumes are universal recovery thresholds.
+    evidence:
+      - bhargavan-leurent-2016-sweet32
+      - nist-sp800-67r2-tdea-specification
+    kind: practical-attack
+  - id: tdea-3key-sweet32-extrapolation-limits
+    scope:
+      entity: tdea-3key
+      use:
+        - ssh-transport
+        - ipsec-esp
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions:
+        - Sweet32 (2016) provides no empirical demonstration or concrete measurements for SSH or IPsec; impact
+          depends on cipher mode, rekeying thresholds (e.g., RFC 4344), data volume per key, and attacker
+          traffic-triggering capabilities.
+    statement: Bhargavan and Leurent (ACM CCS 2016, §2.1, §3.1, §5) explicitly state that they have no concrete
+      measurements for SSH or IPsec, and note that frequent rekeying well below 2^32 64-bit blocks mitigates
+      the birthday-bound attack.
+    evidence:
+      - bhargavan-leurent-2016-sweet32
+  - id: tdea-3key-sp800131ar2-deprecated
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 3TDEA
+      conditions:
+        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019).
+        - Transition period through 2023-12-31 is restricted to existing applications, approved modes, and <=
+          2^20 64-bit data blocks per key bundle under SP 800-67.
+    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) deprecates three-key TDEA (3TDEA) encryption
+      through December 31, 2023, limited to existing applications, approved modes, and SP 800-67's limit of at
+      most 2^20 64-bit data blocks per key bundle (not permitted for new applications).
+    evidence:
+      - nist-sp800-131ar2-tdea-transition
+  - id: tdea-3key-sp800131ar2-disallowed
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 3TDEA
+      conditions:
+        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019), applying
+          after December 31, 2023.
+        - Subject to the SP 800-131A Rev. 2 §2 caveat 'unless specifically allowed by other NIST guidance';
+          retaining this source caveat does not assert that any current exemption exists.
+    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) disallows three-key TDEA (3TDEA) encryption after
+      December 31, 2023 unless specifically allowed by other NIST guidance (retaining this source caveat does
+      not assert that any active exemption exists).
+    evidence:
+      - nist-sp800-131ar2-tdea-transition
+  - id: tdea-3key-sp800131ar2-legacy-decryption
+    scope:
+      entity: tdea-3key
+      use: legacy-decryption
+      stage: processing-protected-data
+      when:
+        keying_option: 3TDEA
+      conditions:
+        - Applies only to legacy decryption of already-protected data under SP 800-131A Rev. 2 (March 2019).
+    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) allows three-key TDEA (3TDEA) for legacy use to
+      decrypt already-protected data.
+    evidence:
+      - nist-sp800-131ar2-tdea-transition
+  - id: tdea-3key-sp80067r2-withdrawal
+    scope:
+      entity: tdea-3key
+      use:
+        - symmetric-encryption
+        - legacy-decryption
+      stage:
+        - applying-protection
+        - processing-protected-data
+      when:
+        keying_option: 3TDEA
+      conditions:
+        - SP 800-67 Rev. 2 withdrawal notice effective 2024-01-01.
+    statement: NIST withdrew SP 800-67 Rev. 2 effective January 1, 2024, signifying that TDEA is no longer an
+      approved block cipher while continuing to allow legacy decryption, key unwrapping, and MAC verification
+      of already-protected data.
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+  - id: tdea-3key-specialization
+    scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      property: confidentiality
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+    relation:
+      kind: specialization
+      target: tdea-3des
+      reuse: false
+      role: specialization
+      fixed:
+        keying_option: tdea-3key-sp80067r2-definition
+        effective_key_length: tdea-3key-sp80067r2-definition
+        encoded_key_length: tdea-3key-sp80067r2-definition
+        block_size: tdea-3key-sp80067r2-definition
+decisions:
+  - id: tdea-3key-sweet32-https-tls-r16-b
+    scope:
+      entity: tdea-3key
+      use: https-over-tls
+      property: confidentiality
+      threat: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block /
+        ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration;
+        neither is a universal recovery threshold).
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+        cipher_mode: CBC
+      conditions:
+        - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
+        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision
+          scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32
+          §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration
+          volumes are universal recovery thresholds).
+        - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable
+          plaintext blocks.
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tdea-3key-sweet32-https-tls-attack
+    reason: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.5) publicly demonstrated practical confidentiality
+      compromise of repeated HTTPS session cookies over 3DES-CBC due to the 64-bit block birthday-collision
+      scale (~2^32 blocks, about 32 GiB), with their concrete HTTPS plaintext-recovery setup expecting ~785 GB
+      and recovering a two-block cookie from a 610 GB trace under a single key without frequent rekeying
+      (neither 32 GiB nor those demonstration volumes are universal recovery thresholds). This attack evidence
+      applies independently of 3TDEA's 112-bit key strength when CBC mode, high same-key data volume, and
+      repeated secret plus known-plaintext conditions hold; it does not apply to low-volume uses, unspecified
+      uses, or unmeasured protocols such as SSH or IPsec.
+  - id: tdea-3key-confirm-ssh-transport-confidentiality
+    scope:
+      entity: tdea-3key
+      use: ssh-transport
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions: &a1
+        - Sweet32 (2016) provides no empirical demonstration or concrete measurements for SSH or IPsec; impact
+          depends on cipher mode, rekeying thresholds (e.g., RFC 4344), data volume per key, and attacker
+          traffic-triggering capabilities.
+    status: to-confirm
+    basis: &a2
+      - tdea-3key-sweet32-extrapolation-limits
+    question: Does the reviewed evidence support a risk decision for confidentiality in this ssh-transport case?
+    resolution_needed: Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH
+      or IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked
+      separately.
+    reason: The reviewed evidence does not settle the stated question for this use and property.
+  - id: tdea-3key-confirm-ipsec-esp-confidentiality
+    scope:
+      entity: tdea-3key
+      use: ipsec-esp
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions: *a1
+    status: to-confirm
+    basis: *a2
+    question: Does the reviewed evidence support a risk decision for confidentiality in this ipsec-esp case?
+    resolution_needed: Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH
+      or IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked
+      separately.
+    reason: The reviewed evidence does not settle the stated question for this use and property.
+notes:
+  - scope:
+      entity: tdea-3key
+    statement: NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits for three-key TDEA and at most 80 bits for
+      confirmed two-key TDEA.
+  - scope:
+      entity: tdea-3key
+    statement: Named TLS 3DES cipher suites and protocol-version profiles are tracked separately from this
+      standalone configuration.
+  - scope:
+      entity: tdea-3key
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions:
+        - Three-key TDEA is confirmed (112-bit classical key strength), but cipher mode, protocol usage,
+          per-key data volume, or rekeying policy are unknown.
+    statement: Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker
+      plaintext/traffic model before applying Sweet32; low-volume uses do not satisfy Sweet32
+      conditions.
+    facts:
+      - tdea-3key-strength-112
+      - tdea-3key-sp80067r2-block-limit
+  - scope:
+      entity: tdea-3key
+      use:
+        - ssh-transport
+        - ipsec-esp
+      property: confidentiality
+      when:
+        keying_option: 3TDEA
+        block_size:
+          eq: 64
+          unit: bits
+      conditions: *a1
+    statement: Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or
+      IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked
+      separately.
+    facts: *a2
+  - scope:
+      entity: tdea-3key
+      property: confidentiality
+    statement: Requires 3DES-CBC over HTTPS/TLS with high data volume under one key without frequent rekeying,
+      plus repeated secret and known/predictable plaintext. Does not apply to low-volume uses (well below 2^20
+      blocks), unknown usage/data volume, or unmeasured SSH/IPsec deployments.
+    facts:
+      - tdea-3key-sweet32-https-tls-attack
+      - tdea-3key-sp80067r2-block-limit
 synonyms:
   - 3TDEA
   - 3-key TDEA
   - Three-Key TDEA
   - Three-key 3DES
   - DES-EDE3
-identifiers: []
-parameter_set_fixed: true
-parameters:
-  keying_option:
-    value: 3TDEA
-  effective_key_length:
-    value: 168
-    unit: bits
-  encoded_key_length:
-    value: 192
-    unit: bits
-  block_size:
-    value: 64
-    unit: bits
-parameter_claim_ids:
-  - tdea-3key-sp80067r2-definition
-specification_status: withdrawn
-review_status: reviewed
-reviewed_at: '2026-12-10T03:02:00Z'
-claims:
-  - claim_id: tdea-3key-sp80067r2-definition
-    basis: source_statement
-    statement: "NIST SP 800-67 Rev. 2 (§2, §3.1) defines three-key TDEA (3TDEA, Keying Option 1: three distinct 64-bit DEA keys) as a 64-bit block cipher with 168 independent effective key bits (192 encoded bits including 24 unused odd-parity bits). SP 800-67 Rev. 2 was withdrawn effective January 1, 2024."
-    scope:
-      usages:
-        - symmetric-encryption
-      parameters:
-        keying_option:
-          value: 3TDEA
-        effective_key_length:
-          value: 168
-          unit: bits
-        encoded_key_length:
-          value: 192
-          unit: bits
-        block_size:
-          value: 64
-          unit: bits
-    evidence_ids:
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-strength-112
-    basis: source_statement
-    statement: NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an estimated maximum classical security strength of 112 bits. Because 112 bits is not strictly below 112 bits, 3TDEA does not satisfy R16-A and must not inherit single DES's or 2TDEA's R16-A classification.
-    scope:
-      usages:
-        - symmetric-encryption
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        effective_key_length:
-          value: 168
-          unit: bits
-        encoded_key_length:
-          value: 192
-          unit: bits
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Applies to three-key TDEA evaluated for classical key strength; excludes birthday-bound high-volume CBC attacks (evaluated separately under Sweet32 / R16-B) and excludes NIST's post-2023 deprecation/disallowance policy.
-    evidence_ids:
-      - nist-sp800-57pt1r5-symmetric-strength
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sp80067r2-block-limit
-    basis: source_statement
-    statement: NIST SP 800-67 Rev. 2 (§3.4) restricts a single 3TDEA key bundle to applying cryptographic protection to no more than 2^20 64-bit data blocks (8 MiB), tightening the 2012 Rev. 1 limit of 2^32 blocks.
-    scope:
-      usages:
-        - symmetric-encryption
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Per-key data-volume limit for applying cryptographic protection with a single 3TDEA key bundle under SP 800-67 Rev. 2 (prior to its 2024-01-01 withdrawal).
-    evidence_ids:
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sweet32-https-tls-attack
-    basis: source_statement
-    statement: Bhargavan and Leurent (ACM CCS 2016, 'Sweet32', Abstract, §2, §3.3, §4.2, §4.5) demonstrated a practical CBC ciphertext-collision attack compromising confidentiality of repeated HTTPS session cookies over long-lived TLS connections negotiating 3DES-CBC without frequent rekeying when known or predictable plaintext is present. While ciphertext collisions arise at the 64-bit block birthday scale (~2^32 blocks, about 32 GiB), their §4.5 HTTPS recovery setup had an expected transfer volume of about 785 GB (~2^36.6 blocks) and experimentally recovered a two-block cookie from a 610 GB trace; neither 32 GiB nor those demonstration volumes are universal recovery thresholds.
-    scope:
-      usages:
-        - https-over-tls
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-        cipher_mode:
-          value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration; neither is a universal recovery threshold).
-      conditions:
-        - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
-        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32 §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
-        - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable plaintext blocks.
-    evidence_ids:
-      - bhargavan-leurent-2016-sweet32
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-10T03:02:00Z'
-    claim_changed_at: '2026-12-10T02:45:00Z'
-  - claim_id: tdea-3key-sweet32-https-tls-r16-b
-    basis: classification_mapping
-    statement: Three-key TDEA (3TDEA) in CBC mode used in long-lived, high-volume HTTPS over TLS sessions without frequent rekeying meets R16-B.
-    rationale: Sweet32 (Bhargavan and Leurent, ACM CCS 2016 §4.5) publicly demonstrated practical confidentiality compromise of repeated HTTPS session cookies over 3DES-CBC due to the 64-bit block birthday-collision scale (~2^32 blocks, about 32 GiB), with their concrete HTTPS plaintext-recovery setup expecting ~785 GB and recovering a two-block cookie from a 610 GB trace under a single key without frequent rekeying (neither 32 GiB nor those demonstration volumes are universal recovery thresholds). This R16-B mapping applies independently of 3TDEA's 112-bit key strength when CBC mode, high same-key data volume, and repeated secret plus known-plaintext conditions hold; it does not apply to low-volume uses, unspecified uses, or unmeasured protocols such as SSH or IPsec.
-    scope:
-      usages:
-        - https-over-tls
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-        cipher_mode:
-          value: CBC
-      attack_model: Birthday-bound CBC ciphertext-collision plaintext recovery against 64-bit block ciphers (~2^32-block / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS demonstration; neither is a universal recovery threshold).
-      conditions:
-        - TLS endpoints negotiate 3DES in CBC mode for HTTPS traffic.
-        - Long-lived TLS session or high-volume encryption under the same key reaches the birthday-collision scale (~2^32 64-bit blocks, about 32 GiB) without frequent rekeying well below 2^32 blocks (Sweet32 §4.5 expected ~785 GB and observed 610 GB in its HTTPS setup; neither 32 GiB nor those demonstration volumes are universal recovery thresholds).
-        - Repeated transmission of a target secret (such as a session cookie) alongside known or predictable plaintext blocks.
-    evidence_ids:
-      - bhargavan-leurent-2016-sweet32
-      - nist-sp800-67r2-tdea-specification
-    source_claim_ids:
-      - tdea-3key-sp80067r2-definition
-      - tdea-3key-sweet32-https-tls-attack
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    review_status: reviewed
-    reviewed_at: '2026-12-10T03:02:00Z'
-    claim_changed_at: '2026-12-10T02:45:00Z'
-  - claim_id: tdea-3key-sweet32-extrapolation-limits
-    basis: source_statement
-    statement: Bhargavan and Leurent (ACM CCS 2016, §2.1, §3.1, §5) explicitly state that they have no concrete measurements for SSH or IPsec, and note that frequent rekeying well below 2^32 64-bit blocks mitigates the birthday-bound attack.
-    scope:
-      usages:
-        - ssh-transport
-        - ipsec-esp
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Sweet32 (2016) provides no empirical demonstration or concrete measurements for SSH or IPsec; impact depends on cipher mode, rekeying thresholds (e.g., RFC 4344), data volume per key, and attacker traffic-triggering capabilities.
-    evidence_ids:
-      - bhargavan-leurent-2016-sweet32
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sp800131ar2-deprecated
-    basis: source_statement
-    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) deprecates three-key TDEA (3TDEA) encryption through December 31, 2023, limited to existing applications, approved modes, and SP 800-67's limit of at most 2^20 64-bit data blocks per key bundle (not permitted for new applications).
-    scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 3TDEA
-      conditions:
-        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019).
-        - Transition period through 2023-12-31 is restricted to existing applications, approved modes, and <= 2^20 64-bit data blocks per key bundle under SP 800-67.
-    evidence_ids:
-      - nist-sp800-131ar2-tdea-transition
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sp800131ar2-disallowed
-    basis: source_statement
-    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) disallows three-key TDEA (3TDEA) encryption after December 31, 2023 unless specifically allowed by other NIST guidance (retaining this source caveat does not assert that any active exemption exists).
-    scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 3TDEA
-      conditions:
-        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019), applying after December 31, 2023.
-        - Subject to the SP 800-131A Rev. 2 §2 caveat 'unless specifically allowed by other NIST guidance'; retaining this source caveat does not assert that any current exemption exists.
-    evidence_ids:
-      - nist-sp800-131ar2-tdea-transition
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sp800131ar2-legacy-decryption
-    basis: source_statement
-    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) allows three-key TDEA (3TDEA) for legacy use to decrypt already-protected data.
-    scope:
-      usages:
-        - legacy-decryption
-      lifecycle_stages:
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 3TDEA
-      conditions:
-        - Applies only to legacy decryption of already-protected data under SP 800-131A Rev. 2 (March 2019).
-    evidence_ids:
-      - nist-sp800-131ar2-tdea-transition
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-3key-sp80067r2-withdrawal
-    basis: source_statement
-    statement: NIST withdrew SP 800-67 Rev. 2 effective January 1, 2024, signifying that TDEA is no longer an approved block cipher while continuing to allow legacy decryption, key unwrapping, and MAC verification of already-protected data.
-    scope:
-      usages:
-        - symmetric-encryption
-        - legacy-decryption
-      lifecycle_stages:
-        - applying-protection
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 3TDEA
-      conditions:
-        - SP 800-67 Rev. 2 withdrawal notice effective 2024-01-01.
-    evidence_ids:
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-cryptographic_analysis:
-  - security_property: confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Sweet32 CBC birthday-bound collision attack (~2^32 64-bit blocks / ~32 GiB collision scale; ~785 GB expected / 610 GB observed in the HTTPS/TLS 3DES-CBC recovery demonstration, CCS 2016 §4.5; neither is a universal recovery threshold).
-    conditions:
-      - Requires 3DES-CBC over HTTPS/TLS with high data volume under one key without frequent rekeying, plus repeated secret and known/predictable plaintext.
-      - Does not apply to low-volume uses (well below 2^20 blocks), unknown usage/data volume, or unmeasured SSH/IPsec deployments.
-    claim_ids:
-      - tdea-3key-sweet32-https-tls-attack
-      - tdea-3key-sp80067r2-block-limit
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 3TDEA
+      entity: tdea-3key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 3TDEA
       conditions:
         - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019).
-        - Transition period through 2023-12-31 is restricted to existing applications, approved modes, and <= 2^20 64-bit data blocks per key bundle under SP 800-67.
-    original_status: Three-key TDEA encryption deprecated through December 31, 2023 (existing applications only, approved modes, <= 2^20 blocks per key)
-    stance_date: 2019-03
-    applies_until: 2023-12-31
-    deadline: 2023-12-31
-    claim_ids:
+        - Transition period through 2023-12-31 is restricted to existing applications, approved modes, and <=
+          2^20 64-bit data blocks per key bundle under SP 800-67.
+    original_status: Three-key TDEA encryption deprecated through December 31, 2023 (existing applications only,
+      approved modes, <= 2^20 blocks per key)
+    facts:
       - tdea-3key-sp800131ar2-deprecated
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 3TDEA
+      entity: tdea-3key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 3TDEA
       conditions:
-        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019), applying after December 31, 2023.
-        - Subject to the SP 800-131A Rev. 2 §2 caveat 'unless specifically allowed by other NIST guidance'; retaining this source caveat does not assert that any current exemption exists.
-    original_status: Three-key TDEA encryption disallowed after December 31, 2023 (unless specifically allowed by other NIST guidance)
-    stance_date: 2019-03
-    applies_from: 2024-01-01
-    claim_ids:
+        - U.S. Federal / NIST-compliant cryptographic modules under SP 800-131A Rev. 2 (March 2019), applying
+          after December 31, 2023.
+        - Subject to the SP 800-131A Rev. 2 §2 caveat 'unless specifically allowed by other NIST guidance';
+          retaining this source caveat does not assert that any current exemption exists.
+    original_status: Three-key TDEA encryption disallowed after December 31, 2023 (unless specifically allowed by
+      other NIST guidance)
+    facts:
       - tdea-3key-sp800131ar2-disallowed
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - legacy-decryption
-      lifecycle_stages:
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 3TDEA
+      entity: tdea-3key
+      use: legacy-decryption
+      stage: processing-protected-data
+      when:
+        keying_option: 3TDEA
       conditions:
         - Applies only to legacy decryption of already-protected data under SP 800-131A Rev. 2 (March 2019).
     original_status: Legacy use allowed for decrypting already-protected data
-    stance_date: 2019-03
-    claim_ids:
+    facts:
       - tdea-3key-sp800131ar2-legacy-decryption
   - institution: NIST
     document_version: SP 800-67 Rev. 2 Withdrawal Notice (2024-01-01)
     scope:
-      usages:
+      entity: tdea-3key
+      use:
         - symmetric-encryption
         - legacy-decryption
-      lifecycle_stages:
+      stage:
         - applying-protection
         - processing-protected-data
-      parameters:
-        keying_option:
-          value: 3TDEA
+      when:
+        keying_option: 3TDEA
       conditions:
-        - Effective January 1, 2024; withdraws TDEA as an approved block cipher while continuing to permit legacy decryption, key unwrapping, and MAC verification of already-protected data.
-    original_status: Withdrawn as an approved block cipher effective 2024-01-01; legacy decryption, key unwrapping, and MAC verification of already-protected data remain allowed
-    stance_date: 2024-01-01
-    applies_from: 2024-01-01
-    claim_ids:
+        - Effective January 1, 2024; withdraws TDEA as an approved block cipher while continuing to permit
+          legacy decryption, key unwrapping, and MAC verification of already-protected data.
+    original_status: Withdrawn as an approved block cipher effective 2024-01-01; legacy decryption, key
+      unwrapping, and MAC verification of already-protected data remain allowed
+    facts:
       - tdea-3key-sp80067r2-withdrawal
 operational_assumptions:
-  - statement: Under NIST SP 800-67 Rev. 2 §3.4 (prior to withdrawal), a single 3TDEA key bundle was limited to protecting at most 2^20 64-bit data blocks (8 MiB).
-    violation_effect: Encrypting data volumes reaching the ~2^32-block (~32 GiB) birthday-collision scale under one key in CBC mode exposes ciphertext collisions, and sustained high-volume transfers (~785 GB expected / 610 GB observed in the Sweet32 §4.5 HTTPS/TLS demonstration; neither figure is a universal recovery threshold) enable plaintext recovery when known plaintext and repeated secrets are present.
-    claim_ids:
+  - statement: Under NIST SP 800-67 Rev. 2 §3.4 (prior to withdrawal), a single 3TDEA key bundle was limited to
+      protecting at most 2^20 64-bit data blocks (8 MiB).
+    violation_effect: Encrypting data volumes reaching the ~2^32-block (~32 GiB) birthday-collision scale under
+      one key in CBC mode exposes ciphertext collisions, and sustained high-volume transfers (~785 GB expected
+      / 610 GB observed in the Sweet32 §4.5 HTTPS/TLS demonstration; neither figure is a universal recovery
+      threshold) enable plaintext recovery when known plaintext and repeated secrets are present.
+    facts:
       - tdea-3key-sp80067r2-block-limit
       - tdea-3key-sweet32-https-tls-attack
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - symmetric-encryption
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Three-key TDEA is confirmed (112-bit classical key strength, outside R16-A), but cipher mode, protocol usage, per-key data volume, or rekeying policy are unknown.
-    missing_information:
-      - Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker plaintext/traffic model before applying Sweet32 (R16-B); low-volume uses do not satisfy Sweet32 conditions.
-    claim_ids:
-      - tdea-3key-strength-112
-      - tdea-3key-sp80067r2-block-limit
-  - assessment_status: unassessed
-    scope:
-      usages:
-        - ssh-transport
-        - ipsec-esp
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 3TDEA
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Sweet32 (2016) provides no empirical demonstration or concrete measurements for SSH or IPsec; impact depends on cipher mode, rekeying thresholds (e.g., RFC 4344), data volume per key, and attacker traffic-triggering capabilities.
-    missing_information:
-      - Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked separately and not marked weak here.
-    claim_ids:
-      - tdea-3key-sweet32-extrapolation-limits
-gaps:
-  - 3TDEA's 112-bit classical security strength in NIST SP 800-57 Part 1 Rev. 5 Table 2 does not satisfy R16-A (< 112 bits); only confirmed 2TDEA (tdea-2key, <= 80 bits) satisfies R16-A.
-  - Named TLS 3DES cipher suites and protocol-version profiles are tracked separately from this standalone configuration.

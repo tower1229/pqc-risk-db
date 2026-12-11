@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: schneier-1994-blowfish-specification
 publisher: Springer-Verlag (Fast Software Encryption, Cambridge Security Workshop 1993, LNCS 809) / Author Archive

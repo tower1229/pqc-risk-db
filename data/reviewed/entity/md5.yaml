@@ -1,204 +1,228 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
-entity_type: scheme
 id: md5
 name: MD5
-synonyms:
-  - md5-signature-hash
-identifiers: []
-parameter_set_fixed: true
-parameters:
-  digest_length:
-    value: 128
-    unit: bits
-parameter_claim_ids:
-  - md5-rfc1321-digest-length
-specification_status: final
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-claims:
-  - claim_id: md5-rfc1321-digest-length
-    basis: source_statement
-    statement: RFC 1321 defines MD5 as a message-digest algorithm taking an arbitrary-length message and producing a 128-bit digest; RFC 6151 updates its security considerations.
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: final
+identifiers: []
+facts:
+  - id: md5-rfc1321-digest-length
     scope:
-      parameters:
-        digest_length:
-          value: 128
-          unit: bits
-    evidence_ids:
+      entity: md5
+    statement: RFC 1321 defines MD5 as a message-digest algorithm taking an arbitrary-length message and producing
+      a 128-bit digest; RFC 6151 updates its security considerations.
+    evidence:
       - rfc1321-md5-specification
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-signature-collision-strength
-    basis: source_statement
-    statement: Because MD5 outputs a 128-bit digest, its generic classical birthday-bound collision complexity is 2^64 (64 bits), and published cryptanalysis summarized in Stevens et al. (CRYPTO 2009, §6 and Table 6) and RFC 6151 (§2.1) reduced MD5 collision complexity to approximately 2^16 MD5 compression calls for identical-prefix collisions and approximately 2^39 (general) to 2^49 (short chosen-prefix) compression calls—strictly below NIST SP 800-57 Part 1 Rev. 5's 112-bit threshold (and below 80 bits, which §5.6.1 states is no longer considered adequate).
+    values:
+      digest_length:
+        eq: 128
+        unit: bits
+  - id: md5-signature-collision-strength
     scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - collision-resistance
-      parameters:
+      entity: md5
+      use: digital-signature
+      property: collision-resistance
+      threat: Classical identical-prefix and chosen-prefix collision search against MD5.
+      when:
         digest_length:
-          value: 128
+          eq: 128
           unit: bits
-      attack_model: Classical identical-prefix and chosen-prefix collision search against MD5.
       conditions:
-        - Applies only to digital signature and certificate uses that rely on MD5 collision resistance; excludes HMAC-MD5, non-cryptographic error-detection checksums, and unspecified MD5 uses.
-    evidence_ids:
-      - rfc1321-md5-specification
-      - rfc6151-md5-security-considerations
-      - stevens-2009-md5-rogue-ca
-      - nist-sp800-57pt1r5-symmetric-strength
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-signature-r16-a
-    basis: classification_mapping
-    statement: MD5 used for digital signatures relying on collision resistance meets R16-A.
-    rationale: Even before cryptanalytic shortcuts, MD5's 128-bit output caps classical collision resistance at 64 bits; published cryptanalysis in Stevens et al. (CRYPTO 2009, Table 6) and RFC 6151 (§2.1) further lowers identical-prefix and chosen-prefix collision complexity to roughly 2^16 and 2^39-2^49 MD5 compression calls, strictly below the 112-bit R16-A threshold. This mapping is strictly scoped to collision-dependent digital signatures and does not transfer to HMAC-MD5 or unspecified MD5 occurrences.
-    scope:
-      usages:
-        - digital-signature
-      security_properties:
-        - collision-resistance
-      parameters:
-        digest_length:
-          value: 128
-          unit: bits
-      attack_model: Classical identical-prefix and chosen-prefix collision search against MD5.
-      conditions:
-        - Applies only to digital signature and certificate uses that rely on MD5 collision resistance; excludes HMAC-MD5, non-cryptographic error-detection checksums, and unspecified MD5 uses.
-    evidence_ids:
+        - Applies only to digital signature and certificate uses that rely on MD5 collision resistance;
+          excludes HMAC-MD5, non-cryptographic error-detection checksums, and unspecified MD5 uses.
+    statement: Because MD5 outputs a 128-bit digest, its generic classical birthday-bound collision complexity is
+      2^64 (64 bits), and published cryptanalysis summarized in Stevens et al. (CRYPTO 2009, §6 and Table 6)
+      and RFC 6151 (§2.1) reduced MD5 collision complexity to approximately 2^16 MD5 compression calls for
+      identical-prefix collisions and approximately 2^39 (general) to 2^49 (short chosen-prefix) compression
+      calls—strictly below NIST SP 800-57 Part 1 Rev. 5's 112-bit threshold (and below 80 bits, which §5.6.1
+      states is no longer considered adequate).
+    evidence:
       - rfc1321-md5-specification
       - rfc6151-md5-security-considerations
       - stevens-2009-md5-rogue-ca
       - nist-sp800-57pt1r5-symmetric-strength
-    source_claim_ids:
-      - md5-rfc1321-digest-length
-      - md5-signature-collision-strength
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-x509-rogue-ca-practical-collision
-    basis: source_statement
-    statement: Stevens et al. (CRYPTO 2009, §4-§5, Table 3, Fig. 1; CWI pub/13874) demonstrated a practical chosen-prefix MD5 collision attack against X.509v3 certificate issuance at a commercial CA using predictable sequential serial numbers and validity periods. Section 4 reports that the collision-construction computation (~2^49 MD5 compression calls) averaged under a day, and Section 5 reports that obtaining the browser-trusted rogue X.509v3 CA certificate (CA=TRUE) with the same MD5 signature as a legitimate website certificate required multiple issuance attempts. RFC 6151 §2.1 cites these results as demonstrating practical X.509 certificate collision attacks.
+    values:
+      classical_strength:
+        le: 64
+        unit: bits
+    kind: strength
+    valuation: project-inference
+  - id: md5-x509-rogue-ca-practical-collision
     scope:
-      usages:
-        - x509-certificate-signature
-      security_properties:
+      entity: md5
+      use: x509-certificate-signature
+      property:
         - collision-resistance
         - certificate-signature-unforgeability
-      parameters:
+      threat: Practical chosen-prefix MD5 collision against X.509v3 certificate issuance (Stevens et al., CRYPTO
+        2009).
+      when:
         digest_length:
-          value: 128
+          eq: 128
           unit: bits
-      attack_model: Practical chosen-prefix MD5 collision against X.509v3 certificate issuance (Stevens et al., CRYPTO 2009).
       conditions:
-        - Applies to X.509 certificate signing with MD5 where the signing CA signs attacker-influenced certificate data and issues predictable certificate metadata (such as sequential serial numbers and predictable validity periods) without sufficient early-prefix randomness.
+        - Applies to X.509 certificate signing with MD5 where the signing CA signs attacker-influenced
+          certificate data and issues predictable certificate metadata (such as sequential serial numbers and
+          predictable validity periods) without sufficient early-prefix randomness.
         - Does not transfer to HMAC-MD5, preimage-only uses, or unspecified MD5 occurrences.
-    evidence_ids:
+    statement: Stevens et al. (CRYPTO 2009, §4-§5, Table 3, Fig. 1; CWI pub/13874) demonstrated a practical
+      chosen-prefix MD5 collision attack against X.509v3 certificate issuance at a commercial CA using
+      predictable sequential serial numbers and validity periods. Section 4 reports that the
+      collision-construction computation (~2^49 MD5 compression calls) averaged under a day, and Section 5
+      reports that obtaining the browser-trusted rogue X.509v3 CA certificate (CA=TRUE) with the same MD5
+      signature as a legitimate website certificate required multiple issuance attempts. RFC 6151 §2.1 cites
+      these results as demonstrating practical X.509 certificate collision attacks.
+    evidence:
       - stevens-2009-md5-rogue-ca
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-x509-signature-r16-b
-    basis: classification_mapping
-    statement: MD5 used for X.509 certificate signatures relying on collision resistance meets R16-B.
-    rationale: Stevens et al. (CRYPTO 2009, §4-§5; CWI pub/13874) publicly demonstrated a practical chosen-prefix collision attack against MD5-signed X.509v3 certificates issued by a commercial CA, where the collision-construction computation stage (§4, ~2^49 MD5 compression calls) averaged under a day and multiple issuance attempts (§5) produced a browser-trusted rogue CA certificate (CA=TRUE). This satisfies R16-B independently of R16-A for the demonstrated certificate-signing scope and conditions.
+    kind: practical-attack
+  - id: md5-rfc6151-usage-boundary
     scope:
-      usages:
-        - x509-certificate-signature
-      security_properties:
-        - collision-resistance
-        - certificate-signature-unforgeability
-      parameters:
-        digest_length:
-          value: 128
-          unit: bits
-      attack_model: Practical chosen-prefix MD5 collision against X.509v3 certificate issuance (Stevens et al., CRYPTO 2009).
+      entity: md5
+      use: unspecified
+      property: unspecified
       conditions:
-        - Applies to X.509 certificate signing with MD5 where the signing CA signs attacker-influenced certificate data and issues predictable certificate metadata (such as sequential serial numbers and predictable validity periods) without sufficient early-prefix randomness.
-        - Does not transfer to HMAC-MD5, preimage-only uses, or unspecified MD5 occurrences.
-    evidence_ids:
-      - stevens-2009-md5-rogue-ca
+        - Only the MD5 algorithm name is observed without confirming whether the application relies on
+          collision resistance (such as digital signatures or X.509 certificates) versus HMAC-MD5, pre-image
+          resistance, or non-cryptographic error detection.
+    statement: RFC 6151 (§1, §2, §2.2, §2.3) states that MD5 is no longer acceptable where collision resistance is
+      required (such as digital signatures), notes that pre-image attack complexity remains 2^123.4, notes
+      that inline MD5 checksums used solely for error detection remain acceptable, and requires applications
+      and protocols using MD5 to state their expected security services.
+    evidence:
       - rfc6151-md5-security-considerations
-    source_claim_ids:
-      - md5-x509-rogue-ca-practical-collision
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-rfc6151-usage-boundary
-    basis: source_statement
-    statement: RFC 6151 (§1, §2, §2.2, §2.3) states that MD5 is no longer acceptable where collision resistance is required (such as digital signatures), notes that pre-image attack complexity remains 2^123.4, notes that inline MD5 checksums used solely for error detection remain acceptable, and requires applications and protocols using MD5 to state their expected security services.
+  - id: md5-rfc6151-signature-unacceptable
     scope:
-      usages:
-        - unspecified
-      security_properties:
-        - unspecified
-      conditions:
-        - Only the MD5 algorithm name is observed without confirming whether the application relies on collision resistance (such as digital signatures or X.509 certificates) versus HMAC-MD5, pre-image resistance, or non-cryptographic error detection.
-    evidence_ids:
-      - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: md5-rfc6151-signature-unacceptable
-    basis: source_statement
-    statement: RFC 6151 (§2, Informational, March 2011) states that MD5 is no longer acceptable where collision resistance is required, such as digital signatures, and §2.1 concludes that published collision attacks provide sufficient reason to eliminate MD5 in such applications.
-    scope:
-      usages:
+      entity: md5
+      use:
         - digital-signature
         - x509-certificate-signature
-      security_properties:
-        - collision-resistance
+      property: collision-resistance
       conditions:
         - IETF Informational guidance updating RFC 1321 security considerations.
-    evidence_ids:
+    statement: RFC 6151 (§2, Informational, March 2011) states that MD5 is no longer acceptable where collision
+      resistance is required, such as digital signatures, and §2.1 concludes that published collision attacks
+      provide sufficient reason to eliminate MD5 in such applications.
+    evidence:
       - rfc6151-md5-security-considerations
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-cryptographic_analysis:
-  - security_property: collision-resistance
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Classical identical-prefix (~2^16 compressions) and chosen-prefix (~2^39 general; ~2^49 X.509 rogue CA collision-construction stage) MD5 collision attacks.
-    conditions:
-      - Applies to digital signatures and X.509 certificate signatures relying on MD5 collision resistance.
-      - Does not transfer to HMAC-MD5 (modeled separately under hmac-md5) or unspecified MD5 uses.
-    claim_ids:
+decisions:
+  - id: md5-signature-r16-a
+    scope:
+      entity: md5
+      use: digital-signature
+      property: collision-resistance
+      threat: Classical identical-prefix and chosen-prefix collision search against MD5.
+      when:
+        digest_length:
+          eq: 128
+          unit: bits
+      conditions:
+        - Applies only to digital signature and certificate uses that rely on MD5 collision resistance;
+          excludes HMAC-MD5, non-cryptographic error-detection checksums, and unspecified MD5 uses.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - md5-rfc1321-digest-length
+      - md5-signature-collision-strength
+    reason: >-
+      MD5’s 128-bit output caps generic collision resistance. Published identical-prefix and
+      chosen-prefix attacks lower the work to about 2^16 and 2^39–2^49 compression calls,
+      respectively. {{comparison}} The finding concerns signatures that depend on collision
+      resistance. HMAC-MD5 and unspecified MD5 uses have separate scopes.
+  - id: md5-x509-signature-r16-b-x509-certificate-signature-collision-resistance
+    scope:
+      entity: md5
+      use: x509-certificate-signature
+      property: collision-resistance
+      threat: Practical chosen-prefix MD5 collision against X.509v3 certificate issuance (Stevens et al., CRYPTO
+        2009).
+      when: &a1
+        digest_length:
+          eq: 128
+          unit: bits
+      conditions: &a2
+        - Applies to X.509 certificate signing with MD5 where the signing CA signs attacker-influenced certificate
+          data and issues predictable certificate metadata (such as sequential serial numbers and predictable
+          validity periods) without sufficient early-prefix randomness.
+        - Does not transfer to HMAC-MD5, preimage-only uses, or unspecified MD5 occurrences.
+    status: weak
+    criteria:
+      - R16-B
+    basis: &a3
+      - md5-x509-rogue-ca-practical-collision
+    reason: Stevens et al. (CRYPTO 2009, §4-§5; CWI pub/13874) publicly demonstrated a practical chosen-prefix
+      collision attack against MD5-signed X.509v3 certificates issued by a commercial CA, where the
+      collision-construction computation stage (§4, ~2^49 MD5 compression calls) averaged under a day and
+      multiple issuance attempts (§5) produced a browser-trusted rogue CA certificate (CA=TRUE). The
+      demonstration directly supports the certificate-signing assessment under those conditions.
+  - id: md5-x509-signature-r16-b-x509-certificate-signature-certificate-signature-unforgeability
+    scope:
+      entity: md5
+      use: x509-certificate-signature
+      property: certificate-signature-unforgeability
+      threat: Practical chosen-prefix MD5 collision against X.509v3 certificate issuance (Stevens et al., CRYPTO
+        2009).
+      when: *a1
+      conditions: *a2
+    status: weak
+    criteria:
+      - R16-B
+    basis: *a3
+    reason: Stevens et al. (CRYPTO 2009, §4-§5; CWI pub/13874) publicly demonstrated a practical chosen-prefix
+      collision attack against MD5-signed X.509v3 certificates issued by a commercial CA, where the
+      collision-construction computation stage (§4, ~2^49 MD5 compression calls) averaged under a day and
+      multiple issuance attempts (§5) produced a browser-trusted rogue CA certificate (CA=TRUE). The
+      demonstration directly supports the certificate-signing assessment under those conditions.
+notes:
+  - scope:
+      entity: md5
+    statement: HMAC-MD5 is evaluated in its own entity (hmac-md5) and does not inherit MD5's collision-resistance
+      signature classifications.
+  - scope:
+      entity: md5
+    statement: Non-signature collision-dependent uses such as APOP challenge-response (mentioned in RFC 6151 §2.1
+      via Leurent 2007) and Flame (2012) code-signing analysis are outside this record's primary evidence
+      scope and require separate primary-source collection if needed.
+  - scope:
+      entity: md5
+      use: unspecified
+      property: unspecified
+      conditions:
+        - Only the MD5 algorithm name is observed without confirming whether the application relies on
+          collision resistance (such as digital signatures or X.509 certificates) versus HMAC-MD5, pre-image
+          resistance, or non-cryptographic error detection.
+    statement: Confirm the actual application use and required security property (collision resistance for digital
+      signatures/certificates versus HMAC-MD5, pre-image use, or error-detection checksum) before assigning a
+      weak classification.
+    facts:
+      - md5-rfc6151-usage-boundary
+  - scope:
+      entity: md5
+      property: collision-resistance
+    statement: Applies to digital signatures and X.509 certificate signatures relying on MD5 collision resistance.
+      Does not transfer to HMAC-MD5 (modeled separately under hmac-md5) or unspecified MD5 uses.
+    facts:
       - md5-signature-collision-strength
       - md5-x509-rogue-ca-practical-collision
+synonyms:
+  - md5-signature-hash
 institutional_stances:
   - institution: IETF
     document_version: RFC 6151 (Informational, 2011-03)
     scope:
-      usages:
+      entity: md5
+      use:
         - digital-signature
         - x509-certificate-signature
-      security_properties:
-        - collision-resistance
+      property: collision-resistance
       conditions:
         - IETF Informational guidance updating RFC 1321 security considerations.
     original_status: No longer acceptable where collision resistance is required such as digital signatures
-    stance_date: 2011-03
-    claim_ids:
+    facts:
       - md5-rfc6151-signature-unacceptable
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - unspecified
-      security_properties:
-        - unspecified
-      conditions:
-        - Only the MD5 algorithm name is observed without confirming whether the application relies on collision resistance (such as digital signatures or X.509 certificates) versus HMAC-MD5, pre-image resistance, or non-cryptographic error detection.
-    missing_information:
-      - Confirm the actual application use and required security property (collision resistance for digital signatures/certificates versus HMAC-MD5, pre-image use, or error-detection checksum) before assigning a weak classification.
-    claim_ids:
-      - md5-rfc6151-usage-boundary
-gaps:
-  - HMAC-MD5 is evaluated in its own entity (hmac-md5) and does not inherit MD5's collision-resistance signature classifications.
-  - Non-signature collision-dependent uses such as APOP challenge-response (mentioned in RFC 6151 §2.1 via Leurent 2007) and Flame (2012) code-signing analysis are outside this record's primary evidence scope and require separate primary-source collection if needed.

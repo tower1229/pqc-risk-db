@@ -1,221 +1,216 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
-entity_type: configuration
 id: tdea-2key
 name: Two-Key Triple Data Encryption Algorithm (2TDEA)
-scheme_ref: tdea-3des
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: withdrawn
+identifiers: []
+facts:
+  - id: tdea-2key-sp80067r2-definition
+    scope:
+      entity: tdea-2key
+      use: symmetric-encryption
+    statement: "NIST SP 800-67 Rev. 2 (§2, §3.1) defines two-key TDEA (2TDEA, Keying Option 2: three 64-bit DEA
+      key positions with Key1 != Key2 and Key3 = Key1) as a 64-bit block cipher with 112 independent effective
+      key bits (without specifying a single storage/transport serialization length), restricted to legacy use
+      only prior to the January 1, 2024 withdrawal of SP 800-67 Rev. 2."
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+    values:
+      keying_option: 2TDEA
+      effective_key_length:
+        eq: 112
+        unit: bits
+      block_size:
+        eq: 64
+        unit: bits
+  - id: tdea-2key-strength-le-80
+    scope:
+      entity: tdea-2key
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        keying_option: 2TDEA
+        effective_key_length:
+          eq: 112
+          unit: bits
+        block_size:
+          eq: 64
+          unit: bits
+      conditions:
+        - Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA).
+    statement: NIST SP 800-57 Part 1 Rev. 5 (§5.6.1 and §5.6.1.1, Table 2) lists two-key TDEA (2TDEA) at <= 80
+      bits of estimated maximum classical security strength and states that 80 bits is no longer considered
+      adequate.
+    evidence:
+      - nist-sp800-57pt1r5-symmetric-strength
+      - nist-sp800-67r2-tdea-specification
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: tdea-2key-sp800131ar2-disallowed
+    scope:
+      entity: tdea-2key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 2TDEA
+      conditions:
+        - U.S. Federal / NIST-compliant cryptographic modules as reaffirmed in SP 800-131A Rev. 2 (March
+          2019); Rev. 2 §2 does not attach the post-2023 3TDEA exception clause to 2TDEA encryption.
+    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) reaffirms that two-key TDEA (2TDEA) is disallowed
+      for applying encryption protection (the March 2019 date reflects this revision's publication stance
+      rather than the original historical disallowance start date).
+    evidence:
+      - nist-sp800-131ar2-tdea-transition
+  - id: tdea-2key-sp800131ar2-legacy-decryption
+    scope:
+      entity: tdea-2key
+      use: legacy-decryption
+      stage: processing-protected-data
+      when:
+        keying_option: 2TDEA
+      conditions:
+        - Applies only to legacy decryption of already-protected data in modes specified in NIST SP 800-38A,
+          as stated in SP 800-131A Rev. 2 §2 (March 2019).
+    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) allows two-key TDEA (2TDEA) for legacy decryption
+      of already-protected data only in modes specified in NIST SP 800-38A.
+    evidence:
+      - nist-sp800-131ar2-tdea-transition
+  - id: tdea-2key-sp80067r2-withdrawal
+    scope:
+      entity: tdea-2key
+      use:
+        - symmetric-encryption
+        - legacy-decryption
+      stage:
+        - applying-protection
+        - processing-protected-data
+      when:
+        keying_option: 2TDEA
+      conditions:
+        - SP 800-67 Rev. 2 withdrawal notice effective 2024-01-01.
+    statement: NIST withdrew SP 800-67 Rev. 2 effective January 1, 2024, signifying that TDEA is no longer an
+      approved block cipher while continuing to allow legacy decryption, key unwrapping, and MAC verification
+      of already-protected data.
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+  - id: tdea-2key-specialization
+    scope:
+      entity: tdea-2key
+      use: symmetric-encryption
+      property: confidentiality
+    evidence:
+      - nist-sp800-67r2-tdea-specification
+    relation:
+      kind: specialization
+      target: tdea-3des
+      reuse: false
+      role: specialization
+      fixed:
+        keying_option: tdea-2key-sp80067r2-definition
+        effective_key_length: tdea-2key-sp80067r2-definition
+        block_size: tdea-2key-sp80067r2-definition
+decisions:
+  - id: tdea-2key-r16-a
+    scope:
+      entity: tdea-2key
+      use: symmetric-encryption
+      property: confidentiality
+      when:
+        keying_option: 2TDEA
+        effective_key_length:
+          eq: 112
+          unit: bits
+        block_size:
+          eq: 64
+          unit: bits
+      conditions:
+        - Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA).
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - tdea-2key-sp80067r2-definition
+      - tdea-2key-strength-le-80
+    reason: >-
+      The SP 800-57 Part 1 Rev. 5 Table 2 estimate is for two-key TDEA. {{comparison}} Three-key
+      TDEA has a separate 112-bit estimate.
+notes:
+  - scope:
+      entity: tdea-2key
+    statement: SP 800-67 Rev. 2 §3.1 defines 2TDEA over three 64-bit DEA key positions (Key3 = Key1, 112
+      independent effective bits) without prescribing a single storage/transport serialization length;
+      deployment-specific encoded key length is not inferred from the entity name.
+  - scope:
+      entity: tdea-2key
+    statement: Because 2TDEA shares the 64-bit block size of TDEA, high-volume CBC session usage also carries
+      birthday-bound collision risk; see tdea-3des for scheme-level Sweet32 context.
+  - scope:
+      entity: tdea-2key
+      property: confidentiality
+    statement: Applies to confirmed two-key TDEA (2TDEA); three-key TDEA (3TDEA) is modeled separately under tdea-3key.
+    facts:
+      - tdea-2key-sp80067r2-definition
+      - tdea-2key-strength-le-80
 synonyms:
   - 2TDEA
   - 2-key TDEA
   - Two-Key TDEA
   - Two-key 3DES
   - DES-EDE2
-identifiers: []
-parameter_set_fixed: true
-parameters:
-  keying_option:
-    value: 2TDEA
-  effective_key_length:
-    value: 112
-    unit: bits
-  block_size:
-    value: 64
-    unit: bits
-parameter_claim_ids:
-  - tdea-2key-sp80067r2-definition
-specification_status: withdrawn
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-claims:
-  - claim_id: tdea-2key-sp80067r2-definition
-    basis: source_statement
-    statement: "NIST SP 800-67 Rev. 2 (§2, §3.1) defines two-key TDEA (2TDEA, Keying Option 2: three 64-bit DEA key positions with Key1 != Key2 and Key3 = Key1) as a 64-bit block cipher with 112 independent effective key bits (without specifying a single storage/transport serialization length), restricted to legacy use only prior to the January 1, 2024 withdrawal of SP 800-67 Rev. 2."
-    scope:
-      usages:
-        - symmetric-encryption
-      parameters:
-        keying_option:
-          value: 2TDEA
-        effective_key_length:
-          value: 112
-          unit: bits
-        block_size:
-          value: 64
-          unit: bits
-    evidence_ids:
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-2key-strength-le-80
-    basis: source_statement
-    statement: NIST SP 800-57 Part 1 Rev. 5 (§5.6.1 and §5.6.1.1, Table 2) lists two-key TDEA (2TDEA) at <= 80 bits of estimated maximum classical security strength and states that 80 bits is no longer considered adequate.
-    scope:
-      usages:
-        - symmetric-encryption
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 2TDEA
-        effective_key_length:
-          value: 112
-          unit: bits
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA).
-    evidence_ids:
-      - nist-sp800-57pt1r5-symmetric-strength
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-2key-r16-a
-    basis: classification_mapping
-    statement: Two-key TDEA (2TDEA) symmetric encryption meets R16-A because NIST assigns it at most 80 bits of classical security strength.
-    rationale: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns 2TDEA an estimated maximum classical security strength of <= 80 bits, strictly below the 112-bit R16-A threshold. This classification applies to 2TDEA and does not transfer to 3TDEA (112 bits).
-    scope:
-      usages:
-        - symmetric-encryption
-      security_properties:
-        - confidentiality
-      parameters:
-        keying_option:
-          value: 2TDEA
-        effective_key_length:
-          value: 112
-          unit: bits
-        block_size:
-          value: 64
-          unit: bits
-      conditions:
-        - Applies to two-key TDEA (Key1 != Key2, Key3 = Key1); does not transfer to three-key TDEA (3TDEA).
-    evidence_ids:
-      - nist-sp800-57pt1r5-symmetric-strength
-      - nist-sp800-67r2-tdea-specification
-    source_claim_ids:
-      - tdea-2key-sp80067r2-definition
-      - tdea-2key-strength-le-80
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-2key-sp800131ar2-disallowed
-    basis: source_statement
-    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) reaffirms that two-key TDEA (2TDEA) is disallowed for applying encryption protection (the March 2019 date reflects this revision's publication stance rather than the original historical disallowance start date).
-    scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 2TDEA
-      conditions:
-        - U.S. Federal / NIST-compliant cryptographic modules as reaffirmed in SP 800-131A Rev. 2 (March 2019); Rev. 2 §2 does not attach the post-2023 3TDEA exception clause to 2TDEA encryption.
-    evidence_ids:
-      - nist-sp800-131ar2-tdea-transition
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-2key-sp800131ar2-legacy-decryption
-    basis: source_statement
-    statement: NIST SP 800-131A Rev. 2 (§2, Table 1, March 2019) allows two-key TDEA (2TDEA) for legacy decryption of already-protected data only in modes specified in NIST SP 800-38A.
-    scope:
-      usages:
-        - legacy-decryption
-      lifecycle_stages:
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 2TDEA
-      conditions:
-        - Applies only to legacy decryption of already-protected data in modes specified in NIST SP 800-38A, as stated in SP 800-131A Rev. 2 §2 (March 2019).
-    evidence_ids:
-      - nist-sp800-131ar2-tdea-transition
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tdea-2key-sp80067r2-withdrawal
-    basis: source_statement
-    statement: NIST withdrew SP 800-67 Rev. 2 effective January 1, 2024, signifying that TDEA is no longer an approved block cipher while continuing to allow legacy decryption, key unwrapping, and MAC verification of already-protected data.
-    scope:
-      usages:
-        - symmetric-encryption
-        - legacy-decryption
-      lifecycle_stages:
-        - applying-protection
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 2TDEA
-      conditions:
-        - SP 800-67 Rev. 2 withdrawal notice effective 2024-01-01.
-    evidence_ids:
-      - nist-sp800-67r2-tdea-specification
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-cryptographic_analysis:
-  - security_property: confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: "Classical cryptanalysis / key-strength evaluation of two-key TDEA (NIST SP 800-57 Part 1 Rev. 5 Table 2: <= 80 bits)."
-    conditions:
-      - Applies to confirmed two-key TDEA (2TDEA); three-key TDEA (3TDEA) is modeled separately under tdea-3key.
-    claim_ids:
-      - tdea-2key-sp80067r2-definition
-      - tdea-2key-strength-le-80
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - symmetric-encryption
-      lifecycle_stages:
-        - applying-protection
-      parameters:
-        keying_option:
-          value: 2TDEA
+      entity: tdea-2key
+      use: symmetric-encryption
+      stage: applying-protection
+      when:
+        keying_option: 2TDEA
       conditions:
-        - U.S. Federal / NIST-compliant cryptographic modules as reaffirmed in SP 800-131A Rev. 2 (March 2019); Rev. 2 §2 does not attach the post-2023 3TDEA exception clause to 2TDEA encryption.
+        - U.S. Federal / NIST-compliant cryptographic modules as reaffirmed in SP 800-131A Rev. 2 (March
+          2019); Rev. 2 §2 does not attach the post-2023 3TDEA exception clause to 2TDEA encryption.
     original_status: Two-key TDEA encryption disallowed (reaffirmed in SP 800-131A Rev. 2)
-    stance_date: 2019-03
-    claim_ids:
+    facts:
       - tdea-2key-sp800131ar2-disallowed
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - legacy-decryption
-      lifecycle_stages:
-        - processing-protected-data
-      parameters:
-        keying_option:
-          value: 2TDEA
+      entity: tdea-2key
+      use: legacy-decryption
+      stage: processing-protected-data
+      when:
+        keying_option: 2TDEA
       conditions:
-        - Applies only to legacy decryption of already-protected data in modes specified in NIST SP 800-38A, as stated in SP 800-131A Rev. 2 §2 (March 2019).
+        - Applies only to legacy decryption of already-protected data in modes specified in NIST SP 800-38A,
+          as stated in SP 800-131A Rev. 2 §2 (March 2019).
     original_status: Legacy decryption allowed for already-protected data in modes specified in NIST SP 800-38A
-    stance_date: 2019-03
-    claim_ids:
+    facts:
       - tdea-2key-sp800131ar2-legacy-decryption
   - institution: NIST
     document_version: SP 800-67 Rev. 2 Withdrawal Notice (2024-01-01)
     scope:
-      usages:
+      entity: tdea-2key
+      use:
         - symmetric-encryption
         - legacy-decryption
-      lifecycle_stages:
+      stage:
         - applying-protection
         - processing-protected-data
-      parameters:
-        keying_option:
-          value: 2TDEA
+      when:
+        keying_option: 2TDEA
       conditions:
-        - Effective January 1, 2024; withdraws TDEA as an approved block cipher while continuing to permit legacy decryption, key unwrapping, and MAC verification of already-protected data.
-    original_status: Withdrawn as an approved block cipher effective 2024-01-01; legacy decryption, key unwrapping, and MAC verification of already-protected data remain allowed
-    stance_date: 2024-01-01
-    applies_from: 2024-01-01
-    claim_ids:
+        - Effective January 1, 2024; withdraws TDEA as an approved block cipher while continuing to permit
+          legacy decryption, key unwrapping, and MAC verification of already-protected data.
+    original_status: Withdrawn as an approved block cipher effective 2024-01-01; legacy decryption, key
+      unwrapping, and MAC verification of already-protected data remain allowed
+    facts:
       - tdea-2key-sp80067r2-withdrawal
-gaps:
-  - SP 800-67 Rev. 2 §3.1 defines 2TDEA over three 64-bit DEA key positions (Key3 = Key1, 112 independent effective bits) without prescribing a single storage/transport serialization length; deployment-specific encoded key length is not inferred from the entity name.
-  - Because 2TDEA shares the 64-bit block size of TDEA, high-volume CBC session usage also carries birthday-bound collision risk; see tdea-3des for scheme-level Sweet32 context.

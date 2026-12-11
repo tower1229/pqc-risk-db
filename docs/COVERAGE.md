@@ -22,8 +22,8 @@ The December 2026 baseline covers the following 13 cases. Use the risk view for 
 
 | Case | Representative lookup | What determines the result |
 | --- | --- | --- |
-| 01 Short RSA | `rsa-short-signature`, `rsa-short-key-establishment` | Modulus length, signature or key-transport use, and the date of a historical signature. |
-| 02 Finite-field DH and DSA | `ffc-dh-short-parameters`, `dsa-short-signature`, `diffie-hellman-group14-sha1` | Field and subgroup parameters, signature use, and the hash used by the complete SSH method. |
+| 01 Short RSA | `rsa-signatures`, `rsa-key-establishment` | Modulus length, signature or key-transport use, and the date of a historical signature. |
+| 02 Finite-field DH and DSA | `ffc-dh-mqv-sp80056a`, `dsa-signature-fips186`, `diffie-hellman-group14-sha1` | Field and subgroup parameters, signature use, and the hash used by the complete SSH method. |
 | 03 ECDSA and ECDH | `ecdsa-p192`, `ecdh-p224` | Named curve, base-point order, and signing or key-agreement use. P-224 is a 112-bit boundary case. |
 | 04 Single DES | `des-single` | Effective key length for single DES. |
 | 05 SHA-1 signatures | `sha1-signature-hash` | Collision resistance for digital signatures. |

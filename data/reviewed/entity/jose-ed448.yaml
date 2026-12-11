@@ -1,52 +1,52 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: jose-ed448
 name: Ed448
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-08T05:31:57Z'
+review:
+  reviewed_at: 2026-12-08T05:31:57Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: registry_mapping
 identifiers:
-- namespace: iana.jose.alg
-  value: Ed448
-  claim_ids:
-  - jose-ed448-registration
-registry:
-  name: IANA JSON Web Signature and Encryption Algorithms
-  original_status: 'JOSE Implementation Requirements: Optional'
-  claim_ids:
-  - jose-ed448-registration
-targets:
-- entity_ref: eddsa-signature-fips186
-  claim_ids:
-  - jose-ed448-parameter-set
-parameters:
-  edwards_parameter_set:
+  - namespace: iana.jose.alg
     value: Ed448
-parameter_claim_ids:
-- jose-ed448-parameter-set
-claims:
-- claim_id: jose-ed448-registration
-  statement: IANA registers Ed448 as a JOSE alg value with current implementation requirements of Optional.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-  evidence_ids:
-  - iana-jose-eddsa-algorithms
-  - rfc9864-jose-eddsa-parameters
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
-- claim_id: jose-ed448-parameter-set
-  statement: The JOSE signature identifier Ed448 specifies the Ed448 parameter set for EdDSA. RFC 9864 Table 2 refers to RFC 8032 §5.2.
-  basis: source_statement
-  scope:
-    usages:
-    - jws-signature
-    parameters:
-      edwards_parameter_set:
-        value: Ed448
-  evidence_ids:
-  - rfc9864-jose-eddsa-parameters
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:31:57Z'
+    facts:
+      - jose-ed448-registration
+facts:
+  - id: jose-ed448-registration
+    scope:
+      entity: jose-ed448
+      use: digital-signature
+      protocol: JWS
+    statement: IANA registers Ed448 as a JOSE alg value with current implementation requirements of Optional.
+    evidence:
+      - iana-jose-eddsa-algorithms
+      - rfc9864-jose-eddsa-parameters
+  - id: jose-ed448-parameter-set
+    scope:
+      entity: jose-ed448
+      use: digital-signature
+      protocol: JWS
+      property: signature-authenticity
+    statement: The JOSE signature identifier Ed448 specifies the Ed448 parameter set for EdDSA. RFC 9864 Table 2
+      refers to RFC 8032 §5.2.
+    evidence:
+      - rfc9864-jose-eddsa-parameters
+    values:
+      edwards_parameter_set: Ed448
+    relation:
+      kind: binding
+      target: eddsa-signature-fips186
+      reuse: true
+      role: registered JWS algorithm
+      fixed:
+        edwards_parameter_set: jose-ed448-parameter-set
+decisions: []
+institutional_stances:
+  - institution: IANA JSON Web Signature and Encryption Algorithms
+    scope:
+      entity: jose-ed448
+    original_status: "JOSE Implementation Requirements: Optional"
+    facts:
+      - jose-ed448-registration

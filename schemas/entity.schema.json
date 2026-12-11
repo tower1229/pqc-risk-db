@@ -1,41 +1,29 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pqc-risk-db:schema:entity:0.5.0",
+  "title": "PQC Risk DB entity 0.5.0",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.4.0"
+      "const": "0.5.0"
     },
     "record_type": {
       "const": "entity"
     },
-    "entity_type": {
-      "enum": [
-        "scheme",
-        "configuration",
-        "composite_profile",
-        "registry_mapping"
-      ]
-    },
     "id": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
     },
     "name": {
       "type": "string",
       "minLength": 1
     },
-    "review_status": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/review_status"
-    },
-    "reviewed_at": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/nullable_datetime"
-    },
-    "specification_status": {
+    "kind": {
       "enum": [
-        "unknown",
-        "draft",
-        "final",
-        "deprecated",
-        "withdrawn",
-        "not_applicable"
+        "scheme",
+        "configuration",
+        "composite",
+        "registry_mapping"
       ]
     },
     "identifiers": {
@@ -51,10 +39,11 @@
             "type": "string",
             "minLength": 1
           },
-          "claim_ids": {
+          "facts": {
             "type": "array",
             "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
             "minItems": 1,
             "uniqueItems": true
@@ -63,7 +52,7 @@
         "required": [
           "namespace",
           "value",
-          "claim_ids"
+          "facts"
         ],
         "additionalProperties": false
       },
@@ -88,327 +77,28 @@
       "minItems": 0,
       "uniqueItems": true
     },
-    "claims": {
+    "review_status": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/review_status"
+    },
+    "review": {
+      "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/review"
+    },
+    "specification_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts": {
       "type": "array",
       "items": {
-        "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/claim"
+        "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/fact"
       },
       "minItems": 0,
       "uniqueItems": true
     },
-    "parameter_set_fixed": {
-      "type": [
-        "boolean",
-        "null"
-      ]
-    },
-    "parameters": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/parameters"
-    },
-    "parameter_requirements": {
+    "decisions": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "type": {
-            "enum": [
-              "string",
-              "number",
-              "integer",
-              "boolean"
-            ]
-          },
-          "unit": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 1
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "name",
-          "type",
-          "unit",
-          "required",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "parameter_rules": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "rule_id": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "all_of": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/condition"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "rule_id",
-          "all_of",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "scheme_ref": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-    },
-    "components": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "role": {
-            "type": "string",
-            "minLength": 1
-          },
-          "entity_ref": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "conditions": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 0,
-            "uniqueItems": true
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "role",
-          "entity_ref",
-          "conditions",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 1,
-      "uniqueItems": true
-    },
-    "profile_constraints": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "statement": {
-            "type": "string",
-            "minLength": 1
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "statement",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "registry": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "original_status": {
-          "type": "string",
-          "minLength": 1
-        },
-        "claim_ids": {
-          "type": "array",
-          "items": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "previous_statuses": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "object",
-            "properties": {
-              "original_status": {
-                "$ref": "#/properties/registry/properties/original_status"
-              },
-              "claim_ids": {
-                "$ref": "#/properties/registry/properties/claim_ids"
-              }
-            },
-            "required": [
-              "original_status",
-              "claim_ids"
-            ],
-            "additionalProperties": false
-          }
-        }
-      },
-      "required": [
-        "name",
-        "original_status",
-        "claim_ids"
-      ],
-      "additionalProperties": false
-    },
-    "targets": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "entity_ref": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "entity_ref",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "cryptographic_analysis": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "security_property": {
-            "type": "string",
-            "minLength": 1
-          },
-          "classical_status": {
-            "enum": [
-              "known_weakness",
-              "no_known_attack",
-              "unknown"
-            ]
-          },
-          "quantum_status": {
-            "enum": [
-              "known_vulnerability",
-              "assessed_resistant",
-              "reduced_margin",
-              "unknown"
-            ]
-          },
-          "attack_model": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 1
-          },
-          "quantum_security_bits": {
-            "anyOf": [
-              {
-                "type": "number",
-                "exclusiveMinimum": 0
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "nist_security_category": {
-            "enum": [
-              null,
-              1,
-              2,
-              3,
-              4,
-              5
-            ]
-          },
-          "conditions": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 0,
-            "uniqueItems": true
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "security_property",
-          "classical_status",
-          "quantum_status",
-          "claim_ids"
-        ],
-        "additionalProperties": false
+        "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/decision"
       },
       "minItems": 0,
       "uniqueItems": true
@@ -423,72 +113,31 @@
             "minLength": 1
           },
           "document_version": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "minLength": 1
           },
           "scope": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/scope"
+            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/scope"
           },
           "original_status": {
             "type": "string",
             "minLength": 1
           },
-          "stance_date": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/partial_date"
-          },
-          "applies_from": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/partial_date"
-          },
-          "applies_until": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/partial_date"
-          },
-          "claim_ids": {
+          "facts": {
             "type": "array",
             "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
             "minItems": 1,
             "uniqueItems": true
-          },
-          "deadline": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/partial_date"
           }
         },
         "required": [
           "institution",
-          "document_version",
           "scope",
           "original_status",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "underlying_primitives": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "entity_ref": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "entity_ref",
-          "claim_ids"
+          "facts"
         ],
         "additionalProperties": false
       },
@@ -505,16 +154,14 @@
             "minLength": 1
           },
           "violation_effect": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "minLength": 1
           },
-          "claim_ids": {
+          "facts": {
             "type": "array",
             "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
             "minItems": 1,
             "uniqueItems": true
@@ -523,174 +170,57 @@
         "required": [
           "statement",
           "violation_effect",
-          "claim_ids"
+          "facts"
         ],
         "additionalProperties": false
       },
       "minItems": 0,
       "uniqueItems": true
     },
-    "migration_candidates": {
+    "notes": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "target_ref": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
+          "scope": {
+            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/scope"
           },
-          "usages": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
-          "limitations": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 0,
-            "uniqueItems": true
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          }
-        },
-        "required": [
-          "target_ref",
-          "usages",
-          "limitations",
-          "claim_ids"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "hndl": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "enum": [
-            "applicable",
-            "conditional",
-            "not_applicable",
-            "unknown"
-          ]
-        },
-        "conditions": {
-          "type": "array",
-          "items": {
+          "statement": {
             "type": "string",
             "minLength": 1
           },
-          "minItems": 0,
-          "uniqueItems": true
-        },
-        "claim_ids": {
-          "type": "array",
-          "items": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        }
-      },
-      "required": [
-        "status",
-        "conditions",
-        "claim_ids"
-      ],
-      "additionalProperties": false
-    },
-    "gaps": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "assessment_gaps": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "type": "object",
-        "properties": {
-          "assessment_status": {
-            "enum": [
-              "needs_parameters",
-              "needs_context",
-              "unassessed",
-              "disputed",
-              "not_applicable"
-            ]
-          },
-          "scope": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/scope"
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
-            },
-            "minItems": 0,
-            "uniqueItems": true
-          },
-          "missing_information": {
+          "facts": {
             "type": "array",
             "items": {
               "type": "string",
-              "minLength": 1
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
             "minItems": 1,
             "uniqueItems": true
           }
         },
         "required": [
-          "assessment_status",
           "scope",
-          "claim_ids",
-          "missing_information"
+          "statement"
         ],
         "additionalProperties": false
-      }
-    },
-    "parameter_claim_ids": {
-      "type": "array",
-      "items": {
-        "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/id"
       },
-      "minItems": 1,
+      "minItems": 0,
       "uniqueItems": true
     }
   },
   "required": [
     "schema_version",
     "record_type",
-    "entity_type",
     "id",
     "name",
-    "review_status",
-    "reviewed_at",
-    "specification_status",
+    "kind",
     "identifiers",
-    "claims"
+    "review_status",
+    "facts",
+    "decisions"
   ],
   "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:entity:0.4.0",
-  "title": "PQC Risk DB entity draft 0.4.0",
   "allOf": [
     {
       "if": {
@@ -698,183 +228,11 @@
           "review_status": {
             "const": "reviewed"
           }
-        },
-        "required": [
-          "review_status"
-        ],
-        "type": "object"
+        }
       },
       "then": {
         "required": [
-          "reviewed_at"
-        ],
-        "properties": {
-          "reviewed_at": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.4.0#/$defs/datetime"
-          }
-        },
-        "type": "object"
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "review_status": {
-            "const": "reviewed"
-          }
-        },
-        "type": "object"
-      },
-      "then": {
-        "properties": {
-          "claims": {
-            "minItems": 1,
-            "items": {
-              "properties": {
-                "review_status": {
-                  "const": "reviewed"
-                }
-              },
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "entity_type": {
-            "const": "scheme"
-          }
-        },
-        "type": "object"
-      },
-      "then": {
-        "required": [
-          "parameter_set_fixed"
-        ],
-        "properties": {
-          "scheme_ref": false,
-          "components": false,
-          "registry": false,
-          "targets": false
-        },
-        "type": "object"
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "entity_type": {
-            "const": "configuration"
-          }
-        },
-        "type": "object"
-      },
-      "then": {
-        "required": [
-          "scheme_ref",
-          "parameters",
-          "parameter_set_fixed"
-        ],
-        "properties": {
-          "parameters": {
-            "minProperties": 1,
-            "type": "object"
-          },
-          "parameter_set_fixed": {
-            "const": true
-          },
-          "components": false,
-          "registry": false,
-          "targets": false
-        },
-        "type": "object"
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "entity_type": {
-            "const": "composite_profile"
-          }
-        },
-        "type": "object"
-      },
-      "then": {
-        "required": [
-          "components",
-          "profile_constraints"
-        ],
-        "properties": {
-          "scheme_ref": false,
-          "registry": false,
-          "targets": false
-        },
-        "type": "object"
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "entity_type": {
-            "const": "registry_mapping"
-          }
-        },
-        "type": "object"
-      },
-      "then": {
-        "required": [
-          "registry",
-          "targets"
-        ],
-        "properties": {
-          "identifiers": {
-            "minItems": 1,
-            "type": "array"
-          },
-          "scheme_ref": false,
-          "components": false,
-          "claims": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "basis": {
-                  "const": "source_statement"
-                }
-              }
-            }
-          }
-        },
-        "type": "object",
-        "allOf": [
-          {
-            "if": {
-              "type": "object",
-              "properties": {
-                "targets": {
-                  "type": "array",
-                  "maxItems": 0
-                }
-              }
-            },
-            "then": {
-              "type": "object",
-              "required": [
-                "gaps"
-              ],
-              "properties": {
-                "gaps": {
-                  "type": "array",
-                  "minItems": 1
-                }
-              }
-            }
-          }
+          "review"
         ]
       }
     }

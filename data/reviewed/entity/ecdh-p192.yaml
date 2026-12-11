@@ -1,188 +1,149 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ecdh-p192
 name: ECDH over NIST P-192
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: ecdh-p192-curve-order
+    scope:
+      entity: ecdh-p192
+      use: key-agreement
+      conditions:
+        - Measured by the bit length of the base-point order n (len(n)), not certificate encoding or
+          key-encoding byte length.
+    statement: FIPS 186-4 Appendix D.1.2.1 defines Curve P-192 over GF(p) with a 192-bit prime base-point order n
+      (len(n) = 192 bits); NIST SP 800-186 §3.2.1.1 marks P-192 for legacy-use only.
+    evidence:
+      - fips186-4-dsa-and-p192-parameters
+      - nist-sp800-186-p192-p224
+    values:
+      named_curve: P-192
+      base_point_order_length:
+        eq: 192
+        unit: bits
+  - id: ecdh-p192-classical-strength
+    scope:
+      entity: ecdh-p192
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: P-192
+        base_point_order_length:
+          eq: 192
+          unit: bits
+      conditions:
+        - Measured by len(n) = 192 bits (below 224 bits); falls outside the SP 800-56A Rev. 3 approved curve
+          set modeled by ecc-dh-mqv-sp80056a.
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 (p. 13) and p. 14 classify elliptic-curve DH and MQV key
+      agreement with len(n) < 224 as < 112 bits of security strength; NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1
+      Table 2 groups ECC f = 160-223 into the <= 80-bit tier without stating a separate per-curve work factor
+      for P-192.
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+      - nist-sp800-57pt1r5-table2-asymmetric-strengths
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ecdh-p192-crqc
+    scope:
+      entity: ecdh-p192
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: P-192
+        base_point_order_length:
+          eq: 192
+          unit: bits
+    statement: NIST IR 8547 §2.1.2 identifies elliptic-curve Diffie-Hellman key-establishment algorithms as
+      vulnerable to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+  - id: ecdh-p192-disallowed
+    scope:
+      entity: ecdh-p192
+      use: key-agreement
+      stage: applying-protection
+      when:
+        named_curve: P-192
+        base_point_order_length:
+          eq: 192
+          unit: bits
+      conditions:
+        - Federal Government ECC key agreement under NIST SP 800-131A Rev. 2 Table 4.
+    statement: NIST SP 800-131A Rev. 2 §5 Table 4 disallows elliptic-curve DH and MQV key agreement when len(n) <
+      224 bits (< 112 bits of security strength).
+    evidence:
+      - nist-sp800-131ar2-table4-5-key-establishment
+decisions:
+  - id: ecdh-p192-r16-a
+    scope:
+      entity: ecdh-p192
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        named_curve: P-192
+        base_point_order_length:
+          eq: 192
+          unit: bits
+      conditions:
+        - Measured by len(n) = 192 bits (below 224 bits); falls outside the SP 800-56A Rev. 3 approved curve
+          set modeled by ecc-dh-mqv-sp80056a.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - ecdh-p192-classical-strength
+    reason: >-
+      P-192 has a 192-bit base-point order. The SP 800-57 Table 2 tier for f = 160–223 supplies the
+      upper bound, consistent with the ECC DH/MQV row in SP 800-131A Rev. 2 Table 4. {{comparison}}
+notes:
+  - scope:
+      entity: ecdh-p192
+    statement: ECC key-agreement strength depends on len(n) (order of base point G), not on certificate encoding
+      size or wire-format point length.
+  - scope:
+      entity: ecdh-p192
+      property: key-establishment-secrecy
+    statement: Strength is measured by f = len(n), the bit length of the base-point order n (192 bits for P-192),
+      not by certificate encoding size or serialized key length. Falls outside the current SP 800-56A Rev. 3
+      approved curve range (len(n) >= 224 bits) modeled by ecc-dh-mqv-sp80056a.
+    facts:
+      - ecdh-p192-curve-order
+      - ecdh-p192-classical-strength
+      - ecdh-p192-crqc
+  - scope:
+      entity: ecdh-p192
+    statement: The cited construction definition records parameters separately from the assessment evidence.
+    facts:
+      - ecdh-p192-curve-order
 synonyms:
   - ECDH P-192
   - ECDH secp192r1
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-identifiers: []
-parameter_set_fixed: true
-parameters:
-  named_curve:
-    value: P-192
-  base_point_order_length:
-    value: 192
-    unit: bits
-parameter_claim_ids:
-  - ecdh-p192-curve-order
-cryptographic_analysis:
-  - security_property: key-establishment-secrecy
-    classical_status: known_weakness
-    quantum_status: known_vulnerability
-    attack_model: Classical elliptic-curve discrete logarithm (< 112 bits of security strength for len(n) = 192 bits; SP 800-131A Rev. 2 §5 Table 4 classifies len(n) < 224 as < 112 bits, and SP 800-57 Part 1 Rev. 5 Table 2 places f = 160-223 in the <= 80-bit tier); quantum Shor's algorithm on a CRQC also applies.
-    conditions:
-      - Strength is measured by f = len(n), the bit length of the base-point order n (192 bits for P-192), not by certificate encoding size or serialized key length.
-      - Falls outside the current SP 800-56A Rev. 3 approved curve range (len(n) >= 224 bits) modeled by ecc-dh-mqv-sp80056a.
-    claim_ids:
-      - ecdh-p192-curve-order
-      - ecdh-p192-classical-strength
-      - ecdh-p192-crqc
-claims:
-  - claim_id: ecdh-p192-curve-order
-    statement: FIPS 186-4 Appendix D.1.2.1 defines Curve P-192 over GF(p) with a 192-bit prime base-point order n (len(n) = 192 bits); NIST SP 800-186 §3.2.1.1 marks P-192 for legacy-use only.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      conditions:
-        - Measured by the bit length of the base-point order n (len(n)), not certificate encoding or key-encoding byte length.
-    evidence_ids:
-      - fips186-4-dsa-and-p192-parameters
-      - nist-sp800-186-p192-p224
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p192-classical-strength
-    statement: NIST SP 800-131A Rev. 2 §5 Table 4 (p. 13) and p. 14 classify elliptic-curve DH and MQV key agreement with len(n) < 224 as < 112 bits of security strength; NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 groups ECC f = 160-223 into the <= 80-bit tier without stating a separate per-curve work factor for P-192.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      conditions:
-        - Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the SP 800-56A Rev. 3 approved curve set modeled by ecc-dh-mqv-sp80056a.
-    evidence_ids:
-      - nist-sp800-131ar2-table4-5-key-establishment
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p192-r16-a
-    statement: ECDH over P-192 meets R16-A because its base-point order bit length len(n) = 192 bits provides classical security strength strictly below 112 bits for key agreement.
-    basis: classification_mapping
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      conditions:
-        - Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the SP 800-56A Rev. 3 approved curve set modeled by ecc-dh-mqv-sp80056a.
-    evidence_ids:
-      - nist-sp800-131ar2-table4-5-key-establishment
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-      - fips186-4-dsa-and-p192-parameters
-    source_claim_ids:
-      - ecdh-p192-curve-order
-      - ecdh-p192-classical-strength
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: Curve P-192 has base-point order bit length len(n) = 192 bits; SP 800-131A Rev. 2 §5 Table 4 classifies ECC DH/MQV with len(n) < 224 as < 112 bits of security strength, and SP 800-57 Part 1 Rev. 5 Table 2 places f = 160-223 in the <= 80-bit tier.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p192-crqc
-    statement: NIST IR 8547 §2.1.2 identifies elliptic-curve Diffie-Hellman key-establishment algorithms as vulnerable to Shor's algorithm on a CRQC.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p192-qv
-    statement: ECDH over P-192 is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
-    basis: classification_mapping
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    source_claim_ids:
-      - ecdh-p192-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: Elliptic-curve Diffie-Hellman key agreement is vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness is tracked separately in its own scope.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ecdh-p192-disallowed
-    statement: NIST SP 800-131A Rev. 2 §5 Table 4 disallows elliptic-curve DH and MQV key agreement when len(n) < 224 bits (< 112 bits of security strength).
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-192
-        base_point_order_length:
-          value: 192
-          unit: bits
-      lifecycle_stages:
-        - applying-protection
-      conditions:
-        - Federal Government ECC key agreement under NIST SP 800-131A Rev. 2 Table 4.
-    evidence_ids:
-      - nist-sp800-131ar2-table4-5-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - key-agreement
-      parameters:
-        named_curve:
-          value: P-192
+      entity: ecdh-p192
+      use: key-agreement
+      stage: applying-protection
+      when:
+        named_curve: P-192
         base_point_order_length:
-          value: 192
+          eq: 192
           unit: bits
-      lifecycle_stages:
-        - applying-protection
       conditions:
         - Federal Government ECC key agreement under NIST SP 800-131A Rev. 2 Table 4.
     original_status: Disallowed
-    claim_ids:
+    facts:
       - ecdh-p192-disallowed
-gaps:
-  - ECC key-agreement strength depends on len(n) (order of base point G), not on certificate encoding size or wire-format point length.

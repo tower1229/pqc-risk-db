@@ -1,105 +1,109 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-dh-anon-with-aes-128-cbc-sha256
 name: TLS_DH_anon_WITH_AES_128_CBC_SHA256
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.tls-cipher-suites
     value: 0x00,0x6C
-    claim_ids:
+    facts:
       - tls-006c-registration
-registry:
-  name: IANA TLS Cipher Suites
-  original_status: 'Recommended: D'
-  claim_ids:
-    - tls-006c-registration
-    - tls-006c-rfc10015-deprecated
-targets:
-  - entity_ref: tls-dh-anon-key-exchange
-    claim_ids:
+facts:
+  - id: tls-006c-registration
+    scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+    statement: IANA assigns 0x00,0x6C to TLS_DH_anon_WITH_AES_128_CBC_SHA256 with DTLS-OK set to Y and Recommended
+      set to D (updated 2026-01-13).
+    evidence:
+      - iana-tls-cipher-suites-006c
+  - id: tls-006c-definition
+    scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-anonymous-handshake
+    statement: RFC 5246 Appendix A.5 and Appendix C define TLS_DH_anon_WITH_AES_128_CBC_SHA256 (0x00,0x6C) as a
+      TLS 1.2 cipher suite using anonymous Diffie-Hellman key exchange (no peer authentication), AES-128-CBC
+      record encryption, and SHA-256 HMAC.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+  - id: tls-006c-rfc5246-restriction
+    scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-anonymous-handshake
+      conditions:
+        - Use of TLS_DH_anon_WITH_AES_128_CBC_SHA256 in TLS 1.2 under RFC 5246 Appendix A.5.
+    statement: RFC 5246 Appendix A.5 requires that TLS_DH_anon_WITH_AES_128_CBC_SHA256 MUST NOT be used by TLS 1.2
+      implementations unless the application layer has specifically requested to allow anonymous key exchange.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+  - id: tls-006c-rfc10015-deprecated
+    scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-anonymous-handshake
+      conditions:
+        - Offering or selecting TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2 connections under RFC 10015
+          §2 and §5.1 Table 1.
+    statement: RFC 10015 §2 and §5.1 Table 1 deprecate TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2,
+      requiring that clients MUST NOT offer and servers MUST NOT select it, and setting IANA Recommended to D.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+      - iana-tls-cipher-suites-006c
+  - id: tls-dh-anon-with-aes-128-cbc-sha256-binds-tls-dh-anon-key-exchange
+    scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+    relation:
+      kind: binding
+      target: tls-dh-anon-key-exchange
+      reuse: false
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+    statement: Record encryption (AES-128-CBC) is present against purely passive eavesdroppers. The
+      linked tls-dh-anon-key-exchange record describes missing peer authentication under active MitM.
+  - scope:
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-endpoint-configuration
+      property: peer-authentication
+      conditions:
+        - Endpoint supports or lists 0x00,0x6C without evidence that the cipher suite is actually negotiated
+          on the evaluated connection.
+    statement: Whether TLS_DH_anon_WITH_AES_128_CBC_SHA256 is actually negotiated on the evaluated connection.
+    facts:
       - tls-006c-definition
 institutional_stances:
   - institution: IETF
     document_version: RFC 5246 (August 2008)
     scope:
-      usages:
-        - tls-anonymous-handshake
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-anonymous-handshake
       conditions:
         - Use of TLS_DH_anon_WITH_AES_128_CBC_SHA256 in TLS 1.2 under RFC 5246 Appendix A.5.
     original_status: MUST NOT be used unless the application layer has specifically requested to allow anonymous key exchange
-    applies_from: 2008-08
-    claim_ids:
+    facts:
       - tls-006c-rfc5246-restriction
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-anonymous-handshake
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+      use: tls-anonymous-handshake
       conditions:
-        - Offering or selecting TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2 connections under RFC 10015 §2 and §5.1 Table 1.
+        - Offering or selecting TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2 connections under RFC 10015
+          §2 and §5.1 Table 1.
     original_status: MUST NOT offer and MUST NOT select; IANA Recommended set to D
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-006c-rfc10015-deprecated
-assessment_gaps:
-  - assessment_status: needs_context
+  - institution: IANA TLS Cipher Suites
     scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - peer-authentication
-      conditions:
-        - Endpoint supports or lists 0x00,0x6C without evidence that the cipher suite is actually negotiated on the evaluated connection.
-    missing_information:
-      - Whether TLS_DH_anon_WITH_AES_128_CBC_SHA256 is actually negotiated on the evaluated connection.
-    claim_ids:
-      - tls-006c-definition
-claims:
-  - claim_id: tls-006c-registration
-    statement: IANA assigns 0x00,0x6C to TLS_DH_anon_WITH_AES_128_CBC_SHA256 with DTLS-OK set to Y and Recommended set to D (updated 2026-01-13).
-    basis: source_statement
-    scope: {}
-    evidence_ids:
-      - iana-tls-cipher-suites-006c
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-006c-definition
-    statement: RFC 5246 Appendix A.5 and Appendix C define TLS_DH_anon_WITH_AES_128_CBC_SHA256 (0x00,0x6C) as a TLS 1.2 cipher suite using anonymous Diffie-Hellman key exchange (no peer authentication), AES-128-CBC record encryption, and SHA-256 HMAC.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-anonymous-handshake
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-006c-rfc5246-restriction
-    statement: RFC 5246 Appendix A.5 requires that TLS_DH_anon_WITH_AES_128_CBC_SHA256 MUST NOT be used by TLS 1.2 implementations unless the application layer has specifically requested to allow anonymous key exchange.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-anonymous-handshake
-      conditions:
-        - Use of TLS_DH_anon_WITH_AES_128_CBC_SHA256 in TLS 1.2 under RFC 5246 Appendix A.5.
-    evidence_ids:
-      - rfc5246-tls12-rsa-null-anon
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-006c-rfc10015-deprecated
-    statement: RFC 10015 §2 and §5.1 Table 1 deprecate TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2, requiring that clients MUST NOT offer and servers MUST NOT select it, and setting IANA Recommended to D.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-anonymous-handshake
-      conditions:
-        - Offering or selecting TLS_DH_anon_WITH_AES_128_CBC_SHA256 in (D)TLS 1.2 connections under RFC 10015 §2 and §5.1 Table 1.
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-      - iana-tls-cipher-suites-006c
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Record encryption (AES-128-CBC) is present against purely passive eavesdroppers; the linked R16-C weakness on tls-dh-anon-key-exchange applies specifically to missing peer authentication under active MitM.
+      entity: tls-dh-anon-with-aes-128-cbc-sha256
+    original_status: "Recommended: D"
+    facts:
+      - tls-006c-registration
+      - tls-006c-rfc10015-deprecated

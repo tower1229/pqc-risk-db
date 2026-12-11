@@ -183,11 +183,11 @@ function assertMatchesRow(record, row, groupUpdated) {
   );
 }
 
-function claimsOf(entity) {
+function factsOf(entity) {
   const claims = new Map();
-  for (const claim of entity.claims ?? []) {
-    assert.equal(claims.has(claim.claim_id), false, `${entity.id}: Duplicate claim ${claim.claim_id}`);
-    claims.set(claim.claim_id, claim);
+  for (const claim of entity.facts ?? []) {
+    assert.equal(claims.has(claim.id), false, `${entity.id}: Duplicate claim ${claim.id}`);
+    claims.set(claim.id, claim);
   }
   return claims;
 }
@@ -222,19 +222,19 @@ export function verifyJoseRows({ entities, evidence, xml }) {
   }
 
   for (const entity of entities) {
-    const claims = claimsOf(entity);
+    const claims = factsOf(entity);
     for (const identifier of entity.identifiers ?? []) {
       const registryId = EXPECTED_SUBTABLE[identifier.namespace];
       if (registryId === undefined) continue;
       assert.equal(typeof identifier.value, 'string', `${entity.id}: registry value must be a string`);
       assert.notEqual(identifier.value, '', `${entity.id}: registry value is empty`);
-      const claimIds = identifier.claim_ids;
+      const claimIds = identifier.facts;
       assert.ok(Array.isArray(claimIds) && claimIds.length > 0, `${entity.id} ${identifier.value}: identifier has no claims`);
       const joseIds = [];
       for (const claimId of claimIds) {
         const claim = claims.get(claimId);
         assert.ok(claim, `${entity.id}: Missing registration claim ${claimId}`);
-        const evidenceIds = claim.evidence_ids ?? [];
+        const evidenceIds = claim.evidence ?? [];
         assert.ok(Array.isArray(evidenceIds), `${entity.id} ${claimId}: evidence_ids must be an array`);
         for (const evidenceId of evidenceIds) {
           const record = evidenceById.get(evidenceId);
@@ -493,12 +493,12 @@ test('the expected registered value comes from the identifier, not the evidence 
 test('an implementation-requirement claim does not supply row identity', () => {
   const inputs = cloneInputs();
   const entity = byId(inputs.entities, 'jose-es384');
-  assert.deepEqual(entity.registry.claim_ids, ['jose-es384-implementation-requirement']);
-  const implementation = entity.claims.find((claim) => claim.claim_id === 'jose-es384-implementation-requirement');
-  const registration = entity.claims.find((claim) => claim.claim_id === 'jose-es384-registration');
-  assert.deepEqual(implementation.evidence_ids, ['iana-jose-es384']);
-  assert.deepEqual(registration.evidence_ids, ['iana-jose-es384']);
-  registration.evidence_ids = [];
+  assert.deepEqual(entity.institutional_stances[0].facts, ['jose-es384-implementation-requirement']);
+  const implementation = entity.facts.find((claim) => claim.id === 'jose-es384-implementation-requirement');
+  const registration = entity.facts.find((claim) => claim.id === 'jose-es384-registration');
+  assert.deepEqual(implementation.evidence, ['iana-jose-es384']);
+  assert.deepEqual(registration.evidence, ['iana-jose-es384']);
+  registration.evidence = [];
   assert.throws(() => verifyJoseRows(inputs), (error) => {
     assert.match(error.message, /jose-es384 ES384: registration claim has no JOSE row evidence/);
     assert.doesNotMatch(error.message, /source_published_at|expected rows/);

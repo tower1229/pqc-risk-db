@@ -1,0 +1,41 @@
+{
+  "version": "0.3.0",
+  "criteria": [
+    {
+      "id": "R16-A",
+      "applies_to": {},
+      "test": { "quantity": "classical_strength", "predicate": { "lt": 112, "unit": "bits" } },
+      "outcome": "weak"
+    },
+    {
+      "id": "R16-B",
+      "applies_to": {},
+      "test": { "fact_kind": "practical-attack", "requires": "Design defect with a published practical attack under the stated prerequisites." },
+      "outcome": "weak"
+    },
+    {
+      "id": "R16-C",
+      "applies_to": {},
+      "test": { "fact_kind": "absence", "requires": "Encryption or authentication required for the evaluated property is absent." },
+      "outcome": "weak"
+    },
+    {
+      "id": "M-QV-001",
+      "applies_to": {},
+      "test": { "fact_kind": "quantum-attack", "requires": "Reviewed effective quantum attack on the evaluated property under the stated prerequisites." },
+      "outcome": "quantum-vulnerable"
+    },
+    {
+      "id": "M-QV-002",
+      "applies_to": {},
+      "test": { "quantity": "nist_security_category", "predicate": { "lt": 1, "unit": "category" } },
+      "outcome": "quantum-vulnerable"
+    },
+    {
+      "id": "M-QS-001",
+      "applies_to": {},
+      "test": { "fact_kind": "resistance", "requires": "Reviewed authoritative quantum resistance at or above Category 1 under the stated assumptions." },
+      "outcome": "quantum-safe"
+    }
+  ]
+}

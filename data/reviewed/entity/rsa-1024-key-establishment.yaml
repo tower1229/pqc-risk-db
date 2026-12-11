@@ -1,149 +1,116 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: rsa-1024-key-establishment
 name: RSA-1024 key establishment
-synonyms:
-  - 1024-bit RSA key establishment
+kind: configuration
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: true
-parameters:
-  modulus_length:
-    value: 1024
-    unit: bits
-parameter_claim_ids:
-  - rsa-1024-ke-classical-strength
-cryptographic_analysis:
-  - security_property: key-establishment-secrecy
-    classical_status: known_weakness
-    quantum_status: known_vulnerability
-    attack_model: Classical integer factorization (<= 80 bits estimated maximum security strength per NIST SP 800-57 Part 1 Rev. 5 Table 2); quantum Shor's algorithm on a CRQC also applies to the RSA family.
-    conditions:
-      - Applies when the observed RSA modulus length len(n) is 1024 bits for key agreement or key transport.
-      - Falls outside the current SP 800-56B Rev. 2 approved range (len(n) >= 2048 bits) modeled by rsa-key-establishment-sp80056b.
-    claim_ids:
-      - rsa-1024-ke-classical-strength
-      - rsa-1024-ke-crqc
-claims:
-  - claim_id: rsa-1024-ke-classical-strength
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates a maximum classical security strength of <= 80 bits for IFC (RSA) with modulus length k = 1024 bits, and notes RSA is used for key establishment under SP 800-56B.
-    basis: source_statement
+facts:
+  - id: rsa-1024-ke-classical-strength
     scope:
-      usages:
-        - key-establishment
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        modulus_length:
-          value: 1024
-          unit: bits
-      conditions:
-        - Applies to RSA key establishment with an observed 1024-bit modulus; falls outside the SP 800-56B Rev. 2 approved range (len(n) >= 2048 bits) modeled by rsa-key-establishment-sp80056b.
-    evidence_ids:
+      entity: rsa-1024-key-establishment
+      use: key-establishment
+      property: key-establishment-secrecy
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 estimates a maximum classical security strength of <=
+      80 bits for IFC (RSA) with modulus length k = 1024 bits, and notes RSA is used for key establishment
+      under SP 800-56B.
+    evidence: &a1
       - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: rsa-1024-ke-r16-a
-    statement: RSA-1024 key establishment meets R16-A because its NIST-estimated classical security strength (<= 80 bits) is strictly below 112 bits.
-    basis: classification_mapping
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+      observed_modulus_length:
+        eq: 1024
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: rsa-1024-ke-crqc
     scope:
-      usages:
-        - key-establishment
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        modulus_length:
-          value: 1024
+      entity: rsa-1024-key-establishment
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        observed_modulus_length:
+          eq: 1024
           unit: bits
-      conditions:
-        - Applies to RSA key establishment with an observed 1024-bit modulus; falls outside the SP 800-56B Rev. 2 approved range (len(n) >= 2048 bits) modeled by rsa-key-establishment-sp80056b.
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-    source_claim_ids:
-      - rsa-1024-ke-classical-strength
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns IFC (RSA) with k = 1024 bits an estimated maximum classical security strength of <= 80 bits, strictly below 112 bits.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: rsa-1024-ke-crqc
-    statement: NIST IR 8547 §2.1.2 identifies RSA key-establishment algorithms as vulnerable to Shor's algorithm on a CRQC.
-    basis: source_statement
-    scope:
-      usages:
-        - key-establishment
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        modulus_length:
-          value: 1024
-          unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
+    statement: NIST IR 8547 §2.1.2 identifies RSA key-establishment algorithms as vulnerable to Shor's algorithm
+      on a CRQC.
+    evidence:
       - nist-ir8547-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: rsa-1024-ke-qv
-    statement: RSA-1024 key establishment is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
-    basis: classification_mapping
+    kind: quantum-attack
+  - id: rsa-1024-ke-disallowed
     scope:
-      usages:
-        - key-establishment
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        modulus_length:
-          value: 1024
+      entity: rsa-1024-key-establishment
+      use: key-establishment
+      stage: applying-protection
+      when:
+        observed_modulus_length:
+          eq: 1024
           unit: bits
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    source_claim_ids:
-      - rsa-1024-ke-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: RSA key establishment is vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness is tracked separately in its own scope.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: rsa-1024-ke-disallowed
-    statement: NIST SP 800-131A Rev. 2 §6 Table 5 disallows RSA key-agreement and key-transport schemes when len(n) < 2048 bits.
-    basis: source_statement
-    scope:
-      usages:
-        - key-establishment
-      parameters:
-        modulus_length:
-          value: 1024
-          unit: bits
-      lifecycle_stages:
-        - applying-protection
       conditions:
         - Federal Government RSA key agreement and key transport under NIST SP 800-131A Rev. 2 Table 5.
-    evidence_ids:
+    statement: NIST SP 800-131A Rev. 2 §6 Table 5 disallows RSA key-agreement and key-transport schemes when
+      len(n) < 2048 bits.
+    evidence:
       - nist-sp800-131ar2-table4-5-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+  - id: rsa-1024-key-establishment-binding
+    scope:
+      entity: rsa-1024-key-establishment
+      use: key-establishment
+      property: key-establishment-secrecy
+    evidence: *a1
+    relation:
+      kind: specialization
+      target: rsa-key-establishment
+      role: fixed 1024-bit key establishment configuration
+      reuse: false
+      fixed:
+        observed_modulus_length: rsa-1024-ke-classical-strength
+decisions:
+  - id: rsa-1024-key-establishment-strength
+    scope:
+      from: rsa-1024-ke-classical-strength
+    status: weak
+    criteria:
+      - R16-A
+    reason: >-
+      The 1024-bit IFC (RSA) row of SP 800-57 Part 1 Rev. 5 Table 2 supplies the upper bound for
+      this modulus. {{comparison}}
+notes:
+  - scope:
+      entity: rsa-1024-key-establishment
+    statement: TLS_RSA_* key-transport cipher suites and padding oracle attacks (e.g., ROBOT) are tracked
+      separately outside this parameter-strength record.
+  - scope:
+      entity: rsa-1024-key-establishment
+      property: key-establishment-secrecy
+    statement: Applies when the observed RSA modulus length len(n) is 1024 bits for key agreement or key
+      transport. Falls outside the current SP 800-56B Rev. 2 approved range (len(n) >= 2048 bits) modeled by
+      rsa-key-establishment-sp80056b.
+    facts:
+      - rsa-1024-ke-classical-strength
+      - rsa-1024-ke-crqc
+synonyms:
+  - 1024-bit RSA key establishment
 institutional_stances:
   - institution: NIST
     document_version: SP 800-131A Rev. 2 (2019-03)
     scope:
-      usages:
-        - key-establishment
-      parameters:
-        modulus_length:
-          value: 1024
+      entity: rsa-1024-key-establishment
+      use: key-establishment
+      stage: applying-protection
+      when:
+        observed_modulus_length:
+          eq: 1024
           unit: bits
-      lifecycle_stages:
-        - applying-protection
       conditions:
         - Federal Government RSA key agreement and key transport under NIST SP 800-131A Rev. 2 Table 5.
     original_status: Disallowed
-    claim_ids:
+    facts:
       - rsa-1024-ke-disallowed
-gaps:
-  - TLS_RSA_* key-transport cipher suites and padding oracle attacks (e.g., ROBOT) are tracked separately outside this parameter-strength record.

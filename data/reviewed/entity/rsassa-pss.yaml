@@ -1,57 +1,48 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: rsassa-pss
 name: RSASSA-PSS
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T05:22:22Z'
+review:
+  reviewed_at: 2026-12-08T05:22:22Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
-parameter_set_fixed: false
 identifiers: []
-claims:
-- claim_id: rsassa-pss-definition
-  statement: RFC 8017 defines RSASSA-PSS using RSA signing and verification primitives with EMSA-PSS encoding. Its signature security argument relies on the hardness of RSA inversion and the stated hash and mask generation function assumptions.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-  evidence_ids:
-  - rfc8017-rsassa-pss
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
-- claim_id: rsassa-pss-rsa-family-quantum
-  statement: NIST IR 8105 Table 1 assesses the signature use of the RSA public-key algorithm as insecure given a large-scale quantum computer. §1 describes how Shor's algorithm affects the integer factorization assumption.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: The adversary can use a large-scale quantum computer to run Shor's algorithm on the relevant RSA modulus.
-    conditions:
-    - The source assesses the RSA signature family.
-  evidence_ids:
-  - nist-ir8105-rsa-signatures
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
-- claim_id: rsassa-pss-qv
-  statement: Given the stated large-scale quantum computer assumption, this database maps the RSA signature family's quantum vulnerability to RSASSA-PSS, which uses RSA signing primitives.
-  basis: classification_mapping
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-authenticity
-    attack_model: The adversary can use a large-scale quantum computer to run Shor's algorithm on the relevant RSA modulus.
-  evidence_ids:
-  - rfc8017-rsassa-pss
-  - nist-ir8105-rsa-signatures
-  source_claim_ids:
-  - rsassa-pss-definition
-  - rsassa-pss-rsa-family-quantum
-  rule_id: M-QV-001
-  methodology_version: 0.2.0
-  risk_level: quantum-vulnerable
-  rationale: RFC 8017 identifies the scheme as an RSA signature scheme and specifies the security dependency. NIST IR 8105 assesses large-scale quantum attacks at the RSA family level. This mapping applies that conclusion to the specified signature scheme.
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:22:22Z'
+facts:
+  - id: rsassa-pss-definition
+    scope:
+      entity: rsassa-pss
+      use: digital-signature
+    statement: RFC 8017 defines RSASSA-PSS using RSA signing and verification primitives with EMSA-PSS encoding.
+      Its signature security argument relies on the hardness of RSA inversion and the stated hash and mask
+      generation function assumptions.
+    evidence:
+      - rfc8017-rsassa-pss
+  - id: rsassa-pss-rsa-family-quantum
+    scope:
+      entity: rsassa-pss
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The source assesses the RSA signature family.
+    statement: NIST IR 8105 Table 1 assesses the signature use of the RSA public-key algorithm as insecure given a
+      large-scale quantum computer. §1 describes how Shor's algorithm affects the integer factorization
+      assumption.
+    evidence:
+      - nist-ir8105-rsa-signatures
+    kind: quantum-attack
+  - id: rsassa-pss-rsa-binding
+    scope:
+      entity: rsassa-pss
+      use: digital-signature
+      property: signature-authenticity
+    evidence:
+      - rfc8017-rsassa-pss
+    relation:
+      kind: specialization
+      target: rsa-signatures
+      reuse: true
+      role: specialization
+decisions: []

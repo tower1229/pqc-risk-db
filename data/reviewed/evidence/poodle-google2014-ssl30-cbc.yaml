@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: poodle-google2014-ssl30-cbc
 publisher: Google

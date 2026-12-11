@@ -1,147 +1,143 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ssl-2-0
 name: SSL 2.0
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: ssl20-drown-cross-protocol-oracle
+    scope:
+      entity: ssl-2-0
+      use: ssl20-cross-protocol-rsa-oracle
+      property: rsa-key-transport-confidentiality
+      threat: Cross-protocol Bleichenbacher RSA padding-oracle attack (DROWN) using an SSLv2 server with export
+        ciphers as an oracle.
+      conditions:
+        - An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an
+          unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN).
+        - The target TLS server shares the same RSA key or certificate with the SSL 2.0-enabled server
+          (cross-protocol key reuse) and uses RSA key exchange.
+    statement: Aviram et al. (USENIX Security 2016, Abstract & §1) demonstrate DROWN, a protocol-level
+      Bleichenbacher RSA padding-oracle attack using an SSL 2.0 server supporting 40-bit export ciphers to
+      decrypt an RSA ciphertext (the RSA-encrypted premaster secret under a 2048-bit RSA modulus) from a
+      passively collected TLS 1.2 handshake whenever the TLS server shares its RSA key with the SSLv2 server,
+      enabling recovery of the derived TLS session keys and compromising connection confidentiality. An
+      OpenSSL-specific SSLv2 implementation variant is also demonstrated.
+    evidence:
+      - drown-usenix2016-ssl20-oracle
+    kind: practical-attack
+  - id: ssl20-unprotected-handshake
+    scope:
+      entity: ssl-2-0
+      use: ssl20-handshake
+      property: handshake-integrity
+      threat: Active man-in-the-middle cipher-suite downgrade attack.
+      conditions:
+        - SSL 2.0 is actually negotiated for the connection.
+    statement: RFC 6176 §2 states that SSL 2.0 handshake messages are not cryptographically protected, permitting
+      a man-in-the-middle to trick the client into selecting a weaker cipher suite.
+    evidence:
+      - rfc6176-prohibiting-ssl20
+    kind: absence
+  - id: ssl20-rfc6176-prohibition
+    scope:
+      entity: ssl-2-0
+      use:
+        - ssl20-handshake
+        - tls-endpoint-configuration
+      conditions:
+        - Negotiation of SSL 2.0 ({0x02,0x00}) by TLS clients and servers.
+    statement: RFC 6176 §3 requires that TLS clients MUST NOT send SSL 2.0 ClientHello messages or protocol
+      versions below {0x03,0x00}, and TLS servers MUST NOT reply with an SSL 2.0 ServerHello and MUST abort
+      when the highest version offered is {0x02,0x00}.
+    evidence:
+      - rfc6176-prohibiting-ssl20
+decisions:
+  - id: ssl20-drown-r16-b
+    scope:
+      entity: ssl-2-0
+      use: ssl20-cross-protocol-rsa-oracle
+      property: rsa-key-transport-confidentiality
+      threat: Cross-protocol Bleichenbacher RSA padding-oracle attack (DROWN) using an SSLv2 server with export
+        ciphers as an oracle.
+      conditions:
+        - An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an
+          unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN).
+        - The target TLS server shares the same RSA key or certificate with the SSL 2.0-enabled server
+          (cross-protocol key reuse) and uses RSA key exchange.
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - ssl20-drown-cross-protocol-oracle
+    reason: General DROWN is a publicly demonstrated practical protocol-level attack against SSL 2.0's
+      export-cipher RSA padding oracle that decrypts the RSA-encrypted premaster secret ciphertext (under a
+      2048-bit RSA modulus) from a target TLS handshake when the RSA key is reused across TLS and SSLv2,
+      thereby compromising the derived TLS session keys and connection confidentiality. Scoped explicitly to
+      the export-cipher / key-reuse preconditions.
+  - id: ssl20-handshake-integrity-r16-c
+    scope:
+      entity: ssl-2-0
+      use: ssl20-handshake
+      property: handshake-integrity
+      threat: Active man-in-the-middle cipher-suite downgrade attack.
+      conditions:
+        - SSL 2.0 is actually negotiated for the connection.
+    status: weak
+    criteria:
+      - R16-C
+    basis:
+      - ssl20-unprotected-handshake
+    reason: RFC 6176 §2 documents that SSL 2.0 omits handshake message integrity protection on negotiated SSL 2.0 connections.
+notes:
+  - scope:
+      entity: ssl-2-0
+    statement: Knowing only a server product name or that a service runs TLS 1.2 does not establish DROWN
+      vulnerability without confirming SSL 2.0 support and RSA key reuse.
+  - scope:
+      entity: ssl-2-0
+      use: tls-endpoint-configuration
+      property: rsa-key-transport-confidentiality
+      conditions:
+        - Only a product name or another TLS protocol version is known without verifying whether SSL 2.0 is
+          enabled and whether the RSA key is reused with an SSL 2.0 server.
+    statement: Whether an SSL 2.0 endpoint with export ciphers (or a vulnerable OpenSSL SSLv2 build) is enabled
+      and shares the same RSA private key with the evaluated TLS service.
+    facts:
+      - ssl20-drown-cross-protocol-oracle
+  - scope:
+      entity: ssl-2-0
+      property: rsa-key-transport-confidentiality
+    statement: An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an
+      unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN). The target TLS server shares the same
+      RSA key or certificate with the SSL 2.0-enabled server (cross-protocol key reuse) and uses RSA key
+      exchange.
+    facts:
+      - ssl20-drown-cross-protocol-oracle
+  - scope:
+      entity: ssl-2-0
+      property: handshake-integrity
+    statement: SSL 2.0 is actually negotiated for the connection.
+    facts:
+      - ssl20-unprotected-handshake
 synonyms:
   - Secure Sockets Layer Version 2.0
   - SSLv2
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-cryptographic_analysis:
-  - security_property: rsa-key-transport-confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Cross-protocol Bleichenbacher RSA padding-oracle attack (DROWN) using an SSLv2 server with export ciphers as an oracle.
-    conditions:
-      - An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN).
-      - The target TLS server shares the same RSA key or certificate with the SSL 2.0-enabled server (cross-protocol key reuse) and uses RSA key exchange.
-    claim_ids:
-      - ssl20-drown-cross-protocol-oracle
-  - security_property: handshake-integrity
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Active man-in-the-middle cipher-suite downgrade attack.
-    conditions:
-      - SSL 2.0 is actually negotiated for the connection.
-    claim_ids:
-      - ssl20-unprotected-handshake
 institutional_stances:
   - institution: IETF
     document_version: RFC 6176 (March 2011)
     scope:
-      usages:
+      entity: ssl-2-0
+      use:
         - ssl20-handshake
         - tls-endpoint-configuration
       conditions:
         - Negotiation of SSL 2.0 ({0x02,0x00}) by TLS clients and servers.
     original_status: MUST NOT send SSL 2.0 ClientHello; servers MUST NOT negotiate SSL 2.0 and MUST abort
-    applies_from: 2011-03
-    claim_ids:
+    facts:
       - ssl20-rfc6176-prohibition
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - rsa-key-transport-confidentiality
-      conditions:
-        - Only a product name or another TLS protocol version is known without verifying whether SSL 2.0 is enabled and whether the RSA key is reused with an SSL 2.0 server.
-    missing_information:
-      - Whether an SSL 2.0 endpoint with export ciphers (or a vulnerable OpenSSL SSLv2 build) is enabled and shares the same RSA private key with the evaluated TLS service.
-    claim_ids:
-      - ssl20-drown-cross-protocol-oracle
-claims:
-  - claim_id: ssl20-drown-cross-protocol-oracle
-    statement: Aviram et al. (USENIX Security 2016, Abstract & §1) demonstrate DROWN, a protocol-level Bleichenbacher RSA padding-oracle attack using an SSL 2.0 server supporting 40-bit export ciphers to decrypt an RSA ciphertext (the RSA-encrypted premaster secret under a 2048-bit RSA modulus) from a passively collected TLS 1.2 handshake whenever the TLS server shares its RSA key with the SSLv2 server, enabling recovery of the derived TLS session keys and compromising connection confidentiality. An OpenSSL-specific SSLv2 implementation variant is also demonstrated.
-    basis: source_statement
-    scope:
-      usages:
-        - ssl20-cross-protocol-rsa-oracle
-      security_properties:
-        - rsa-key-transport-confidentiality
-      attack_model: Cross-protocol Bleichenbacher RSA padding-oracle attack (DROWN) using an SSLv2 server with export ciphers as an oracle.
-      conditions:
-        - An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN).
-        - The target TLS server shares the same RSA key or certificate with the SSL 2.0-enabled server (cross-protocol key reuse) and uses RSA key exchange.
-    evidence_ids:
-      - drown-usenix2016-ssl20-oracle
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssl20-drown-r16-b
-    statement: SSL 2.0 with export cipher suites (or a vulnerable OpenSSL SSLv2 oracle) meets R16-B for RSA key-transport confidentiality under the stated cross-protocol key-reuse conditions.
-    basis: classification_mapping
-    scope:
-      usages:
-        - ssl20-cross-protocol-rsa-oracle
-      security_properties:
-        - rsa-key-transport-confidentiality
-      attack_model: Cross-protocol Bleichenbacher RSA padding-oracle attack (DROWN) using an SSLv2 server with export ciphers as an oracle.
-      conditions:
-        - An accessible server enables SSL 2.0 with 40-bit export cipher suites (general DROWN) or an unpatched vulnerable OpenSSL SSLv2 implementation (special DROWN).
-        - The target TLS server shares the same RSA key or certificate with the SSL 2.0-enabled server (cross-protocol key reuse) and uses RSA key exchange.
-    evidence_ids:
-      - drown-usenix2016-ssl20-oracle
-    source_claim_ids:
-      - ssl20-drown-cross-protocol-oracle
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: General DROWN is a publicly demonstrated practical protocol-level attack against SSL 2.0's export-cipher RSA padding oracle that decrypts the RSA-encrypted premaster secret ciphertext (under a 2048-bit RSA modulus) from a target TLS handshake when the RSA key is reused across TLS and SSLv2, thereby compromising the derived TLS session keys and connection confidentiality. Scoped explicitly to the export-cipher / key-reuse preconditions.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssl20-unprotected-handshake
-    statement: RFC 6176 §2 states that SSL 2.0 handshake messages are not cryptographically protected, permitting a man-in-the-middle to trick the client into selecting a weaker cipher suite.
-    basis: source_statement
-    scope:
-      usages:
-        - ssl20-handshake
-      security_properties:
-        - handshake-integrity
-      attack_model: Active man-in-the-middle cipher-suite downgrade attack.
-      conditions:
-        - SSL 2.0 is actually negotiated for the connection.
-    evidence_ids:
-      - rfc6176-prohibiting-ssl20
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssl20-handshake-integrity-r16-c
-    statement: Negotiated SSL 2.0 meets R16-C for handshake integrity because the protocol provides no cryptographic authentication or integrity protection over handshake messages.
-    basis: classification_mapping
-    scope:
-      usages:
-        - ssl20-handshake
-      security_properties:
-        - handshake-integrity
-      attack_model: Active man-in-the-middle cipher-suite downgrade attack.
-      conditions:
-        - SSL 2.0 is actually negotiated for the connection.
-    evidence_ids:
-      - rfc6176-prohibiting-ssl20
-    source_claim_ids:
-      - ssl20-unprotected-handshake
-    rule_id: R16-C
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: RFC 6176 §2 documents that SSL 2.0 omits handshake message integrity protection, directly satisfying R16-C for the handshake-integrity property on negotiated SSL 2.0 connections.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssl20-rfc6176-prohibition
-    statement: RFC 6176 §3 requires that TLS clients MUST NOT send SSL 2.0 ClientHello messages or protocol versions below {0x03,0x00}, and TLS servers MUST NOT reply with an SSL 2.0 ServerHello and MUST abort when the highest version offered is {0x02,0x00}.
-    basis: source_statement
-    scope:
-      usages:
-        - ssl20-handshake
-        - tls-endpoint-configuration
-      conditions:
-        - Negotiation of SSL 2.0 ({0x02,0x00}) by TLS clients and servers.
-    evidence_ids:
-      - rfc6176-prohibiting-ssl20
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Knowing only a server product name or that a service runs TLS 1.2 does not establish DROWN vulnerability without confirming SSL 2.0 support and RSA key reuse.

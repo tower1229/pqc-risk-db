@@ -1,148 +1,152 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-1-1
 name: TLS 1.1
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-10T03:02:00Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: tls11-finished-hash-definition
+    scope:
+      entity: tls-1-1
+      use: tls11-handshake
+      property: handshake-integrity
+    statement: RFC 4346 §7.4.9 defines the TLS 1.1 Finished verify_data over MD5(handshake_messages) concatenated
+      with SHA-1(handshake_messages).
+    evidence:
+      - rfc4346-tls11-handshake-cbc-and-export
+  - id: tls11-handshake-integrity-2pow77
+    scope:
+      entity: tls-1-1
+      use: tls11-handshake
+      property: handshake-integrity
+      threat: Active man-in-the-middle chosen-prefix transcript collision on MD5||SHA-1 handshake hash (2^77 work;
+        SLOTH §V-D downgrade requires additional prerequisites beyond version negotiation).
+      conditions:
+        - TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS
+          1.3).
+        - Applies to the Finished handshake transcript integrity MAC over MD5(handshake_messages) ||
+          SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the prerequisites of SLOTH
+          §V-D's downgrade scenario or prove compromise of a particular deployment.
+    statement: RFC 8996 §3 and Bhargavan & Leurent (NDSS 2016, §V-D) report that the MD5||SHA-1 handshake
+      transcript hash in TLS 1.1 permits a chosen-prefix transcript collision in 2^77 operations (strictly
+      below 112 bits of classical security strength). Exploiting this in the SLOTH §V-D downgrade scenario
+      requires additional active-MITM and mutually supported weak-cipher-suite prerequisites not established
+      by negotiating TLS 1.1 alone.
+    evidence:
+      - rfc8996-deprecating-tls10-tls11
+      - sloth-ndss2016-tls10-tls11-transcript-collision
+    values:
+      classical_strength:
+        eq: 77
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: tls11-cbc-explicit-iv
+    scope:
+      entity: tls-1-1
+      use: tls11-record-protection
+      property: record-confidentiality
+    statement: RFC 4346 §1.1 and §6.2.3.2 replace the implicit CBC IV of TLS 1.0 with an explicit per-record IV in
+      TLS 1.1 to prevent chained-IV CBC attacks.
+    evidence:
+      - rfc4346-tls11-handshake-cbc-and-export
+  - id: tls11-rfc8996-prohibition
+    scope:
+      entity: tls-1-1
+      use:
+        - tls11-handshake
+        - tls-endpoint-configuration
+      conditions:
+        - Negotiation and use of TLS 1.1 ({03,02}) under IETF BCP 195; RFC 4346 is moved to Historic status.
+    statement: RFC 8996 §5 formally deprecates TLS 1.1, moves RFC 4346 to Historic status, and states that TLS 1.1
+      MUST NOT be used and negotiation of TLS 1.1 MUST NOT be permitted.
+    evidence:
+      - rfc8996-deprecating-tls10-tls11
+decisions:
+  - id: tls11-handshake-integrity-r16-a
+    scope:
+      entity: tls-1-1
+      use: tls11-handshake
+      property: handshake-integrity
+      threat: Active man-in-the-middle chosen-prefix transcript collision on MD5||SHA-1 handshake hash (2^77 work;
+        SLOTH §V-D downgrade requires additional prerequisites beyond version negotiation).
+      conditions:
+        - TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS
+          1.3).
+        - Applies to the Finished handshake transcript integrity MAC over MD5(handshake_messages) ||
+          SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the prerequisites of SLOTH
+          §V-D's downgrade scenario or prove compromise of a particular deployment.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - tls11-finished-hash-definition
+      - tls11-handshake-integrity-2pow77
+    reason: >-
+      TLS 1.1 retains MD5||SHA-1 for Finished transcript integrity. SLOTH §V-D and RFC 8996 §3
+      supply the chosen-prefix transcript collision bound. {{comparison}} Actual downgrade requires
+      additional prerequisites. TLS 1.1 uses explicit IVs, while record-layer confidentiality and
+      the protocol prohibition have separate scopes.
+notes:
+  - scope:
+      entity: tls-1-1
+    statement: TLS 1.1 does not inherit TLS 1.0 implicit-IV CBC vulnerabilities; record-layer risk depends on the
+      negotiated cipher suite.
+  - scope:
+      entity: tls-1-1
+    statement: Quantum risk for a TLS 1.1 connection depends on the negotiated key exchange and authentication
+      algorithms.
+  - scope:
+      entity: tls-1-1
+      use: tls-endpoint-configuration
+      property: handshake-integrity
+      conditions:
+        - Endpoint advertises or supports TLS 1.1 without evidence that TLS 1.1 is actually negotiated for a
+          given connection.
+    statement: Whether TLS 1.1 is actually negotiated on the evaluated connection rather than merely offered
+      alongside TLS 1.2 or TLS 1.3.
+    facts:
+      - tls11-rfc8996-prohibition
+  - scope:
+      entity: tls-1-1
+      use: tls11-record-protection
+      property: record-confidentiality
+      conditions:
+        - Only the TLS 1.1 protocol version is known without the negotiated cipher suite or record-layer
+          configuration.
+    statement: The negotiated cipher suite; unlike TLS 1.0, TLS 1.1 mandates explicit per-record IVs for CBC mode
+      (RFC 4346 §6.2.3.2), so TLS 1.0 chained-IV CBC weaknesses do not transfer to TLS 1.1.
+    facts:
+      - tls11-cbc-explicit-iv
+  - scope:
+      entity: tls-1-1
+      property: handshake-integrity
+    statement: TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS
+      1.3). Applies specifically to the Finished handshake transcript integrity MAC over
+      MD5(handshake_messages) || SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the
+      prerequisites of SLOTH §V-D's cipher-suite downgrade scenario or prove compromise of a specific
+      deployment. Separate from record-layer confidentiality and from RFC 8996 policy prohibition.
+    facts:
+      - tls11-finished-hash-definition
+      - tls11-handshake-integrity-2pow77
 synonyms:
   - Transport Layer Security Version 1.1
   - TLSv1.1
-review_status: reviewed
-reviewed_at: '2026-12-10T03:02:00Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-cryptographic_analysis:
-  - security_property: handshake-integrity
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Active man-in-the-middle chosen-prefix transcript collision on MD5||SHA-1 handshake hash (2^77 work; SLOTH §V-D downgrade requires additional protocol and cipher-suite prerequisites beyond version negotiation).
-    conditions:
-      - TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS 1.3).
-      - Applies specifically to the Finished handshake transcript integrity MAC over MD5(handshake_messages) || SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the prerequisites of SLOTH §V-D's cipher-suite downgrade scenario or prove compromise of a specific deployment.
-      - Separate from record-layer confidentiality and from RFC 8996 policy prohibition.
-    claim_ids:
-      - tls11-finished-hash-definition
-      - tls11-handshake-integrity-2pow77
 institutional_stances:
   - institution: IETF
     document_version: RFC 8996 (BCP 195, March 2021)
     scope:
-      usages:
+      entity: tls-1-1
+      use:
         - tls11-handshake
         - tls-endpoint-configuration
       conditions:
         - Negotiation and use of TLS 1.1 ({03,02}) under IETF BCP 195; RFC 4346 is moved to Historic status.
     original_status: MUST NOT be used; negotiation MUST NOT be permitted
-    applies_from: 2021-03
-    claim_ids:
+    facts:
       - tls11-rfc8996-prohibition
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - handshake-integrity
-      conditions:
-        - Endpoint advertises or supports TLS 1.1 without evidence that TLS 1.1 is actually negotiated for a given connection.
-    missing_information:
-      - Whether TLS 1.1 is actually negotiated on the evaluated connection rather than merely offered alongside TLS 1.2 or TLS 1.3.
-    claim_ids:
-      - tls11-rfc8996-prohibition
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls11-record-protection
-      security_properties:
-        - record-confidentiality
-      conditions:
-        - Only the TLS 1.1 protocol version is known without the negotiated cipher suite or record-layer configuration.
-    missing_information:
-      - The negotiated cipher suite; unlike TLS 1.0, TLS 1.1 mandates explicit per-record IVs for CBC mode (RFC 4346 §6.2.3.2), so TLS 1.0 chained-IV CBC weaknesses do not transfer to TLS 1.1.
-    claim_ids:
-      - tls11-cbc-explicit-iv
-claims:
-  - claim_id: tls11-finished-hash-definition
-    statement: RFC 4346 §7.4.9 defines the TLS 1.1 Finished verify_data over MD5(handshake_messages) concatenated with SHA-1(handshake_messages).
-    basis: source_statement
-    scope:
-      usages:
-        - tls11-handshake
-      security_properties:
-        - handshake-integrity
-    evidence_ids:
-      - rfc4346-tls11-handshake-cbc-and-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls11-handshake-integrity-2pow77
-    statement: RFC 8996 §3 and Bhargavan & Leurent (NDSS 2016, §V-D) report that the MD5||SHA-1 handshake transcript hash in TLS 1.1 permits a chosen-prefix transcript collision in 2^77 operations (strictly below 112 bits of classical security strength). Exploiting this in the SLOTH §V-D downgrade scenario requires additional active-MITM and mutually supported weak-cipher-suite prerequisites not established by negotiating TLS 1.1 alone.
-    basis: source_statement
-    scope:
-      usages:
-        - tls11-handshake
-      security_properties:
-        - handshake-integrity
-      attack_model: Active man-in-the-middle chosen-prefix transcript collision on MD5||SHA-1 handshake hash (2^77 work; SLOTH §V-D downgrade requires additional prerequisites beyond version negotiation).
-      conditions:
-        - TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS 1.3).
-        - Applies to the Finished handshake transcript integrity MAC over MD5(handshake_messages) || SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the prerequisites of SLOTH §V-D's downgrade scenario or prove compromise of a particular deployment.
-    evidence_ids:
-      - rfc8996-deprecating-tls10-tls11
-      - sloth-ndss2016-tls10-tls11-transcript-collision
-    review_status: reviewed
-    reviewed_at: '2026-12-10T03:02:00Z'
-    claim_changed_at: '2026-12-10T02:45:00Z'
-  - claim_id: tls11-handshake-integrity-r16-a
-    statement: Actual negotiation of TLS 1.1 meets R16-A for handshake integrity because the classical security strength of its hardcoded MD5||SHA-1 handshake transcript hash against chosen-prefix collision is 2^77 operations (strictly below 112 bits); this finding does not by itself establish the prerequisites of SLOTH §V-D's downgrade scenario, record-layer confidentiality loss, or compromise of a specific deployment.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls11-handshake
-      security_properties:
-        - handshake-integrity
-      attack_model: Active man-in-the-middle chosen-prefix transcript collision on MD5||SHA-1 handshake hash (2^77 work; SLOTH §V-D downgrade requires additional prerequisites beyond version negotiation).
-      conditions:
-        - TLS 1.1 is actually negotiated for the connection (not merely supported alongside TLS 1.2 or TLS 1.3).
-        - Applies to the Finished handshake transcript integrity MAC over MD5(handshake_messages) || SHA-1(handshake_messages); negotiating TLS 1.1 alone does not establish the prerequisites of SLOTH §V-D's downgrade scenario or prove compromise of a particular deployment.
-    evidence_ids:
-      - rfc4346-tls11-handshake-cbc-and-export
-      - rfc8996-deprecating-tls10-tls11
-      - sloth-ndss2016-tls10-tls11-transcript-collision
-    source_claim_ids:
-      - tls11-finished-hash-definition
-      - tls11-handshake-integrity-2pow77
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: TLS 1.1 retains the hardcoded MD5||SHA-1 Finished handshake transcript hash with no mechanism to negotiate a stronger hash; SLOTH (§V-D) and RFC 8996 §3 establish 2^77 work (< 112 bits) for a chosen-prefix transcript collision. Negotiating TLS 1.1 alone does not establish the full prerequisites of the paper's downgrade scenario or prove compromise of a specific deployment; TLS 1.0 chained-IV CBC flaws do not apply because TLS 1.1 uses explicit IVs, and record-layer confidentiality and RFC 8996 policy prohibition remain separately scoped.
-    review_status: reviewed
-    reviewed_at: '2026-12-10T03:02:00Z'
-    claim_changed_at: '2026-12-10T02:45:00Z'
-  - claim_id: tls11-cbc-explicit-iv
-    statement: RFC 4346 §1.1 and §6.2.3.2 replace the implicit CBC IV of TLS 1.0 with an explicit per-record IV in TLS 1.1 to prevent chained-IV CBC attacks.
-    basis: source_statement
-    scope:
-      usages:
-        - tls11-record-protection
-      security_properties:
-        - record-confidentiality
-    evidence_ids:
-      - rfc4346-tls11-handshake-cbc-and-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls11-rfc8996-prohibition
-    statement: RFC 8996 §5 formally deprecates TLS 1.1, moves RFC 4346 to Historic status, and states that TLS 1.1 MUST NOT be used and negotiation of TLS 1.1 MUST NOT be permitted.
-    basis: source_statement
-    scope:
-      usages:
-        - tls11-handshake
-        - tls-endpoint-configuration
-      conditions:
-        - Negotiation and use of TLS 1.1 ({03,02}) under IETF BCP 195; RFC 4346 is moved to Historic status.
-    evidence_ids:
-      - rfc8996-deprecating-tls10-tls11
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - TLS 1.1 does not inherit TLS 1.0 implicit-IV CBC vulnerabilities; record-layer risk depends on the negotiated cipher suite.
-  - Quantum risk for a TLS 1.1 connection depends on the negotiated key exchange and authentication algorithms.

@@ -1,0 +1,59 @@
+// Reviewed against the formal case scopes and binding routes before running the new comparison.
+export const rsaDecision = 'rsa-2048-signature-authenticity';
+
+const josePaths = [
+  'jose-ps256-settings/rsassa-pss-rsa-binding',
+  'jose-ps384-settings/rsassa-pss-rsa-binding',
+  'jose-ps512-settings/rsassa-pss-rsa-binding',
+  'jose-rs256-settings/rsassa-pkcs1-v1-5-rsa-binding',
+  'jose-rs384-binding/rsassa-pkcs1-v1-5-rsa-binding',
+  'jose-rs512-binding/rsassa-pkcs1-v1-5-rsa-binding',
+];
+const generalSignaturePaths = ['rsassa-pkcs1-v1-5-rsa-binding', 'rsassa-pss-rsa-binding'];
+export const rsa2048Paths = [...josePaths, ...generalSignaturePaths, 'rsa-2048-config-binding', 'rsa-signature-fips186-rsa-binding'];
+export const rsa2048Projections = rsa2048Paths.map((path) => `${rsaDecision}@${path}`);
+
+const alreadyWeak = [
+  'des-single-r16-a', 'dsa-1024-160-r16-a', 'dsa-fips186-2-r16-a', 'dsa-short-sig-r16-a-modulus',
+  'dsa-short-sig-r16-a-subgroup', 'ecdh-p192-r16-a', 'ecdsa-p192-r16-a', 'ffc-dh-1024-160-r16-a',
+  'ffc-dh-modp-1024-r16-a', 'ffc-dh-short-r16-a-legacy-fa', 'ffc-dh-short-r16-a-modulus', 'ffc-dh-short-r16-a-subgroup',
+  'md5-signature-r16-a', 'rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
+  'rsa-short-sig-r16-a', 'sha1-signature-r16-a', 'ssh-kex-gex-sha1-method-r16-a',
+  'ssh-kex-group14-sha1-method-r16-a', 'tdea-2key-r16-a', 'tdea-3des-2tdea-r16-a',
+  'tls10-handshake-integrity-r16-a', 'tls11-handshake-integrity-r16-a', 'tls-dhe-export-r16-a', 'tls-rsa-export-r16-a',
+];
+const alreadyWeakPaths = [
+  ...[...josePaths, ...generalSignaturePaths, 'rsa-1024-signature-rsa-binding'].map((path) => `rsa-short-sig-r16-a@${path}`),
+  'ssh-kex-gex-sha1-method-r16-a@ssh-dh-group-exchange-sha1-binds-ssh-kex-gex-sha1-method',
+  'ssh-kex-group14-sha1-method-r16-a@ssh-dh-group14-sha1-binds-ssh-kex-group14-sha1-method',
+  'dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature',
+];
+const newlyWeak = [
+  'dsa-2048-224-classical-strength-weak', 'ecdh-p224-qv', 'ecdsa-p224-qv', 'ffc-dh-2048-224-qv',
+  'ffc-dh-modp-2048-qv', rsaDecision, 'tdea-3des-3tdea-strength-112-weak', 'tdea-3key-strength-112-weak',
+];
+const individual = ['dsa-2048-256-strength-floor', 'dsa-3072-256-strength-floor'];
+
+const threshold = {
+  direct: [...alreadyWeak, ...newlyWeak],
+  projected: [...alreadyWeakPaths, ...rsa2048Projections],
+  individual,
+};
+const evidence = { direct: [rsaDecision], projected: rsa2048Projections, individual: [] };
+export const expectedReviews = {
+  '01-scope': {
+    direct: ['rsa-1024-key-establishment-strength', 'rsa-sub2048-key-establishment-strength',
+      'rsa-1024-key-establishment-crqc-verdict', 'rsa-sub2048-key-establishment-crqc-verdict'],
+    projected: [],
+    individual: [],
+  },
+  '02-from-official-to-120': threshold,
+  '02-from-official-to-128': threshold,
+  '02-interval-forward': threshold,
+  '02-interval-reverse': threshold,
+  '03-bindings': threshold,
+  '04-winner': threshold,
+  '05-evidence-correction': evidence,
+  '06-evidence-source-revision': evidence,
+  '07-evidence-choice-reason': evidence,
+};

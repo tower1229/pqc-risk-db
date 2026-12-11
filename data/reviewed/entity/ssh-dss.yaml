@@ -1,61 +1,67 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ssh-dss
 name: ssh-dss
+kind: registry_mapping
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: registry_mapping
 identifiers:
   - namespace: iana.ssh.pubkey
     value: ssh-dss
-    claim_ids:
+    facts:
       - ssh-dss-iana-row
-registry:
-  name: IANA Secure Shell (SSH) Protocol Parameters - Public Key Algorithm Names
-  original_status: "Registered (format: ssh-dss; RFC 4253 §6.6)"
-  claim_ids:
-    - ssh-dss-iana-row
-parameters:
-  subgroup_order_length:
-    value: 160
-    unit: bits
-  signature_hash:
-    value: SHA-1
-parameter_claim_ids:
-  - ssh-dss-binding
-targets:
-  - entity_ref: dsa-fips186-2-signature
-    claim_ids:
-      - ssh-dss-binding
-claims:
-  - claim_id: ssh-dss-iana-row
-    statement: IANA SSH Public Key Algorithm Names (ssh-parameters-19) registers ssh-dss with public key format ssh-dss referencing RFC 4253 §6.6 (no row updated attribute published).
-    basis: source_statement
+facts:
+  - id: ssh-dss-iana-row
     scope:
-      usages:
+      entity: ssh-dss
+      use:
         - ssh-host-key-signature
         - digital-signature
-    evidence_ids:
+    statement: IANA SSH Public Key Algorithm Names (ssh-parameters-19) registers ssh-dss with public key format
+      ssh-dss referencing RFC 4253 §6.6 (no row updated attribute published).
+    evidence:
       - iana-ssh-parameters-pubkey
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ssh-dss-binding
-    statement: RFC 4253 §6.6 defines the ssh-dss public key format as raw DSS keys (p, q, g, y) with signing and verification per FIPS 186-2 using SHA-1 and 160-bit signature integers r and s.
-    basis: source_statement
+  - id: ssh-dss-binding
     scope:
-      usages:
+      entity: ssh-dss
+      use:
         - ssh-host-key-signature
         - digital-signature
-      parameters:
-        subgroup_order_length:
-          value: 160
-          unit: bits
-        signature_hash:
-          value: SHA-1
-    evidence_ids:
+    statement: RFC 4253 §6.6 defines the ssh-dss public key format as raw DSS keys (p, q, g, y) with signing and
+      verification per FIPS 186-2 using SHA-1 and 160-bit signature integers r and s.
+    evidence:
       - rfc4253-ssh-pubkey-and-kex
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - The linked target dsa-fips186-2-signature carries the R16-A weak assessment for the FIPS 186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.
+    values:
+      N:
+        eq: 160
+        unit: bits
+      signature_hash: SHA-1
+  - id: ssh-dss-binds-dsa-fips186-2-signature
+    scope:
+      entity: ssh-dss
+      use: digital-signature
+      property: signature-authenticity
+    evidence:
+      - rfc4253-ssh-pubkey-and-kex
+    relation:
+      kind: binding
+      target: dsa-fips186-2-signature
+      reuse: true
+      role: binding
+decisions: []
+notes:
+  - scope:
+      entity: ssh-dss
+    statement: The linked target dsa-fips186-2-signature records the strength and current decisions for the FIPS
+      186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is
+      tracked separately on sha1-signature-hash.
+institutional_stances:
+  - institution: IANA Secure Shell (SSH) Protocol Parameters - Public Key Algorithm Names
+    scope:
+      entity: ssh-dss
+    original_status: "Registered (format: ssh-dss; RFC 4253 §6.6)"
+    facts:
+      - ssh-dss-iana-row

@@ -1,221 +1,230 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-rsa-export-key-exchange
 name: TLS RSA_EXPORT key exchange family (RFC 2246)
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: tls-rsa-export-512bit-limit
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      property: key-transport-confidentiality
+    statement: RFC 2246 §7.4.3 and Appendix C cap the RSA encryption modulus used for key exchange at 512 bits for
+      the RSA_EXPORT key-exchange algorithm (separate from any larger RSA key used for certificate signing and
+      separate from the 40-bit effective key length of export bulk ciphers).
+    evidence:
+      - rfc2246-tls10-export-ciphers
+    kind: practical-attack
+    values:
+      maximum_rsa_key_length:
+        eq: 512
+        unit: bits
+  - id: tls-rsa-export-nist-table2-ifc-reference
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      property: key-transport-confidentiality
+      conditions:
+        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for IFC (RSA).
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 lists IFC (RSA) at k = 1024 bits in the <= 80-bit
+      classical security strength row and requires k = 2048 bits for the 112-bit row; Table 2 does not
+      directly list a 512-bit row.
+    evidence:
+      - nist-sp800-57pt1r5-table2-classical-strength
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: project-inference
+  - id: tls-rsa-export-freak-downgrade
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-downgrade
+      property:
+        - server-authentication
+        - key-transport-confidentiality
+      threat: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
+      conditions:
+        - Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the
+          client TLS implementation exhibits the state-machine composition bug accepting ServerKeyExchange
+          during a non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM
+          JSSE).
+    statement: Beurdouche et al. (IEEE S&P 2015, §V-D) demonstrate FREAK, an active man-in-the-middle
+      server-impersonation and decryption attack that downgrades a non-export RSA handshake to RSA_EXPORT when
+      the server supports RSA_EXPORT and the client has a state-machine composition bug accepting
+      ServerKeyExchange for non-export RSA, followed by practical factorization of the 512-bit ephemeral RSA
+      modulus.
+    evidence:
+      - smack-freak-sp2015-rsa-export
+    kind: practical-attack
+  - id: tls-rsa-export-rfc4346-prohibition
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      conditions:
+        - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
+    statement: RFC 4346 Appendix A.5 prohibits TLS 1.1 implementations from negotiating export cipher suites in
+      TLS 1.1 mode.
+    evidence:
+      - rfc4346-tls11-handshake-cbc-and-export
+  - id: tls-rsa-export-rfc9325-prohibition
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      conditions:
+        - Negotiation of cipher suites offering less than 112 bits of classical security, including
+          export-level cipher suites, under RFC 9325 §4.1.
+    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites offering less than 112
+      bits of classical security, including export-level cipher suites.
+    evidence:
+      - rfc9325-tls-cipher-guidelines
+  - id: tls-rsa-export-rfc10015-prohibition
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      conditions:
+        - Offering or selecting RSA_EXPORT cipher suites in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4
+          Table 4.
+    statement: RFC 10015 §4 and §5.4 Table 4 require that clients MUST NOT offer and servers MUST NOT select
+      RSA_EXPORT cipher suites in (D)TLS 1.2 connections.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+decisions:
+  - id: tls-rsa-export-r16-a
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
+      property: key-transport-confidentiality
+      when:
+        maximum_rsa_key_length:
+          eq: 512
+          unit: bits
+      conditions:
+        - An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection
+          (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length
+          and from 40-bit record-layer symmetric cipher key length).
+        - Does not apply to non-export TLS_RSA_* cipher suites with >= 2048-bit RSA keys.
+        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for IFC (RSA).
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - tls-rsa-export-512bit-limit
+      - tls-rsa-export-nist-table2-ifc-reference
+    reason: >-
+      RFC 2246 Appendix C caps the RSA_EXPORT encryption modulus at 512 bits. SP 800-57 Table 2
+      provides comparison rows at 1024 and 2048 bits. The bound follows from monotonicity with
+      modulus size because the table has no direct 512-bit row. {{comparison}} The record-layer key
+      length is a separate property. Non-export RSA suites are outside this family.
+  - id: tls-rsa-export-freak-r16-b-tls-rsa-export-downgrade-server-authentication
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-downgrade
+      property: server-authentication
+      threat: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
+      conditions: &a1
+        - Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the client TLS
+          implementation exhibits the state-machine composition bug accepting ServerKeyExchange during a
+          non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE).
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-rsa-export-freak-downgrade
+    reason: FREAK is a publicly demonstrated practical attack (IEEE S&P 2015 §V-D) that breaks server
+      authentication and session confidentiality via RSA_EXPORT downgrade and 512-bit ephemeral RSA
+      factorization; it is explicitly scoped to servers supporting RSA_EXPORT paired with vulnerable client
+      state machines, separate from direct RSA_EXPORT negotiation.
+  - id: tls-rsa-export-freak-r16-b-tls-rsa-export-downgrade-key-transport-confidentiality
+    scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-downgrade
+      property: key-transport-confidentiality
+      threat: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
+      conditions: *a1
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-rsa-export-freak-downgrade
+    reason: FREAK is a publicly demonstrated practical attack (IEEE S&P 2015 §V-D) that breaks server
+      authentication and session confidentiality via RSA_EXPORT downgrade and 512-bit ephemeral RSA
+      factorization; it is explicitly scoped to servers supporting RSA_EXPORT paired with vulnerable client
+      state machines, separate from direct RSA_EXPORT negotiation.
+notes:
+  - scope:
+      entity: tls-rsa-export-key-exchange
+    statement: Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC or RC4_40) is a separate
+      property from handshake RSA_EXPORT key-transport strength, which depends on the RSA modulus.
+  - scope:
+      entity: tls-rsa-export-key-exchange
+      use: tls-endpoint-configuration
+      property: server-authentication
+      conditions:
+        - Server supports RSA_EXPORT without evidence that RSA_EXPORT is negotiated or that connecting clients
+          have the FREAK state-machine bug.
+    statement: Whether RSA_EXPORT is actually negotiated on the evaluated connection or whether connecting clients
+      are vulnerable to the FREAK state-machine downgrade.
+    facts:
+      - tls-rsa-export-freak-downgrade
+  - scope:
+      entity: tls-rsa-export-key-exchange
+      property: key-transport-confidentiality
+    statement: An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection
+      (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length and
+      from 40-bit record-layer symmetric cipher key length). Does not apply to non-export TLS_RSA_* cipher
+      suites with >= 2048-bit RSA keys.
+    facts:
+      - tls-rsa-export-512bit-limit
+      - tls-rsa-export-nist-table2-ifc-reference
+  - scope:
+      entity: tls-rsa-export-key-exchange
+      property: server-authentication
+    statement: Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the
+      client TLS implementation exhibits the state-machine composition bug accepting ServerKeyExchange during
+      a non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE).
+    facts:
+      - tls-rsa-export-freak-downgrade
 synonyms:
   - RSA_EXPORT
   - TLS_RSA_EXPORT_*
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-parameters:
-  maximum_rsa_key_length:
-    value: 512
-    unit: bits
-parameter_claim_ids:
-  - tls-rsa-export-512bit-limit
-cryptographic_analysis:
-  - security_property: key-transport-confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Classical integer factorization of a <= 512-bit RSA encryption modulus (inferred strictly below 112-bit classical security strength relative to NIST SP 800-57 Table 2).
-    conditions:
-      - An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).
-      - Does not apply to non-export TLS_RSA_* cipher suites with >= 2048-bit RSA keys.
-    claim_ids:
-      - tls-rsa-export-512bit-limit
-      - tls-rsa-export-nist-table2-ifc-reference
-  - security_property: server-authentication
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
-    conditions:
-      - Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the client TLS implementation exhibits the state-machine composition bug accepting ServerKeyExchange during a non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE).
-    claim_ids:
-      - tls-rsa-export-freak-downgrade
 institutional_stances:
   - institution: IETF
     document_version: RFC 4346 (April 2006)
     scope:
-      usages:
-        - tls-rsa-export-key-exchange
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
       conditions:
         - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
     original_status: MUST NOT negotiate export cipher suites in TLS 1.1 mode
-    applies_from: 2006-04
-    claim_ids:
+    facts:
       - tls-rsa-export-rfc4346-prohibition
   - institution: IETF
     document_version: RFC 9325 (BCP 195, November 2022)
     scope:
-      usages:
-        - tls-rsa-export-key-exchange
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
       conditions:
-        - Negotiation of cipher suites offering less than 112 bits of classical security, including export-level cipher suites, under RFC 9325 §4.1.
+        - Negotiation of cipher suites offering less than 112 bits of classical security, including
+          export-level cipher suites, under RFC 9325 §4.1.
     original_status: MUST NOT negotiate cipher suites offering less than 112 bits of security (including export-level suites)
-    applies_from: 2022-11
-    claim_ids:
+    facts:
       - tls-rsa-export-rfc9325-prohibition
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-rsa-export-key-exchange
+      entity: tls-rsa-export-key-exchange
+      use: tls-rsa-export-key-exchange
       conditions:
-        - Offering or selecting RSA_EXPORT cipher suites in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
+        - Offering or selecting RSA_EXPORT cipher suites in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4
+          Table 4.
     original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-rsa-export-rfc10015-prohibition
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - server-authentication
-      conditions:
-        - Server supports RSA_EXPORT without evidence that RSA_EXPORT is negotiated or that connecting clients have the FREAK state-machine bug.
-    missing_information:
-      - Whether RSA_EXPORT is actually negotiated on the evaluated connection or whether connecting clients are vulnerable to the FREAK state-machine downgrade.
-    claim_ids:
-      - tls-rsa-export-freak-downgrade
-claims:
-  - claim_id: tls-rsa-export-512bit-limit
-    statement: RFC 2246 §7.4.3 and Appendix C cap the RSA encryption modulus used for key exchange at 512 bits for the RSA_EXPORT key-exchange algorithm (separate from any larger RSA key used for certificate signing and separate from the 40-bit effective key length of export bulk ciphers).
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      security_properties:
-        - key-transport-confidentiality
-      parameters:
-        maximum_rsa_key_length:
-          value: 512
-          unit: bits
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-nist-table2-ifc-reference
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 lists IFC (RSA) at k = 1024 bits in the <= 80-bit classical security strength row and requires k = 2048 bits for the 112-bit row; Table 2 does not directly list a 512-bit row.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      security_properties:
-        - key-transport-confidentiality
-      conditions:
-        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for IFC (RSA).
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-classical-strength
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-r16-a
-    statement: Actual negotiation of an RFC 2246 RSA_EXPORT cipher suite meets R16-A for handshake key-transport confidentiality because the specification caps the RSA encryption modulus at 512 bits, which is inferred to be strictly below 112 bits of classical security strength.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      security_properties:
-        - key-transport-confidentiality
-      parameters:
-        maximum_rsa_key_length:
-          value: 512
-          unit: bits
-      conditions:
-        - An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).
-        - Does not apply to non-export TLS_RSA_* cipher suites with >= 2048-bit RSA keys.
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-      - nist-sp800-57pt1r5-table2-classical-strength
-    source_claim_ids:
-      - tls-rsa-export-512bit-limit
-      - tls-rsa-export-nist-table2-ifc-reference
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: RFC 2246 Appendix C caps the RSA encryption modulus at 512 bits across the RSA_EXPORT key-exchange family. NIST SP 800-57 Part 1 Rev. 5 Table 2 does not list a 512-bit row directly, but lists k = 1024 bits at <= 80 bits and k = 2048 bits at 112 bits; by monotonicity of RSA modulus strength, this project infers that k <= 512 bits provides strictly less than 112 bits of classical security strength for handshake key transport (independent of record-layer symmetric key length and certificate signing key size). Non-export RSA suites are outside this family.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-freak-downgrade
-    statement: Beurdouche et al. (IEEE S&P 2015, §V-D) demonstrate FREAK, an active man-in-the-middle server-impersonation and decryption attack that downgrades a non-export RSA handshake to RSA_EXPORT when the server supports RSA_EXPORT and the client has a state-machine composition bug accepting ServerKeyExchange for non-export RSA, followed by practical factorization of the 512-bit ephemeral RSA modulus.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-downgrade
-      security_properties:
-        - server-authentication
-        - key-transport-confidentiality
-      attack_model: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
-      conditions:
-        - Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the client TLS implementation exhibits the state-machine composition bug accepting ServerKeyExchange during a non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE).
-    evidence_ids:
-      - smack-freak-sp2015-rsa-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-freak-r16-b
-    statement: Server support for RSA_EXPORT combined with a FREAK-vulnerable client state machine meets R16-B for server authentication and key-transport confidentiality.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-rsa-export-downgrade
-      security_properties:
-        - server-authentication
-        - key-transport-confidentiality
-      attack_model: Active man-in-the-middle RSA-to-RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization (FREAK).
-      conditions:
-        - Server supports RSA_EXPORT (with <= 512-bit ephemeral RSA keys, commonly cached/reused) AND the client TLS implementation exhibits the state-machine composition bug accepting ServerKeyExchange during a non-export RSA handshake (e.g., unpatched OpenSSL, SecureTransport, SChannel, Mono, IBM JSSE).
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-      - smack-freak-sp2015-rsa-export
-    source_claim_ids:
-      - tls-rsa-export-512bit-limit
-      - tls-rsa-export-freak-downgrade
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: FREAK is a publicly demonstrated practical attack (IEEE S&P 2015 §V-D) that breaks server authentication and session confidentiality via RSA_EXPORT downgrade and 512-bit ephemeral RSA factorization; it is explicitly scoped to servers supporting RSA_EXPORT paired with vulnerable client state machines, separate from direct RSA_EXPORT negotiation (R16-A).
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-rfc4346-prohibition
-    statement: RFC 4346 Appendix A.5 prohibits TLS 1.1 implementations from negotiating export cipher suites in TLS 1.1 mode.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      conditions:
-        - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
-    evidence_ids:
-      - rfc4346-tls11-handshake-cbc-and-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-rfc9325-prohibition
-    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites offering less than 112 bits of classical security, including export-level cipher suites.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      conditions:
-        - Negotiation of cipher suites offering less than 112 bits of classical security, including export-level cipher suites, under RFC 9325 §4.1.
-    evidence_ids:
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-rsa-export-rfc10015-prohibition
-    statement: RFC 10015 §4 and §5.4 Table 4 require that clients MUST NOT offer and servers MUST NOT select RSA_EXPORT cipher suites in (D)TLS 1.2 connections.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-rsa-export-key-exchange
-      conditions:
-        - Offering or selecting RSA_EXPORT cipher suites in (D)TLS 1.2 connections under RFC 10015 §4 and §5.4 Table 4.
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC or RC4_40) is a separate property from handshake RSA_EXPORT key-transport strength and is not used here to prove handshake R16-A.

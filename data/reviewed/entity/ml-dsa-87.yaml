@@ -1,135 +1,130 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ml-dsa-87
 name: ML-DSA-87
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T05:01:06Z'
+review:
+  reviewed_at: 2026-12-08T05:01:06Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
-parameter_set_fixed: true
-parameter_claim_ids:
-- ml-dsa-87-sizes
-parameters:
-  public_key_size:
-    value: 2592
-    unit: bytes
-  signature_size:
-    value: 4627
-    unit: bytes
 identifiers: []
-cryptographic_analysis:
-- security_property: signature-unforgeability
-  classical_status: unknown
-  quantum_status: assessed_resistant
-  nist_security_category: 5
-  conditions:
-  - The original message is signed directly using the standard's pure signature interface.
-  - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.
-  claim_ids:
-  - ml-dsa-87-category-5
-claims:
-- claim_id: ml-dsa-87-sizes
-  statement: FIPS 204 Table 2 specifies a 2592-byte public key encoding and a 4627-byte signature encoding for ML-DSA-87.
-  basis: source_statement
-  scope:
-    parameters:
+facts:
+  - id: ml-dsa-87-sizes
+    scope:
+      entity: ml-dsa-87
+    statement: FIPS 204 Table 2 specifies a 2592-byte public key encoding and a 4627-byte signature encoding for
+      ML-DSA-87.
+    evidence:
+      - fips204-signature-parameter-sets
+    values:
       public_key_size:
-        value: 2592
+        eq: 2592
         unit: bytes
       signature_size:
-        value: 4627
+        eq: 4627
         unit: bytes
-  evidence_ids:
-  - fips204-signature-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: ml-dsa-87-assessment
-  statement: NIST IR 8547 includes ML-DSA-87 among the post-quantum signature parameter sets. Its assessment of resistance to forgery assumes use under the conditions prescribed by the standard.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.
-  evidence_ids:
-  - nist-ir8547-pq-signatures-table3
-  - fips204-signature-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: ml-dsa-87-prehash
-  statement: To retain the parameter set's security strength when using pre-hash signing or hashing the input at the application layer, the approved hash function or XOF needs at least 256 bits of classical security strength against both collision and second-preimage attacks.
-  basis: source_statement
-  scope:
-    usages:
-    - pre-hash-signature
-    - application-level-hashing
-  evidence_ids:
-  - fips204-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: ml-dsa-87-category-5
-  statement: NIST gives security category 5 for ML-DSA-87 under the stated conditions.
-  basis: source_statement
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.
-  evidence_ids:
-  - fips204-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-- claim_id: ml-dsa-87-qs
-  statement: Under the stated direct-signing use and operating conditions, the assessment of ML-DSA-87's quantum resistance maps to quantum-safe.
-  basis: classification_mapping
-  scope:
-    usages:
-    - digital-signature
-    security_properties:
-    - signature-unforgeability
-    attack_model: An adversary with quantum computing capabilities.
-    conditions:
-    - The original message is signed directly using the standard's pure signature interface.
-    - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of security strength.
-  evidence_ids:
-  - fips204-signature-parameter-sets
-  - nist-ir8547-pq-signatures-table3
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-  source_claim_ids:
-  - ml-dsa-87-assessment
-  rule_id: M-QS-001
-  methodology_version: 0.2.0
-  risk_level: quantum-safe
-  rationale: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter set.
-- claim_id: ml-dsa-87-errata
-  statement: NIST's potential corrections list dated 2026-07-31 does not list changes to the public key or signature byte lengths covered here.
-  basis: source_statement
-  scope:
-    conditions:
-    - Limited to the workbook identified by the recorded hash and the encoding lengths in §4 Table 2.
-  evidence_ids:
-  - fips204-potential-updates
-  review_status: reviewed
-  reviewed_at: '2026-12-08T05:00:47Z'
-assessment_gaps:
-- scope:
-    usages:
-    - pre-hash-signature
-    security_properties:
-    - signature-unforgeability
-  assessment_status: needs_context
-  claim_ids:
-  - ml-dsa-87-prehash
-  missing_information:
-  - The actual pre-hash function or XOF and digest output length are needed to assess whether classical collision and second-preimage strength meet the requirements for the parameter set.
+  - id: ml-dsa-87-assessment
+    scope:
+      entity: ml-dsa-87
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of
+          security strength.
+      when:
+        rbg_strength: &a1
+          ge: 256
+          unit: bits
+    statement: NIST IR 8547 includes ML-DSA-87 among the post-quantum signature parameter sets. Its assessment of
+      resistance to forgery assumes use under the conditions prescribed by the standard.
+    evidence:
+      - nist-ir8547-pq-signatures-table3
+      - fips204-signature-parameter-sets
+    kind: resistance
+  - id: ml-dsa-87-prehash
+    scope:
+      entity: ml-dsa-87
+      use:
+        - pre-hash-signature
+        - application-level-hashing
+    statement: To retain the parameter set's security strength when using pre-hash signing or hashing the input at
+      the application layer, the approved hash function or XOF needs at least 256 bits of classical security
+      strength against both collision and second-preimage attacks.
+    evidence:
+      - fips204-signature-parameter-sets
+      - nist-ir8547-pq-signatures-table3
+    values:
+      required_hash_classical_strength:
+        ge: 256
+        unit: bits
+  - id: ml-dsa-87-category-5
+    scope:
+      entity: ml-dsa-87
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of
+          security strength.
+      when:
+        rbg_strength:
+          ge: 256
+          unit: bits
+    statement: NIST gives security category 5 for ML-DSA-87 under the stated conditions.
+    evidence:
+      - fips204-signature-parameter-sets
+      - nist-ir8547-pq-signatures-table3
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+  - id: ml-dsa-87-errata
+    scope:
+      entity: ml-dsa-87
+      conditions:
+        - Limited to the workbook identified by the recorded hash and the encoding lengths in §4 Table 2.
+    statement: NIST's potential corrections list dated 2026-07-31 does not list changes to the public key or
+      signature byte lengths covered here.
+    evidence:
+      - fips204-potential-updates
+decisions:
+  - id: ml-dsa-87-qs
+    scope:
+      entity: ml-dsa-87
+      use: digital-signature
+      property: signature-unforgeability
+      threat: An adversary with quantum computing capabilities.
+      conditions:
+        - The original message is signed directly using the standard's pure signature interface.
+        - Key generation uses an approved, standards-compliant random bit generator with at least 256 bits of
+          security strength.
+      when:
+        rbg_strength: *a1
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - ml-dsa-87-assessment
+    reason: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter
+      set.
+notes:
+  - scope:
+      entity: ml-dsa-87
+      use: pre-hash-signature
+      property: signature-unforgeability
+    statement: The actual pre-hash function or XOF and digest output length are needed to assess whether classical
+      collision and second-preimage strength meet the requirements for the parameter set.
+    facts:
+      - ml-dsa-87-prehash
+  - scope:
+      entity: ml-dsa-87
+      property: signature-unforgeability
+    statement: The original message is signed directly using the standard's pure signature interface. Key
+      generation uses an approved, standards-compliant random bit generator with at least 256 bits of security
+      strength.
+    facts:
+      - ml-dsa-87-category-5

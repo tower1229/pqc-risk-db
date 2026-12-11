@@ -1,17 +1,11 @@
-# Replace placeholders with verified candidate input before submitting.
-schema_version: 0.4.0
+# Replace placeholders with candidate input and cite evidence for each fact.
+schema_version: 0.5.0
 record_type: entity
-entity_type: scheme
 id: replace-with-stable-entity-id
 name: Replace with the official name
-identifiers: []
-parameter_set_fixed: null
+kind: scheme
 review_status: candidate
-reviewed_at: null
-specification_status: unknown
-claims: []
-assessment_gaps:
-  - scope: {}
-    assessment_status: needs_context
-    claim_ids: []
-    missing_information: [Add the definition, source location, use, and security property.]
+identifiers: []
+facts: []
+# For a numeric decision, use {{comparison}} within its single reason, or omit reason for the generated comparison alone.
+decisions: []

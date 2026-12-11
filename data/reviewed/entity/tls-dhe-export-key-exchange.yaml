@@ -1,224 +1,234 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: tls-dhe-export-key-exchange
 name: TLS DHE_EXPORT key exchange family (RFC 2246)
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
+specification_status: deprecated
+identifiers: []
+facts:
+  - id: tls-dhe-export-512bit-limit
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      property: key-agreement-confidentiality
+    statement: RFC 2246 Appendix C caps the Diffie-Hellman prime modulus (L) at 512 bits for the DHE_RSA_EXPORT
+      and DHE_DSS_EXPORT key-exchange algorithms (while leaving the RSA certificate signing key uncapped in
+      DHE_RSA_EXPORT and separately defining 40 effective key bits for DES40_CBC record encryption).
+    evidence:
+      - rfc2246-tls10-export-ciphers
+    kind: practical-attack
+    values:
+      maximum_dh_group_length:
+        eq: 512
+        unit: bits
+  - id: tls-dhe-export-nist-table2-ffc-reference
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      property: key-agreement-confidentiality
+      conditions:
+        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for FFC (DH)
+          with public modulus size L and private exponent/subgroup size N.
+    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 lists FFC (DSA, DH, MQV) at L = 1024 bits, N = 160
+      bits in the <= 80-bit classical security strength row and requires L = 2048 bits, N = 224 bits for the
+      112-bit row; Table 2 does not directly list a 512-bit row.
+    evidence:
+      - nist-sp800-57pt1r5-table2-classical-strength
+    values:
+      classical_strength:
+        lt: 112
+        unit: bits
+    kind: strength
+    valuation: project-inference
+  - id: tls-dhe-export-logjam-downgrade
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-downgrade
+      property:
+        - key-agreement-confidentiality
+        - handshake-integrity
+      threat: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log
+        computation (Logjam).
+      conditions:
+        - Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in
+          ServerKeyExchange.
+        - Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT, this is a
+          protocol-level downgrade flaw rather than a single-library state-machine bug.
+    statement: Adrian et al. (ACM CCS 2015, Abstract & §1) demonstrate Logjam, a TLS protocol-level active
+      man-in-the-middle downgrade from non-export DHE to DHE_EXPORT on servers supporting DHE_EXPORT, followed
+      by practical number field sieve discrete-log computation on 512-bit DH groups that compromises
+      connection confidentiality and handshake integrity whenever the client accepts 512-bit DH groups.
+    evidence:
+      - logjam-ccs2015-dhe-export
+    kind: practical-attack
+  - id: tls-dhe-export-rfc4346-prohibition
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      conditions:
+        - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
+    statement: RFC 4346 Appendix A.5 prohibits TLS 1.1 implementations from negotiating export cipher suites in
+      TLS 1.1 mode.
+    evidence:
+      - rfc4346-tls11-handshake-cbc-and-export
+  - id: tls-dhe-export-rfc9325-prohibition
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      conditions:
+        - Negotiation of cipher suites offering less than 112 bits of classical security, including
+          export-level cipher suites, under RFC 9325 §4.1.
+    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites offering less than 112
+      bits of classical security, including export-level cipher suites.
+    evidence:
+      - rfc9325-tls-cipher-guidelines
+  - id: tls-dhe-export-rfc10015-prohibition
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      conditions:
+        - Offering or selecting FFDHE export cipher suites in (D)TLS 1.2 connections under RFC 10015 §3 and
+          §5.3 Table 3.
+    statement: RFC 10015 §3 and §5.3 Table 3 require that clients MUST NOT offer and servers MUST NOT select FFDHE
+      export cipher suites in (D)TLS 1.2 connections.
+    evidence:
+      - rfc10015-deprecating-tls12-dh-rsa
+decisions:
+  - id: tls-dhe-export-r16-a
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
+      property: key-agreement-confidentiality
+      when:
+        maximum_dh_group_length:
+          eq: 512
+          unit: bits
+      conditions:
+        - An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually
+          negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server
+          certificate signing key length and from 40-bit record-layer symmetric cipher key length).
+        - Does not apply to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups.
+        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for FFC (DH)
+          with public modulus size L and private exponent/subgroup size N.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
+      - tls-dhe-export-512bit-limit
+      - tls-dhe-export-nist-table2-ffc-reference
+    reason: >-
+      RFC 2246 Appendix C caps the DHE_EXPORT prime at 512 bits. The bound follows from the
+      field-size limit on discrete-log strength and the 1024/160 and 2048/224 comparison rows in SP
+      800-57 Table 2, which has no direct 512-bit row. {{comparison}} The assessed group size is
+      independent of the certificate signing key or the 40-bit record cipher. Non-export DHE with
+      2048-bit or larger groups is outside this family.
+  - id: tls-dhe-export-logjam-r16-b-tls-dhe-export-downgrade-key-agreement-confidentiality
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-downgrade
+      property: key-agreement-confidentiality
+      threat: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log
+        computation (Logjam).
+      conditions: &a1
+        - Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in
+          ServerKeyExchange.
+        - Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT, this is a
+          protocol-level downgrade flaw rather than a single-library state-machine bug.
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-dhe-export-logjam-downgrade
+    reason: Logjam is a publicly demonstrated practical protocol-level downgrade attack (ACM CCS 2015) breaking
+      512-bit DH groups via NFS discrete-log computation; scoped separately from direct DHE_EXPORT negotiation
+      and requiring client acceptance of 512-bit DH primes.
+  - id: tls-dhe-export-logjam-r16-b-tls-dhe-export-downgrade-handshake-integrity
+    scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-downgrade
+      property: handshake-integrity
+      threat: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log
+        computation (Logjam).
+      conditions: *a1
+    status: weak
+    criteria:
+      - R16-B
+    basis:
+      - tls-dhe-export-logjam-downgrade
+    reason: Logjam is a publicly demonstrated practical protocol-level downgrade attack (ACM CCS 2015) breaking
+      512-bit DH groups via NFS discrete-log computation; scoped separately from direct DHE_EXPORT negotiation
+      and requiring client acceptance of 512-bit DH primes.
+notes:
+  - scope:
+      entity: tls-dhe-export-key-exchange
+    statement: Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC) is a separate property from
+      handshake DHE_EXPORT key-agreement strength, which depends on the negotiated DH group.
+  - scope:
+      entity: tls-dhe-export-key-exchange
+      use: tls-endpoint-configuration
+      property: handshake-integrity
+      conditions:
+        - Server supports DHE_EXPORT without evidence that DHE_EXPORT is negotiated or that connecting clients
+          accept 512-bit DH groups during DHE handshakes.
+    statement: Whether DHE_EXPORT is actually negotiated or whether connecting clients accept 512-bit DH primes
+      when offering non-export DHE.
+    facts:
+      - tls-dhe-export-logjam-downgrade
+  - scope:
+      entity: tls-dhe-export-key-exchange
+      property: key-agreement-confidentiality
+    statement: An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually
+      negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server
+      certificate signing key length and from 40-bit record-layer symmetric cipher key length). Does not apply
+      to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups.
+    facts:
+      - tls-dhe-export-512bit-limit
+      - tls-dhe-export-nist-table2-ffc-reference
+  - scope:
+      entity: tls-dhe-export-key-exchange
+      property: handshake-integrity
+    statement: Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in
+      ServerKeyExchange. Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT,
+      this is a protocol-level downgrade flaw rather than a single-library state-machine bug.
+    facts:
+      - tls-dhe-export-logjam-downgrade
 synonyms:
   - DHE_EXPORT
   - TLS_DHE_*_EXPORT_*
-review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
-specification_status: deprecated
-entity_type: scheme
-parameter_set_fixed: false
-identifiers: []
-parameters:
-  maximum_dh_group_length:
-    value: 512
-    unit: bits
-parameter_claim_ids:
-  - tls-dhe-export-512bit-limit
-cryptographic_analysis:
-  - security_property: key-agreement-confidentiality
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Classical finite-field discrete logarithm on a <= 512-bit DH prime modulus L (inferred strictly below 112-bit classical security strength relative to NIST SP 800-57 Table 2).
-    conditions:
-      - An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).
-      - Does not apply to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups.
-    claim_ids:
-      - tls-dhe-export-512bit-limit
-      - tls-dhe-export-nist-table2-ffc-reference
-  - security_property: handshake-integrity
-    classical_status: known_weakness
-    quantum_status: unknown
-    attack_model: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log computation (Logjam).
-    conditions:
-      - Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in ServerKeyExchange.
-      - Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT, this is a protocol-level downgrade flaw rather than a single-library state-machine bug.
-    claim_ids:
-      - tls-dhe-export-logjam-downgrade
 institutional_stances:
   - institution: IETF
     document_version: RFC 4346 (April 2006)
     scope:
-      usages:
-        - tls-dhe-export-key-exchange
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
       conditions:
         - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
     original_status: MUST NOT negotiate export cipher suites in TLS 1.1 mode
-    applies_from: 2006-04
-    claim_ids:
+    facts:
       - tls-dhe-export-rfc4346-prohibition
   - institution: IETF
     document_version: RFC 9325 (BCP 195, November 2022)
     scope:
-      usages:
-        - tls-dhe-export-key-exchange
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
       conditions:
-        - Negotiation of cipher suites offering less than 112 bits of classical security, including export-level cipher suites, under RFC 9325 §4.1.
+        - Negotiation of cipher suites offering less than 112 bits of classical security, including
+          export-level cipher suites, under RFC 9325 §4.1.
     original_status: MUST NOT negotiate cipher suites offering less than 112 bits of security (including export-level suites)
-    applies_from: 2022-11
-    claim_ids:
+    facts:
       - tls-dhe-export-rfc9325-prohibition
   - institution: IETF
     document_version: RFC 10015 (July 2026)
     scope:
-      usages:
-        - tls-dhe-export-key-exchange
+      entity: tls-dhe-export-key-exchange
+      use: tls-dhe-export-key-exchange
       conditions:
-        - Offering or selecting FFDHE export cipher suites in (D)TLS 1.2 connections under RFC 10015 §3 and §5.3 Table 3.
+        - Offering or selecting FFDHE export cipher suites in (D)TLS 1.2 connections under RFC 10015 §3 and
+          §5.3 Table 3.
     original_status: MUST NOT offer and MUST NOT select in (D)TLS 1.2
-    applies_from: 2026-07
-    claim_ids:
+    facts:
       - tls-dhe-export-rfc10015-prohibition
-assessment_gaps:
-  - assessment_status: needs_context
-    scope:
-      usages:
-        - tls-endpoint-configuration
-      security_properties:
-        - handshake-integrity
-      conditions:
-        - Server supports DHE_EXPORT without evidence that DHE_EXPORT is negotiated or that connecting clients accept 512-bit DH groups during DHE handshakes.
-    missing_information:
-      - Whether DHE_EXPORT is actually negotiated or whether connecting clients accept 512-bit DH primes when offering non-export DHE.
-    claim_ids:
-      - tls-dhe-export-logjam-downgrade
-claims:
-  - claim_id: tls-dhe-export-512bit-limit
-    statement: RFC 2246 Appendix C caps the Diffie-Hellman prime modulus (L) at 512 bits for the DHE_RSA_EXPORT and DHE_DSS_EXPORT key-exchange algorithms (while leaving the RSA certificate signing key uncapped in DHE_RSA_EXPORT and separately defining 40 effective key bits for DES40_CBC record encryption).
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      security_properties:
-        - key-agreement-confidentiality
-      parameters:
-        maximum_dh_group_length:
-          value: 512
-          unit: bits
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-nist-table2-ffc-reference
-    statement: NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 lists FFC (DSA, DH, MQV) at L = 1024 bits, N = 160 bits in the <= 80-bit classical security strength row and requires L = 2048 bits, N = 224 bits for the 112-bit row; Table 2 does not directly list a 512-bit row.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      security_properties:
-        - key-agreement-confidentiality
-      conditions:
-        - NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for FFC (DH) with public modulus size L and private exponent/subgroup size N.
-    evidence_ids:
-      - nist-sp800-57pt1r5-table2-classical-strength
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-r16-a
-    statement: Actual negotiation of an RFC 2246 DHE_EXPORT cipher suite meets R16-A for handshake key-agreement confidentiality because the specification caps the DH prime modulus L at 512 bits, which is inferred to be strictly below 112 bits of classical security strength.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      security_properties:
-        - key-agreement-confidentiality
-      parameters:
-        maximum_dh_group_length:
-          value: 512
-          unit: bits
-      conditions:
-        - An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).
-        - Does not apply to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups.
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-      - nist-sp800-57pt1r5-table2-classical-strength
-    source_claim_ids:
-      - tls-dhe-export-512bit-limit
-      - tls-dhe-export-nist-table2-ffc-reference
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: RFC 2246 Appendix C caps the DH prime modulus L at 512 bits across DHE_RSA_EXPORT and DHE_DSS_EXPORT. NIST SP 800-57 Part 1 Rev. 5 Table 2 does not list a 512-bit row directly, but lists FFC (DH) at L = 1024, N = 160 in the <= 80-bit row and requires L = 2048, N = 224 for 112 bits; because the field-size discrete-log strength is bounded by L regardless of subgroup size N, this project infers that L <= 512 bits provides strictly less than 112 bits of classical security strength for handshake key agreement (independent of certificate signing key size and 40-bit record-layer symmetric key length). Non-export DHE suites with >= 2048-bit groups are outside this family.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-logjam-downgrade
-    statement: Adrian et al. (ACM CCS 2015, Abstract & §1) demonstrate Logjam, a TLS protocol-level active man-in-the-middle downgrade from non-export DHE to DHE_EXPORT on servers supporting DHE_EXPORT, followed by practical number field sieve discrete-log computation on 512-bit DH groups that compromises connection confidentiality and handshake integrity whenever the client accepts 512-bit DH groups.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-downgrade
-      security_properties:
-        - key-agreement-confidentiality
-        - handshake-integrity
-      attack_model: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log computation (Logjam).
-      conditions:
-        - Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in ServerKeyExchange.
-        - Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT, this is a protocol-level downgrade flaw rather than a single-library state-machine bug.
-    evidence_ids:
-      - logjam-ccs2015-dhe-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-logjam-r16-b
-    statement: Server support for DHE_EXPORT with clients that offer DHE and accept 512-bit DH groups meets R16-B for key-agreement confidentiality and handshake integrity due to the Logjam protocol downgrade attack.
-    basis: classification_mapping
-    scope:
-      usages:
-        - tls-dhe-export-downgrade
-      security_properties:
-        - key-agreement-confidentiality
-        - handshake-integrity
-      attack_model: Protocol-level active man-in-the-middle DHE-to-DHE_EXPORT downgrade and 512-bit NFS discrete log computation (Logjam).
-      conditions:
-        - Server supports DHE_EXPORT AND a TLS client offers non-export DHE and accepts 512-bit DH primes in ServerKeyExchange.
-        - Because TLS uses the same ServerKeyExchange message format for DHE and DHE_EXPORT, this is a protocol-level downgrade flaw rather than a single-library state-machine bug.
-    evidence_ids:
-      - rfc2246-tls10-export-ciphers
-      - logjam-ccs2015-dhe-export
-    source_claim_ids:
-      - tls-dhe-export-512bit-limit
-      - tls-dhe-export-logjam-downgrade
-    rule_id: R16-B
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: Logjam is a publicly demonstrated practical protocol-level downgrade attack (ACM CCS 2015) breaking 512-bit DH groups via NFS discrete-log computation; scoped separately from direct DHE_EXPORT negotiation (R16-A) and requiring client acceptance of 512-bit DH primes.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-rfc4346-prohibition
-    statement: RFC 4346 Appendix A.5 prohibits TLS 1.1 implementations from negotiating export cipher suites in TLS 1.1 mode.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      conditions:
-        - TLS 1.1 mode negotiation of export cipher suites under RFC 4346 Appendix A.5.
-    evidence_ids:
-      - rfc4346-tls11-handshake-cbc-and-export
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-rfc9325-prohibition
-    statement: RFC 9325 §4.1 requires that implementations MUST NOT negotiate cipher suites offering less than 112 bits of classical security, including export-level cipher suites.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      conditions:
-        - Negotiation of cipher suites offering less than 112 bits of classical security, including export-level cipher suites, under RFC 9325 §4.1.
-    evidence_ids:
-      - rfc9325-tls-cipher-guidelines
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: tls-dhe-export-rfc10015-prohibition
-    statement: RFC 10015 §3 and §5.3 Table 3 require that clients MUST NOT offer and servers MUST NOT select FFDHE export cipher suites in (D)TLS 1.2 connections.
-    basis: source_statement
-    scope:
-      usages:
-        - tls-dhe-export-key-exchange
-      conditions:
-        - Offering or selecting FFDHE export cipher suites in (D)TLS 1.2 connections under RFC 10015 §3 and §5.3 Table 3.
-    evidence_ids:
-      - rfc10015-deprecating-tls12-dh-rsa
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-gaps:
-  - Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC) is a separate property from handshake DHE_EXPORT key-agreement strength and is not used here to prove handshake R16-A.

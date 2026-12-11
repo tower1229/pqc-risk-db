@@ -1,196 +1,198 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ml-kem-768
 name: ML-KEM-768
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-08T04:47:30Z'
+review:
+  reviewed_at: 2026-12-08T04:47:30Z
+  imported_from: c16ee07
 specification_status: final
-entity_type: scheme
-parameter_set_fixed: true
-parameter_claim_ids:
-- ml-kem-768-parameters
-parameters:
-  n:
-    value: 256
-  q:
-    value: 3329
-  k:
-    value: 3
-  eta1:
-    value: 2
-  eta2:
-    value: 2
-  du:
-    value: 10
-  dv:
-    value: 4
 identifiers: []
-operational_assumptions:
-- statement: The random bit generator must provide at least 192 bits of security strength.
-  violation_effect: Using a weaker random bit generator fails the FIPS 203 randomness generation requirement for this parameter set.
-  claim_ids:
-  - ml-kem-768-rbg
-cryptographic_analysis:
-- security_property: shared-secret-confidentiality
-  classical_status: unknown
-  quantum_status: assessed_resistant
-  nist_security_category: 3
-  conditions:
-  - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203.
-  - NIST IR 8547 §4.1.2 Table 5 reports 192 bits of classical security strength and Security Category 3 for ML-KEM-768; this classical strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
-  claim_ids:
-  - ml-kem-768-ir8547-table5
-  - ml-kem-768-assumption
-claims:
-- claim_id: ml-kem-768-parameters
-  statement: FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the constants n and q shared by all parameter sets.
-  basis: source_statement
-  scope:
-    parameters:
+facts:
+  - id: ml-kem-768-parameters
+    scope:
+      entity: ml-kem-768
+    statement: FIPS 203 §8 Table 2 specifies fixed values for ML-KEM-768 parameters k, η1, η2, du, and dv, and the
+      constants n and q shared by all parameter sets.
+    evidence:
+      - fips203-parameter-sets
+    values:
       n:
-        value: 256
+        eq: 256
+        unit: count
       q:
-        value: 3329
+        eq: 3329
+        unit: count
       k:
-        value: 3
+        eq: 3
+        unit: count
       eta1:
-        value: 2
+        eq: 2
+        unit: count
       eta2:
-        value: 2
+        eq: 2
+        unit: count
       du:
-        value: 10
+        eq: 10
+        unit: count
       dv:
-        value: 4
-  evidence_ids:
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-- claim_id: ml-kem-768-rbg
-  statement: FIPS 203 requires a random bit generator with at least 192 bits of security strength for ML-KEM-768.
-  basis: source_statement
-  scope:
-    usages:
-    - randomness-generation
-  evidence_ids:
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-- claim_id: ml-kem-768-assumption
-  statement: NIST lists ML-KEM-768 as one of three standardized ML-KEM parameter sets and states that ML-KEM is currently believed to be secure against quantum adversaries. The assessment relates to the computational hardness of Module-LWE.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    attack_model: An adversary with access to a quantum computer.
-    conditions:
-    - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE.
-  evidence_ids:
-  - fips203-csrc-abstract
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-- claim_id: ml-kem-768-qs
-  statement: Under the stated assumptions and conditions of use, NIST's assessment supports ML-KEM-768 for quantum-resistant key establishment.
-  basis: classification_mapping
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    attack_model: An adversary with access to a quantum computer.
-    conditions:
-    - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment depends on cryptographic assumptions including Module-LWE.
-  evidence_ids:
-  - fips203-csrc-abstract
-  - fips203-parameter-sets
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-  source_claim_ids:
-  - ml-kem-768-assumption
-  - ml-kem-768-parameters
-  rule_id: M-QS-001
-  methodology_version: 0.2.0
-  risk_level: quantum-safe
-  rationale: FIPS 203 gives a conditional quantum security assessment for ML-KEM and specifies the ML-KEM-768 parameter scope.
-- claim_id: ml-kem-768-errata
-  statement: The checked list of potential updates contains two proposed corrections, in Appendix A and in a comment in §5.3 Algorithm 15. It lists no changes to the parameters in §8 Table 2.
-  basis: source_statement
-  scope:
-    conditions:
-    - Applies only to the errata workbook identified by the hash in the evidence record.
-  evidence_ids:
-  - fips203-potential-updates
-  - fips203-csrc-abstract
-  review_status: reviewed
-  reviewed_at: '2026-12-08T04:47:30Z'
-- claim_id: ml-kem-768-ir8547-table5
-  statement: NIST IR 8547 §4.1.2 Table 5 lists ML-KEM-768 under ML-KEM [FIPS203] with 192 bits of classical security strength and Security Category 3. This reported classical security strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    security_properties:
-    - shared-secret-confidentiality
-    parameters:
-      classical_security_strength:
-        value: 192
+        eq: 4
+        unit: count
+  - id: ml-kem-768-rbg
+    scope:
+      entity: ml-kem-768
+      use:
+        - randomness-generation
+        - key-establishment
+    statement: FIPS 203 requires a random bit generator with at least 192 bits of security strength for ML-KEM-768.
+    evidence:
+      - fips203-parameter-sets
+    values:
+      required_rbg_strength:
+        ge: 192
+        unit: bits
+  - id: ml-kem-768-assumption
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with access to a quantum computer.
+      conditions:
+        - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment
+          depends on cryptographic assumptions including Module-LWE.
+    statement: NIST lists ML-KEM-768 as one of three standardized ML-KEM parameter sets and states that ML-KEM is
+      currently believed to be secure against quantum adversaries. The assessment relates to the computational
+      hardness of Module-LWE.
+    evidence:
+      - fips203-csrc-abstract
+      - fips203-parameter-sets
+    kind: resistance
+  - id: ml-kem-768-errata
+    scope:
+      entity: ml-kem-768
+      conditions:
+        - Applies only to the errata workbook identified by the hash in the evidence record.
+    statement: The checked list of potential updates contains two proposed corrections, in Appendix A and in a
+      comment in §5.3 Algorithm 15. It lists no changes to the parameters in §8 Table 2.
+    evidence:
+      - fips203-potential-updates
+      - fips203-csrc-abstract
+  - id: ml-kem-768-ir8547-table5
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      property: shared-secret-confidentiality
+      conditions:
+        - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203.
+        - Table 5 reports classical security strength (192 bits) and NIST PQC Security Category 3 separately
+          from RBG requirements and quantum attack work estimates.
+    statement: NIST IR 8547 §4.1.2 Table 5 lists ML-KEM-768 under ML-KEM [FIPS203] with 192 bits of classical
+      security strength and Security Category 3. This reported classical security strength is distinct from
+      the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
+    evidence:
+      - nist-ir8547-pq-key-establishment-table5
+    values:
+      classical_strength:
+        eq: 192
         unit: bits
       nist_security_category:
-        value: 3
-        unit: null
-    conditions:
-    - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203.
-    - Table 5 reports classical security strength (192 bits) and NIST PQC Security Category 3 separately from RBG requirements and quantum attack work estimates.
-  evidence_ids:
-  - nist-ir8547-pq-key-establishment-table5
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
-- claim_id: ml-kem-768-ir8547-approved-kem
-  statement: At the time of NIST IR 8547 (October 2026 Final), NIST states that ML-KEM is the only approved post-quantum key-establishment scheme based on public-key cryptography. HQC was selected for standardization as a future alternative and is tracked separately.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
-  evidence_ids:
-  - nist-ir8547-ml-kem-guidance
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
-- claim_id: ml-kem-768-ir8547-default-recommendation
-  statement: NIST IR 8547 §4.1.2 recommends using ML-KEM-768 as the default parameter set because it provides a large security margin at a reasonable performance cost, while noting that in cases where this is impractical or when higher security is required, other parameter sets may be used.
-  basis: source_statement
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Default parameter-set recommendation in NIST IR 8547 §4.1.2 based on large security margin at reasonable performance cost.
-    - In cases where ML-KEM-768 is impractical or when higher security is required, other ML-KEM parameter sets may be used.
-  evidence_ids:
-  - nist-ir8547-ml-kem-guidance
-  review_status: reviewed
-  reviewed_at: '2026-12-09T03:52:20Z'
+        eq: 3
+        unit: category
+    kind: strength
+    valuation: source-estimate
+  - id: ml-kem-768-ir8547-approved-kem
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      conditions:
+        - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked
+          separately upon standardization.
+    statement: At the time of NIST IR 8547 (October 2026 Final), NIST states that ML-KEM is the only approved
+      post-quantum key-establishment scheme based on public-key cryptography. HQC was selected for
+      standardization as a future alternative and is tracked separately.
+    evidence:
+      - nist-ir8547-ml-kem-guidance
+  - id: ml-kem-768-ir8547-default-recommendation
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      conditions:
+        - Default parameter-set recommendation in NIST IR 8547 §4.1.2 based on large security margin at
+          reasonable performance cost.
+        - In cases where ML-KEM-768 is impractical or when higher security is required, other ML-KEM parameter
+          sets may be used.
+    statement: NIST IR 8547 §4.1.2 recommends using ML-KEM-768 as the default parameter set because it provides a
+      large security margin at a reasonable performance cost, while noting that in cases where this is
+      impractical or when higher security is required, other parameter sets may be used.
+    evidence:
+      - nist-ir8547-ml-kem-guidance
+decisions:
+  - id: ml-kem-768-qs
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      property: shared-secret-confidentiality
+      threat: An adversary with access to a quantum computer.
+      conditions:
+        - Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. The security assessment
+          depends on cryptographic assumptions including Module-LWE.
+      when:
+        rbg_strength:
+          ge: 192
+          unit: bits
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - ml-kem-768-assumption
+      - ml-kem-768-rbg
+    reason: FIPS 203 gives a conditional quantum security assessment for ML-KEM and specifies the ML-KEM-768
+      parameter scope.
+notes:
+  - scope:
+      entity: ml-kem-768
+      property: shared-secret-confidentiality
+    statement: Uses the ML-KEM-768 parameter set and operating requirements in FIPS 203. NIST IR 8547 §4.1.2 Table
+      5 reports 192 bits of classical security strength and Security Category 3 for ML-KEM-768; this classical
+      strength is distinct from the FIPS 203 minimum RBG strength and is not a quantum attack work factor.
+    facts:
+      - ml-kem-768-ir8547-table5
+      - ml-kem-768-assumption
+  - scope:
+      entity: ml-kem-768
+    statement: The cited construction definition records parameters separately from the assessment evidence.
+    facts:
+      - ml-kem-768-parameters
 institutional_stances:
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked separately upon standardization.
-  original_status: Approved post-quantum key-establishment scheme (only approved public-key PQC key-establishment scheme at publication)
-  claim_ids:
-  - ml-kem-768-ir8547-approved-kem
-- institution: NIST
-  document_version: October 2026 Final
-  scope:
-    usages:
-    - key-establishment
-    conditions:
-    - Default parameter-set recommendation in NIST IR 8547 §4.1.2 based on large security margin at reasonable performance cost.
-    - In cases where ML-KEM-768 is impractical or when higher security is required, other ML-KEM parameter sets may be used.
-  original_status: Recommended as the default parameter set
-  claim_ids:
-  - ml-kem-768-ir8547-default-recommendation
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      conditions:
+        - Statement of approval status at publication of NIST IR 8547 (October 2026 Final); HQC is tracked
+          separately upon standardization.
+    original_status: Approved post-quantum key-establishment scheme (only approved public-key PQC
+      key-establishment scheme at publication)
+    facts:
+      - ml-kem-768-ir8547-approved-kem
+  - institution: NIST
+    document_version: October 2026 Final
+    scope:
+      entity: ml-kem-768
+      use: key-establishment
+      conditions:
+        - Default parameter-set recommendation in NIST IR 8547 §4.1.2 based on large security margin at
+          reasonable performance cost.
+        - In cases where ML-KEM-768 is impractical or when higher security is required, other ML-KEM parameter
+          sets may be used.
+    original_status: Recommended as the default parameter set
+    facts:
+      - ml-kem-768-ir8547-default-recommendation
+operational_assumptions:
+  - statement: The random bit generator must provide at least 192 bits of security strength.
+    violation_effect: Using a weaker random bit generator fails the FIPS 203 randomness generation requirement for
+      this parameter set.
+    facts:
+      - ml-kem-768-rbg

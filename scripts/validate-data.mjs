@@ -4,6 +4,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parseDocument } from 'yaml';
+import { assertCriterionProse } from './criterion-prose.mjs';
+import { compareBound, intersectScopes, overlaps, validPredicate } from './scope.mjs';
+import { deriveViews, effectiveFactScope, indexes, resolveDecision } from './release-model.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true });
@@ -12,14 +15,8 @@ for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.4.0`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.5.0`),
 ]));
-const riskForRule = {
-  'R16-A': 'weak', 'R16-B': 'weak', 'R16-C': 'weak', 'M-QV-001': 'quantum-vulnerable', 'M-QS-001': 'quantum-safe',
-};
-
-const sameParameter = (a, b) => a?.value === b?.value && (a?.unit ?? null) === (b?.unit ?? null);
-
 export function parseYaml(text, file = '<input>') {
   const document = parseDocument(text, { uniqueKeys: true, schema: 'core', merge: false });
   if (document.errors.length) throw new Error(`${file}: ${document.errors.map((error) => error.message).join('; ')}`);
@@ -27,210 +24,153 @@ export function parseYaml(text, file = '<input>') {
   return document.toJS({ maxAliasCount: 20 });
 }
 
-/** Validate structure and references only. This does not establish source support. */
-export function validateDocuments(documents, { allowFixtures = false } = {}) {
+export const methodology = JSON.parse(readFileSync(resolve(projectRoot, 'methodology/criteria.json'), 'utf8'));
+
+export function validateDocuments(documents, { allowFixtures = false, criteria = methodology.criteria,
+  methodologyRevision = methodology.version } = {}) {
   const errors = [];
+  const criterionIds = new Set();
+  const checkCriterion = ajv.getSchema('urn:pqc-risk-db:schema:common:0.5.0#/$defs/criterion');
+  for (const rule of criteria) {
+    if (!checkCriterion(rule) || criterionIds.has(rule.id) || !validPredicate(rule.test?.predicate)) {
+      errors.push(`invalid or duplicate criterion ${rule?.id}`);
+      continue;
+    }
+    criterionIds.add(rule.id);
+  }
   const records = new Map();
-  const claims = new Map();
+  const facts = new Map();
+  const decisions = new Set();
+  const identifiers = new Set();
   const valid = [];
   const fail = (doc, message) => errors.push(`${doc.path}: ${message}`);
-
   for (const doc of documents) {
     const record = doc.record;
     const validator = Object.hasOwn(validators, record?.record_type) ? validators[record.record_type] : null;
-    if (!validator) {
-      fail(doc, 'record_type must be entity or evidence');
-      continue;
-    }
+    if (!validator) { fail(doc, 'record_type must be entity or evidence'); continue; }
     if (!validator(record)) {
       for (const error of validator.errors) fail(doc, `${error.instancePath || '/'} ${error.message}`);
       continue;
     }
     valid.push(doc);
-    if (records.has(record.id)) fail(doc, `duplicate id: ${record.id}`);
-    else records.set(record.id, doc);
-    if (!['candidates', 'reviewed'].includes(doc.collection)) fail(doc, 'collection must be candidates or reviewed');
-    if (doc.collection === 'reviewed' && record.review_status !== 'reviewed') fail(doc, 'reviewed collection requires review_status reviewed');
-    if (doc.collection === 'candidates' && record.review_status === 'reviewed') fail(doc, 'reviewed records must be moved to the reviewed collection');
-    if (!allowFixtures && (record.id.startsWith('fixture-') || /\bFIXTURE\b/.test(record.name ?? record.title ?? ''))) {
-      fail(doc, 'synthetic fixtures must not be stored in data/');
-    }
-    if (!allowFixtures && record.record_type === 'evidence') {
+    if (records.has(record.id)) fail(doc, `duplicate record id ${record.id}`);
+    records.set(record.id, doc);
+    if (!['reviewed', 'candidates'].includes(doc.collection)) fail(doc, 'unknown collection');
+    if ((doc.collection === 'reviewed') !== (record.review_status === 'reviewed')) fail(doc, 'collection and review status disagree');
+    if (!allowFixtures && (record.id.startsWith('fixture-') || /\bFIXTURE\b/.test(record.name ?? record.title))) fail(doc, 'synthetic fixture in data/');
+    if (record.record_type === 'evidence') {
       const host = new URL(record.url).hostname;
-      if (host.endsWith('.invalid') || ['example.com', 'example.org', 'example.net'].includes(host)) {
-        fail(doc, 'placeholder evidence URLs must not be stored in data/');
-      }
-    }
-    for (const claim of record.claims ?? []) {
-      if (claims.has(claim.claim_id)) fail(doc, `duplicate claim_id: ${claim.claim_id}`);
-      else claims.set(claim.claim_id, { claim, doc });
-    }
-  }
-
-  function reference(doc, id, kind, context, requireReviewed = doc.collection === 'reviewed') {
-    const target = records.get(id);
-    if (!target) {
-      fail(doc, `${context}: missing ${kind} reference ${id}`);
-      return;
-    }
-    if (target.record.record_type !== kind) fail(doc, `${context}: ${id} is not ${kind}`);
-    if (requireReviewed && (target.collection !== 'reviewed' || target.record.review_status !== 'reviewed')) {
-      fail(doc, `${context}: reviewed content depends on unreviewed record ${id}`);
-    }
-    return target;
-  }
-
-  function walk(doc, value, path = '') {
-    if (!value || typeof value !== 'object') return;
-    if (Array.isArray(value)) {
-      value.forEach((item, index) => walk(doc, item, `${path}/${index}`));
-      return;
-    }
-    for (const [key, item] of Object.entries(value)) {
-      // Parameter names are source-defined data, not repository reference fields.
-      // Their values are already restricted to scalar value/unit pairs by Schema.
-      if (key === 'parameters') continue;
-      if (key === 'evidence_ids') {
-        for (const id of item) reference(doc, id, 'evidence', `${path}/${key}`, doc.collection === 'reviewed' || value.review_status === 'reviewed');
-      } else if (key === 'claim_ids' || key === 'source_claim_ids' || key === 'parameter_claim_ids') {
-        for (const id of item) {
-          const entry = claims.get(id);
-          if (!entry) fail(doc, `${path}/${key}: missing claim reference ${id}`);
-          else if (entry.doc.record.id !== doc.record.id) fail(doc, `${path}/${key}: claim ${id} belongs to another entity`);
-          else if (key === 'source_claim_ids' || key === 'parameter_claim_ids') {
-            if (entry.claim.basis !== 'source_statement') fail(doc, `${path}/${key}: ${id} must be a source_statement`);
-            if (value.review_status === 'reviewed' && entry.claim.review_status !== 'reviewed') {
-              fail(doc, `${path}/${key}: reviewed mapping depends on unreviewed source claim ${id}`);
-            }
-          }
-        }
-      } else if (['scheme_ref', 'entity_ref', 'target_ref'].includes(key)) {
-        reference(doc, item, 'entity', `${path}/${key}`);
-      } else if (['source_published_at', 'source_updated_at', 'stance_date', 'applies_from', 'applies_until', 'deadline'].includes(key)) {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(item)) {
-          const date = new Date(`${item}T00:00:00Z`);
-          if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== item) fail(doc, `${path}/${key}: invalid calendar date`);
+      if (!allowFixtures && (host.endsWith('.invalid') || ['example.com', 'example.org', 'example.net'].includes(host))) fail(doc, 'placeholder evidence');
+      for (const key of ['source_published_at', 'source_updated_at']) {
+        const date = record[key];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) {
+          const value = new Date(`${date}T00:00:00Z`);
+          if (!Number.isFinite(value.valueOf()) || value.toISOString().slice(0, 10) !== date) fail(doc, `invalid calendar date ${date}`);
         }
       }
-      walk(doc, item, `${path}/${key}`);
+      continue;
+    }
+    for (const fact of record.facts) {
+      if (facts.has(fact.id) || decisions.has(fact.id)) fail(doc, `duplicate fact id ${fact.id}`);
+      facts.set(fact.id, { doc, fact });
+    }
+    for (const decision of record.decisions) {
+      if (decisions.has(decision.id) || facts.has(decision.id)) fail(doc, `duplicate decision id ${decision.id}`);
+      decisions.add(decision.id);
+    }
+    for (const { namespace, value } of record.identifiers) {
+      if (doc.collection !== 'reviewed') continue;
+      const key = JSON.stringify([namespace, value]);
+      if (identifiers.has(key)) fail(doc, `duplicate identifier ${namespace}/${value}`);
+      identifiers.add(key);
     }
   }
-
+  function reference(doc, target, type, id, label) {
+    if (!target || target.record.record_type !== type) { fail(doc, `${label}: missing ${type} reference ${id}`); return; }
+    if (doc.collection === 'reviewed' && target.collection !== 'reviewed') fail(doc, `${label}: depends on unreviewed ${id}`);
+    return target.record;
+  }
+  function ownedScope(doc, scope, label) {
+    if (scope.entity !== doc.record.id) fail(doc, `${label}: incorrect scope entity ${scope.entity}`);
+    for (const branch of [scope, ...(scope.except ?? [])]) {
+      for (const [key, predicate] of Object.entries(branch.when ?? {})) {
+        if (!validPredicate(predicate)) fail(doc, `${label}: invalid interval ${key}`);
+      }
+    }
+  }
   for (const doc of valid) {
-    const record = doc.record;
-    walk(doc, record);
-    if (record.record_type !== 'entity') continue;
-    for (const claim of record.claims) {
-      if (claim.basis === 'classification_mapping' && riskForRule[claim.rule_id] !== claim.risk_level) {
-        fail(doc, `${claim.claim_id}: mapping rule does not match risk_level`);
+    const entity = doc.record;
+    if (entity.record_type !== 'entity') continue;
+    try { assertCriterionProse(entity); }
+    catch (error) { fail(doc, error.message); }
+    for (const fact of entity.facts) {
+      ownedScope(doc, fact.scope, fact.id);
+      for (const id of fact.evidence) reference(doc, records.get(id), 'evidence', id, fact.id);
+      for (const [key, predicate] of Object.entries(fact.values ?? {})) {
+        if (!validPredicate(predicate)) fail(doc, `${fact.id}: invalid value ${key}`);
       }
-      if (claim.basis === 'classification_mapping' && record.parameter_set_fixed) {
-        for (const [name, parameter] of Object.entries(record.parameters ?? {})) {
-          const scoped = claim.scope.parameters?.[name];
-          if (scoped && !sameParameter(parameter, scoped)) {
-            fail(doc, `${claim.claim_id}: classification conflicts with fixed entity parameter: ${name}`);
-          }
-        }
+      const effective = effectiveFactScope(fact);
+      if (!effective || !overlaps(effective, effective)) fail(doc, `${fact.id}: value contradicts its own scope`);
+      if (!fact.relation) continue;
+      const { target, reuse, kind, fixed } = fact.relation;
+      reference(doc, records.get(target), 'entity', target, fact.id);
+      if (reuse && (!['specialization', 'binding'].includes(kind) || typeof fact.scope.use !== 'string' || typeof fact.scope.property !== 'string')) {
+        fail(doc, `${fact.id}: reusable path requires explicit use and property`);
       }
-      if (claim.basis === 'classification_mapping') {
-        const sources = (claim.source_claim_ids ?? [])
-          .map((id) => claims.get(id))
-          .filter((entry) => entry && entry.doc.record.id === record.id && entry.claim.basis === 'source_statement')
-          .map((entry) => entry.claim);
-        if (sources.length) {
-          const mappingUsages = claim.scope.usages ?? [];
-          const mappingProperties = claim.scope.security_properties ?? [];
-          const mappingStages = claim.scope.lifecycle_stages ?? [];
-          const coveredProperties = new Set();
-          for (const source of sources) {
-            const sourceUsages = source.scope.usages ?? [];
-            const sourceProperties = source.scope.security_properties ?? [];
-            const sourceStages = source.scope.lifecycle_stages ?? [];
-            if (sourceProperties.length && !mappingProperties.some((prop) => sourceProperties.includes(prop))) {
-              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has incompatible security_properties`);
-            }
-            if (sourceStages.length && mappingStages.length && !mappingStages.some((stage) => sourceStages.includes(stage))) {
-              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has incompatible lifecycle_stages`);
-            }
-            if (sourceStages.length && !mappingStages.length && (!sourceUsages.length || (mappingUsages.length && !mappingUsages.some((usage) => sourceUsages.includes(usage))))) {
-              fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} has inapplicable lifecycle_stages for this mapping scope`);
-            }
-            for (const [name, parameter] of Object.entries(claim.scope.parameters ?? {})) {
-              const sourceParameter = source.scope.parameters?.[name];
-              if (sourceParameter && !sameParameter(parameter, sourceParameter)) {
-                fail(doc, `${claim.claim_id}: source_statement ${source.claim_id} conflicts on parameter ${name}`);
-              }
-            }
-            const usageOk = !mappingUsages.length || !sourceUsages.length || mappingUsages.some((usage) => sourceUsages.includes(usage));
-            const stageOk = !sourceStages.length || (mappingStages.length > 0 && mappingStages.some((stage) => sourceStages.includes(stage)));
-            if (usageOk && stageOk && sourceProperties.length) {
-              for (const prop of sourceProperties) {
-                if (mappingProperties.includes(prop)) coveredProperties.add(prop);
-              }
-            }
-          }
-          for (const prop of mappingProperties) {
-            if (!coveredProperties.has(prop)) {
-              fail(doc, `${claim.claim_id}: source_claim_ids lack a compatible source_statement covering security_property ${prop}`);
-            }
-          }
+      if (target === entity.id) fail(doc, `${fact.id}: self relation`);
+      for (const [key, id] of Object.entries(fixed ?? {})) {
+        const from = facts.get(id);
+        if (!from || from.doc !== doc || from.fact.values?.[key] === undefined ||
+            (typeof from.fact.values[key] === 'object' && !Object.hasOwn(from.fact.values[key], 'eq')) ||
+            !overlaps(from.fact.scope, fact.scope) ||
+            !intersectScopes(fact.scope, { when: { [key]: from.fact.values[key] } })) {
+          fail(doc, `${fact.id}: missing fixed value provenance ${key} → ${id}`);
         }
       }
     }
-    for (const stance of record.institutional_stances ?? []) {
-      for (const id of stance.claim_ids) {
-        const entry = claims.get(id);
-        if (entry && entry.claim.basis !== 'source_statement') {
-          fail(doc, `institutional stance ${id} must cite a source_statement`);
-        }
+    for (const item of [...entity.identifiers, ...(entity.institutional_stances ?? []),
+      ...(entity.operational_assumptions ?? []), ...(entity.notes ?? [])]) {
+      if (item.scope) ownedScope(doc, item.scope, item.statement ?? item.institution);
+      for (const id of item.facts ?? []) {
+        const entry = facts.get(id);
+        reference(doc, entry?.doc, 'entity', id, 'reference');
       }
     }
-    if (doc.collection === 'reviewed') {
-      const definitions = (record.parameter_claim_ids ?? []).map((id) => claims.get(id)?.claim).filter(Boolean);
-      for (const [name, parameter] of Object.entries(record.parameters ?? {})) {
-        if (!definitions.some((claim) => sameParameter(claim.scope.parameters?.[name], parameter))) {
-          fail(doc, `parameter ${name} has no reviewed source statement with matching value and unit`);
-        }
-      }
+    for (const [i, left] of entity.facts.entries()) for (const right of entity.facts.slice(i + 1)) {
+      const quantities = ['classical_strength', 'quantum_strength', 'nist_security_category'];
+      const conflict = quantities.some((key) => left.values?.[key] && right.values?.[key] &&
+        left.values[key].unit === right.values[key].unit && compareBound(left.values[key], right.values[key]) === 'excluded') ||
+        ['quantum-attack', 'resistance'].every((kind) => [left.kind, right.kind].includes(kind));
+      if (!conflict || !overlaps(effectiveFactScope(left) ?? left.scope, effectiveFactScope(right) ?? right.scope)) continue;
+      const adjudicated = entity.decisions.some((decision) => {
+        const basis = [decision.scope.from, ...(decision.basis ?? [])];
+        return decision.adjudication && basis.includes(left.id) && basis.includes(right.id);
+      });
+      if (!adjudicated) fail(doc, `conflicting reviewed facts ${left.id} and ${right.id} require adjudication`);
     }
-    if (record.entity_type === 'configuration') {
-      const scheme = records.get(record.scheme_ref)?.record;
-      if (scheme && scheme.entity_type !== 'scheme') fail(doc, 'configuration.scheme_ref must reference a scheme');
-      for (const [parameter, value] of Object.entries(scheme?.parameters ?? {})) {
-        if (scheme.parameter_set_fixed && (!record.parameters[parameter] || !sameParameter(value, record.parameters[parameter]))) {
-          fail(doc, `configuration conflicts with fixed scheme parameter: ${parameter}`);
-        }
-      }
+    for (const decision of entity.decisions) {
+      if (!decision.scope.from) ownedScope(doc, decision.scope, decision.id);
+      else if (decision.scope.narrow) ownedScope(doc, { entity: entity.id, ...decision.scope.narrow }, decision.id);
     }
-    const requirements = new Map();
-    for (const requirement of record.parameter_requirements ?? []) {
-      if (requirements.has(requirement.name)) fail(doc, `duplicate parameter requirement: ${requirement.name}`);
-      requirements.set(requirement.name, requirement);
-      const parameter = record.parameters?.[requirement.name];
-      if (!parameter) continue; // Missing parameters are not invented; query semantics are not implemented here.
-      const typeOK = requirement.type === 'integer' ? Number.isInteger(parameter.value) : typeof parameter.value === requirement.type;
-      if (!typeOK) fail(doc, `wrong parameter type: ${requirement.name}`);
-      if ((parameter.unit ?? null) !== requirement.unit) fail(doc, `wrong parameter unit: ${requirement.name}`);
-    }
-    const ruleIds = new Set();
-    for (const rule of record.parameter_rules ?? []) {
-      if (ruleIds.has(rule.rule_id)) fail(doc, `duplicate parameter rule_id: ${rule.rule_id}`);
-      ruleIds.add(rule.rule_id);
-      for (const condition of rule.all_of) {
-        const requirement = requirements.get(condition.parameter);
-        if (!requirement) fail(doc, `parameter rule uses undeclared parameter: ${condition.parameter}`);
-        else {
-          if ((condition.unit ?? null) !== requirement.unit) fail(doc, `parameter rule has wrong unit: ${condition.parameter}`);
-          const values = Array.isArray(condition.value) ? condition.value : [condition.value];
-          for (const value of values) {
-            const typeOK = requirement.type === 'integer' ? Number.isInteger(value) : typeof value === requirement.type;
-            if (!typeOK) fail(doc, `parameter rule has wrong value type: ${condition.parameter}`);
-          }
-        }
+  }
+  const release = { entities: valid.filter((d) => d.collection === 'reviewed' && d.record.record_type === 'entity').map((d) => d.record),
+    evidence: valid.filter((d) => d.collection === 'reviewed' && d.record.record_type === 'evidence').map((d) => d.record),
+    criteria, release: { methodology_revision: methodologyRevision } };
+  if (!errors.length) {
+    const maps = indexes({ entities: valid.filter((d) => d.record.record_type === 'entity').map((d) => d.record),
+      evidence: valid.filter((d) => d.record.record_type === 'evidence').map((d) => d.record), criteria, release: release.release });
+    for (const doc of valid.filter((d) => d.record.record_type === 'entity')) {
+      for (const decision of doc.record.decisions) {
+        try { resolveDecision(decision, doc.record, maps); }
+        catch (error) { fail(doc, `${decision.id}: ${error.message}`); }
       }
     }
   }
-  return { errors, recordCount: valid.length, claimCount: claims.size };
+  if (!errors.length) {
+    try { deriveViews(release); }
+    catch (error) { errors.push(error.message); }
+  }
+  return { errors, recordCount: valid.length, factCount: facts.size, decisionCount: decisions.size };
 }
 
 export function readRepository(root = projectRoot) {
@@ -272,7 +212,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       console.error(result.errors.join('\n'));
       process.exitCode = 1;
     } else {
-      console.log(`Data validation passed: ${result.recordCount} records, ${result.claimCount} claims.`);
+      console.log(`Data validation passed: ${result.recordCount} records, ${result.factCount} facts, ${result.decisionCount} decisions.`);
       if (!result.recordCount) console.log('Bootstrap only: no curated data; this does not satisfy the M0 gate.');
     }
   } catch (error) {

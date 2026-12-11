@@ -1,145 +1,104 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: entity
 id: ffc-dh-modp-1024
 name: Finite Field DH (1024-bit MODP Oakley Group 2)
-synonyms:
-  - Oakley Group 2
+kind: scheme
 review_status: reviewed
-reviewed_at: '2026-12-09T05:13:33Z'
+review:
+  reviewed_at: 2026-12-09T05:13:33Z
+  imported_from: c16ee07
 specification_status: deprecated
-entity_type: scheme
 identifiers: []
-parameter_set_fixed: true
-parameters:
-  field_modulus_length:
-    value: 1024
-    unit: bits
-  modp_group:
-    value: Oakley Group 2
-parameter_claim_ids:
-  - ffc-dh-modp-1024-definition
-cryptographic_analysis:
-  - security_property: key-establishment-secrecy
-    classical_status: known_weakness
-    quantum_status: known_vulnerability
-    attack_model: Classical finite-field discrete logarithm (approximately 80 bits of security per RFC 9142 §3.4 and <= 80 bits per NIST SP 800-57 Part 1 Rev. 5 Table 2 for L = 1024); quantum Shor's algorithm on a CRQC also applies.
-    conditions:
-      - Fixed 1024-bit MODP group defined in RFC 2409 §6.2 (Oakley Group 2) and referenced by SSH diffie-hellman-group1-sha1 in RFC 4253 §8.1.
-      - Falls outside the SP 800-56A Rev. 3 approved safe-prime groups (>= 2048 bits) modeled by ffc-dh-mqv-sp80056a.
-    claim_ids:
-      - ffc-dh-modp-1024-definition
-      - ffc-dh-modp-1024-classical-strength
-      - ffc-dh-modp-1024-crqc
-claims:
-  - claim_id: ffc-dh-modp-1024-definition
-    statement: RFC 2409 §6.2 defines the Second Oakley Group (id 2) as a 1024-bit MODP group with generator 2; RFC 4253 §8.1 binds this fixed 1024-bit group to diffie-hellman-group1-sha1.
-    basis: source_statement
+facts:
+  - id: ffc-dh-modp-1024-definition
     scope:
-      usages:
-        - key-agreement
-      parameters:
-        field_modulus_length:
-          value: 1024
-          unit: bits
-        modp_group:
-          value: Oakley Group 2
-    evidence_ids:
+      entity: ffc-dh-modp-1024
+      use: key-agreement
+    statement: RFC 2409 §6.2 defines the Second Oakley Group (id 2) as a 1024-bit MODP group with generator 2; RFC
+      4253 §8.1 binds this fixed 1024-bit group to diffie-hellman-group1-sha1.
+    evidence:
       - rfc2409-oakley-group2
       - rfc4253-ssh-pubkey-and-kex
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-modp-1024-classical-strength
-    statement: RFC 9142 §3.4 states that the SSH group1 1024-bit MODP group provides approximately 80 bits of security, consistent with NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 1024 -> <= 80 bits) and SP 800-131A Rev. 2 Table 4 (len(p) < 2048 -> < 112 bits of security strength).
-    basis: source_statement
+    values:
+      L:
+        eq: 1024
+        unit: bits
+      modp_group: Oakley Group 2
+  - id: ffc-dh-modp-1024-classical-strength
     scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 1024
+      entity: ffc-dh-modp-1024
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        L:
+          eq: 1024
           unit: bits
-        modp_group:
-          value: Oakley Group 2
+        modp_group: Oakley Group 2
       conditions:
-        - Fixed 1024-bit MODP group (Oakley Group 2); falls outside SP 800-56A Rev. 3 approved safe-prime groups modeled by ffc-dh-mqv-sp80056a.
-    evidence_ids:
+        - Fixed 1024-bit MODP group (Oakley Group 2); falls outside SP 800-56A Rev. 3 approved safe-prime
+          groups modeled by ffc-dh-mqv-sp80056a.
+    statement: RFC 9142 §3.4 states that the SSH group1 1024-bit MODP group provides approximately 80 bits of
+      security, consistent with NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 1024 -> <= 80 bits) and SP 800-131A
+      Rev. 2 Table 4 (len(p) < 2048 -> < 112 bits of security strength).
+    evidence:
       - rfc9142-ssh-kex-guidance
       - nist-sp800-57pt1r5-table2-asymmetric-strengths
       - nist-sp800-131ar2-table4-5-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-modp-1024-r16-a
-    statement: Finite-field DH over the 1024-bit MODP Oakley Group 2 meets R16-A because its classical security strength (~80 bits) is strictly below 112 bits.
-    basis: classification_mapping
+    values:
+      classical_strength:
+        le: 80
+        unit: bits
+    kind: strength
+    valuation: source-estimate
+  - id: ffc-dh-modp-1024-crqc
     scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 1024
+      entity: ffc-dh-modp-1024
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: CRQC running Shor’s algorithm
+      when:
+        L:
+          eq: 1024
           unit: bits
-        modp_group:
-          value: Oakley Group 2
+        modp_group: Oakley Group 2
+    statement: NIST IR 8547 §2.1.2 identifies finite-field Diffie-Hellman key-establishment algorithms as
+      vulnerable to Shor's algorithm on a CRQC.
+    evidence:
+      - nist-ir8547-key-establishment
+    kind: quantum-attack
+decisions:
+  - id: ffc-dh-modp-1024-r16-a
+    scope:
+      entity: ffc-dh-modp-1024
+      use: key-agreement
+      property: key-establishment-secrecy
+      when:
+        L:
+          eq: 1024
+          unit: bits
+        modp_group: Oakley Group 2
       conditions:
-        - Fixed 1024-bit MODP group (Oakley Group 2); falls outside SP 800-56A Rev. 3 approved safe-prime groups modeled by ffc-dh-mqv-sp80056a.
-    evidence_ids:
-      - rfc9142-ssh-kex-guidance
-      - nist-sp800-57pt1r5-table2-asymmetric-strengths
-      - nist-sp800-131ar2-table4-5-key-establishment
-    source_claim_ids:
+        - Fixed 1024-bit MODP group (Oakley Group 2); falls outside SP 800-56A Rev. 3 approved safe-prime
+          groups modeled by ffc-dh-mqv-sp80056a.
+    status: weak
+    criteria:
+      - R16-A
+    basis:
       - ffc-dh-modp-1024-definition
       - ffc-dh-modp-1024-classical-strength
-    rule_id: R16-A
-    methodology_version: 0.2.0
-    risk_level: weak
-    rationale: Oakley Group 2 fixes a 1024-bit MODP prime with approximately 80 bits of classical security strength per RFC 9142 §3.4 and NIST SP 800-57 Part 1 Rev. 5 Table 2, strictly below 112 bits.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-modp-1024-crqc
-    statement: NIST IR 8547 §2.1.2 identifies finite-field Diffie-Hellman key-establishment algorithms as vulnerable to Shor's algorithm on a CRQC.
-    basis: source_statement
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 1024
-          unit: bits
-        modp_group:
-          value: Oakley Group 2
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
-  - claim_id: ffc-dh-modp-1024-qv
-    statement: Finite-field DH over the 1024-bit MODP Oakley Group 2 is also quantum-vulnerable under the CRQC Shor's algorithm attack model.
-    basis: classification_mapping
-    scope:
-      usages:
-        - key-agreement
-      security_properties:
-        - key-establishment-secrecy
-      parameters:
-        field_modulus_length:
-          value: 1024
-          unit: bits
-        modp_group:
-          value: Oakley Group 2
-      attack_model: Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC).
-    evidence_ids:
-      - nist-ir8547-key-establishment
-    source_claim_ids:
+    reason: >-
+      Oakley Group 2 fixes a 1024-bit MODP prime, selecting the estimate from RFC 9142 §3.4 and SP
+      800-57 Table 2. {{comparison}}
+notes:
+  - scope:
+      entity: ffc-dh-modp-1024
+      property: key-establishment-secrecy
+    statement: Fixed 1024-bit MODP group defined in RFC 2409 §6.2 (Oakley Group 2) and referenced by SSH
+      diffie-hellman-group1-sha1 in RFC 4253 §8.1. Falls outside the SP 800-56A Rev. 3 approved safe-prime
+      groups (>= 2048 bits) modeled by ffc-dh-mqv-sp80056a.
+    facts:
+      - ffc-dh-modp-1024-definition
+      - ffc-dh-modp-1024-classical-strength
       - ffc-dh-modp-1024-crqc
-    rule_id: M-QV-001
-    methodology_version: 0.2.0
-    risk_level: quantum-vulnerable
-    rationale: Finite-field Diffie-Hellman is vulnerable to Shor's algorithm on a CRQC; classical R16-A weakness is tracked separately in its own scope.
-    review_status: reviewed
-    reviewed_at: '2026-12-09T05:13:33Z'
+synonyms:
+  - Oakley Group 2

@@ -1,0 +1,1140 @@
+{
+  "baseline": "c16ee07",
+  "moved_entities": {
+    "dsa-short-signature": "dsa-signature-fips186",
+    "ffc-dh-short-parameters": "ffc-dh-mqv-sp80056a",
+    "rsa-short-signature": "rsa-signatures",
+    "rsa-short-key-establishment": "rsa-key-establishment"
+  },
+  "decisions": {
+    "blowfish-sweet32-openvpn-r16-b": {
+      "targets": [
+        "blowfish-sweet32-openvpn-r16-b"
+      ]
+    },
+    "des-single-r16-a": {
+      "targets": [
+        "des-single-r16-a"
+      ]
+    },
+    "dsa-1024-160-r16-a": {
+      "targets": [
+        "dsa-1024-160-r16-a"
+      ]
+    },
+    "dsa-fips186-2-r16-a": {
+      "targets": [
+        "dsa-fips186-2-r16-a"
+      ]
+    },
+    "dsa-short-sig-r16-a": {
+      "targets": [
+        "dsa-short-sig-r16-a-modulus",
+        "dsa-short-sig-r16-a-subgroup"
+      ],
+      "reason": "The two numeric short-parameter alternatives are disjoint. FFC retains the separately sourced legacy FA branch."
+    },
+    "ecc-dh-mqv-qv": {
+      "targets": [
+        "ecc-dh-mqv-qv"
+      ]
+    },
+    "ecdh-p192-r16-a": {
+      "targets": [
+        "ecdh-p192-r16-a"
+      ],
+      "qualitative": {
+        "ecdh-p192-r16-a": {
+          "before": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the SP 800-56A Rev. 3 approved curve set modeled by ecc-dh-mqv-sp80056a."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (below 224 bits); falls outside the SP 800-56A Rev. 3 approved curve set modeled by ecc-dh-mqv-sp80056a."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The 192-bit base-point order and SP 800-56A curve-approval boundary are unchanged. Only the embedded project comparison moved out of the premise."
+        }
+      }
+    },
+    "ecdh-p192-qv": {
+      "targets": [
+        "ecdh-p192-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact.",
+      "qualitative": {
+        "ecdh-p192-r16-a": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (below 224 bits); falls outside the SP 800-56A Rev. 3 approved curve set modeled by ecc-dh-mqv-sp80056a."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The qualitative text describes an already fixed P-192 base-point order and its approval status. It adds no condition beyond the reviewed named curve and 192-bit order."
+        }
+      }
+    },
+    "ecdh-p224-qv": {
+      "targets": [
+        "ecdh-p224-qv"
+      ]
+    },
+    "ecdsa-p192-r16-a": {
+      "targets": [
+        "ecdsa-p192-r16-a"
+      ],
+      "qualitative": {
+        "ecdsa-p192-r16-a": {
+          "before": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (< 224 bits, strictly below the 112-bit threshold); falls outside the FIPS 186-5 approved ECDSA range (len(n) >= 224) modeled by ecdsa-signature-fips186."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (below 224 bits); falls outside the FIPS 186-5 approved ECDSA range (len(n) >= 224) modeled by ecdsa-signature-fips186."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The 192-bit base-point order and FIPS 186-5 curve-approval boundary are unchanged. Only the embedded project comparison moved out of the premise."
+        }
+      }
+    },
+    "ecdsa-p192-qv": {
+      "targets": [
+        "ecdsa-p192-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact.",
+      "qualitative": {
+        "ecdsa-p192-r16-a": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Measured by len(n) = 192 bits (below 224 bits); falls outside the FIPS 186-5 approved ECDSA range (len(n) >= 224) modeled by ecdsa-signature-fips186."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The qualitative text describes an already fixed P-192 base-point order and its approval status. It adds no condition beyond the reviewed named curve and 192-bit order."
+        }
+      }
+    },
+    "ecdsa-p224-qv": {
+      "targets": [
+        "ecdsa-p224-qv"
+      ]
+    },
+    "ecdsa-signature-qv": {
+      "targets": [
+        "ecdsa-signature-qv"
+      ]
+    },
+    "eddsa-signature-qv": {
+      "targets": [
+        "eddsa-signature-qv"
+      ]
+    },
+    "ffc-dh-1024-160-r16-a": {
+      "targets": [
+        "ffc-dh-1024-160-r16-a"
+      ]
+    },
+    "ffc-dh-1024-160-qv": {
+      "targets": [
+        "ffc-dh-1024-160-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact.",
+      "qualitative": {
+        "ffc-dh-1024-160-r16-a": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Applies to finite-field DH with L = 1024 bits and N = 160 bits; falls outside the SP 800-56A Rev. 3 approved sets modeled by ffc-dh-mqv-sp80056a."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old decision already fixed both lengths at 1024 and 160. The approval consequence follows from that pair and is not an additional observation."
+        }
+      }
+    },
+    "ffc-dh-2048-224-qv": {
+      "targets": [
+        "ffc-dh-2048-224-qv"
+      ]
+    },
+    "ffc-dh-modp-1024-r16-a": {
+      "targets": [
+        "ffc-dh-modp-1024-r16-a"
+      ]
+    },
+    "ffc-dh-modp-1024-qv": {
+      "targets": [
+        "ffc-dh-modp-1024-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact.",
+      "qualitative": {
+        "ffc-dh-modp-1024-r16-a": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Fixed 1024-bit MODP group (Oakley Group 2); falls outside SP 800-56A Rev. 3 approved safe-prime groups modeled by ffc-dh-mqv-sp80056a."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old decision already fixed Oakley Group 2 and its 1024-bit prime. The approval consequence follows from that group and does not add a deployment premise."
+        }
+      }
+    },
+    "ffc-dh-modp-2048-qv": {
+      "targets": [
+        "ffc-dh-modp-2048-qv"
+      ]
+    },
+    "ffc-dh-mqv-qv": {
+      "targets": [
+        "ffc-dh-mqv-qv"
+      ]
+    },
+    "ffc-dh-short-r16-a": {
+      "targets": [
+        "ffc-dh-short-r16-a-legacy-fa",
+        "ffc-dh-short-r16-a-modulus",
+        "ffc-dh-short-r16-a-subgroup"
+      ],
+      "reason": "The two numeric short-parameter alternatives are disjoint. FFC retains the separately sourced legacy FA branch.",
+      "qualitative": {
+        "ffc-dh-short-r16-a-legacy-fa": {
+          "before": {
+            "conditions": [
+              "Observed FFC DH parameters satisfy len(p) < 2048 bits or len(q) < 224 bits (covering SP 800-56A legacy FA and SP 800-131A Table 4 non-compliant short parameters); does not infer strength for arbitrary 2048-bit groups without knowing subgroup order or safe-prime group identity."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "SP 800-56A row in SP 800-131A Rev. 2 Table 4: legacy FA parameter set (len(p), len(q)) = (1024, 160)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old condition and the reviewed SP 800-131A source identify the legacy FA row and the non-compliant FIPS 186-type row. The target is one typed branch of those same rows. The FA pair is separated from the remaining short-modulus and short-subgroup alternatives."
+        },
+        "ffc-dh-short-r16-a-modulus": {
+          "before": {
+            "conditions": [
+              "Observed FFC DH parameters satisfy len(p) < 2048 bits or len(q) < 224 bits (covering SP 800-56A legacy FA and SP 800-131A Table 4 non-compliant short parameters); does not infer strength for arbitrary 2048-bit groups without knowing subgroup order or safe-prime group identity."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old condition and the reviewed SP 800-131A source identify the legacy FA row and the non-compliant FIPS 186-type row. The target is one typed branch of those same rows. The FA pair is separated from the remaining short-modulus and short-subgroup alternatives."
+        },
+        "ffc-dh-short-r16-a-subgroup": {
+          "before": {
+            "conditions": [
+              "Observed FFC DH parameters satisfy len(p) < 2048 bits or len(q) < 224 bits (covering SP 800-56A legacy FA and SP 800-131A Table 4 non-compliant short parameters); does not infer strength for arbitrary 2048-bit groups without knowing subgroup order or safe-prime group identity."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old condition and the reviewed SP 800-131A source identify the legacy FA row and the non-compliant FIPS 186-type row. The target is one typed branch of those same rows. The FA pair is separated from the remaining short-modulus and short-subgroup alternatives."
+        }
+      }
+    },
+    "ffc-dh-short-qv": {
+      "targets": [
+        "ffc-dh-short-r16-a-legacy-fa",
+        "ffc-dh-short-r16-a-modulus",
+        "ffc-dh-short-r16-a-subgroup"
+      ],
+      "reason": "The short-parameter branches are weak. The quantum fact remains available.",
+      "qualitative": {
+        "ffc-dh-short-r16-a-legacy-fa": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "SP 800-56A row in SP 800-131A Rev. 2 Table 4: legacy FA parameter set (len(p), len(q)) = (1024, 160)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The legacy entity defines short FFC DH via the FA and non-compliant rows in its cryptographic analysis. The quantum finding stays supported under CRQC. The scopes of those rows now have the documented weak verdict and concrete size branches."
+        },
+        "ffc-dh-short-r16-a-modulus": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The legacy entity defines short FFC DH via the FA and non-compliant rows in its cryptographic analysis. The quantum finding stays supported under CRQC. The scopes of those rows now have the documented weak verdict and concrete size branches."
+        },
+        "ffc-dh-short-r16-a-subgroup": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "Non-compliant FFC DH/MQV row in SP 800-131A Rev. 2 Table 4: len(p) < 2048 bits or len(q) < 224 bits (distinct from SP 800-56A compliant safe-prime groups and FB/FC sets)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The legacy entity defines short FFC DH via the FA and non-compliant rows in its cryptographic analysis. The quantum finding stays supported under CRQC. The scopes of those rows now have the documented weak verdict and concrete size branches."
+        }
+      }
+    },
+    "lms-hss-qs-cat3": {
+      "targets": [
+        "lms-hss-qs-cat3"
+      ],
+      "qualitative": {
+        "lms-hss-qs-cat3": {
+          "before": {
+            "conditions": [
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256/192 or SHAKE256/192."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies to LMS and HSS as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+              "Key and signature generation follow SP 800-208 hardware-module requirements.",
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each HSS subtree root only once.",
+              "The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function.",
+              "Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256/192 or SHAKE256/192."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old premise already requires an approved SP 800-208 category 3 variant, persistent one-time signing state, and compliant generation hardware. The added phrases cite the same hash rows and restate the existing conformance and state requirements."
+        }
+      }
+    },
+    "lms-hss-qs-cat5": {
+      "targets": [
+        "lms-hss-qs-cat5"
+      ],
+      "qualitative": {
+        "lms-hss-qs-cat5": {
+          "before": {
+            "conditions": [
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SHAKE256/256 in SP 800-208 §4.3 naming)."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies to LMS and HSS as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+              "Key and signature generation follow SP 800-208 hardware-module requirements.",
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "Limited to the LMS/HSS [SP800208] Table 3 rows labeled With SHA-256 and With SHAKE256.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (q in LMS) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in HSS each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "SP 800-208 §4.3 (Tables 5 and 6) names the corresponding 256-bit SHAKE parameter sets SHAKE256/256; IR 8547 Table 3 wording \"With SHAKE256\" is preserved as printed.",
+              "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each HSS subtree root only once.",
+              "The concrete LMS or HSS parameter set must be one approved by SP 800-208 for that hash function.",
+              "Uses an approved SP 800-208 LMS or HSS parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SHAKE256/256 in SP 800-208 §4.3 naming)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old premise already names the approved SP 800-208 category 5 variants, persistent one-time signing state and compliant generation hardware. The added phrases repeat those requirements and the SHAKE256/256 source alias."
+        }
+      }
+    },
+    "md5-signature-r16-a": {
+      "targets": [
+        "md5-signature-r16-a"
+      ]
+    },
+    "md5-x509-signature-r16-b": {
+      "targets": [
+        "md5-x509-signature-r16-b-x509-certificate-signature-collision-resistance",
+        "md5-x509-signature-r16-b-x509-certificate-signature-certificate-signature-unforgeability"
+      ]
+    },
+    "ml-dsa-44-qs": {
+      "targets": [
+        "ml-dsa-44-qs"
+      ]
+    },
+    "ml-dsa-65-qs": {
+      "targets": [
+        "ml-dsa-65-qs"
+      ]
+    },
+    "ml-dsa-87-qs": {
+      "targets": [
+        "ml-dsa-87-qs"
+      ]
+    },
+    "ml-kem-1024-qs": {
+      "targets": [
+        "ml-kem-1024-qs"
+      ]
+    },
+    "ml-kem-512-qs": {
+      "targets": [
+        "ml-kem-512-qs"
+      ]
+    },
+    "ml-kem-768-qs": {
+      "targets": [
+        "ml-kem-768-qs"
+      ]
+    },
+    "rc4-nomore-https-tls-r16-b": {
+      "targets": [
+        "rc4-nomore-https-tls-r16-b"
+      ]
+    },
+    "rc4-nomore-wpa-tkip-r16-b": {
+      "targets": [
+        "rc4-nomore-wpa-tkip-r16-b-wpa-tkip-confidentiality",
+        "rc4-nomore-wpa-tkip-r16-b-wpa-tkip-message-integrity"
+      ]
+    },
+    "rsa-1024-ke-r16-a": {
+      "targets": [
+        "rsa-1024-key-establishment-strength"
+      ],
+      "reason": "The fixed 1024-bit modulus now expresses the decision boundary. The separately sourced SP 800-56B approval boundary and limitation remain available in the policy fact and notes.",
+      "qualitative": {
+        "rsa-1024-key-establishment-strength": {
+          "before": {
+            "conditions": [
+              "Applies to RSA key establishment with an observed 1024-bit modulus; falls outside the SP 800-56B Rev. 2 approved range (len(n) >= 2048 bits) modeled by rsa-key-establishment-sp80056b."
+            ]
+          },
+          "after": {
+            "conditions": []
+          },
+          "disposition": "equivalent",
+          "reason": "The exact 1024-bit observation expresses the original premise. Its exclusion from SP 800-56B follows from the 2048-bit approval boundary and remains a separate sourced stance."
+        }
+      }
+    },
+    "rsa-1024-ke-qv": {
+      "targets": [
+        "rsa-1024-key-establishment-strength"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact."
+    },
+    "rsa-1024-sig-r16-a": {
+      "targets": [
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "The reviewed short signature verdict projects through the fixed 1024-bit configuration; the exact size estimate remains an independent source fact.",
+      "qualitative": {
+        "rsa-short-sig-r16-a@rsa-1024-signature-rsa-binding": {
+          "before": {
+            "conditions": [
+              "Applies to RSA digital signatures with an observed 1024-bit modulus (including 1024-bit SSH host RSA keys); falls outside the current FIPS 186-5 approved range (nlen >= 2048 bits) modeled by rsa-signature-fips186."
+            ]
+          },
+          "after": {
+            "conditions": []
+          },
+          "disposition": "equivalent",
+          "reason": "The 1024-bit fixed binding expresses the original modulus premise. The SSH host-key example did not restrict protocol. The FIPS 186-5 exclusion follows from the 2048-bit approval minimum."
+        }
+      }
+    },
+    "rsa-1024-sig-qv": {
+      "targets": [
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact."
+    },
+    "rsa-2048-sig-qv": {
+      "targets": [
+        "rsa-2048-signature-authenticity"
+      ],
+      "reason": "The exact family case, through the fixed configuration, retains the CRQC verdict."
+    },
+    "rsa-ke-qv": {
+      "targets": [
+        "rsa-ke-qv-key-establishment-key-establishment-secrecy",
+        "rsa-ke-qv-key-agreement-key-establishment-secrecy",
+        "rsa-ke-qv-key-transport-key-establishment-secrecy"
+      ]
+    },
+    "rsa-short-ke-r16-a": {
+      "targets": [
+        "rsa-sub2048-key-establishment-strength"
+      ],
+      "reason": "The observed modulus predicate is now typed. The SP 800-56B approval boundary remains a separate policy fact and the risk stays scoped to short RSA key establishment.",
+      "qualitative": {
+        "rsa-sub2048-key-establishment-strength": {
+          "before": {
+            "conditions": [
+              "Observed RSA modulus length satisfies len(n) < 2048 bits; falls outside SP 800-56B Rev. 2 (len(n) >= 2048 bits) modeled by rsa-key-establishment-sp80056b."
+            ]
+          },
+          "after": {
+            "conditions": []
+          },
+          "disposition": "equivalent",
+          "reason": "The less-than-2048 modulus predicate expresses the old observed length condition. The exclusion from SP 800-56B follows from the same approval boundary."
+        }
+      }
+    },
+    "rsa-short-ke-qv": {
+      "targets": [
+        "rsa-sub2048-key-establishment-strength"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact."
+    },
+    "rsa-short-sig-r16-a": {
+      "targets": [
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "The observed modulus predicate is now typed on the family case. The source-backed historical verification policy remains separate.",
+      "qualitative": {
+        "rsa-short-sig-r16-a": {
+          "before": {
+            "conditions": [
+              "Falls outside the current FIPS 186-5 approved range (nlen >= 2048 bits) modeled by rsa-signature-fips186.",
+              "Observed RSA modulus length satisfies len(n) < 2048 bits (excluding len(n) >= 2048 bits, where k = 2048 provides 112 bits)."
+            ]
+          },
+          "after": {
+            "conditions": []
+          },
+          "disposition": "equivalent",
+          "reason": "The less-than-2048 predicate expresses the old modulus range. The 2048-bit rating and exclusion from FIPS 186-5 are explanatory consequences of that range and remain source facts."
+        }
+      }
+    },
+    "rsa-short-sig-qv": {
+      "targets": [
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "Weak takes precedence throughout the short or fixed case. The scoped quantum observation stays as a fact."
+    },
+    "rsa-signature-qv": {
+      "targets": [
+        "rsa-2048-signature-authenticity",
+        "rsa-long-signature-authenticity"
+      ],
+      "reason": "The reviewed RSA signature specialization exposes the disjoint family cases. A short-key weak decision preempts the old quantum verdict; the source quantum finding is retained.",
+      "qualitative": {
+        "rsa-2048-signature-authenticity@rsa-signature-fips186-rsa-binding": {
+          "before": {
+            "conditions": [
+              "Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "The RSA signing operation uses parameters covered by FIPS 186."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The source and the FIPS binding describe the same FIPS 186 RSA signature cases under CRQC. The target is one of the two typed modulus branches."
+        },
+        "rsa-long-signature-authenticity@rsa-signature-fips186-rsa-binding": {
+          "before": {
+            "conditions": [
+              "Applies to RSA signatures as adopted by FIPS 186 and discussed in NIST IR 8547 §2.1.1."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "The RSA signing operation uses parameters covered by FIPS 186."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The source and the FIPS binding describe the same FIPS 186 RSA signature cases under CRQC. The target is one of the two typed modulus branches."
+        }
+      }
+    },
+    "rsassa-pkcs1-v1-5-qv": {
+      "targets": [
+        "rsa-2048-signature-authenticity",
+        "rsa-long-signature-authenticity",
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "The reviewed RSA signature specialization exposes the disjoint family cases. A short-key weak decision preempts the old quantum verdict; the source quantum finding is retained."
+    },
+    "rsassa-pss-qv": {
+      "targets": [
+        "rsa-2048-signature-authenticity",
+        "rsa-long-signature-authenticity",
+        "rsa-short-sig-r16-a"
+      ],
+      "reason": "The reviewed RSA signature specialization exposes the disjoint family cases. A short-key weak decision preempts the old quantum verdict; the source quantum finding is retained."
+    },
+    "sha1-signature-r16-a": {
+      "targets": [
+        "sha1-signature-r16-a"
+      ]
+    },
+    "slh-dsa-sha2-128f-qs": {
+      "targets": [
+        "slh-dsa-sha2-128f-qs"
+      ]
+    },
+    "slh-dsa-sha2-128s-qs": {
+      "targets": [
+        "slh-dsa-sha2-128s-qs"
+      ]
+    },
+    "slh-dsa-sha2-192f-qs": {
+      "targets": [
+        "slh-dsa-sha2-192f-qs"
+      ]
+    },
+    "slh-dsa-sha2-192s-qs": {
+      "targets": [
+        "slh-dsa-sha2-192s-qs"
+      ]
+    },
+    "slh-dsa-sha2-256f-qs": {
+      "targets": [
+        "slh-dsa-sha2-256f-qs"
+      ]
+    },
+    "slh-dsa-sha2-256s-qs": {
+      "targets": [
+        "slh-dsa-sha2-256s-qs"
+      ]
+    },
+    "slh-dsa-shake-128f-qs": {
+      "targets": [
+        "slh-dsa-shake-128f-qs"
+      ]
+    },
+    "slh-dsa-shake-128s-qs": {
+      "targets": [
+        "slh-dsa-shake-128s-qs"
+      ]
+    },
+    "slh-dsa-shake-192f-qs": {
+      "targets": [
+        "slh-dsa-shake-192f-qs"
+      ]
+    },
+    "slh-dsa-shake-192s-qs": {
+      "targets": [
+        "slh-dsa-shake-192s-qs"
+      ]
+    },
+    "slh-dsa-shake-256f-qs": {
+      "targets": [
+        "slh-dsa-shake-256f-qs"
+      ]
+    },
+    "slh-dsa-shake-256s-qs": {
+      "targets": [
+        "slh-dsa-shake-256s-qs"
+      ]
+    },
+    "ssh-kex-gex-sha1-method-r16-a": {
+      "targets": [
+        "ssh-kex-gex-sha1-method-r16-a"
+      ]
+    },
+    "ssh-kex-gex-sha1-method-qv": {
+      "targets": [
+        "ssh-kex-gex-sha1-method-qv"
+      ],
+      "qualitative": {
+        "ssh-kex-gex-sha1-method-qv": {
+          "before": {
+            "conditions": [
+              "Conditional on the CRQC attack model; applies to the RFC 4419 §3 finite-field DH mechanism without inferring negotiated modulus size len(p) or SP 800-56A conformance."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies to the finite-field Diffie-Hellman key-exchange mechanism defined in RFC 4419 §3 regardless of negotiated modulus size len(p), without asserting SP 800-56A conformance or MQV applicability.",
+              "Conditional on the CRQC attack model; applies to the RFC 4419 §3 finite-field DH mechanism without inferring negotiated modulus size len(p) or SP 800-56A conformance."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "Both phrasings scope the decision to the finite-field mechanism of RFC 4419 §3. Neither phrase supplies an observed modulus or claims SP 800-56A or MQV conformance."
+        }
+      }
+    },
+    "ssh-kex-group14-sha1-method-r16-a": {
+      "targets": [
+        "ssh-kex-group14-sha1-method-r16-a"
+      ],
+      "qualitative": {
+        "ssh-kex-group14-sha1-method-r16-a": {
+          "before": {
+            "conditions": [
+              "Combined method assessment: weakness (~80 bits < 112 bits) arises from pairing with SHA-1 per RFC 9142 §1.2.2, not from a short DH group; Group 14 alone and Group 14 with SHA2-256 provide ~112 bits and are outside R16-A."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "The combined method has approximately 80 bits of strength because of the SHA-1 pairing (RFC 9142 §1.2.2). Group 14 is a 2048-bit DH group; Group 14 alone and Group 14 with SHA2-256 provide ~112 bits."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "Both phrasings cover the fixed Group 14 plus SHA-1 construction. The ratings for Group 14 alone and SHA2-256 describe separate constructions, and their project comparison is no longer part of this premise."
+        }
+      }
+    },
+    "ssh-kex-group14-sha1-method-qv": {
+      "targets": [
+        "ssh-kex-group14-sha1-method-r16-a"
+      ],
+      "reason": "The complete method is weak for the same property. Its independent quantum finding remains available.",
+      "qualitative": {
+        "ssh-kex-group14-sha1-method-r16-a": {
+          "before": {
+            "conditions": []
+          },
+          "after": {
+            "conditions": [
+              "The combined method has approximately 80 bits of strength because of the SHA-1 pairing (RFC 9142 §1.2.2). Group 14 is a 2048-bit DH group; Group 14 alone and Group 14 with SHA2-256 provide ~112 bits."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The fixed group and hash already identify Group 14 plus SHA-1. Statements about the comparative work factor explain the weak verdict and do not require an additional deployment observation."
+        }
+      }
+    },
+    "ssl20-drown-r16-b": {
+      "targets": [
+        "ssl20-drown-r16-b"
+      ]
+    },
+    "ssl20-handshake-integrity-r16-c": {
+      "targets": [
+        "ssl20-handshake-integrity-r16-c"
+      ]
+    },
+    "ssl30-poodle-r16-b": {
+      "targets": [
+        "ssl30-poodle-r16-b"
+      ]
+    },
+    "tdea-2key-r16-a": {
+      "targets": [
+        "tdea-2key-r16-a"
+      ]
+    },
+    "tdea-3des-2tdea-r16-a": {
+      "targets": [
+        "tdea-3des-2tdea-r16-a"
+      ]
+    },
+    "tdea-3des-sweet32-https-tls-r16-b": {
+      "targets": [
+        "tdea-3des-sweet32-https-tls-r16-b"
+      ]
+    },
+    "tdea-3key-sweet32-https-tls-r16-b": {
+      "targets": [
+        "tdea-3key-sweet32-https-tls-r16-b"
+      ]
+    },
+    "tls10-handshake-integrity-r16-a": {
+      "targets": [
+        "tls10-handshake-integrity-r16-a"
+      ]
+    },
+    "tls11-handshake-integrity-r16-a": {
+      "targets": [
+        "tls11-handshake-integrity-r16-a"
+      ]
+    },
+    "tls-dh-anon-r16-c": {
+      "targets": [
+        "tls-dh-anon-r16-c"
+      ]
+    },
+    "tls-dhe-export-r16-a": {
+      "targets": [
+        "tls-dhe-export-r16-a"
+      ],
+      "qualitative": {
+        "tls-dhe-export-r16-a": {
+          "before": {
+            "conditions": [
+              "An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).",
+              "Does not apply to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "An RFC 2246 Appendix C DHE_EXPORT cipher suite (DHE_RSA_EXPORT or DHE_DSS_EXPORT) is actually negotiated for the connection (family-wide 512-bit DH prime modulus L cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).",
+              "Does not apply to non-export TLS_DHE_* cipher suites using >= 2048-bit DH groups.",
+              "NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for FFC (DH) with public modulus size L and private exponent/subgroup size N."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old scope already requires RFC 2246 DHE_EXPORT key agreement at the specified modulus limit. The added phrase identifies the applicable comparison table, not a new condition on the negotiation."
+        }
+      }
+    },
+    "tls-dhe-export-logjam-r16-b": {
+      "targets": [
+        "tls-dhe-export-logjam-r16-b-tls-dhe-export-downgrade-key-agreement-confidentiality",
+        "tls-dhe-export-logjam-r16-b-tls-dhe-export-downgrade-handshake-integrity"
+      ]
+    },
+    "tls-null-encryption-r16-c": {
+      "targets": [
+        "tls-null-encryption-r16-c"
+      ]
+    },
+    "tls-rsa-export-r16-a": {
+      "targets": [
+        "tls-rsa-export-r16-a"
+      ],
+      "qualitative": {
+        "tls-rsa-export-r16-a": {
+          "before": {
+            "conditions": [
+              "An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).",
+              "Does not apply to non-export TLS_RSA_* cipher suites with >= 2048-bit RSA keys."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "An RFC 2246 Appendix C RSA_EXPORT cipher suite is actually negotiated for the connection (family-wide 512-bit RSA encryption modulus cap; distinct from server certificate signing key length and from 40-bit record-layer symmetric cipher key length).",
+              "Does not apply to non-export TLS_RSA_* cipher suites with >= 2048-bit RSA keys.",
+              "NIST SP 800-57 Part 1 Rev. 5 Table 2 comparable classical security strength entries for IFC (RSA)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old scope already requires RFC 2246 RSA_EXPORT key transport at the specified modulus limit. The added phrase identifies the applicable comparison table, not a new condition on the negotiation."
+        }
+      }
+    },
+    "tls-rsa-export-freak-r16-b": {
+      "targets": [
+        "tls-rsa-export-freak-r16-b-tls-rsa-export-downgrade-server-authentication",
+        "tls-rsa-export-freak-r16-b-tls-rsa-export-downgrade-key-transport-confidentiality"
+      ]
+    },
+    "tls-rsa-kt-robot-r16-b": {
+      "targets": [
+        "tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-key-transport-confidentiality",
+        "tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-rsa-private-key-signing-oracle"
+      ]
+    },
+    "xmss-xmssmt-qs-cat3": {
+      "targets": [
+        "xmss-xmssmt-qs-cat3"
+      ],
+      "qualitative": {
+        "xmss-xmssmt-qs-cat3": {
+          "before": {
+            "conditions": [
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (idx in XMSS, idx_sig in XMSSMT) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in XMSSMT each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Uses an approved SP 800-208 XMSS or XMSSMT parameter set with SHA-256/192 or SHAKE256/192."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies to XMSS and XMSSMT as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+              "Key and signature generation follow SP 800-208 hardware-module requirements.",
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "Limited to the XMSS/XMSSMT [SP800208] Table 3 rows labeled With SHA-256/192 and With SHAKE256/192.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (idx in XMSS, idx_sig in XMSSMT) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in XMSSMT each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each XMSSMT subtree root only once.",
+              "The concrete XMSS or XMSSMT parameter set must be one approved by SP 800-208 for that hash function.",
+              "Uses an approved SP 800-208 XMSS or XMSSMT parameter set with SHA-256/192 or SHAKE256/192."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old premise already requires the approved SP 800-208 category 3 variant, persistent one-time signing state and compliant generation hardware. The added phrases cite the same source rows and restate those conditions."
+        }
+      }
+    },
+    "xmss-xmssmt-qs-cat5": {
+      "targets": [
+        "xmss-xmssmt-qs-cat5"
+      ],
+      "qualitative": {
+        "xmss-xmssmt-qs-cat5": {
+          "before": {
+            "conditions": [
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (idx in XMSS, idx_sig in XMSSMT) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in XMSSMT each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "Uses an approved SP 800-208 XMSS or XMSSMT parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SHAKE256/256 in SP 800-208 §5.3 naming)."
+            ]
+          },
+          "after": {
+            "conditions": [
+              "Applies to XMSS and XMSSMT as specified under SP 800-208 and listed among post-quantum signatures in IR 8547 Table 3.",
+              "Key and signature generation follow SP 800-208 hardware-module requirements.",
+              "Key generation and signature generation are performed in hardware cryptographic modules meeting SP 800-208 §8.1, including no export of private keying material.",
+              "Limited to the XMSS/XMSSMT [SP800208] Table 3 rows labeled With SHA-256 and With SHAKE256.",
+              "No individual OTS private key is used to sign more than one message; the leaf index (idx in XMSS, idx_sig in XMSSMT) is incremented and stored in nonvolatile storage before exporting a signature or accepting another signing request, and in XMSSMT each subtree root is signed only once (SP 800-208 §8.1 and footnote 9).",
+              "SP 800-208 §5.3 (Tables 14 and 15) names the corresponding 256-bit SHAKE parameter sets SHAKE256/256; IR 8547 Table 3 wording \"With SHAKE256\" is preserved as printed.",
+              "Security depends on preventing reuse of any individual OTS private key, storing incremented leaf indices in nonvolatile storage, and signing each XMSSMT subtree root only once.",
+              "The concrete XMSS or XMSSMT parameter set must be one approved by SP 800-208 for that hash function.",
+              "Uses an approved SP 800-208 XMSS or XMSSMT parameter set with SHA-256 or SHAKE256 as listed in IR 8547 Table 3 (SHAKE256/256 in SP 800-208 §5.3 naming)."
+            ]
+          },
+          "disposition": "equivalent",
+          "reason": "The old premise already requires the approved SP 800-208 category 5 variants, persistent one-time signing state and compliant generation hardware. The added phrases repeat the conditions and the SHAKE256/256 source alias."
+        }
+      }
+    }
+  },
+  "fact_wording": {
+    "tdea-3des-3tdea-strength-112": {
+      "statement": "NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply to different constructions.",
+      "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+    },
+    "tdea-3key-strength-112": {
+      "statement": "NIST SP 800-57 Part 1 Rev. 5 (§5.6.1.1, Table 2) lists three-key TDEA (3TDEA) as providing an estimated maximum classical security strength of 112 bits. The single-DES and two-key TDEA ratings apply to different constructions.",
+      "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+    },
+    "des-single-classical-key-strength": {
+      "statement": "Under NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1, a symmetric-key algorithm with an X-bit key and no shortcut attacks provides an estimated maximum classical security strength of X bits (average exhaustive search work 2^(X-1) encryptions), and §5.6.1 states that 80 bits of security strength is no longer considered adequate. With 56 effective key bits per FIPS PUB 46-3, single DES provides at most 56 bits of classical security strength against exhaustive key search.",
+      "reason": "Retain the source strength estimate without fixing the deciding project threshold in source text."
+    },
+    "ecdsa-signature-order-threshold": {
+      "statement": "NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (f = 160-223 vs f = 224-255) and NIST SP 800-131A Rev. 2 §3 Table 2 (len(n) < 224 vs len(n) >= 224) tie the institutional 112-bit strength boundary for ECDSA to the base-point order. Applying these estimates requires knowing the base-point order bit length len(n).",
+      "reason": "Retain the cited institutional strength boundary and the input needed to read the source estimate."
+    },
+    "rsa-signature-modulus-threshold": {
+      "statement": "NIST SP 800-57 Part 1 Rev. 5 §5.6.1.1 Table 2 (k = 1024 vs k = 2048) and NIST SP 800-131A Rev. 2 §3 Table 2 (len(n) < 2048 vs len(n) >= 2048) tie the institutional 112-bit strength boundary for RSA to the modulus. Applying these estimates requires knowing the actual modulus bit length len(n).",
+      "reason": "Retain the cited institutional strength boundary and the input needed to read the source estimate."
+    }
+  },
+  "note_wording": {
+    "des-single": [
+      {
+        "before": "Quantum security strength of single DES is not separately classified here because single DES is already classically weak under R16-A (at most 56-bit effective key strength).",
+        "after": "The reviewed evidence estimates at most 56 bits of classical strength for single DES. The record has no independent quantum-strength estimate.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      },
+      {
+        "before": "Triple DES (TDEA) is tracked in a separate entity (tdea-3des) and must not inherit single DES's R16-A classification.",
+        "after": "Triple DES (TDEA) is tracked in a separate entity (tdea-3des). Its keying options have their own classical strength estimates.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "dsa-2048-224-signature": [
+      {
+        "before": "Excluded from R16-A because L = 2048, N = 224 provides 112 bits of classical security strength.",
+        "after": "The L = 2048, N = 224 parameter set is rated at 112 bits of classical security strength.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      },
+      {
+        "before": "Exactly 112 bits of classical security strength excludes R16-A (< 112 bits), while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks. FIPS 186-5 §4 no longer approves DSA for new signature generation, which is a policy status rather than an R16-A classical weakness.",
+        "after": "The cited table estimates 112 bits of classical security strength and does not establish the absence of classical attacks. FIPS 186-5 §4 removes approval for new DSA signatures.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "dsa-signature-fips186": [
+      {
+        "before": "Unknown DSA parameter lengths (L, N) do not trigger R16-A; evaluate fixed parameter configurations such as dsa-1024-160-signature (weak) or dsa-2048-224-signature (112-bit boundary, not R16-A).",
+        "after": "DSA strength depends on the observed parameter lengths (L, N). The fixed configurations dsa-1024-160-signature and dsa-2048-224-signature record the corresponding estimates.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ecdh-p224": [
+      {
+        "before": "NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security strength of 112 bits; exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.",
+        "after": "NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security strength of 112 bits. The cited strength table estimates work factor and does not establish the absence of classical attacks.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ecdsa-p224": [
+      {
+        "before": "NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security strength of 112 bits; exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.",
+        "after": "NIST SP 800-57 Part 1 Rev. 5 Table 2 assigns f = len(n) in 224-255 bits a classical security strength of 112 bits. The cited strength table estimates work factor and does not establish the absence of classical attacks.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ffc-dh-2048-224": [
+      {
+        "before": "NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for FFC (L = 2048, N = 224); exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.",
+        "after": "NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for FFC (L = 2048, N = 224). The cited strength table estimates work factor and does not establish the absence of classical attacks.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ffc-dh-modp-2048": [
+      {
+        "before": "Fixed 2048-bit MODP Group 14 (RFC 3526 §3) provides approximately 112 bits of classical security strength on its own per RFC 9142 §1.2.2 Table 4 and NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 2048); exactly 112 bits excludes R16-A for the group itself, while classical_status remains unknown because the cited strength tables do not independently assess absence of known classical attacks.",
+        "after": "Fixed 2048-bit MODP Group 14 (RFC 3526 §3) provides approximately 112 bits of classical security strength on its own per RFC 9142 §1.2.2 Table 4 and NIST SP 800-57 Part 1 Rev. 5 Table 2 (L = 2048). The cited strength tables estimate work factor and do not establish the absence of classical attacks.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "rsa-2048-signature": [
+      {
+        "before": "NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for RSA with k = 2048 bits; exactly 112 bits excludes R16-A, while classical_status remains unknown because the cited strength table does not independently assess absence of known classical attacks.",
+        "after": "NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits of classical security strength for RSA with k = 2048 bits. The cited strength table estimates work factor and does not establish the absence of classical attacks.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ssh-dh-group1-sha1": [
+      {
+        "before": "The linked target ffc-dh-modp-1024 carries the R16-A weak assessment for the fixed 1024-bit MODP group; IANA/RFC implementation guidance is tracked separately from classical security strength.",
+        "after": "The linked target ffc-dh-modp-1024 records the strength and current decisions for the fixed 1024-bit MODP group; IANA/RFC implementation guidance is tracked separately from classical security strength.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ssh-dh-group14-sha1": [
+      {
+        "before": "Three distinct scopes are preserved: (1) this identifier record carries IANA/RFC MAY implementation guidance; (2) linked ffc-dh-modp-2048 records that MODP Group 14 is 2048 bits (~112 bits, outside R16-A); (3) linked ssh-kex-group14-sha1-method carries R16-A weak (~80 bits) for the complete Group 14 + SHA-1 pairing per RFC 9142 §1.2.2.",
+        "after": "Three distinct scopes are preserved: (1) this identifier record carries IANA/RFC MAY implementation guidance; (2) linked ffc-dh-modp-2048 records that MODP Group 14 is 2048 bits (~112 bits); (3) linked ssh-kex-group14-sha1-method records approximately 80 bits for the complete Group 14 + SHA-1 pairing per RFC 9142 §1.2.2.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ssh-dss": [
+      {
+        "before": "The linked target dsa-fips186-2-signature carries the R16-A weak assessment for the FIPS 186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.",
+        "after": "The linked target dsa-fips186-2-signature records the strength and current decisions for the FIPS 186-2 DSA parameter domain (512 <= L <= 1024, N = 160); SHA-1 signature-hash collision weakness is tracked separately on sha1-signature-hash.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "ssh-kex-group14-sha1-method": [
+      {
+        "before": "Do not attribute this method-level R16-A weakness to a short DH group; ffc-dh-modp-2048 separately records that MODP Group 14 is 2048 bits (~112 bits) and outside R16-A, and pairing Group 14 with SHA2-256 yields ~112 bits per RFC 9142 §1.2.2.",
+        "after": "The combined strength rating reflects the hash used with Group 14; ffc-dh-modp-2048 separately records that MODP Group 14 is 2048 bits (~112 bits), and pairing Group 14 with SHA2-256 yields ~112 bits per RFC 9142 §1.2.2.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      }
+    ],
+    "tdea-3des": [
+      {
+        "before": "Use the configuration entities tdea-2key (2TDEA) and tdea-3key (3TDEA) when the keying option is known so that 2TDEA's R16-A classification is separated from 3TDEA's 112-bit classical key strength.",
+        "after": "Use the configuration entities tdea-2key (2TDEA) and tdea-3key (3TDEA) when the keying option is known to distinguish the at-most-80-bit 2TDEA estimate from the 112-bit 3TDEA estimate.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      },
+      {
+        "before": "Confirm whether 2TDEA (<= 80 bits, R16-A; queryable directly as tdea-2key / 2TDEA) or 3TDEA (112 bits, outside R16-A; queryable directly as tdea-3key / 3TDEA) is used; 3DES must not inherit single DES's R16-A classification. Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker plaintext/traffic model before applying Sweet32 (R16-B); low-volume uses (such as PIN or card-key wrapping) do not satisfy Sweet32 conditions.",
+        "after": "Confirm whether 2TDEA (at most 80 bits; queryable directly as tdea-2key / 2TDEA) or 3TDEA (112 bits; queryable directly as tdea-3key / 3TDEA) is used. Single DES has a separate strength estimate. Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker plaintext/traffic model before applying Sweet32; low-volume uses (such as PIN or card-key wrapping) do not satisfy Sweet32 conditions.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "Applies only to confirmed two-key TDEA (2TDEA); three-key TDEA (3TDEA) is rated at 112 bits in SP 800-57 Table 2 and does not satisfy R16-A.",
+        "after": "Applies only to confirmed two-key TDEA (2TDEA); three-key TDEA (3TDEA) is rated at 112 bits in SP 800-57 Table 2.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      },
+      {
+        "before": "Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or IPsec deployment (including cipher mode, rekeying enforcement, and per-key data volume) is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked separately and not marked weak here.",
+        "after": "Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or IPsec deployment (including cipher mode, rekeying enforcement, and per-key data volume) is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked separately.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tdea-3key": [
+      {
+        "before": "3TDEA's 112-bit classical security strength in NIST SP 800-57 Part 1 Rev. 5 Table 2 does not satisfy R16-A (< 112 bits); only confirmed 2TDEA (tdea-2key, <= 80 bits) satisfies R16-A.",
+        "after": "NIST SP 800-57 Part 1 Rev. 5 Table 2 estimates 112 bits for three-key TDEA and at most 80 bits for confirmed two-key TDEA.",
+        "reason": "Separate the original source estimate or scope from the project comparison, which is computed against the criterion in the publication."
+      },
+      {
+        "before": "Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker plaintext/traffic model before applying Sweet32 (R16-B); low-volume uses do not satisfy Sweet32 conditions.",
+        "after": "Confirm protocol usage, cipher mode (e.g., CBC), per-key data volume / rekeying limit, and attacker plaintext/traffic model before applying Sweet32; low-volume uses do not satisfy Sweet32 conditions.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked separately and not marked weak here.",
+        "after": "Primary empirical evidence demonstrating practical Sweet32 exploitation in the specific SSH or IPsec deployment is absent; extrapolating HTTPS/TLS Sweet32 results to SSH or IPsec is tracked separately.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "blowfish": [
+      {
+        "before": "Blowfish supports variable key lengths from 32 to 448 bits; classical key-length strength under R16-A cannot be assessed without an observed key length.",
+        "after": "Blowfish supports variable key lengths from 32 to 448 bits; classical key-length strength cannot be assessed without an observed key length.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "Confirm key length (32-448 bits), cipher mode, protocol usage, per-key data volume / rekeying limit, and attacker plaintext/traffic model before assigning R16-A or R16-B; low-volume or frequently rekeyed deployments do not satisfy Sweet32 conditions.",
+        "after": "Confirm key length (32-448 bits), cipher mode, protocol usage, per-key data volume / rekeying limit, and attacker plaintext/traffic model to assess key-length strength and applicability of the Sweet32 evidence; low-volume or frequently rekeyed deployments do not satisfy Sweet32 conditions.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "Primary empirical evidence demonstrating practical Sweet32 exploitation of Blowfish in the specific SSH or IPsec deployment (including cipher mode, rekeying enforcement, and per-key data volume) is absent; extrapolating OpenVPN Sweet32 results to SSH or IPsec is tracked separately and not marked weak here.",
+        "after": "Primary empirical evidence demonstrating practical Sweet32 exploitation of Blowfish in the specific SSH or IPsec deployment (including cipher mode, rekeying enforcement, and per-key data volume) is absent; applying OpenVPN Sweet32 results to SSH or IPsec requires deployment-specific evidence.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "hmac-md5": [
+      {
+        "before": "HMAC-MD5 is modeled separately from MD5 digital signatures so that R16-A/R16-B collision-resistance classifications for md5 are never inherited by HMAC-MD5.",
+        "after": "MD5 collision evidence for digital signatures does not establish a result for HMAC-MD5 message authentication.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "No R16-A or R16-B weak mapping applies to HMAC-MD5 MAC unforgeability based on RFC 6151 §2.3 (which reports no practical MAC vulnerability); a separate authoritative classical/quantum strength assessment (including key length and tag truncation) is needed before assigning a non-weak security rating.",
+        "after": "RFC 6151 §2.3 reports no practical MAC vulnerability. Resolving MAC unforgeability requires a dedicated classical and quantum strength assessment that accounts for key length and tag truncation.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "rc4": [
+      {
+        "before": "Classical key-length strength under R16-A (for example, 40-bit export RC4 versus 128-bit RC4) depends on the negotiated key length and is not asserted here without observed key-length parameters.",
+        "after": "Classical key-length strength (for example, 40-bit export RC4 versus 128-bit RC4) depends on the negotiated key length and is not asserted here without observed key-length parameters.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      },
+      {
+        "before": "Confirm actual protocol usage, whether RC4 is negotiated on active sessions (rather than merely compiled or supported), key-length/stream-discard configuration, and whether repeated target plaintext and sufficient ciphertext capture conditions exist before assigning R16-B.",
+        "after": "Confirm actual protocol usage, whether RC4 is negotiated on active sessions (rather than merely compiled or supported), key-length/stream-discard configuration, and whether repeated target plaintext and sufficient ciphertext capture conditions exist to assess whether the published attack applies.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tls-dh-anon-with-aes-128-cbc-sha256": [
+      {
+        "before": "Record encryption (AES-128-CBC) is present against purely passive eavesdroppers; the linked R16-C weakness on tls-dh-anon-key-exchange applies specifically to missing peer authentication under active MitM.",
+        "after": "Record encryption (AES-128-CBC) is present against purely passive eavesdroppers. The linked tls-dh-anon-key-exchange record describes missing peer authentication under active MitM.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tls-dhe-export-key-exchange": [
+      {
+        "before": "Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC) is a separate property from handshake DHE_EXPORT key-agreement strength and is not used here to prove handshake R16-A.",
+        "after": "Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC) is a separate property from handshake DHE_EXPORT key-agreement strength, which depends on the negotiated DH group.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tls-rsa-export-key-exchange": [
+      {
+        "before": "Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC or RC4_40) is a separate property from handshake RSA_EXPORT key-transport strength and is not used here to prove handshake R16-A.",
+        "after": "Record-layer symmetric encryption strength (e.g., 40-bit DES40_CBC or RC4_40) is a separate property from handshake RSA_EXPORT key-transport strength, which depends on the RSA modulus.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tls-rsa-key-transport": [
+      {
+        "before": "Lack of forward secrecy in static RSA key transport is a documented protocol property and policy driver (RFC 5246 F.1.1.2, RFC 10015), but does not by itself satisfy R16-A/B/C without either a short RSA key or an implementation-level Bleichenbacher oracle.",
+        "after": "Lack of forward secrecy in static RSA key transport is a documented protocol property and policy driver (RFC 5246 F.1.1.2, RFC 10015). The classical strength of a short RSA key and the presence of an implementation-level Bleichenbacher oracle are separate findings with their own prerequisites.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ],
+    "tls-rsa-with-null-sha256": [
+      {
+        "before": "Peer authentication (RSA) and integrity (HMAC-SHA256) remain present; the linked R16-C weakness on tls-null-encryption-record-protection applies specifically to missing record confidentiality.",
+        "after": "Peer authentication (RSA) and integrity (HMAC-SHA256) remain present. The linked tls-null-encryption-record-protection record describes the missing record confidentiality.",
+        "reason": "Keep the source-supported facts, applicability limits and review inputs. The current project comparison lives in the versioned assessment."
+      }
+    ]
+  }
+}

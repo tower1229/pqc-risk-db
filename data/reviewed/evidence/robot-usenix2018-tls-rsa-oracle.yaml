@@ -1,4 +1,4 @@
-schema_version: 0.4.0
+schema_version: 0.5.0
 record_type: evidence
 id: robot-usenix2018-tls-rsa-oracle
 publisher: USENIX Association (27th USENIX Security Symposium)
