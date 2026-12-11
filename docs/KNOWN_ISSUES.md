@@ -21,7 +21,7 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance:** With a required fact missing, keep the finding conditional or indeterminate. With an independent gap and an already applicable finding, return the finding and the gap without conflating the two. Keep conflict, missing input, and non-applicability distinguishable.
 
-**Finalized design (2026-12-10; pending probe and implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#derived-assessments) and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`. (1) Measurable prerequisites move into `parameter_rules` (DNF evaluation) so findings publish conditionally instead of being suppressed. (2) Remaining `assessment_gaps` require `gap_kind` (`prerequisite` or `independent`): a same-grouping-key `prerequisite` gap keeps the scope at `unknown` (merging mapping `claim_ids`), while an `independent` gap is emitted as a sibling entry in `assessments` alongside the finding without absorbing mapping `claim_ids`. Validation rejects the direct contradiction where one effective grouping key carries both a `parameter_rules`-backed mapping and a `needs_parameters` `prerequisite` gap.
+**Finalized design (2026-12-10, revised 2026-12-11; pending implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#derived-assessments) and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`. (1) Measurable prerequisites move into `parameter_rules` (DNF evaluation) so findings publish conditionally instead of being suppressed. (2) Remaining `assessment_gaps` require `gap_kind` (`prerequisite` or `independent`). An `independent` gap is always emitted as a sibling entry in `assessments` without absorbing mapping `claim_ids`, regardless of prerequisite gaps in the same grouping key. A `prerequisite` gap keeps the blocked mappings at `unknown` (merging their `claim_ids`); its optional `blocked_dimensions` (`classical` and/or `quantum`) restricts suppression to the blocked dimension, so an unrelated classical or quantum conclusion in the same key is still published. Validation rejects the direct contradiction where one effective grouping key carries a `parameter_rules`-backed mapping in a dimension that a `needs_parameters` `prerequisite` gap blocks.
 
 ### PQC-03: Derived assessment can hide an independent risk dimension
 
@@ -38,7 +38,7 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance:** Equivalent scopes group despite wording differences, while a genuinely different property, threat assumption or decision-relevant condition stays distinct. Include both a positive conflict and a negative control; do not equate arbitrary text similarity with semantic equivalence.
 
-**Finalized design (2026-12-10; pending probe and implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#controlled-vocabularies), `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`, and `pqc-risk-db-maintainer/VOCABULARY-0.5.0-PROPOSAL.md`. Controlled vocabularies (`data/vocabulary/attack-models.yaml` and `data/vocabulary/conditions.yaml`) define stable IDs for attacker models and decision-relevant conditions. `scope` gains single-valued `attack_model_id` (required whenever `scope.attack_model` is present) and `condition_ids`; derivation groups strictly on the six structured scope fields while preserving free-text `attack_model` and `conditions` on rendered `assessments[].scope` and `claims` for human readability.
+**Finalized design (2026-12-10; pending implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#controlled-vocabularies), `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`, and `pqc-risk-db-maintainer/VOCABULARY-0.5.0-PROPOSAL.md`. Controlled vocabularies (`data/vocabulary/attack-models.yaml` and `data/vocabulary/conditions.yaml`) define stable IDs for attacker models and decision-relevant conditions. `scope` gains single-valued `attack_model_id` (required whenever `scope.attack_model` is present) and `condition_ids`; derivation groups strictly on the six structured scope fields while preserving free-text `attack_model` and `conditions` on rendered `assessments[].scope` and `claims` for human readability.
 
 ### PQC-05: Valid references can be inapplicable evidence
 
@@ -69,7 +69,7 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance (updated for Methodology 0.3.0):** Preserve source-reported exact strength and category by property in `security_level` (never rounding inequalities into exact bit counts), with stricter agency baselines kept separate in `institutional_stances`. Under Methodology `0.3.0`, represent an authoritative rating below NIST PQC Category 1 under `quantum-vulnerable` via rule `M-QV-002` while keeping `M-QV-001` strictly for effective quantum attacks, and expose sorted `rule_ids` on derived `assessments` so consumers distinguish `M-QV-001`, `M-QV-002`, and missing evidence without ambiguity.
 
-**Finalized design (2026-12-10; pending probe and implementation):** Specified in [methodology 0.3.0](../METHODOLOGY.md#2-classification-rules), [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`. Existing mappings will be reviewed for `M-QV-002` impact when migrating `methodology_version` from `0.2.0` to `0.3.0`.
+**Finalized design (2026-12-10; pending implementation):** Specified in [methodology 0.3.0](../METHODOLOGY.md#2-classification-rules), [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`. Existing mappings will be reviewed for `M-QV-002` impact when migrating `methodology_version` from `0.2.0` to `0.3.0`.
 
 ### PQC-08: Policy date precision does not fully encode boundary semantics
 
@@ -77,7 +77,7 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance (updated for Schema 0.5.0):** Remove structured policy date fields from `institutional_stances`, preserve policy wording and timelines verbatim in `original_status` and cited `evidence` records (which retain `source_published_at`, `source_updated_at`, and `reviewed_at` with original precision), and never invent day/month bounds for year-precision statements. A policy timeline does not change underlying cryptographic strength.
 
-**Finalized design (2026-12-10; pending probe and implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), [source policy](../SOURCE_POLICY.md#preserve-date-precision), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
+**Finalized design (2026-12-10; pending implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), [source policy](../SOURCE_POLICY.md#preserve-date-precision), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
 
 ### PQC-09: Parameter provenance and locator maintenance require manual synchronization
 
@@ -85,7 +85,7 @@ Use the stable IDs in fixes and independent review. Close an entry here only whe
 
 **Acceptance:** Eliminate duplicate entry of fixed entity parameters without losing exact value, unit, scope, or provenance (via top-level `parameters` and `parameter_claim_ids`). Preserve source version and the best available anchor in textual `evidence.locator`, putting source-native sections, table rows, or registry identities first with optional pagination in parentheses. Keep historical evidence independently traceable.
 
-**Finalized design (2026-12-10; pending probe and implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), [source policy](../SOURCE_POLICY.md#record-precise-evidence), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
+**Finalized design (2026-12-10; pending implementation):** Specified in [data contract 0.5.0](DATA_CONTRACT.md#claims-and-evidence), [source policy](../SOURCE_POLICY.md#record-precise-evidence), and `pqc-risk-db-maintainer/LEAN-SCHEMA-PROPOSAL.md`.
 
 ## Out of scope for this register
 
