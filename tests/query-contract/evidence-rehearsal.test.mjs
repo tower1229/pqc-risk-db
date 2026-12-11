@@ -82,6 +82,7 @@ test('the 96-bit erratum supersedes the active estimate across the reviewed sign
     const binding = byId(proposed.bindings, pathId);
     const selectors = ['--modulus', '2048', '--use', 'digital-signature', '--property', 'signature-authenticity'];
     if (binding.scope.protocol) selectors.push('--protocol', binding.scope.protocol);
+    for (const premise of binding.scope.conditions ?? []) selectors.push('--condition', premise);
     const result = lookup(scenario.after, ...selectors, binding.scope.entity);
     const match = result.entities[0].decisions.find((row) => row.decision === rsaDecision && row.path === pathId);
     assert.equal(match.reason, decision.reason, pathId);

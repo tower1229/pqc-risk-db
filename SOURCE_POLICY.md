@@ -1,6 +1,6 @@
 # Source and review policy
 
-The [0.5.0 data contract](docs/DATA_CONTRACT.md) defines facts, evidence links and scoped decisions.
+The [data contract](docs/DATA_CONTRACT.md) defines facts, evidence links and scoped decisions.
 
 ## Select a source for each claim
 

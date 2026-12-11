@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:common:0.5.0",
+  "$id": "urn:pqc-risk-db:schema:common:0.6.0",
   "$defs": {
     "id": {
       "type": "string",
@@ -232,10 +232,10 @@
                 "uniqueItems": true
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numericSet"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numericSet"
               }
             ]
           }
@@ -252,7 +252,7 @@
         "except": {
           "type": "array",
           "items": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/restriction"
+            "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/restriction"
           },
           "minItems": 1
         }
@@ -359,10 +359,10 @@
                 "uniqueItems": true
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numericSet"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numericSet"
               }
             ]
           }
@@ -379,7 +379,7 @@
         "except": {
           "type": "array",
           "items": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/restriction"
+            "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/restriction"
           },
           "minItems": 1,
           "uniqueItems": true
@@ -463,10 +463,10 @@
                 "uniqueItems": true
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numericSet"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numericSet"
               }
             ]
           }
@@ -483,7 +483,7 @@
         "except": {
           "type": "array",
           "items": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/restriction"
+            "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/restriction"
           },
           "minItems": 1,
           "uniqueItems": true
@@ -504,7 +504,7 @@
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "scope": {
-          "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/scope"
+          "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/scope"
         },
         "statement": {
           "type": "string",
@@ -547,21 +547,40 @@
                 "uniqueItems": true
               },
               {
-                "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+                "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
               }
             ]
           },
           "properties": {
             "classical_strength": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+              "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
             },
             "quantum_strength": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+              "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
             },
             "nist_security_category": {
-              "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+              "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
             }
           }
+        },
+        "parameter_domain": {
+          "type": "object",
+          "properties": {
+            "parameter": { "type": "string", "pattern": "\\S" },
+            "allowed_values": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "anyOf": [
+                { "items": { "type": "string", "pattern": "\\S" } },
+                { "items": { "type": "number" } },
+                { "items": { "type": "boolean" } }
+              ]
+            },
+            "exhaustive": { "type": "boolean" }
+          },
+          "required": ["parameter", "allowed_values", "exhaustive"],
+          "additionalProperties": false
         },
         "evidence": {
           "type": "array",
@@ -649,7 +668,15 @@
         "evidence"
       ],
       "additionalProperties": false,
+      "if": { "required": ["parameter_domain"] },
+      "then": {
+        "properties": { "kind": { "const": "definition" } },
+        "required": ["kind"]
+      },
       "anyOf": [
+        {
+          "required": ["parameter_domain"]
+        },
         {
           "required": [
             "statement"
@@ -677,7 +704,7 @@
         "scope": {
           "anyOf": [
             {
-              "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/decisionScope"
+              "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/decisionScope"
             },
             {
               "type": "object",
@@ -687,7 +714,7 @@
                   "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                 },
                 "narrow": {
-                  "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/restriction"
+                  "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/restriction"
                 }
               },
               "required": [
@@ -779,7 +806,7 @@
       "type": "object",
       "properties": {
         "reviewed_at": {
-          "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/datetime"
+          "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/datetime"
         },
         "reviewer": {
           "type": "string",
@@ -891,7 +918,7 @@
                   ]
                 },
                 "predicate": {
-                  "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/numeric"
+                  "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/numeric"
                 }
               },
               "required": [

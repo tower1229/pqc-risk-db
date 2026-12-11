@@ -1,5 +1,5 @@
 # Replace placeholders with candidate input and cite evidence for each fact.
-schema_version: 0.5.0
+schema_version: 0.6.0
 record_type: entity
 id: replace-with-stable-entity-id
 name: Replace with the official name

@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { methodology, readRepository, validateDocuments } from './validate-data.mjs';
+import { methodology, readRepository, schemaVersion, validateDocuments } from './validate-data.mjs';
 import { publish, revision } from './release-model.mjs';
 
 export function assembleDataset(documents, { criteria = methodology.criteria, methodologyRevision = methodology.version } = {}) {
@@ -11,7 +11,7 @@ export function assembleDataset(documents, { criteria = methodology.criteria, me
   const entities = reviewed.filter((record) => record.record_type === 'entity');
   const evidence = reviewed.filter((record) => record.record_type === 'evidence');
   const publication = publish({
-    schema_version: '0.5.0',
+    schema_version: schemaVersion,
     release: { methodology_revision: methodologyRevision, criteria_revision: revision(criteria) },
     criteria, entities, evidence,
   });

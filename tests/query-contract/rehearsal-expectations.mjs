@@ -28,6 +28,7 @@ const alreadyWeakPaths = [
   'ssh-kex-gex-sha1-method-r16-a@ssh-dh-group-exchange-sha1-binds-ssh-kex-gex-sha1-method',
   'ssh-kex-group14-sha1-method-r16-a@ssh-dh-group14-sha1-binds-ssh-kex-group14-sha1-method',
   'dsa-fips186-2-r16-a@ssh-dss-binds-dsa-fips186-2-signature',
+  'sha1-signature-r16-a@rsassa-pkcs1-v1-5-sha1-collision-binding',
 ];
 const newlyWeak = [
   'sha-224-collision-resistance-decision', 'sha3-224-collision-resistance-decision',

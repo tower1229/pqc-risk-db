@@ -9,13 +9,15 @@ import { compareBound, intersectScopes, overlaps, validPredicate } from './scope
 import { deriveViews, effectiveFactScope, indexes, resolveDecision } from './release-model.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const schemaVersion = '0.6.0';
+export const supportedSchemaVersions = ['0.5.0', schemaVersion];
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true });
 addFormats(ajv);
 for (const name of ['common', 'entity', 'evidence']) {
   ajv.addSchema(JSON.parse(readFileSync(resolve(projectRoot, 'schemas', `${name}.schema.json`), 'utf8')));
 }
 const validators = Object.fromEntries(['entity', 'evidence'].map((type) => [
-  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:0.5.0`),
+  type, ajv.getSchema(`urn:pqc-risk-db:schema:${type}:${schemaVersion}`),
 ]));
 export function parseYaml(text, file = '<input>') {
   const document = parseDocument(text, { uniqueKeys: true, schema: 'core', merge: false });
@@ -30,7 +32,7 @@ export function validateDocuments(documents, { allowFixtures = false, criteria =
   methodologyRevision = methodology.version } = {}) {
   const errors = [];
   const criterionIds = new Set();
-  const checkCriterion = ajv.getSchema('urn:pqc-risk-db:schema:common:0.5.0#/$defs/criterion');
+  const checkCriterion = ajv.getSchema(`urn:pqc-risk-db:schema:common:${schemaVersion}#/$defs/criterion`);
   for (const rule of criteria) {
     if (!checkCriterion(rule) || criterionIds.has(rule.id) || !validPredicate(rule.test?.predicate)) {
       errors.push(`invalid or duplicate criterion ${rule?.id}`);
@@ -134,6 +136,16 @@ export function validateDocuments(documents, { allowFixtures = false, criteria =
       for (const id of item.facts ?? []) {
         const entry = facts.get(id);
         reference(doc, entry?.doc, 'entity', id, 'reference');
+      }
+    }
+    const domains = entity.facts.filter((fact) => fact.parameter_domain?.exhaustive);
+    for (const [i, left] of domains.entries()) for (const right of domains.slice(i + 1)) {
+      const a = left.parameter_domain;
+      const b = right.parameter_domain;
+      if (a.parameter === b.parameter &&
+          (a.allowed_values.length !== b.allowed_values.length || !a.allowed_values.every((value) => b.allowed_values.includes(value))) &&
+          overlaps(left.scope, right.scope)) {
+        fail(doc, `conflicting exhaustive parameter domains ${left.id} and ${right.id} for ${a.parameter}`);
       }
     }
     for (const [i, left] of entity.facts.entries()) for (const right of entity.facts.slice(i + 1)) {

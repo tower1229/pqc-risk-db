@@ -31,6 +31,22 @@ facts:
     evidence:
       - nist-ir8105-rsa-signatures
     kind: quantum-attack
+  - id: rsassa-pkcs1-v1-5-sha1-collision-binding
+    scope:
+      entity: rsassa-pkcs1-v1-5
+      use: digital-signature
+      property: collision-resistance
+      when:
+        signature_hash: SHA-1
+    statement: RFC 8017 §8.2 ties same-signature collisions to the particular hash selected for EMSA-PKCS1-v1_5. Appendix A.2.4 includes SHA-1 among the supported hash choices.
+    evidence:
+      - rfc8017-rsassa-pkcs1-v1-5
+    kind: definition
+    relation:
+      kind: binding
+      target: sha1-signature-hash
+      reuse: true
+      role: selected signature hash collision resistance
   - id: rsassa-pkcs1-v1-5-rsa-binding
     scope:
       entity: rsassa-pkcs1-v1-5

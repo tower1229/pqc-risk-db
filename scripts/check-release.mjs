@@ -7,8 +7,9 @@ import { auditMigration } from './audit-migration.mjs';
 import { assertPublicSnapshot, publicDataset } from './export-public.mjs';
 import { rehearseEvidence } from './rehearse-evidence.mjs';
 import { rehearse } from './rehearse-release.mjs';
+import { schemaVersion } from './validate-data.mjs';
 
-const output = resolve(process.argv[2] ?? 'dist/acceptance-0.5.0');
+const output = resolve(process.argv[2] ?? `dist/acceptance-${schemaVersion}`);
 mkdirSync(output, { recursive: true });
 
 function exportFile(command, name) {

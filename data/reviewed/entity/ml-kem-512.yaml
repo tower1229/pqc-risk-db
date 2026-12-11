@@ -10,6 +10,22 @@ review:
 specification_status: final
 identifiers: []
 facts:
+  - id: ml-kem-512-parameter-set
+    scope:
+      entity: ml-kem-512
+    kind: definition
+    statement: FIPS 203 §8 Table 2 identifies ML-KEM-512 as a parameter set of ML-KEM.
+    evidence:
+      - fips203-parameter-sets
+    values:
+      parameter_set: ML-KEM-512
+    relation:
+      kind: specialization
+      target: ml-kem
+      reuse: false
+      role: FIPS 203 parameter-set variant
+      fixed:
+        parameter_set: ml-kem-512-parameter-set
   - id: ml-kem-512-parameters
     scope:
       entity: ml-kem-512

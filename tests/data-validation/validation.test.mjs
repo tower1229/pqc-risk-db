@@ -17,8 +17,8 @@ test('reviewed fact-based decision and identity-only candidate validate', () => 
 
 test('unknown fields, old versions, missing review and duplicate IDs fail', () => {
   assert.match(errors(source, { ...entity, claims: [] }), /additional properties/);
-  assert.match(errors(source, { ...entity, schema_version: '0.4.0' }), /equal to constant/);
-  assert.match(errors({ ...source, schema_version: '0.4.0' }, entity), /equal to constant/);
+  assert.match(errors(source, { ...entity, schema_version: '0.4.0' }), /schema_version.*allowed values/);
+  assert.match(errors({ ...source, schema_version: '0.4.0' }, entity), /schema_version.*allowed values/);
   assert.match(errors(source, { ...entity, review: undefined }), /required property 'review'/);
   assert.match(errors(source, source, entity), /duplicate record/);
   assert.match(errors(source, { ...entity, facts: [strength, { ...strength, statement: 'Second row' }] }), /duplicate fact/);

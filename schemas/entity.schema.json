@@ -1,11 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pqc-risk-db:schema:entity:0.5.0",
-  "title": "PQC Risk DB entity 0.5.0",
+  "$id": "urn:pqc-risk-db:schema:entity:0.6.0",
+  "title": "PQC Risk DB entity 0.6.0",
   "type": "object",
+  "if": {
+    "properties": { "schema_version": { "const": "0.5.0" } },
+    "required": ["schema_version"]
+  },
+  "then": {
+    "properties": {
+      "facts": {
+        "type": "array",
+        "items": { "type": "object", "not": { "required": ["parameter_domain"] } }
+      }
+    }
+  },
   "properties": {
     "schema_version": {
-      "const": "0.5.0"
+      "enum": ["0.5.0", "0.6.0"]
     },
     "record_type": {
       "const": "entity"
@@ -78,10 +90,10 @@
       "uniqueItems": true
     },
     "review_status": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/review_status"
+      "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/review_status"
     },
     "review": {
-      "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/review"
+      "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/review"
     },
     "specification_status": {
       "type": "string",
@@ -90,7 +102,7 @@
     "facts": {
       "type": "array",
       "items": {
-        "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/fact"
+        "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/fact"
       },
       "minItems": 0,
       "uniqueItems": true
@@ -98,7 +110,7 @@
     "decisions": {
       "type": "array",
       "items": {
-        "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/decision"
+        "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/decision"
       },
       "minItems": 0,
       "uniqueItems": true
@@ -117,7 +129,7 @@
             "minLength": 1
           },
           "scope": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/scope"
+            "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/scope"
           },
           "original_status": {
             "type": "string",
@@ -183,7 +195,7 @@
         "type": "object",
         "properties": {
           "scope": {
-            "$ref": "urn:pqc-risk-db:schema:common:0.5.0#/$defs/scope"
+            "$ref": "urn:pqc-risk-db:schema:common:0.6.0#/$defs/scope"
           },
           "statement": {
             "type": "string",

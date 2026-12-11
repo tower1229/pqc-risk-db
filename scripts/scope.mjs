@@ -157,6 +157,26 @@ export function scopeMatch(scope, observations) {
   return covers(scope, observations) ? 'matched' : 'conditional';
 }
 
+export function explainScopeMatch(scope, observations) {
+  const applicability = scopeMatch(scope, observations);
+  if (applicability !== 'conditional') return { applicability };
+
+  const { entity, when = {}, conditions = [], except = [], ...dimensions } = scope;
+  const requirements = [
+    ...Object.entries(dimensions).map(([field, predicate]) => ({ field, predicate, scope: { [field]: predicate } })),
+    ...Object.entries(when).map(([parameter, predicate]) => ({
+      field: 'when', parameter, predicate, scope: { when: { [parameter]: predicate } },
+    })),
+    ...conditions.map((predicate) => ({ field: 'conditions', predicate, scope: { conditions: [predicate] } })),
+  ].filter((term) => !covers(term.scope, observations)).map(({ scope, ...term }) => term);
+
+  const within = intersectScopes(observations, { ...scope, except: [] });
+  const exclusions = except.map((restriction) => ({
+    scope: restriction, ...explainScopeMatch(restriction, within),
+  }));
+  return { applicability, requirements, ...(exclusions.length && { except: exclusions }) };
+}
+
 export function validPredicate(value) {
   return !numeric(value) || Array.isArray(value) || Boolean(value.in) || valid(interval(value));
 }

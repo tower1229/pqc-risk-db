@@ -2,7 +2,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { buildDataset } from './export-data.mjs';
 import { assertPublishedViews, indexes, restoreReason, revision } from './release-model.mjs';
-import { validateDocuments } from './validate-data.mjs';
+import { supportedSchemaVersions, validateDocuments } from './validate-data.mjs';
 
 function pick(record, fields) {
   return Object.fromEntries(fields.filter((key) => Object.hasOwn(record, key)).map((key) => [key, record[key]]));
@@ -41,7 +41,7 @@ export function publicAuthorRecords(snapshot) {
 }
 
 export function assertPublicSnapshot(snapshot) {
-  if (snapshot.schema_version !== '0.5.0' ||
+  if (!supportedSchemaVersions.includes(snapshot.schema_version) ||
       snapshot.release.data_revision !== publicDataRevision(snapshot) ||
       snapshot.release.criteria_revision !== revision(snapshot.criteria)) {
     throw new Error('public release header does not match the published records');

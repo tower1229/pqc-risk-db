@@ -13,6 +13,10 @@ identifiers:
     value: 0x00,0x35
     facts:
       - tls-rsa-with-aes-256-cbc-sha-definition
+  - namespace: openssl.cipher
+    value: AES256-SHA
+    facts:
+      - tls-rsa-with-aes-256-cbc-sha-definition
 facts:
   - id: tls-rsa-with-aes-256-cbc-sha-definition
     scope:

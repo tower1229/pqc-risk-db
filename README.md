@@ -1,6 +1,6 @@
 # PQC Risk DB
 
-Source-backed data on cryptographic risks for scanners and researchers. Each published decision identifies an applicable case, one final status, the project reason and the supporting passages. Schema 0.5.0 uses Methodology 0.3.0.
+Source-backed data on cryptographic risks for scanners and researchers. Each published decision identifies an applicable case, one final status, the project reason and the supporting passages. Schema 0.6.0 uses Methodology 0.3.0 and adds evidence-backed parameter domains and query applicability details.
 
 ## Query and export
 
@@ -9,6 +9,7 @@ Run from the repository root with Node.js 24.
 ```sh
 npm ci --ignore-scripts
 npm run --silent lookup -- --view risk --modulus 1024 RS256 iana.jose.alg
+npm run --silent lookup -- --view risk ML-KEM-999
 npm run --silent lookup -- --view policy rsa-signature-fips186
 npm run --silent lookup -- ES384 iana.jose.alg
 npm run --silent export:public > /tmp/pqc-risk-db.json
