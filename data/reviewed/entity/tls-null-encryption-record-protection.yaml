@@ -28,6 +28,7 @@ facts:
       eavesdroppers, even when peer authentication and MAC integrity are negotiated.
     evidence:
       - rfc5246-tls12-rsa-null-anon
+      - rfc5246-null-stream-cipher
       - rfc9325-tls-cipher-guidelines
     kind: absence
   - id: tls-null-encryption-rfc9325-prohibition

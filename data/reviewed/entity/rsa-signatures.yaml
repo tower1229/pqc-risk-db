@@ -161,6 +161,13 @@ decisions:
 notes:
   - scope:
       entity: rsa-signatures
+      use: historical-signature-verification
+    statement: SP 800-131A Rev. 2 §3 (printed p. 10) lists 1792 bits in the body and 1732 in footnote 39.
+      The historical modulus list follows the body of the publication.
+    facts:
+      - rsa-short-sig-verify-legacy-range
+  - scope:
+      entity: rsa-signatures
     statement: Determining whether an observed deployment matches this range requires reading the actual RSA
       modulus bit length len(n); filenames and algorithm identifiers alone do not establish len(n) < 2048.
   - scope:

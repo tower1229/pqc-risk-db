@@ -113,6 +113,7 @@ decisions:
       - M-QS-001
     basis:
       - slh-dsa-shake-256s-assessment
+      - slh-dsa-shake-256s-category-5
     reason: This mapping follows NIST's post-quantum signature assessment and the scope of the specific parameter
       set.
 notes:

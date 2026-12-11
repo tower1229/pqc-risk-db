@@ -20,3 +20,9 @@ npm run --silent lookup -- --view risk 0x00,0x35 iana.tls-cipher-suites
 ```
 
 本轮暴露的取文截断、发布模板与继承作用域误读、原断言范围外推，以及来源正文与脚注不一致，均已纳入[维护者校准样例](../../.agents/skills/crypto-evidence-review/references/calibration.md#盲测中的误判)。向研究者派发未见样本时可单独使用[盲审任务单](../../.agents/skills/crypto-evidence-review/references/blind-review.md)。
+
+### 两轮配对盲测与收尾
+
+在 `be6191b` 上，旧、新任务单各用一个独立 Muse 会话核查每轮相同的八条命题。两轮各含四条已核实的错误和四条正确断言。第一轮由调度者给查询结果，第二轮要求找回被截断的原表、实际执行查询并区分规范许可和部署事实。每轮两组都检出四条错误，误报与无法核查数均为零。两轮均未观察到新版提高查准率或检出率。第一轮旧单另猜测被排除的裁决可能为已匹配；公开查询将该类结果列在 `excluded_decisions`，其适用性为 `excluded`。这个额外评论未计入预先指定的八题。[查询契约](../DATA_CONTRACT.md#exports-and-lookup)
+
+收尾复核补入 TLS NULL 原文定位、SLH-DSA-SHAKE-256s 的类别 5 裁决依据，以及 RSA 历史模长在 NIST 正文和脚注中的差异。三个场景沿用原有风险等级及适用范围。[RFC 5246 §6.2.3.1](https://www.rfc-editor.org/rfc/rfc5246.html#section-6.2.3.1) · [FIPS 205 表 2](https://doi.org/10.6028/NIST.FIPS.205) · [SP 800-131A Rev. 2 §3](https://doi.org/10.6028/NIST.SP.800-131Ar2)

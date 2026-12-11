@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5246-null-stream-cipher
+publisher: Internet Engineering Task Force (IETF)
+title: The Transport Layer Security (TLS) Protocol Version 1.2
+url: https://www.rfc-editor.org/rfc/rfc5246.html#section-6.2.3.1
+document_id: RFC 5246
+document_version: August 2008
+locator: §6.2.3.1, Null or Standard Stream Cipher, paragraph defining the NULL bulk cipher.
+source_published_at: 2008-08
+accessed_at: '2026-12-11T12:13:40Z'
+reviewed_at: '2026-12-11T12:13:40Z'
+review_status: reviewed
+specification_status: deprecated
+license_note: Project-authored factual summary and locator to the IETF publication.
