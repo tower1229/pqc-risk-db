@@ -5,7 +5,8 @@ name: TLS RSA key transport (static RSA, PKCS#1 v1.5)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-11T11:54:36Z
+  reviewer: Codex source review of the TLS 1.2 static RSA quantum case
   imported_from: c16ee07
 specification_status: deprecated
 identifiers: []
@@ -46,6 +47,38 @@ facts:
     evidence:
       - robot-usenix2018-tls-rsa-oracle
     kind: practical-attack
+  - id: tls-rsa-kt-modulus-size-benchmark
+    scope:
+      entity: tls-rsa-key-transport
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+    kind: definition
+    statement: SP 800-131A Rev. 2 §6 uses the RSA key-generation assumptions of SP 800-56B for its size
+      estimates. It gives 2048 bits as the first listed modulus length, with an estimated 112-bit
+      strength. Table 5 separately identifies moduli shorter than 2048 bits for RSA key transport.
+    evidence:
+      - nist-sp800-131ar2-rsa-modulus-benchmark
+      - nist-sp800-131ar2-rsa-key-transport
+  - id: tls-rsa-kt-crqc-premaster-recovery
+    scope:
+      entity: tls-rsa-key-transport
+      protocol: TLS 1.2
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+      threat: CRQC running Shor’s algorithm
+      when:
+        static_rsa_key_transport_negotiated: true
+        encrypted_premaster_secret_obtained: true
+        matching_server_rsa_public_key_obtained: true
+    kind: quantum-attack
+    valuation: project-inference
+    statement: In a full TLS 1.2 static RSA handshake, the client encrypts the premaster secret under the
+      server's RSA public key. Shor's factoring result applies to that RSA modulus. A CRQC capable of
+      factoring it can recover the private key needed to decrypt the recorded ClientKeyExchange ciphertext.
+    evidence:
+      - rfc5246-tls12-rsa-null-anon
+      - nist-ir8547-key-establishment
+      - shor-quantum-discrete-logarithms
   - id: tls-rsa-kt-rfc10015-prohibition
     scope:
       entity: tls-rsa-key-transport
@@ -99,6 +132,23 @@ facts:
     evidence:
       - nist-sp800-131ar2-rsa-key-transport
 decisions:
+  - id: tls-rsa-kt-crqc-premaster-decision
+    scope:
+      from: tls-rsa-kt-crqc-premaster-recovery
+      narrow:
+        when:
+          observed_modulus_length:
+            ge: 2048
+            unit: bits
+    basis:
+      - tls-rsa-kt-modulus-size-benchmark
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Factoring the matching RSA public modulus under the CRQC assumption defeats the confidentiality
+      of the transported premaster secret independently of padding-error behavior. This decision starts at
+      the NIST 2048-bit RSA size benchmark to leave shorter keys for classical-strength assessment.
+      The factoring premise also applies to shorter keys.
   - id: tls-rsa-kt-robot-r16-b-tls-rsa-key-transport-key-transport-confidentiality
     scope:
       entity: tls-rsa-key-transport

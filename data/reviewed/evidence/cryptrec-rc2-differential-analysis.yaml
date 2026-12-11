@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: cryptrec-rc2-differential-analysis
+publisher: CRYPTREC
+title: Analysis of RC2
+url: https://www.cryptrec.go.jp/exreport/cryptrec-ex-1042-2001.pdf
+document_id: CRYPTREC EX-1042-2001
+document_version: "March 24, 2003"
+locator: Executive Summary (p. 1), §1 (single-key black-box model), §3 (differential analysis), and §8 (final assessment).
+source_published_at: '2003-03-24'
+accessed_at: '2026-12-11T11:54:09Z'
+reviewed_at: '2026-12-11T11:57:15Z'
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

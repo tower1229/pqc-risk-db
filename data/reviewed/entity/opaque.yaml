@@ -5,8 +5,8 @@ name: OPAQUE
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:53:49Z
-  reviewer: Codex source review
+  reviewed_at: '2026-12-11T11:57:15Z'
+  reviewer: Codex maintainer, independent primary-source review of blind-audit additions
 specification_status: final
 identifiers: []
 facts:
@@ -30,4 +30,60 @@ facts:
       RegistrationUpload message types.
     evidence:
       - opaque-ke30-registration
+  - id: opaque-ke401-tripledh-api
+    kind: definition
+    scope:
+      entity: opaque
+      when:
+        implementation: opaque-ke 4.0.1
+    statement: The opaque_ke crate publicly re-exports TripleDh from its key_exchange module.
+      Establishing that an application selected this AKE requires its actual configuration.
+    evidence:
+      - opaque-ke401-tripledh
+  - id: opaque-3dh-session-key-inputs
+    kind: definition
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+      property: key-establishment-secrecy
+      protocol: OPAQUE-3DH (RFC 9807)
+    statement: The recommended configurations use ristretto255 or P-256 for 3DH. The session key
+      depends on three DH shared secrets and a preamble binding the handshake, identities and context.
+      The client static public key is registered with the server. The login credential response masks
+      the server static public key together with the envelope.
+    evidence:
+      - rfc9807-opaque-3dh-session-key
+  - id: opaque-3dh-session-key-quantum-premises
+    kind: quantum-attack
+    scope:
+      entity: opaque
+      use: password-authenticated-key-exchange
+      property: key-establishment-secrecy
+      protocol: OPAQUE-3DH (RFC 9807)
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: [ristretto255, P-256]
+        handshake_shares_recorded: true
+        both_matching_static_public_keys_known: true
+        preamble_inputs_known: true
+    statement: Given the two ephemeral public shares, both matching static public keys, and all
+      preamble inputs (including the configured context and identities), solving elliptic-curve
+      discrete logarithms exposes the DH inputs to the session-key derivation for this exchange.
+      This inference concerns key establishment in the named 3DH configurations. Password protection
+      and configurations with a different AKE require their own analysis.
+    evidence:
+      - rfc9807-opaque-3dh-session-key
+      - rfc9496-ristretto255-group
+      - proos-zalka-ecdlp
+    valuation: project-inference
 decisions: []
+notes:
+  - scope:
+      entity: opaque
+      protocol: OPAQUE-3DH (RFC 9807)
+      property: key-establishment-secrecy
+    statement: Identify the configured AKE, group and availability of the static public keys and
+      transcript inputs before applying the 3DH analysis to a recorded exchange.
+    facts:
+      - opaque-3dh-session-key-inputs
+      - opaque-3dh-session-key-quantum-premises

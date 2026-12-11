@@ -5,8 +5,8 @@ name: SRP
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:08:19.923Z
-  reviewer: Codex independent review of Muse C against primary sources
+  reviewed_at: '2026-12-11T11:57:15Z'
+  reviewer: Codex maintainer, independent primary-source review of blind-audit additions
 identifiers: []
 facts:
   - id: srp-definition
@@ -26,6 +26,58 @@ facts:
     evidence:
       - aws-cognito-user-srp-auth
     kind: definition
+  - id: srp-tls-legacy-group-support
+    kind: definition
+    scope:
+      entity: srp
+      protocol: TLS-SRP (RFC 5054)
+    statement: RFC 5054 Appendix A requires implementations to support its 1024-bit and 1536-bit groups.
+      The server identifies the selected group by its prime and generator in ServerKeyExchange.
+    evidence:
+      - rfc5054-tls-srp
+    passage: §§2.5.3 and 2.8.2; Appendix A, groups 1 and 2.
+  - id: srp-openssl35-group-identifiers
+    kind: definition
+    scope:
+      entity: srp
+      when:
+        implementation: OpenSSL 3.5
+    statement: The deprecated SRP_get_default_gN API recognizes the IDs "1024" and "1536" and returns
+      the corresponding RFC 5054 parameters. API availability establishes support for parameter lookup.
+    evidence:
+      - openssl-35-srp-group-lookup
+  - id: srp-tls-1024-modulus-comparison
+    kind: strength
+    scope:
+      entity: srp
+      use: key-establishment
+      property: finite-field-discrete-logarithm-resistance
+      protocol: TLS-SRP (RFC 5054)
+      when:
+        srp_group: RFC 5054 Appendix A 1024-bit group
+    statement: ECRYPT II's 2012 model estimates 73 bits of equivalent symmetric strength for discrete
+      logarithms in a 1024-bit prime field, the modulus size of this group. RFC 5054 §3.2 identifies
+      the field discrete logarithm as security-relevant. The estimate covers that field problem only.
+    evidence:
+      - rfc5054-tls-srp
+      - ecrypt-ii-2012-prime-field-dlog-estimates
+    valuation: source-estimate
+  - id: srp-tls-1536-modulus-comparison
+    kind: strength
+    scope:
+      entity: srp
+      use: key-establishment
+      property: finite-field-discrete-logarithm-resistance
+      protocol: TLS-SRP (RFC 5054)
+      when:
+        srp_group: RFC 5054 Appendix A 1536-bit group
+    statement: The 1536-bit prime modulus of this group corresponds to the 89-bit equivalent
+      symmetric strength estimate for field discrete logarithms in ECRYPT II's 2012 table.
+      This component estimate does not measure the cost of recovering a TLS-SRP session key or password.
+    evidence:
+      - rfc5054-tls-srp
+      - ecrypt-ii-2012-prime-field-dlog-estimates
+    valuation: source-estimate
   - id: srp-tls-verifier-compromise
     scope:
       entity: srp

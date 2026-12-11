@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9496-ristretto255-group
+publisher: RFC Editor
+title: The ristretto255 and decaf448 Groups
+url: https://www.rfc-editor.org/rfc/rfc9496.html
+document_id: RFC 9496
+document_version: Informational RFC
+locator: §§3 and 4, abstract prime-order operations, ristretto255 group order and underlying Curve25519 points.
+source_published_at: '2023-12'
+accessed_at: '2026-12-11T11:56:11Z'
+reviewed_at: '2026-12-11T11:57:15Z'
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssl-35-srp-group-lookup
+publisher: OpenSSL Project
+title: SRP_create_verifier
+url: https://docs.openssl.org/3.5/man3/SRP_create_verifier/
+document_id: SRP_create_verifier(3)
+document_version: "3.5"
+locator: DESCRIPTION, SRP_get_default_gN(), known RFC 5054 group IDs; HISTORY, deprecated in OpenSSL 3.0.
+accessed_at: '2026-12-11T11:54:09Z'
+reviewed_at: '2026-12-11T11:57:15Z'
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

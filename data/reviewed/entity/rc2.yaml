@@ -5,8 +5,8 @@ name: RC2
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T10:51:45.168Z
-  reviewer: Codex source review (independent calibration)
+  reviewed_at: '2026-12-11T11:57:15Z'
+  reviewer: Codex maintainer, independent primary-source review of blind-audit additions
 specification_status: final
 identifiers: []
 facts:
@@ -70,6 +70,19 @@ facts:
         le: 104
         unit: bits
     valuation: project-inference
+  - id: rc2-differential-analysis-limit
+    kind: limit
+    scope:
+      entity: rc2
+      use: symmetric-encryption
+      property: confidentiality
+      threat: Classical single-key chosen-plaintext adversary
+    statement: The 2003 CRYPTREC report describes a theoretical differential key-recovery result for
+      full RC2 requiring approximately 2^60 chosen plaintexts under one key. The report describes
+      the data requirement as limiting practical use. This is a count of chosen plaintexts, not a
+      measured deployment attack or a bit estimate for exhaustive key search.
+    evidence:
+      - cryptrec-rc2-differential-analysis
 decisions:
   - id: rc2-short-effective-key-decision
     scope:
@@ -104,3 +117,11 @@ decisions:
       - rc2-short-input-key-strength
     reason: The observed source-key byte length bounds the key space independently of the effective length
       setting. {{comparison}}
+notes:
+  - scope:
+      entity: rc2
+      use: symmetric-encryption
+    statement: The short-key findings concern exhaustive search. A separate analysis considers a
+      single-key chosen-plaintext model and documents its practical limits.
+    facts:
+      - rc2-differential-analysis-limit

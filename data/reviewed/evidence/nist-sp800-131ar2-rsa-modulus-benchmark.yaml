@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-sp800-131ar2-rsa-modulus-benchmark
+publisher: National Institute of Standards and Technology
+title: Transitioning the Use of Cryptographic Algorithms and Key Lengths
+url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf#page=20
+document_id: NIST SP 800-131A
+document_version: Revision 2
+locator: §6, Key Agreement and Key Transport Using RSA (printed p. 14), paragraphs on the key-generation assumptions and the 112-bit strength estimate for a 2048-bit modulus.
+source_published_at: 2019-03
+accessed_at: '2026-12-11T11:54:36Z'
+reviewed_at: '2026-12-11T11:54:36Z'
+review_status: reviewed
+specification_status: final
+license_note: Project-authored locator for the RSA key-size estimate in the NIST publication.

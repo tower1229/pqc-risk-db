@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: opaque-ke401-tripledh
+publisher: opaque-ke developers
+title: opaque_ke
+url: https://docs.rs/opaque-ke/4.0.1/opaque_ke/
+document_id: opaque_ke
+document_version: "4.0.1"
+locator: Crate opaque_ke, Re-exports, key_exchange::tripledh::TripleDh.
+accessed_at: '2026-12-11T11:54:09Z'
+reviewed_at: '2026-12-11T11:57:15Z'
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

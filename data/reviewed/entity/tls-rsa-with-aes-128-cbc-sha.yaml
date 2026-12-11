@@ -5,7 +5,8 @@ name: TLS_RSA_WITH_AES_128_CBC_SHA
 kind: registry_mapping
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-09T05:13:33Z
+  reviewed_at: 2026-12-11T11:56:47Z
+  reviewer: Codex source review of the TLS 1.2 static RSA binding
   imported_from: c16ee07
 specification_status: deprecated
 identifiers:
@@ -50,6 +51,22 @@ facts:
       kind: binding
       target: tls-rsa-key-transport
       reuse: false
+      role: binding
+  - id: tls-rsa-with-aes-128-cbc-sha-crqc-binding
+    scope:
+      entity: tls-rsa-with-aes-128-cbc-sha
+      protocol: TLS 1.2
+      use: tls-rsa-key-transport
+      property: key-transport-confidentiality
+      threat: CRQC running Shor’s algorithm
+    statement: RFC 5246 assigns 0x002F to this suite and identifies RSA as its key exchange method.
+      Negotiating this suite in a full TLS 1.2 handshake selects RSA for premaster-secret transport.
+    evidence:
+      - rfc5246-static-rsa-suite-mappings
+    relation:
+      kind: binding
+      target: tls-rsa-key-transport
+      reuse: true
       role: binding
 decisions: []
 notes:

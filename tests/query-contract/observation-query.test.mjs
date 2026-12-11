@@ -56,13 +56,62 @@ test('A1 OpenSSL, IANA and canonical names cite one suite definition', () => {
     const row = first(answer);
     assert.equal(answer.identification, 'matched');
     assert.equal(row.id, id);
-    assert.equal(row.decision_coverage, 'no-decision');
-    assert.deepEqual(row.decisions, []);
+    assert.equal(row.decision_coverage, 'conditional');
+    assert.deepEqual(row.decisions.map((d) => d.decision), ['tls-rsa-kt-crqc-premaster-decision']);
+    assert.ok(row.decisions[0].applicability_details.requirements.some((r) =>
+      r.parameter === 'static_rsa_key_transport_negotiated'));
     assert.ok(byId(answer.facts, definition).evidence.includes('openssl-ciphers-static-rsa-names'));
     assert.ok(byId(answer.evidence, 'openssl-ciphers-static-rsa-names').locator);
-    assert.ok(row.bindings.every((binding) => binding.reuse === false));
   }
   assert.equal(query('AES256-SHA', 'iana.tls-cipher-suites').identification, 'unrecognized');
+});
+
+test('TLS static RSA projects only premaster confidentiality, subject to handshake evidence and CRQC', () => {
+  const when = {
+    static_rsa_key_transport_negotiated: true,
+    encrypted_premaster_secret_obtained: true,
+    matching_server_rsa_public_key_obtained: true,
+  };
+  const observations = {
+    protocol: 'TLS 1.2', threat: quantum, when: { ...when, observed_modulus_length: bits(2048) },
+  };
+  const suite = (obs) => first(query('AES256-SHA', 'openssl.cipher', obs));
+  const [projection] = suite(observations).decisions;
+  assert.equal(projection.applicability, 'matched');
+  assert.deepEqual(projection.criteria, ['M-QV-001']);
+  assert.equal(projection.scope.property, 'key-transport-confidentiality');
+  assert.ok(projection.citations.some(({ source }) => source === 'nist-ir8547-key-establishment'));
+  const direct = first(query('tls-rsa-key-transport', undefined, {
+    ...observations, use: projection.scope.use, property: projection.scope.property,
+  }));
+  assert.deepEqual(direct.decisions.map((d) => [d.id, d.applicability]), [[projection.decision, 'matched']]);
+  for (const code of ['0x00,0x2F', '0x00,0x35', '0x00,0x3B']) {
+    const named = (obs) => first(query(code, 'iana.tls-cipher-suites', obs));
+    assert.deepEqual(named().decisions.map((d) => [d.decision, d.applicability]), [[projection.decision, 'conditional']]);
+    assert.deepEqual(named(observations).decisions.map((d) => [d.decision, d.applicability]), [[projection.decision, 'matched']]);
+    assert.deepEqual(named({ ...observations, property: 'record-confidentiality' }).decisions, []);
+  }
+  const nullRecords = first(query('tls-null-encryption-record-protection', undefined, {
+    use: 'tls-null-record-protection', property: 'record-confidentiality',
+  }));
+  assert.deepEqual(nullRecords.decisions.map((d) => [d.status, d.criteria]), [['weak', ['R16-C']]]);
+
+  for (const field of Object.keys(when)) {
+    const incomplete = { ...observations.when };
+    delete incomplete[field];
+    assert.equal(suite({ ...observations, when: incomplete }).decision_coverage, 'conditional');
+    assert.deepEqual(suite({ ...observations, when: { ...observations.when, [field]: false } }).decisions, []);
+  }
+  assert.equal(suite({ ...observations, when }).decision_coverage, 'conditional');
+  assert.deepEqual(suite({ ...observations, when: { ...when, observed_modulus_length: bits(2047) } }).decisions, []);
+  assert.equal(suite({ ...observations, when: { ...when, observed_modulus_length: bits(3072) } }).decision_coverage, 'matched');
+  for (const conflict of [
+    { protocol: 'TLS 1.3' }, { property: 'record-confidentiality' },
+    { property: 'rsa-private-key-signing-oracle' }, { use: 'digital-signature' },
+    { threat: 'classical adversary' },
+  ]) {
+    assert.deepEqual(suite({ ...observations, ...conflict }).decisions, []);
+  }
 });
 
 test('A2 a bare Ed25519 candidate stays JWS scoped, and only the selected SHA-1 digest gets the collision verdict', () => {

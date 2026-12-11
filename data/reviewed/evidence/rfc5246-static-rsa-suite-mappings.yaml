@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc5246-static-rsa-suite-mappings
+publisher: Internet Engineering Task Force (IETF)
+title: The Transport Layer Security (TLS) Protocol Version 1.2
+url: https://www.rfc-editor.org/rfc/rfc5246.html#appendix-C
+document_id: RFC 5246
+document_version: August 2008
+locator: Appendix C, Cipher Suite Definitions, Key Exchange column for TLS_RSA_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA and TLS_RSA_WITH_NULL_SHA256. Appendix A.5 assigns their code points (0x002F, 0x0035 and 0x003B).
+source_published_at: 2008-08
+accessed_at: '2026-12-11T11:56:47Z'
+reviewed_at: '2026-12-11T11:56:47Z'
+review_status: reviewed
+specification_status: deprecated
+license_note: Project-authored locator for the suite definitions in the IETF publication.

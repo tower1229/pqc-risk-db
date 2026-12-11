@@ -1,0 +1,15 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ecrypt-ii-2012-prime-field-dlog-estimates
+publisher: ECRYPT II
+title: ECRYPT II Yearly Report on Algorithms and Keysizes (2011-2012)
+url: https://cordis.europa.eu/docs/projects/cnect/6/216676/080/deliverables/002-DSPA20.pdf
+document_id: D.SPA.20
+document_version: "2011-2012, Revision 1.0"
+locator: §6.2.1 (ECRYPT cost model); chapter 7 introduction and Table 7.3, RSA/DLOG key rows 1024 and 1536 (printed pp. 29–30).
+source_published_at: '2012-09-30'
+accessed_at: '2026-12-11T11:56:00Z'
+reviewed_at: '2026-12-11T11:57:15Z'
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
