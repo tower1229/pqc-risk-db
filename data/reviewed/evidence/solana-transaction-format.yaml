@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: solana-transaction-format
+publisher: Solana
+title: Transactions
+url: https://solana.com/docs/core/transactions
+document_id: Transactions
+document_version: Developer documentation
+locator: Signatures and transaction structure.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

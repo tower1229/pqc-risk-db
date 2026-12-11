@@ -1,0 +1,118 @@
+schema_version: 0.6.0
+record_type: entity
+id: pqxdh
+name: PQXDH
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: pqxdh-initial
+    scope:
+      entity: pqxdh
+      use: key-establishment
+    kind: definition
+    statement: Revision 3 derives the initial key from DH outputs and a post-quantum IND-CCA KEM secret.
+      Kyber-1024 is an example parameter. Passive quantum forward secrecy relies on the KEM and the erasure
+      conditions in section 4.7.
+    evidence:
+      - signal-pqxdh-rev3
+  - id: pqxdh-authentication
+    scope:
+      entity: pqxdh
+      use: authentication
+    kind: definition
+    statement: Revision 3 mutual authentication relies on discrete logarithms. An active quantum adversary is
+      outside that authentication guarantee.
+    evidence:
+      - signal-pqxdh-rev3
+  - id: pqxdh-public-key-crqc
+    scope:
+      entity: pqxdh
+      protocol: PQXDH Revision 3
+      use: mutual-authentication
+      property: peer-authentication
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - An active adversary can intervene in the exchange as described in section 4.8.
+    kind: quantum-attack
+    statement: The protocol relies on classical curve discrete logarithms for mutual authentication. An active
+      quantum adversary can impersonate a participant under section 4.8.
+    evidence:
+      - signal-pqxdh-rev3
+      - proos-zalka-ecdlp
+  - id: pqxdh-prekeys
+    scope:
+      entity: pqxdh
+      protocol: PQXDH Revision 3
+      use: key-establishment
+    kind: definition
+    statement: Revision 3 prefers a signed one-time KEM prekey and falls back to a signed last-resort KEM
+      prekey. Delayed deletion extends the exposure window for the fallback path.
+    evidence:
+      - signal-pqxdh-rev3
+  - id: pqxdh-fallback-compromise
+    scope:
+      entity: pqxdh
+      protocol: PQXDH Revision 3
+      use: key-establishment
+      property: key-establishment-secrecy
+      conditions:
+        - The recorded exchange used the last-resort KEM prekey; its private key for that run is later
+          compromised and all required DH public inputs are available.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Revision 3 section 4.7 states that a CRQC plus compromise of the last-resort prekey permits
+      recovery of the older initial shared key in this scenario.
+    evidence:
+      - signal-pqxdh-rev3
+      - proos-zalka-ecdlp
+  - id: pqxdh-libsignal-requirement
+    scope:
+      entity: pqxdh
+      protocol: libsignal v0.75.0
+    kind: definition
+    statement: libsignal v0.75.0 removed X3DH prekey handling and rejects those legacy messages. PQXDH is
+      required by this library version.
+    evidence:
+      - libsignal-v075-pqxdh-required
+decisions:
+  - id: pqxdh-public-key-crqc-decision
+    scope:
+      from: pqxdh-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The protocol relies on classical curve discrete logarithms for mutual authentication. An active
+      quantum adversary can impersonate a participant under section 4.8.
+  - id: pqxdh-hybrid-floor
+    scope:
+      entity: pqxdh
+      protocol: PQXDH Revision 3
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: Passive recording followed by a CRQC
+      conditions:
+        - The negotiated IND-CCA KEM contribution remains secret, prekeys are erased as required and the
+          adversary records the initial exchange passively.
+    status: to-confirm
+    basis:
+      - pqxdh-initial
+    question: Does the complete negotiated construction meet the Category 1 floor for the established secret
+      under this threat?
+    resolution_needed: A concrete bound or authoritative floor comparison for this protocol, combiner and
+      parameters under the stated threat.
+    reason: The cited design supports the hybrid construction. The available component estimates do not quantify
+      the complete protocol under the stated conditions.
+  - id: pqxdh-fallback-compromise-decision
+    scope:
+      from: pqxdh-fallback-compromise
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Revision 3 section 4.7 states that a CRQC plus compromise of the last-resort prekey permits recovery
+      of the older initial shared key in this scenario.
+synonyms:
+  - Post-Quantum Extended Diffie-Hellman

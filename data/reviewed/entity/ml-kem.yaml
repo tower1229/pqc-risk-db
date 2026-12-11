@@ -5,8 +5,8 @@ name: ML-KEM
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: '2026-12-11T08:37:39Z'
-  reviewer: Codex source review
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
 specification_status: final
 identifiers: []
 facts:
@@ -24,4 +24,22 @@ facts:
       exhaustive: true
     evidence:
       - fips203-parameter-sets
+  - id: ml-kem-dec2026-research
+    scope:
+      entity: ml-kem
+    statement: On December 1, 2026 the UK NCSC assessed the published theoretical advance as posing no
+      practical threat to the deployed standardized parameters. On December 5 the two labs distinguished
+      their separate unpublished findings from this lattice research and stated that the private findings
+      do not affect NIST PQ standards.
+    evidence:
+      - ncsc-dec2026-pqc-research
+      - openai-anthropic-dec2026-cryptography
+  - id: ml-kem-nist-dec2026
+    scope:
+      entity: ml-kem
+    statement: On December 3 NIST reaffirmed confidence in its PQ standards, urged
+      acceleration for high-risk applications and announced a future revision of
+      its deprecation timeline.
+    evidence:
+      - nist-dec2026-research-statement
 decisions: []

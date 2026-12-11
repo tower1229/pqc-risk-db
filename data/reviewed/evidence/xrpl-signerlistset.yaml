@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-signerlistset
+publisher: XRP Ledger
+title: SignerListSet
+url: https://xrpl.org/docs/references/protocol/transactions/types/signerlistset
+document_id: SignerListSet
+document_version: Developer documentation
+locator: SignerEntries and SignerQuorum.
+accessed_at: 2026-12-11T13:43:42.067Z
+reviewed_at: 2026-12-11T13:43:42.067Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,40 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-mlkem1024nistp384-sha384
+name: mlkem1024nistp384-sha384
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:41:08.823Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ssh-mlkem1024nistp384-sha384-construction
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+      protocol: SSH
+      use: key-agreement
+    kind: definition
+    statement: RFC 10042 specifies ML-KEM-1024 and P-384 with SHA-384. The SSH KDF input is the hash of the PQ
+      shared secret followed by the ECDH shared secret.
+    evidence:
+      - rfc10042-ssh-hybrid
+decisions:
+  - id: ssh-mlkem1024nistp384-sha384-hybrid-floor
+    scope:
+      entity: ssh-mlkem1024nistp384-sha384
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: Passive recording followed by a CRQC
+      conditions:
+        - The peers negotiate this exact key-exchange method.
+    status: to-confirm
+    basis:
+      - ssh-mlkem1024nistp384-sha384-construction
+    question: Does the complete negotiated construction meet the Category 1 floor for the established secret
+      under this threat?
+    resolution_needed: A concrete bound or authoritative floor comparison for this protocol, combiner and
+      parameters under the stated threat.
+    reason: The cited design supports the hybrid construction. The available component estimates do not quantify
+      the complete protocol under the stated conditions.

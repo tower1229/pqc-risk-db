@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bip361-sunset
+publisher: Bitcoin BIPs
+title: BIP 361
+url: https://bips.dev/361/
+document_id: BIP 361
+document_version: Draft as accessed December 2026
+locator: Status, Abstract and phased deployment.
+accessed_at: 2026-12-11T13:43:42.067Z
+reviewed_at: 2026-12-11T13:43:42.067Z
+review_status: reviewed
+specification_status: draft
+license_note: Project-authored factual summary with a locator to the original publication.

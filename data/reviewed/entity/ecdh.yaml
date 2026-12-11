@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: ecdh
+name: ECDH
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ecdh-family
+    scope:
+      entity: ecdh
+    kind: definition
+    statement: Elliptic-curve Diffie-Hellman is a key-agreement family. The curve, key contributions and
+      protocol determine the instantiated operation.
+    evidence:
+      - nist-sp80056ar3-dh-mqv-scope
+decisions: []

@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bip342-spec
+publisher: Bitcoin BIPs
+title: BIP 342
+url: https://bips.dev/342/
+document_id: BIP 342
+document_version: BIP 342
+locator: Specification, Rules for signature opcodes.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

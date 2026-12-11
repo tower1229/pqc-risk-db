@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: bitcoin-hash160
+name: HASH160
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: bitcoin-hash160-definition
+    scope:
+      entity: bitcoin-hash160
+      use: hashing
+    kind: definition
+    statement: Bitcoin Script OP_HASH160 applies SHA-256 and then RIPEMD-160 to the supplied stack item.
+    evidence:
+      - bitcoin-script-hash160
+decisions: []

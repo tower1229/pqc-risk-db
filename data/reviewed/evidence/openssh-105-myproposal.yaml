@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssh-105-myproposal
+publisher: OpenSSH
+title: OpenSSH Portable myproposal.h
+url: https://github.com/openssh/openssh-portable/blob/V_10_5_P1/myproposal.h
+document_id: OpenSSH Portable myproposal.h
+document_version: OpenSSH 10.5p1
+locator: KEX_SERVER_KEX and KEX_CLIENT_KEX.
+accessed_at: 2026-12-11T13:55:12.382Z
+reviewed_at: 2026-12-11T13:55:12.382Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

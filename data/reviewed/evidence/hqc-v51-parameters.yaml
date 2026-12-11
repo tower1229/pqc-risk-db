@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: hqc-v51-parameters
+publisher: HQC submission team
+title: Hamming Quasi-Cyclic
+url: https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf
+document_id: Hamming Quasi-Cyclic
+document_version: Version 5.1, November 9, 2026
+locator: Section 4, Tables 8 and 9. Table 9 counts the decapsulation seed.
+accessed_at: 2026-12-11T13:43:42.067Z
+reviewed_at: 2026-12-11T13:43:42.067Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

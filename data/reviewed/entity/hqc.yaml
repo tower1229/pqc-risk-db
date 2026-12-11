@@ -1,0 +1,54 @@
+schema_version: 0.6.0
+record_type: entity
+id: hqc
+name: HQC
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: hqc-selection
+    scope:
+      entity: hqc
+    kind: definition
+    statement: NIST selected the code-based HQC for standardization as a backup to ML-KEM in March 2025.
+    evidence:
+      - nist-hqc-selection
+  - id: hqc-set-1
+    scope:
+      entity: hqc
+      when:
+        parameter_set: HQC-1
+    kind: definition
+    statement: The version 5.1 HQC-1 submission specifies 2241 encapsulation-key bytes, a 32-byte decapsulation
+      seed, 4433 ciphertext bytes and a 32-byte shared key.
+    evidence:
+      - hqc-oct2026-parameters
+      - hqc-v51-parameters
+  - id: hqc-set-3
+    scope:
+      entity: hqc
+      when:
+        parameter_set: HQC-3
+    kind: definition
+    statement: The version 5.1 HQC-3 submission specifies 4514 encapsulation-key bytes, a 32-byte decapsulation
+      seed, 8978 ciphertext bytes and a 32-byte shared key.
+    evidence:
+      - hqc-oct2026-parameters
+      - hqc-v51-parameters
+  - id: hqc-set-5
+    scope:
+      entity: hqc
+      when:
+        parameter_set: HQC-5
+    kind: definition
+    statement: The version 5.1 HQC-5 submission specifies 7237 encapsulation-key bytes, a 32-byte decapsulation
+      seed, 14421 ciphertext bytes and a 32-byte shared key.
+    evidence:
+      - hqc-oct2026-parameters
+      - hqc-v51-parameters
+decisions: []
+synonyms:
+  - Hamming Quasi-Cyclic

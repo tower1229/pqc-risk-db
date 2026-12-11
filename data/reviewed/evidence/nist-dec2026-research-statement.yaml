@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-dec2026-research-statement
+publisher: NIST
+title: NIST Statement on Implications of Recent Research on Cryptographic Security
+url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+document_id: NIST Statement on Implications of Recent Research on Cryptographic Security
+document_version: December 3, 2026
+locator: Statement on PQ standards and planned acceleration of migration guidance.
+accessed_at: 2026-12-11T13:43:42.067Z
+reviewed_at: 2026-12-11T13:43:42.067Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

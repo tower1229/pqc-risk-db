@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ethereum-pqai-dec2026
+publisher: Ethereum PQ team
+title: "Ethereum, quantum computing and AI: FAQ"
+url: https://pq.ethereum.org/faq/
+document_id: "Ethereum, quantum computing and AI: FAQ"
+document_version: December 2026 roadmap snapshot
+locator: Post-quantum and AI, Account security, and Understanding the threat.
+accessed_at: 2026-12-11T13:41:08.823Z
+reviewed_at: 2026-12-11T13:41:08.823Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

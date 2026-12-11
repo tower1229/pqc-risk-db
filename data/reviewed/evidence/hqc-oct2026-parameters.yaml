@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: hqc-oct2026-parameters
+publisher: HQC submission team
+title: Hamming Quasi-Cyclic
+url: https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf
+document_id: Hamming Quasi-Cyclic
+document_version: October 12, 2026 submission
+locator: Section 4, Tables 8 and 9, encapsulation key, seed-form decapsulation key, ciphertext and shared key sizes.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

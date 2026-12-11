@@ -5,7 +5,8 @@ name: ML-KEM-1024
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T04:50:08Z
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -134,6 +135,27 @@ facts:
       ML-KEM-1024 may be used. ML-KEM-1024 is not the default recommended parameter set.
     evidence:
       - nist-ir8547-ml-kem-guidance
+  - id: ml-kem-1024-encoded-sizes
+    scope:
+      entity: ml-kem-1024
+    kind: definition
+    statement: FIPS 203 Table 3 specifies the sizes of the encapsulation key, decapsulation key, ciphertext
+      and shared key for this parameter set.
+    evidence:
+      - fips203-table3-encodings
+    values:
+      encapsulation_key_size:
+        eq: 1568
+        unit: bytes
+      decapsulation_key_size:
+        eq: 3168
+        unit: bytes
+      ciphertext_size:
+        eq: 1568
+        unit: bytes
+      shared_key_size:
+        eq: 32
+        unit: bytes
 decisions:
   - id: ml-kem-1024-qs
     scope:

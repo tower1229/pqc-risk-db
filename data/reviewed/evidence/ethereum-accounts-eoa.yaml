@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ethereum-accounts-eoa
+publisher: Ethereum.org
+title: Ethereum accounts
+url: https://ethereum.org/en/developers/docs/accounts/
+document_id: Ethereum accounts
+document_version: Developer documentation
+locator: Externally-owned accounts and account creation.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

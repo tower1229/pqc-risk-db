@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: cirg-2026-module-lattices
+publisher: Cryptography Incident Review Group
+title: Initial Assessment of Anthropic’s Findings on Lattice Cryptography
+url: https://cirg.org/statements/1/
+document_id: Initial Assessment of Anthropic’s Findings on Lattice Cryptography
+document_version: November 30, 2026
+locator: NIST structured-lattice PQC standards and footnote 2.
+accessed_at: 2026-12-11T13:45:00.921Z
+reviewed_at: 2026-12-11T13:45:00.921Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

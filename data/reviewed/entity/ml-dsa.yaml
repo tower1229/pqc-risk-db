@@ -1,0 +1,44 @@
+schema_version: 0.6.0
+record_type: entity
+id: ml-dsa
+name: ML-DSA
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ml-dsa-parameter-domain
+    scope:
+      entity: ml-dsa
+    kind: definition
+    statement: The standard defines the listed parameter sets for ML-DSA.
+    evidence:
+      - fips204-signature-parameter-sets
+    parameter_domain:
+      parameter: parameter_set
+      allowed_values:
+        - ML-DSA-44
+        - ML-DSA-65
+        - ML-DSA-87
+      exhaustive: true
+  - id: ml-dsa-dec2026-research
+    scope:
+      entity: ml-dsa
+    statement: On December 1, 2026 the UK NCSC assessed the published theoretical advance as posing no
+      practical threat to the deployed standardized parameters. On December 5 the two labs distinguished
+      their separate unpublished findings from this lattice research and stated that the private findings
+      do not affect NIST PQ standards.
+    evidence:
+      - ncsc-dec2026-pqc-research
+      - openai-anthropic-dec2026-cryptography
+  - id: ml-dsa-nist-dec2026
+    scope:
+      entity: ml-dsa
+    statement: On December 3 NIST reaffirmed confidence in its PQ standards, urged
+      acceleration for high-risk applications and announced a future revision of
+      its deprecation timeline.
+    evidence:
+      - nist-dec2026-research-statement
+decisions: []

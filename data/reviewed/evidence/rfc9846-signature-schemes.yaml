@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: rfc9846-signature-schemes
+publisher: IETF
+title: RFC 9846
+url: https://www.rfc-editor.org/rfc/rfc9846.html#section-4.3.3
+document_id: RFC 9846
+document_version: July 2026
+locator: Section 4.3.3, SignatureScheme registry values and definitions, and CertificateVerify.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

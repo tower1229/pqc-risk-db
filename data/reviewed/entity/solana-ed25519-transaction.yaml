@@ -1,0 +1,62 @@
+schema_version: 0.6.0
+record_type: entity
+id: solana-ed25519-transaction
+name: Solana transaction signatures
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: solana-ed25519-transaction-signer
+    scope:
+      entity: solana-ed25519-transaction
+      use: digital-signature
+    kind: definition
+    statement: Each required transaction signer supplies a 64-byte Ed25519 signature over the serialized
+      transaction message.
+    evidence:
+      - solana-transaction-format
+  - id: solana-ed25519-transaction-roadmap
+    scope:
+      entity: solana-ed25519-transaction
+    kind: definition
+    statement: On December 3, 2026 the Foundation reported PQ signatures in a test cluster and set March 31,
+      2027 as its target for mainnet asset protection.
+    evidence:
+      - solana-pq-roadmap-dec2026
+  - id: solana-ed25519-transaction-public-key-crqc
+    scope:
+      entity: solana-ed25519-transaction
+      protocol: Solana transaction
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: Given the signer public key, a quantum discrete logarithm yields the signing scalar sufficient
+      for forging an Ed25519 signature for that signer.
+    evidence:
+      - solana-transaction-format
+      - proos-zalka-ecdlp
+      - rfc8032-edwards-instances
+  - id: solana-ed25519-transaction-precompile
+    scope:
+      entity: solana-ed25519-transaction
+    kind: definition
+    statement: A program instruction may call a signature-verification precompile. Such verification does not
+      replace the Ed25519 signatures required by the transaction envelope.
+    evidence:
+      - solana-signature-precompiles
+      - solana-transaction-format
+decisions:
+  - id: solana-ed25519-transaction-public-key-crqc-decision
+    scope:
+      from: solana-ed25519-transaction-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Given the signer public key, a quantum discrete logarithm yields the signing scalar sufficient for
+      forging an Ed25519 signature for that signer.

@@ -1,0 +1,30 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-x25519kyber768draft00
+name: X25519Kyber768Draft00
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:54:08.456Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers:
+  - namespace: iana.tls-supported-groups
+    value: "25497"
+    facts:
+      - tls-x25519kyber768draft00-registration
+  - namespace: iana.tls-supported-groups
+    value: X25519Kyber768Draft00
+    facts:
+      - tls-x25519kyber768draft00-registration
+facts:
+  - id: tls-x25519kyber768draft00-registration
+    scope:
+      entity: tls-x25519kyber768draft00
+      protocol: TLS 1.3
+      use: key-agreement
+    kind: definition
+    statement: IANA marks this pre-standard Kyber group obsolete, with Recommended D. RFC 10024 section 7.4
+      records its obsolescence.
+    evidence:
+      - iana-tls-dec2026-hybrid-groups
+decisions: []

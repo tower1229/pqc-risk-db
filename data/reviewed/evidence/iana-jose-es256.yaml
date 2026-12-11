@@ -1,0 +1,17 @@
+schema_version: 0.5.0
+record_type: evidence
+id: iana-jose-es256
+publisher: Internet Assigned Numbers Authority (IANA)
+title: JSON Object Signing and Encryption (JOSE)
+url: https://www.iana.org/assignments/jose/jose.xml
+document_id: JSON Web Signature and Encryption Algorithms
+document_version: null
+locator: registry[@id="web-signature-encryption-algorithms"]/record[value="ES256"]. The row has date="2015-01-23" and updated="2015-01-30", with description ECDSA using P-256 and SHA-256, usage alg, requirements Recommended+, reference RFC 7518 section 3.4, and analysis n/a. The root registry date is 2026-11-16 in the updated child element and is separate from the row attribute.
+accessed_at: 2026-12-11T13:39:00Z
+reviewed_at: 2026-12-11T13:39:00Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: This record provides a factual summary and source locator. Refer to the original publisher for third-party terms.
+source_published_at: 2015-01-23
+source_updated_at: 2015-01-30
+excerpt: "ES256; ECDSA using P-256 and SHA-256; alg; Recommended+; date 2015-01-23; updated 2015-01-30."

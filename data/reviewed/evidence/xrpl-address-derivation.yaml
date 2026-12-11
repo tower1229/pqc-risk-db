@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-address-derivation
+publisher: XRP Ledger
+title: Addresses
+url: https://xrpl.org/docs/concepts/accounts/addresses
+document_id: Addresses
+document_version: Developer documentation
+locator: Address encoding and derivation.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

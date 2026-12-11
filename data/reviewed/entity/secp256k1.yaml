@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: secp256k1
+name: secp256k1
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: secp256k1-parameters
+    scope:
+      entity: secp256k1
+    kind: definition
+    statement: SEC 2 specifies the prime-field curve secp256k1 and its base point and order. A curve identifier
+      alone leaves the protocol operation unspecified.
+    evidence:
+      - sec2-v2-curve-parameters
+decisions: []

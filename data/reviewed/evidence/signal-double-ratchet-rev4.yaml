@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-double-ratchet-rev4
+publisher: Signal
+title: The Double Ratchet Algorithm
+url: https://signal.org/docs/specifications/doubleratchet/
+document_id: The Double Ratchet Algorithm
+document_version: Revision 4, November 4, 2025
+locator: Sections 5, 6 and 8, Sparse Post-Quantum Ratchet, Triple Ratchet and security considerations.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

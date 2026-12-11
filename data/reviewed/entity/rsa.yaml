@@ -1,0 +1,28 @@
+schema_version: 0.6.0
+record_type: entity
+id: rsa
+name: RSA
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: rsa-signatures
+    scope:
+      entity: rsa
+    kind: definition
+    statement: RFC 8017 specifies RSASSA-PSS and RSASSA-PKCS1-v1_5 signature schemes. RSA key establishment uses
+      separate constructions.
+    evidence:
+      - rfc8017-rsassa-pss
+  - id: rsa-establishment
+    scope:
+      entity: rsa
+    kind: definition
+    statement: SP 800-56B specifies RSA-based key establishment schemes. A modulus length alone does not
+      identify the scheme or use.
+    evidence:
+      - nist-sp80056br2-rsa-key-establishment-scope
+decisions: []

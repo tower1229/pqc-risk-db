@@ -1,0 +1,68 @@
+schema_version: 0.6.0
+record_type: entity
+id: ssh-mlkem768x25519-sha256
+name: mlkem768x25519-sha256
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ssh-mlkem768x25519-sha256-construction
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      protocol: SSH
+      use: key-agreement
+    kind: definition
+    statement: Combines ML-KEM-768 and ephemeral X25519 using SHA-256.
+    evidence:
+      - rfc10042-ssh-hybrid
+  - id: ssh-mlkem768x25519-sha256-release
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      protocol: OpenSSH
+      use: key-agreement
+    kind: definition
+    statement: OpenSSH added support in 9.9 and made the method its first preference in 10.0. Starting with 10.1
+      the default client warning concerns the selected non-PQ key exchange. Host authentication is a
+      separate negotiation.
+    evidence:
+      - openssh-pq-release-history
+  - id: ssh-mlkem768x25519-sha256-shared-secret
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      use: key-agreement
+      protocol: SSH
+    kind: definition
+    statement: The SSH shared secret is the SHA-256 hash of the fixed-length post-quantum shared secret followed
+      by the X25519 shared secret.
+    evidence:
+      - rfc10042-ssh-hybrid
+  - id: ssh-mlkem768x25519-sha256-server-warning
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      protocol: OpenSSH
+    kind: definition
+    statement: OpenSSH 10.6 added a default-enabled sshd log message for a negotiated non-post-quantum exchange.
+    evidence:
+      - openssh-106-release
+decisions:
+  - id: ssh-mlkem768x25519-sha256-hybrid-floor
+    scope:
+      entity: ssh-mlkem768x25519-sha256
+      protocol: SSH
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: Passive recording followed by a CRQC
+      conditions:
+        - The peers negotiate this exact key-exchange method.
+    status: to-confirm
+    basis:
+      - ssh-mlkem768x25519-sha256-construction
+    question: Does the complete negotiated construction meet the Category 1 floor for the established secret
+      under this threat?
+    resolution_needed: A concrete bound or authoritative floor comparison for this protocol, combiner and
+      parameters under the stated threat.
+    reason: The cited design supports the hybrid construction. The available component estimates do not quantify
+      the complete protocol under the stated conditions.

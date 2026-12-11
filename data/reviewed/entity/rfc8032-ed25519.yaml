@@ -1,0 +1,42 @@
+schema_version: 0.6.0
+record_type: entity
+id: rfc8032-ed25519
+name: Ed25519
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:38:08.753Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: rfc8032-ed25519-encoding
+    scope:
+      entity: rfc8032-ed25519
+    kind: definition
+    statement: RFC 8032 Ed25519 uses 32-byte seeds and public keys and 64-byte signatures.
+    evidence:
+      - rfc8032-edwards-instances
+  - id: rfc8032-ed25519-public-key-crqc
+    scope:
+      entity: rfc8032-ed25519
+      protocol: RFC 8032 ed25519
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: A CRQC can solve the curve discrete logarithm of a visible public key to recover a scalar
+      sufficient to forge signatures.
+    evidence:
+      - rfc8032-edwards-instances
+      - proos-zalka-ecdlp
+decisions:
+  - id: rfc8032-ed25519-public-key-crqc-decision
+    scope:
+      from: rfc8032-ed25519-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A CRQC can solve the curve discrete logarithm of a visible public key to recover a scalar sufficient
+      to forge signatures.

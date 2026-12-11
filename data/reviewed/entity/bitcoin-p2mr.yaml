@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: bitcoin-p2mr
+name: P2MR
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: bitcoin-p2mr-proposal
+    scope:
+      entity: bitcoin-p2mr
+    kind: definition
+    statement: BIP 360 proposes committing directly to a Merkle root without a Taproot-style key path. The
+      proposal addresses long exposure and does not specify a new signature algorithm.
+    evidence:
+      - bip360-spec
+decisions: []
+synonyms:
+  - BIP360

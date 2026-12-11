@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: ripple-quantum-roadmap
+publisher: Ripple
+title: Post-Quantum Readiness on the XRP Ledger
+url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
+document_id: Post-Quantum Readiness on the XRP Ledger
+document_version: 2026 roadmap
+locator: Multi-phase roadmap and readiness target.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

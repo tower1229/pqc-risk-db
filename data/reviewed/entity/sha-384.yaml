@@ -1,0 +1,67 @@
+schema_version: 0.6.0
+record_type: entity
+id: sha-384
+name: SHA-384
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: sha-384-collision-resistance
+    scope:
+      entity: sha-384
+      use: hashing
+      property: collision-resistance
+    kind: resistance
+    statement: NIST IR 8547 Table 8 assigns SHA-384 collision-resistance Category 4 and 192 bits of classical
+      strength.
+    values:
+      nist_security_category:
+        eq: 4
+        unit: category
+      classical_strength:
+        eq: 192
+        unit: bits
+    evidence:
+      - nist-ir8547-symmetric-strengths
+  - id: sha-384-preimage-resistance
+    scope:
+      entity: sha-384
+      use: hashing
+      property: preimage-resistance
+    kind: resistance
+    statement: NIST IR 8547 Table 8 assigns SHA-384 preimage-resistance Category 5 and 384 bits of classical strength.
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+      classical_strength:
+        eq: 384
+        unit: bits
+    evidence:
+      - nist-ir8547-symmetric-strengths
+decisions:
+  - id: sha-384-collision-resistance-decision
+    scope:
+      entity: sha-384
+      use: hashing
+      property: collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - sha-384-collision-resistance
+    reason: The Table 8 category meets the project baseline for this hash property.
+  - id: sha-384-preimage-resistance-decision
+    scope:
+      entity: sha-384
+      use: hashing
+      property: preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - sha-384-preimage-resistance
+    reason: The Table 8 category meets the project baseline for this hash property.

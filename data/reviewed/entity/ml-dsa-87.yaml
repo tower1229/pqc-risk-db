@@ -5,7 +5,8 @@ name: ML-DSA-87
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T05:01:06Z
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -91,6 +92,33 @@ facts:
       signature byte lengths covered here.
     evidence:
       - fips204-potential-updates
+  - id: ml-dsa-87-family-parameter
+    scope:
+      entity: ml-dsa-87
+    kind: definition
+    statement: ML-DSA-87 is one of the standard’s named parameter sets.
+    evidence:
+      - fips204-signature-parameter-sets
+    values:
+      parameter_set: ML-DSA-87
+    relation:
+      kind: specialization
+      target: ml-dsa
+      reuse: false
+      role: standard parameter set
+      fixed:
+        parameter_set: ml-dsa-87-family-parameter
+  - id: ml-dsa-87-secret-key-size
+    scope:
+      entity: ml-dsa-87
+    kind: definition
+    statement: Table 2 gives the encoded private key length. This length is distinct from a key-generation seed.
+    evidence:
+      - fips204-signature-parameter-sets
+    values:
+      private_key_size:
+        eq: 4896
+        unit: bytes
 decisions:
   - id: ml-dsa-87-qs
     scope:

@@ -1,0 +1,22 @@
+schema_version: 0.6.0
+record_type: entity
+id: dh
+name: Diffie-Hellman
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: dh-family
+    scope:
+      entity: dh
+    kind: definition
+    statement: NIST describes Diffie-Hellman key agreement in finite-field and elliptic-curve groups. The group
+      and protocol identify the concrete operation.
+    evidence:
+      - nist-ir8547-key-establishment
+decisions: []
+synonyms:
+  - DH

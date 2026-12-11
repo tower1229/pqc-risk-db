@@ -1,0 +1,59 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-rsa-pss-rsae-sha256
+name: rsa_pss_rsae_sha256
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: rsa_pss_rsae_sha256
+    facts:
+      - tls-rsa-pss-rsae-sha256-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0804"
+    facts:
+      - tls-rsa-pss-rsae-sha256-definition
+facts:
+  - id: tls-rsa-pss-rsae-sha256-definition
+    scope:
+      entity: tls-rsa-pss-rsae-sha256
+      use: digital-signature
+      protocol: TLS 1.3
+    kind: definition
+    statement: TLS 1.3 specifies RSASSA-PSS with SHA-256, MGF1 using SHA-256, digest-length salt and an
+      rsaEncryption public key for this signature scheme. Handshake authentication and key establishment are
+      separately negotiated.
+    evidence:
+      - rfc9846-signature-schemes
+  - id: tls-rsa-pss-rsae-sha256-public-key-crqc
+    scope:
+      entity: tls-rsa-pss-rsae-sha256
+      protocol: TLS 1.3
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+        - The signature scheme is selected for CertificateVerify.
+      when:
+        observed_modulus_length:
+          ge: 2048
+          unit: bits
+    kind: quantum-attack
+    statement: Factoring the RSA verification modulus with a CRQC permits computing a signing exponent and
+      forging an RSA-PSS CertificateVerify signature.
+    evidence:
+      - rfc9846-signature-schemes
+      - nist-ir8105-rsa-signatures
+decisions:
+  - id: tls-rsa-pss-rsae-sha256-public-key-crqc-decision
+    scope:
+      from: tls-rsa-pss-rsae-sha256-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Factoring the RSA verification modulus with a CRQC permits computing a signing exponent and forging
+      an RSA-PSS CertificateVerify signature.

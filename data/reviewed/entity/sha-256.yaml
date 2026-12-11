@@ -1,0 +1,67 @@
+schema_version: 0.6.0
+record_type: entity
+id: sha-256
+name: SHA-256
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: sha-256-collision-resistance
+    scope:
+      entity: sha-256
+      use: hashing
+      property: collision-resistance
+    kind: resistance
+    statement: NIST IR 8547 Table 8 assigns SHA-256 collision-resistance Category 2 and 128 bits of classical
+      strength.
+    values:
+      nist_security_category:
+        eq: 2
+        unit: category
+      classical_strength:
+        eq: 128
+        unit: bits
+    evidence:
+      - nist-ir8547-symmetric-strengths
+  - id: sha-256-preimage-resistance
+    scope:
+      entity: sha-256
+      use: hashing
+      property: preimage-resistance
+    kind: resistance
+    statement: NIST IR 8547 Table 8 assigns SHA-256 preimage-resistance Category 5 and 256 bits of classical strength.
+    values:
+      nist_security_category:
+        eq: 5
+        unit: category
+      classical_strength:
+        eq: 256
+        unit: bits
+    evidence:
+      - nist-ir8547-symmetric-strengths
+decisions:
+  - id: sha-256-collision-resistance-decision
+    scope:
+      entity: sha-256
+      use: hashing
+      property: collision-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - sha-256-collision-resistance
+    reason: The Table 8 category meets the project baseline for this hash property.
+  - id: sha-256-preimage-resistance-decision
+    scope:
+      entity: sha-256
+      use: hashing
+      property: preimage-resistance
+    status: quantum-safe
+    criteria:
+      - M-QS-001
+    basis:
+      - sha-256-preimage-resistance
+    reason: The Table 8 category meets the project baseline for this hash property.

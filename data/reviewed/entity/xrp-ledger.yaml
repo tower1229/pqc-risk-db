@@ -1,0 +1,26 @@
+schema_version: 0.6.0
+record_type: entity
+id: xrp-ledger
+name: XRP Ledger
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:47:44.150Z
+  reviewer: Codex primary-source review of Muse collection
+synonyms:
+  - XRP
+  - XRPL
+identifiers: []
+facts:
+  - id: xrp-ledger-xrpl-account-signing
+    scope:
+      entity: xrp-ledger
+    evidence:
+      - xrpl-cryptographic-keys
+    statement: XRP Ledger uses the referenced construction for account and validator signing roles.
+    relation:
+      kind: component
+      target: xrpl-account-signing
+      reuse: false
+      role: account and validator signing roles
+decisions: []

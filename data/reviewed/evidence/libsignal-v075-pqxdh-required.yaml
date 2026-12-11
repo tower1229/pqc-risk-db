@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: libsignal-v075-pqxdh-required
+publisher: Signal
+title: libsignal v0.75.0
+url: https://github.com/signalapp/libsignal/releases/tag/v0.75.0
+document_id: libsignal v0.75.0
+document_version: v0.75.0
+locator: Release notes, removal of X3DH handling and PreKeyBundle changes.
+accessed_at: 2026-12-11T13:54:08.456Z
+reviewed_at: 2026-12-11T13:54:08.456Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

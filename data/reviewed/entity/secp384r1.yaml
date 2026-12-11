@@ -1,0 +1,53 @@
+schema_version: 0.6.0
+record_type: entity
+id: secp384r1
+name: P-384
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: secp384r1-parameters
+    scope:
+      entity: secp384r1
+    kind: definition
+    statement: SEC 2 specifies the prime-field curve secp384r1 and its base point and order. A curve identifier
+      alone leaves the protocol operation unspecified.
+    evidence:
+      - sec2-v2-curve-parameters
+  - id: secp384r1-tls-group
+    scope:
+      entity: secp384r1
+      protocol: TLS 1.3
+      use: key-agreement
+    kind: definition
+    statement: RFC 9846 registers the TLS NamedGroup secp384r1 as 24. The key_share selection determines the
+      ECDHE operation independently of signature negotiation.
+    evidence:
+      - rfc9846-secp384r1-group
+  - id: secp384r1-ecdhe-crqc
+    scope:
+      entity: secp384r1
+      protocol: TLS 1.3
+      use: key-agreement
+      property: key-establishment-secrecy
+      conditions:
+        - The observed exchange selects this standalone ECDHE group and the adversary has both public shares.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: A CRQC can recover an ephemeral scalar from a public share and compute the ECDHE shared secret.
+    evidence:
+      - rfc9846-secp384r1-group
+      - proos-zalka-ecdlp
+decisions:
+  - id: secp384r1-ecdhe-crqc-decision
+    scope:
+      from: secp384r1-ecdhe-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A CRQC can recover an ephemeral scalar from a public share and compute the ECDHE shared secret.
+synonyms:
+  - secp384r1

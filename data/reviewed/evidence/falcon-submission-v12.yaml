@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: falcon-submission-v12
+publisher: Falcon team
+title: Falcon specification
+url: https://falcon-sign.info/falcon.pdf
+document_id: Falcon specification
+document_version: Version 1.2
+locator: Parameter sets, key and signature encoding.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

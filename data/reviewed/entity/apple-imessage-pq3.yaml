@@ -1,0 +1,109 @@
+schema_version: 0.6.0
+record_type: entity
+id: apple-imessage-pq3
+name: PQ3
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: apple-imessage-pq3-initial
+    scope:
+      entity: apple-imessage-pq3
+      use: key-establishment
+    kind: definition
+    statement: The announced iMessage design registers Kyber-1024 and P-256 encryption keys. The initial state
+      incorporates both secrets via HKDF-SHA384.
+    evidence:
+      - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-rekey
+    scope:
+      entity: apple-imessage-pq3
+      use: key-agreement
+    kind: definition
+    statement: The 2024 design mixes P-256 contributions and periodic Kyber-768 updates into the ongoing
+      conversation. Ratchet KEM public keys are single-use.
+    evidence:
+      - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-authentication
+    scope:
+      entity: apple-imessage-pq3
+      use: authentication
+    kind: definition
+    statement: A Secure Enclave P-256 ECDSA authentication key signs the registered encryption keys and timestamp.
+    evidence:
+      - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-public-key-crqc
+    scope:
+      entity: apple-imessage-pq3
+      protocol: iMessage PQ3 registered encryption-key signature
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: The exposed P-256 verification key allows a CRQC to recover a scalar sufficient to sign a
+      replacement encryption-key bundle. The claim concerns the device signature alone.
+    evidence:
+      - apple-imessage-pq3-design
+      - proos-zalka-ecdlp
+  - id: apple-imessage-pq3-launch-rekey-policy
+    scope:
+      entity: apple-imessage-pq3
+      protocol: PQ3 launch design
+    kind: definition
+    statement: Apple describes the launch policy as adaptive to message count, elapsed time and connectivity,
+      with about 50 messages per PQ update and an upper time bound of seven days.
+    evidence:
+      - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-message-key-proof
+    scope:
+      entity: apple-imessage-pq3
+      property: confidentiality
+    kind: definition
+    statement: Theorem 1 analyzes the indistinguishability of a fresh message key under its KDF, signature and
+      hybrid exchange assumptions. The passive-quantum model covers initial and ratcheted keys with the
+      specified freshness conditions. An update cadence alone cannot bound exposure during endpoint
+      compromise.
+    evidence:
+      - stebila-pq3-security
+      - apple-imessage-pq3-design
+  - id: apple-imessage-pq3-rollout
+    scope:
+      entity: apple-imessage-pq3
+    kind: definition
+    statement: Apple announced a staged rollout beginning with iOS and iPadOS 17.4, macOS 14.4 and watchOS 10.4
+      for conversations between supporting devices.
+    evidence:
+      - apple-imessage-pq3-design
+decisions:
+  - id: apple-imessage-pq3-public-key-crqc-decision
+    scope:
+      from: apple-imessage-pq3-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The exposed P-256 verification key allows a CRQC to recover a scalar sufficient to sign a
+      replacement encryption-key bundle. The claim concerns the device signature alone.
+  - id: apple-imessage-pq3-hybrid-floor
+    scope:
+      entity: apple-imessage-pq3
+      protocol: PQ3 launch design
+      use: key-establishment
+      property: key-establishment-secrecy
+      threat: Passive recording followed by a CRQC
+      conditions:
+        - Both devices use the announced hybrid initial exchange and the adversary passively records the
+          exchange.
+    status: to-confirm
+    basis:
+      - apple-imessage-pq3-initial
+    question: Does the complete negotiated construction meet the Category 1 floor for the established secret
+      under this threat?
+    resolution_needed: A concrete bound or authoritative floor comparison for this protocol, combiner and
+      parameters under the stated threat.
+    reason: The cited design supports the hybrid construction. The available component estimates do not quantify
+      the complete protocol under the stated conditions.

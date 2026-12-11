@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: bip360-spec
+publisher: Bitcoin BIPs
+title: BIP 360
+url: https://bips.dev/360/
+document_id: BIP 360
+document_version: BIP 360
+locator: Abstract, Motivation and Specification.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: draft
+license_note: Project-authored factual summary with a locator to the original publication.

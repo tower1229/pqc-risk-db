@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: falcon
+name: Falcon
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: falcon-parameters
+    scope:
+      entity: falcon
+    kind: definition
+    statement: The Falcon submission specifies Falcon-512 and Falcon-1024 using fast Fourier sampling over NTRU
+      lattices.
+    evidence:
+      - falcon-submission-v12
+decisions: []

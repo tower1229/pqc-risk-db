@@ -1,0 +1,103 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-secp384r1mlkem1024
+name: SecP384r1MLKEM1024
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:33:36.908Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers:
+  - namespace: iana.tls-supported-groups
+    value: "4589"
+    facts:
+      - tls-secp384r1mlkem1024-definition
+  - namespace: iana.tls-supported-groups
+    value: SecP384r1MLKEM1024
+    facts:
+      - tls-secp384r1mlkem1024-definition
+facts:
+  - id: tls-secp384r1mlkem1024-definition
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+    kind: definition
+    statement: TLS 1.3 group 4589 combines ephemeral secp384r1 with ML-KEM-1024. Both wire shares put the EC
+      contribution first. The 80-byte combined secret concatenates the ECDHE secret followed by the KEM
+      secret.
+    evidence:
+      - rfc10024-nist-curve-hybrids
+  - id: tls-secp384r1mlkem1024-secp384r1
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+    evidence:
+      - rfc10024-nist-curve-hybrids
+    relation:
+      kind: component
+      target: secp384r1
+      reuse: false
+      role: ephemeral ECDH curve
+  - id: tls-secp384r1mlkem1024-ml-kem-1024
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+    evidence:
+      - rfc10024-nist-curve-hybrids
+    relation:
+      kind: component
+      target: ml-kem-1024
+      reuse: false
+      role: key encapsulation
+  - id: tls-secp384r1mlkem1024-wire-lengths
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+    kind: definition
+    statement: The client share, server share and combined secret for this group occupy 1665, 1665 and 80 bytes
+      respectively.
+    evidence:
+      - rfc10024-nist-curve-hybrids
+  - id: tls-secp384r1mlkem1024-security-goal
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+    kind: definition
+    statement: TLS 1.3 hybrid key establishment aims to protect the derived secret if one independent component
+      remains secure. This analysis depends on the transcript, fixed-length encoding and randomness. Peer
+      authentication is negotiated separately.
+    evidence:
+      - rfc9954-hybrid-combiner
+      - rfc10024-nist-curve-hybrids
+  - id: tls-secp384r1mlkem1024-registry-status
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+    kind: definition
+    statement: The IANA row shows DTLS-OK Y and Recommended N in the December 11, 2026 snapshot.
+    evidence:
+      - iana-tls-dec2026-hybrid-groups
+decisions:
+  - id: tls-secp384r1mlkem1024-hybrid-floor
+    scope:
+      entity: tls-secp384r1mlkem1024
+      protocol: TLS 1.3
+      use: key-agreement
+      property: key-establishment-secrecy
+      threat: Passive recording followed by a CRQC
+      conditions:
+        - Both peers negotiate this hybrid group and use the TLS 1.3 key schedule.
+    status: to-confirm
+    basis:
+      - tls-secp384r1mlkem1024-security-goal
+    question: Does the complete negotiated construction meet the Category 1 floor for the established secret
+      under this threat?
+    resolution_needed: A concrete bound or authoritative floor comparison for this protocol, combiner and
+      parameters under the stated threat.
+    reason: The cited design supports the hybrid construction. The available component estimates do not quantify
+      the complete protocol under the stated conditions.

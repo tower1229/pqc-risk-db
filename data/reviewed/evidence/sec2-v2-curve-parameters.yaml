@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: sec2-v2-curve-parameters
+publisher: SECG
+title: "SEC 2: Recommended Elliptic Curve Domain Parameters"
+url: https://www.secg.org/sec2-v2.pdf
+document_id: "SEC 2: Recommended Elliptic Curve Domain Parameters"
+document_version: Version 2.0
+locator: Sections 2.4.1, 2.4.2 and 2.5.1.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

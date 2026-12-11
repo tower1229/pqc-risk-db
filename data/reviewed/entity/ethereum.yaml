@@ -1,0 +1,47 @@
+schema_version: 0.6.0
+record_type: entity
+id: ethereum
+name: Ethereum
+kind: composite
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:47:44.150Z
+  reviewer: Codex primary-source review of Muse collection
+synonyms:
+  - ETH
+identifiers: []
+facts:
+  - id: ethereum-ethereum-eoa
+    scope:
+      entity: ethereum
+    evidence:
+      - ethereum-pqai-dec2026
+    statement: Ethereum uses the referenced construction for execution account authorization.
+    relation:
+      kind: component
+      target: ethereum-eoa
+      reuse: false
+      role: execution account authorization
+  - id: ethereum-bls
+    scope:
+      entity: ethereum
+    evidence:
+      - ethereum-phase0-bls-v150
+    statement: Ethereum uses the referenced construction for validator signatures.
+    relation:
+      kind: component
+      target: bls
+      reuse: false
+      role: validator signatures
+  - id: ethereum-ethereum-blob-kzg
+    scope:
+      entity: ethereum
+    evidence:
+      - eip4844-spec
+    statement: Ethereum uses the referenced construction for blob commitment binding.
+    relation:
+      kind: component
+      target: ethereum-blob-kzg
+      reuse: false
+      role: blob commitment binding
+decisions: []

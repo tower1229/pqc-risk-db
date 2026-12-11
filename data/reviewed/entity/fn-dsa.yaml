@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: fn-dsa
+name: FN-DSA
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: fn-dsa-development
+    scope:
+      entity: fn-dsa
+    kind: definition
+    statement: NIST identifies Falcon as the basis of its planned FIPS 206 signature standard. The development
+      announcement does not establish a final encoding.
+    evidence:
+      - nist-fips206-development
+decisions: []

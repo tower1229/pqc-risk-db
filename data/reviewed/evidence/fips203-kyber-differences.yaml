@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fips203-kyber-differences
+publisher: NIST
+title: FIPS 203
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf
+document_id: FIPS 203
+document_version: August 2024
+locator: Appendix C, differences from the CRYSTALS-Kyber submission.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

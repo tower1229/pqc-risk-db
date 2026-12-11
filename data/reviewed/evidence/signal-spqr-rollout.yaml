@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-spqr-rollout
+publisher: Signal
+title: Signal Protocol and Post-Quantum Ratchets
+url: https://signal.org/blog/spqr/
+document_id: Signal Protocol and Post-Quantum Ratchets
+document_version: 2025 rollout announcement
+locator: Post-compromise security, Sparse Post Quantum Ratchet and gradual rollout.
+accessed_at: 2026-12-11T13:47:44.150Z
+reviewed_at: 2026-12-11T13:47:44.150Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

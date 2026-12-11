@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: falcon-reference-encodings
+publisher: Falcon team
+title: Falcon reference API
+url: https://falcon-sign.info/impl/falcon.h.html
+document_id: Falcon reference API
+document_version: Reference API as accessed December 2026
+locator: falcon.h, signature format size table, FALCON_PRIVKEY_SIZE and FALCON_PUBKEY_SIZE macros.
+accessed_at: 2026-12-11T13:52:43.554Z
+reviewed_at: 2026-12-11T13:52:43.554Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: ethereum-bls12381-precompile
+name: EIP-2537
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ethereum-bls12381-precompile-definition
+    scope:
+      entity: ethereum-bls12381-precompile
+    kind: definition
+    statement: EIP-2537 defines seven precompiles for BLS12-381 group arithmetic, pairing checks and maps to
+      curve points. These operations are distinct from the validator signature protocol.
+    evidence:
+      - eip2537-spec
+decisions: []

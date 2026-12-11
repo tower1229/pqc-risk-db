@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: solana-alpenglow-mainnet
+publisher: Solana
+title: Alpenglow
+url: https://solana.com/upgrades/alpenglow
+document_id: Alpenglow
+document_version: Mainnet activation record
+locator: Mainnet Activation and consensus switch.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

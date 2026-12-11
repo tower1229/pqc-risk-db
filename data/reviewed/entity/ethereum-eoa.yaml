@@ -1,0 +1,84 @@
+schema_version: 0.6.0
+record_type: entity
+id: ethereum-eoa
+name: Ethereum EOA
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ethereum-eoa-address
+    scope:
+      entity: ethereum-eoa
+    kind: definition
+    statement: An externally owned account is controlled by a signing key. Its address is the final 20 bytes of
+      the Keccak-256 digest of the public key payload.
+    evidence:
+      - ethereum-accounts-eoa
+  - id: ethereum-eoa-delegation
+    scope:
+      entity: ethereum-eoa
+    kind: definition
+    statement: EIP-7702 authorization recovers the secp256k1 signing authority and sets a delegation designator.
+      Delegation retains an authorization role for the EOA key.
+    evidence:
+      - eip7702-spec
+  - id: ethereum-eoa-public-key-crqc
+    scope:
+      entity: ethereum-eoa
+      protocol: Ethereum EIP-7702 authorization
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: After the signer public key is available or recovered from a signature, solving its discrete
+      logarithm permits forging authorizations for that EOA.
+    evidence:
+      - eip7702-spec
+      - proos-zalka-ecdlp
+  - id: ethereum-eoa-migration
+    scope:
+      entity: ethereum-eoa
+    kind: definition
+    statement: The December 10 roadmap scheduled frame transactions for Hegotá. A frame can support new
+      validation logic, but existing EOA authority must be retired explicitly to complete migration.
+    evidence:
+      - ethereum-pqai-dec2026
+  - id: ethereum-eoa-transaction-crqc
+    scope:
+      entity: ethereum-eoa
+      protocol: Ethereum execution layer
+      use: digital-signature
+      property: signature-authenticity
+      conditions:
+        - The EOA verification key is known to the adversary.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Solving the discrete logarithm of the secp256k1 public key permits forging transactions
+      authorized by the signer.
+    evidence:
+      - ethereum-pqai-dec2026
+      - proos-zalka-ecdlp
+decisions:
+  - id: ethereum-eoa-public-key-crqc-decision
+    scope:
+      from: ethereum-eoa-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: After the signer public key is available or recovered from a signature, solving its discrete
+      logarithm permits forging authorizations for that EOA.
+  - id: ethereum-eoa-transaction-crqc-decision
+    scope:
+      from: ethereum-eoa-transaction-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Solving the discrete logarithm of the secp256k1 public key permits forging transactions authorized
+      by the signer.
+synonyms:
+  - EOA

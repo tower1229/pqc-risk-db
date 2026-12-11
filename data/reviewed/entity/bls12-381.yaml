@@ -1,0 +1,20 @@
+schema_version: 0.6.0
+record_type: entity
+id: bls12-381
+name: BLS12-381
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: bls12-381-curve
+    scope:
+      entity: bls12-381
+    kind: definition
+    statement: EIP-2537 defines BLS12-381 field and group parameters for arithmetic and pairing operations. The
+      same curve name does not identify an application signature or commitment scheme.
+    evidence:
+      - eip2537-spec
+decisions: []

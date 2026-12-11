@@ -1,0 +1,35 @@
+schema_version: 0.6.0
+record_type: entity
+id: slh-dsa
+name: SLH-DSA
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: slh-dsa-parameter-domain
+    scope:
+      entity: slh-dsa
+    kind: definition
+    statement: The standard defines the listed parameter sets for SLH-DSA.
+    evidence:
+      - fips205-signature-parameter-sets
+    parameter_domain:
+      parameter: parameter_set
+      allowed_values:
+        - SLH-DSA-SHA2-128s
+        - SLH-DSA-SHA2-128f
+        - SLH-DSA-SHA2-192s
+        - SLH-DSA-SHA2-192f
+        - SLH-DSA-SHA2-256s
+        - SLH-DSA-SHA2-256f
+        - SLH-DSA-SHAKE-128s
+        - SLH-DSA-SHAKE-128f
+        - SLH-DSA-SHAKE-192s
+        - SLH-DSA-SHAKE-192f
+        - SLH-DSA-SHAKE-256s
+        - SLH-DSA-SHAKE-256f
+      exhaustive: true
+decisions: []

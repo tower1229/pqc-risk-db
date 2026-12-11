@@ -1,0 +1,30 @@
+schema_version: 0.6.0
+record_type: entity
+id: kzg
+name: KZG
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: kzg-commitment
+    scope:
+      entity: kzg
+    kind: definition
+    statement: EIP-4844 uses Kate–Zaverucha–Goldberg polynomial commitments to bind blob data and verify claimed
+      polynomial evaluations. The EIP defines a specific instantiation.
+    evidence:
+      - eip4844-spec
+  - id: kzg-ethereum-binding
+    scope:
+      entity: kzg
+      protocol: Ethereum blob data availability
+      property: binding
+    kind: definition
+    statement: For Ethereum blob verification the assessed quantum risk is loss of commitment binding under a
+      CRQC. Other commitment constructions and applications require their own assessment.
+    evidence:
+      - google-quantumai-ethereum-kzg
+decisions: []

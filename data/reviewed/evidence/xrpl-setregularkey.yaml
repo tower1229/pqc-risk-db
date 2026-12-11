@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: xrpl-setregularkey
+publisher: XRP Ledger
+title: SetRegularKey
+url: https://xrpl.org/docs/references/protocol/transactions/types/setregularkey
+document_id: SetRegularKey
+document_version: Developer documentation
+locator: Transaction definition and fields.
+accessed_at: 2026-12-11T13:43:42.067Z
+reviewed_at: 2026-12-11T13:43:42.067Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

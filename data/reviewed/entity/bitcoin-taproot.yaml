@@ -1,0 +1,72 @@
+schema_version: 0.6.0
+record_type: entity
+id: bitcoin-taproot
+name: Taproot
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: bitcoin-taproot-output
+    scope:
+      entity: bitcoin-taproot
+      use: spend-authorization
+    kind: definition
+    statement: A version-1 witness program of 32 bytes encodes the x-only output public key. A key-path spend
+      checks a BIP340 signature against that key. Its public exposure begins when the output is published.
+    evidence:
+      - bip341-spec
+  - id: bitcoin-taproot-script
+    scope:
+      entity: bitcoin-taproot
+      use: spend-authorization
+    kind: definition
+    statement: Tapscript defines signature opcodes with BIP340 verification for 32-byte public keys. Script
+      satisfaction depends on the actual spending conditions.
+    evidence:
+      - bip342-spec
+  - id: bitcoin-taproot-public-key-crqc
+    scope:
+      entity: bitcoin-taproot
+      protocol: Bitcoin Taproot key-path spend
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: A published P2TR output discloses the tweaked output key. Recovering its signing scalar permits a
+      valid key-path signature independently of the internal key and script tree.
+    evidence:
+      - bip341-spec
+      - proos-zalka-ecdlp
+      - bip340-spec
+  - id: bitcoin-taproot-activation
+    scope:
+      entity: bitcoin-taproot
+    kind: definition
+    statement: BIP 341 records activation on Bitcoin mainnet at block 709632.
+    evidence:
+      - bip341-spec
+  - id: bitcoin-taproot-sunset-proposal
+    scope:
+      entity: bitcoin-taproot
+    kind: definition
+    statement: Draft BIP 361 proposes a phased sunset for classical signatures conditional on an available PQ
+      output type.
+    evidence:
+      - bip361-sunset
+decisions:
+  - id: bitcoin-taproot-public-key-crqc-decision
+    scope:
+      from: bitcoin-taproot-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A published P2TR output discloses the tweaked output key. Recovering its signing scalar permits a
+      valid key-path signature independently of the internal key and script tree.
+synonyms:
+  - P2TR
+  - BIP341

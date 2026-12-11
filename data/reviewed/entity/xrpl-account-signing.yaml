@@ -1,0 +1,121 @@
+schema_version: 0.6.0
+record_type: entity
+id: xrpl-account-signing
+name: XRPL account signatures
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: xrpl-account-signing-schemes
+    scope:
+      entity: xrpl-account-signing
+      use: digital-signature
+    kind: definition
+    statement: XRPL supports secp256k1 ECDSA and Ed25519 for master keys, regular keys and signer lists. Library
+      defaults vary. The wallet_propose RPC defaults to secp256k1.
+    evidence:
+      - xrpl-cryptographic-keys
+  - id: xrpl-account-signing-validator
+    scope:
+      entity: xrpl-account-signing
+      use: consensus-signature
+    kind: definition
+    statement: The validator ephemeral signing key uses secp256k1. Account signing supports a different set of
+      choices.
+    evidence:
+      - xrpl-cryptographic-keys
+  - id: xrpl-account-signing-address
+    scope:
+      entity: xrpl-account-signing
+    kind: definition
+    statement: An account ID is the 20-byte RIPEMD-160 digest of the SHA-256 digest of the encoded public key.
+    evidence:
+      - xrpl-address-derivation
+  - id: xrpl-account-signing-proposal
+    scope:
+      entity: xrpl-account-signing
+    kind: definition
+    statement: XLS-295 proposes ML-DSA-44 for accounts and validators, conditional on activation of a Quantum
+      amendment.
+    evidence:
+      - xrpl-xls295-proposal
+  - id: xrpl-account-signing-roadmap
+    scope:
+      entity: xrpl-account-signing
+    kind: definition
+    statement: Ripple announced a phased roadmap targeting full post-quantum readiness by 2028.
+    evidence:
+      - ripple-quantum-roadmap
+  - id: xrpl-account-signing-secp256k1-crqc
+    scope:
+      entity: xrpl-account-signing
+      protocol: XRPL account authorization
+      use: digital-signature
+      property: signature-authenticity
+      conditions:
+        - The adversary has a currently authorized signer public key. Other required signatures and any
+          signer-list quorum remain separate.
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: secp256k1
+    kind: quantum-attack
+    statement: Recovering the discrete logarithm of the secp256k1 public key permits producing a valid signature
+      for that signer.
+    evidence:
+      - xrpl-cryptographic-keys
+      - proos-zalka-ecdlp
+  - id: xrpl-account-signing-ed25519-crqc
+    scope:
+      entity: xrpl-account-signing
+      protocol: XRPL account authorization
+      use: digital-signature
+      property: signature-authenticity
+      conditions:
+        - The adversary has a currently authorized signer public key. Other required signatures and any
+          signer-list quorum remain separate.
+      threat: CRQC running Shor’s algorithm
+      when:
+        named_curve: Ed25519
+    kind: quantum-attack
+    statement: Recovering the discrete logarithm of the Ed25519 public key permits producing a valid signature
+      for that signer.
+    evidence:
+      - xrpl-cryptographic-keys
+      - proos-zalka-ecdlp
+  - id: xrpl-account-signing-amendment-process
+    scope:
+      entity: xrpl-account-signing
+    kind: definition
+    statement: XRPL documentation requires more than 80 percent support among trusted validators for two weeks
+      to activate an amendment. Publication of an XLS alone does not provide an activation record.
+    evidence:
+      - xrpl-amendment-activation
+  - id: xrpl-account-signing-key-management
+    scope:
+      entity: xrpl-account-signing
+    kind: definition
+    statement: SetRegularKey changes or removes a regular signing key. SignerListSet establishes, replaces or
+      removes a signer list. The supported signing schemes and quorum are separate facts.
+    evidence:
+      - xrpl-setregularkey
+      - xrpl-signerlistset
+decisions:
+  - id: xrpl-account-signing-secp256k1-crqc-decision
+    scope:
+      from: xrpl-account-signing-secp256k1-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Recovering the discrete logarithm of the secp256k1 public key permits producing a valid signature
+      for that signer.
+  - id: xrpl-account-signing-ed25519-crqc-decision
+    scope:
+      from: xrpl-account-signing-ed25519-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Recovering the discrete logarithm of the Ed25519 public key permits producing a valid signature for
+      that signer.

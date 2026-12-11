@@ -1,0 +1,16 @@
+schema_version: 0.6.0
+record_type: evidence
+id: google-quantumai-ethereum-kzg
+publisher: Google Quantum AI and coauthors
+title: "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and
+  Mitigations"
+url: https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf
+document_id: "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates
+  and Mitigations"
+document_version: March 30, 2026
+locator: Sections IV and V.E, printed pages 21 and 29, KZG binding in Ethereum data availability sampling.
+accessed_at: 2026-12-11T13:45:00.921Z
+reviewed_at: 2026-12-11T13:45:00.921Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

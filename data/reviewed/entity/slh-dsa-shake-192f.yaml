@@ -5,7 +5,8 @@ name: SLH-DSA-SHAKE-192f
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T05:01:06Z
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -92,6 +93,34 @@ facts:
       nist_security_category:
         eq: 3
         unit: category
+  - id: slh-dsa-shake-192f-family-parameter
+    scope:
+      entity: slh-dsa-shake-192f
+    kind: definition
+    statement: SLH-DSA-SHAKE-192f is one of the standard’s named parameter sets.
+    evidence:
+      - fips205-signature-parameter-sets
+    values:
+      parameter_set: SLH-DSA-SHAKE-192f
+    relation:
+      kind: specialization
+      target: slh-dsa
+      reuse: false
+      role: standard parameter set
+      fixed:
+        parameter_set: slh-dsa-shake-192f-family-parameter
+  - id: slh-dsa-shake-192f-secret-key-size
+    scope:
+      entity: slh-dsa-shake-192f
+    kind: definition
+    statement: The private key consists of four n-byte strings. The encoded private key size follows from
+      the parameter-set value of n.
+    evidence:
+      - fips205-private-key-encoding
+    values:
+      private_key_size:
+        eq: 96
+        unit: bytes
 decisions:
   - id: slh-dsa-shake-192f-qs
     scope:

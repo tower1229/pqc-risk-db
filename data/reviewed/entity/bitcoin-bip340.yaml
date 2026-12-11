@@ -1,0 +1,46 @@
+schema_version: 0.6.0
+record_type: entity
+id: bitcoin-bip340
+name: BIP340
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: bitcoin-bip340-definition
+    scope:
+      entity: bitcoin-bip340
+      use: digital-signature
+    kind: definition
+    statement: BIP 340 defines a Schnorr signature over secp256k1 with a 32-byte x-only public key and a 64-byte
+      signature.
+    evidence:
+      - bip340-spec
+  - id: bitcoin-bip340-public-key-crqc
+    scope:
+      entity: bitcoin-bip340
+      protocol: Bitcoin BIP340
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+    kind: quantum-attack
+    statement: A visible BIP340 x-only verification key determines a curve point. Its discrete logarithm gives a
+      scalar that can generate valid signatures.
+    evidence:
+      - bip340-spec
+      - proos-zalka-ecdlp
+decisions:
+  - id: bitcoin-bip340-public-key-crqc-decision
+    scope:
+      from: bitcoin-bip340-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A visible BIP340 x-only verification key determines a curve point. Its discrete logarithm gives a
+      scalar that can generate valid signatures.
+synonyms:
+  - BIP 340

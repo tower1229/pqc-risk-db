@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: iana-tls-dec2026-hybrid-groups
+publisher: IANA
+title: TLS Supported Groups
+url: https://www.iana.org/assignments/tls-parameters/tls-parameters-8.csv
+document_id: TLS Supported Groups
+document_version: Registry accessed December 11, 2026
+locator: Rows 4587–4589, 25497 and 25498.
+accessed_at: 2026-12-11T13:54:08.456Z
+reviewed_at: 2026-12-11T13:54:08.456Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

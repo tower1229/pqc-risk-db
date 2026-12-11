@@ -1,0 +1,63 @@
+schema_version: 0.6.0
+record_type: entity
+id: ethereum-blob-kzg
+name: Ethereum blob KZG
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: ethereum-blob-kzg-binding
+    scope:
+      entity: ethereum-blob-kzg
+      use: polynomial-commitment
+    kind: definition
+    statement: EIP-4844 uses 48-byte KZG commitments and proofs for blobs. The point-evaluation precompile
+      verifies a claimed evaluation against a commitment.
+    evidence:
+      - eip4844-spec
+  - id: ethereum-blob-kzg-quantum-risk
+    scope:
+      entity: ethereum-blob-kzg
+      use: polynomial-commitment
+      property: binding
+    kind: definition
+    statement: Ethereum identifies its KZG data commitments as exposed to a sufficiently powerful quantum
+      computer. The assessed cryptographic property is the binding of a commitment to blob data.
+    evidence:
+      - ethereum-pqai-dec2026
+      - eip4844-spec
+  - id: ethereum-blob-kzg-binding-crqc
+    scope:
+      entity: ethereum-blob-kzg
+      protocol: Ethereum blob data availability
+      use: polynomial-commitment
+      property: binding
+      conditions:
+        - The public BLS12-381 setup parameters are those used to verify the blob commitment.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Under the CRQC assumption, different evaluations can be accepted for the same commitment. This
+      affects binding in the cited Ethereum construction.
+    evidence:
+      - google-quantumai-ethereum-kzg
+      - eip4844-spec
+  - id: ethereum-blob-kzg-setup-ceremony
+    scope:
+      entity: ethereum-blob-kzg
+    kind: definition
+    statement: The Ethereum Foundation counted 141,416 contributions over 208 days in the 2023 KZG setup
+      ceremony. The count refers to contributions.
+    evidence:
+      - ethereum-kzg-ceremony-wrap
+decisions:
+  - id: ethereum-blob-kzg-binding-crqc-decision
+    scope:
+      from: ethereum-blob-kzg-binding-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Under the CRQC assumption, different evaluations can be accepted for the same commitment. This
+      affects binding in the cited Ethereum construction.

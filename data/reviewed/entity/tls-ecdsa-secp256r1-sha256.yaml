@@ -1,0 +1,54 @@
+schema_version: 0.6.0
+record_type: entity
+id: tls-ecdsa-secp256r1-sha256
+name: ecdsa_secp256r1_sha256
+kind: registry_mapping
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers:
+  - namespace: iana.tls-signature-schemes
+    value: ecdsa_secp256r1_sha256
+    facts:
+      - tls-ecdsa-secp256r1-sha256-definition
+  - namespace: iana.tls-signature-schemes
+    value: "0x0403"
+    facts:
+      - tls-ecdsa-secp256r1-sha256-definition
+facts:
+  - id: tls-ecdsa-secp256r1-sha256-definition
+    scope:
+      entity: tls-ecdsa-secp256r1-sha256
+      use: digital-signature
+      protocol: TLS 1.3
+    kind: definition
+    statement: TLS 1.3 specifies ECDSA with P-256 and SHA-256 for this signature scheme. Handshake
+      authentication and key establishment are separately negotiated.
+    evidence:
+      - rfc9846-signature-schemes
+  - id: tls-ecdsa-secp256r1-sha256-public-key-crqc
+    scope:
+      entity: tls-ecdsa-secp256r1-sha256
+      protocol: TLS 1.3
+      use: digital-signature
+      property: signature-authenticity
+      threat: CRQC running Shor’s algorithm
+      conditions:
+        - The adversary has the public verification key for the evaluated signer.
+        - The signature scheme is selected for CertificateVerify.
+    kind: quantum-attack
+    statement: The signature scheme fixes ECDSA on P-256. A CRQC can recover the scalar from the public
+      verification key and forge a CertificateVerify signature.
+    evidence:
+      - rfc9846-signature-schemes
+      - proos-zalka-ecdlp
+decisions:
+  - id: tls-ecdsa-secp256r1-sha256-public-key-crqc-decision
+    scope:
+      from: tls-ecdsa-secp256r1-sha256-public-key-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: The signature scheme fixes ECDSA on P-256. A CRQC can recover the scalar from the public
+      verification key and forge a CertificateVerify signature.

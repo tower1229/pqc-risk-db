@@ -114,19 +114,16 @@ test('TLS static RSA projects only premaster confidentiality, subject to handsha
   }
 });
 
-test('A2 a bare Ed25519 candidate stays JWS scoped, and only the selected SHA-1 digest gets the collision verdict', () => {
+test('A2 a bare Ed25519 is ambiguous between RFC 8032 and JWS, and only the selected SHA-1 digest gets the collision verdict', () => {
   const joseAnswer = query('Ed25519', jose, signature);
   assert.equal(joseAnswer.identification, 'matched');
   assert.equal(first(joseAnswer).id, 'jose-ed25519');
   assert.ok(first(joseAnswer).decisions.length);
   assert.ok(first(joseAnswer).decisions.every((d) => d.scope.protocol === 'JWS'));
   const bare = query('Ed25519', undefined, signature);
-  assert.equal(bare.identification, 'restricted');
-  assert.ok(first(bare).identification.scopes.some((scope) => scope.protocol === 'JWS'));
-  assert.ok(first(bare).decisions.every((d) => d.applicability === 'conditional'));
-  assert.ok(first(bare).decisions[0].applicability_details.requirements.some((term) =>
-    term.field === 'protocol' && term.predicate === 'JWS'));
-  assert.deepEqual(first(query('Ed25519', undefined, { ...signature, protocol: 'TLS' })).decisions, []);
+  assert.equal(bare.identification, 'ambiguous');
+  assert.deepEqual(bare.entities.map((entity) => entity.id).sort(), ['jose-ed25519', 'rfc8032-ed25519']);
+  assert.deepEqual(bare.entities.flatMap((entity) => entity.decisions), []);
   assert.equal(query('Ed25519', 'iana.tls-cipher-suites').identification, 'unrecognized');
 
   for (const hash of ['SHA-1', 'SHA-256']) {
@@ -331,21 +328,22 @@ test('A4 synthetic boundaries enforce shape, source lineage and overlapping comp
   }));
 });
 
-test('A5 X25519MLKEM768 has independent scoped component provenance and the unlisted SSH hybrid has no alias', () => {
+test('A5 X25519MLKEM768 has independent scoped component provenance and the SSH hybrid resolves to its own methods', () => {
   const known = query('4588', 'iana.tls-supported-groups');
   const row = first(known);
   assert.equal(row.id, 'tls-x25519mlkem768');
-  assert.equal(row.decision_coverage, 'no-decision');
+  assert.equal(row.decision_coverage, 'conditional');
+  assert.deepEqual(row.decisions.map((decision) => decision.status), ['to-confirm']);
   assert.deepEqual(row.bindings.map((p) => [p.target, p.reuse, p.scope.protocol]).sort(),
     [['ml-kem-768', false, 'TLS 1.3'], ['x25519', false, 'TLS 1.3']]);
   assert.ok(byId(known.evidence, 'rfc10024-x25519mlkem768')?.locator);
   assert.ok(!byId(known.evidence, 'fips203-parameter-sets'));
   assert.equal(first(query('X25519MLKEM768', 'iana.tls-supported-groups')).id, row.id);
   for (const name of ['sntrup761x25519-sha512', 'sntrup761x25519-sha512@openssh.com']) {
-    const missing = query(name);
-    assert.equal(missing.identification, 'unrecognized');
-    assert.deepEqual(missing.entities, []);
-    assert.deepEqual(missing.evidence, []);
+    const ssh = query(name);
+    assert.equal(ssh.identification, 'matched');
+    assert.equal(first(ssh).id, 'ssh-sntrup761x25519-sha512');
+    assert.equal(query(name, 'iana.tls-supported-groups').identification, 'unrecognized');
   }
 });
 

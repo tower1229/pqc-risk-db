@@ -1,0 +1,52 @@
+schema_version: 0.6.0
+record_type: entity
+id: solana-alpenglow
+name: Alpenglow
+kind: configuration
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:35:26.449Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: solana-alpenglow-activation
+    scope:
+      entity: solana-alpenglow
+    kind: definition
+    statement: Solana reports mainnet activation at epoch 1064 on October 21, 2026.
+    evidence:
+      - solana-alpenglow-mainnet
+  - id: solana-alpenglow-validator
+    scope:
+      entity: solana-alpenglow
+      use: consensus-signature
+    kind: definition
+    statement: The December roadmap identifies BLS12-381 signatures for consensus and targets their replacement
+      by hash-based signatures by the end of 2027.
+    evidence:
+      - solana-pq-roadmap-dec2026
+  - id: solana-alpenglow-validator-signature
+    scope:
+      entity: solana-alpenglow
+      protocol: Solana Alpenglow
+      use: consensus-signature
+      property: signature-authenticity
+      conditions:
+        - The validator BLS public key is available. The evaluated property is a single validator signature.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: A CRQC can solve the public-key discrete logarithm and produce a signature attributable to that
+      validator. Consensus thresholds are separate.
+    evidence:
+      - solana-pq-roadmap-dec2026
+      - cfrg-bls-signature-v04
+      - shor-quantum-discrete-logarithms
+decisions:
+  - id: solana-alpenglow-validator-signature-decision
+    scope:
+      from: solana-alpenglow-validator-signature
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: A CRQC can solve the public-key discrete logarithm and produce a signature attributable to that
+      validator. Consensus thresholds are separate.

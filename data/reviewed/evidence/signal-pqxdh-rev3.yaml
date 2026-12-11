@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: signal-pqxdh-rev3
+publisher: Signal
+title: The PQXDH Key Agreement Protocol
+url: https://signal.org/docs/specifications/pqxdh/
+document_id: The PQXDH Key Agreement Protocol
+document_version: Revision 3, updated 2024-01-23
+locator: Sections 2.1, 3.3, 4.1 and 4.7–4.8.
+accessed_at: 2026-12-11T13:33:36.908Z
+reviewed_at: 2026-12-11T13:33:36.908Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.

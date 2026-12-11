@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-hqc-selection
+publisher: NIST
+title: NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption
+url: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+document_id: NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption
+document_version: March 2025
+locator: Selection announcement, role relative to ML-KEM.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

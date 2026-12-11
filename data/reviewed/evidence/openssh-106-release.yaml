@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssh-106-release
+publisher: OpenSSH
+title: OpenSSH 10.6 release notes
+url: https://www.openssh.org/txt/release-10.6
+document_id: OpenSSH 10.6 release notes
+document_version: OpenSSH 10.6
+locator: New features, sshd_config WarnWeakCrypto and default log behavior.
+accessed_at: 2026-12-11T13:41:08.823Z
+reviewed_at: 2026-12-11T13:41:08.823Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

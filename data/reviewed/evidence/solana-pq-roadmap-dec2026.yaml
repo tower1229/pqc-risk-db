@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: solana-pq-roadmap-dec2026
+publisher: Solana Foundation
+title: Solana Is Going Post-Quantum
+url: https://solana.com/news/solana-is-going-post-quantum
+document_id: Solana Is Going Post-Quantum
+document_version: December 3, 2026
+locator: Current schemes and Timeline, Securing Users and Upgrading Consensus.
+accessed_at: 2026-12-11T13:35:26.449Z
+reviewed_at: 2026-12-11T13:35:26.449Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

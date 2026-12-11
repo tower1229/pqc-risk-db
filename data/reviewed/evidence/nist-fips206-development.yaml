@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: nist-fips206-development
+publisher: NIST
+title: "FIPS 206: FN-DSA (Falcon)"
+url: https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-%28falcon%29/images-media/fips_206-perlner_2.1.pdf
+document_id: "FIPS 206: FN-DSA (Falcon)"
+document_version: 2025 presentation
+locator: FIPS 206 development and differences from the submission.
+accessed_at: 2026-12-11T13:37:12.447Z
+reviewed_at: 2026-12-11T13:37:12.447Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

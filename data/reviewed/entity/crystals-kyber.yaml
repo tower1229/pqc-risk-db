@@ -1,0 +1,23 @@
+schema_version: 0.6.0
+record_type: entity
+id: crystals-kyber
+name: Kyber
+kind: scheme
+review_status: reviewed
+review:
+  reviewed_at: 2026-12-11T13:37:12.447Z
+  reviewer: Codex primary-source review of Muse collection
+identifiers: []
+facts:
+  - id: crystals-kyber-standardization
+    scope:
+      entity: crystals-kyber
+    kind: definition
+    statement: FIPS 203 derives ML-KEM from the third-round CRYSTALS-Kyber submission. Appendix C documents
+      changes to encapsulation, derivation and input checks. Version-specific wire compatibility requires
+      separate evidence.
+    evidence:
+      - fips203-kyber-differences
+decisions: []
+synonyms:
+  - CRYSTALS-Kyber

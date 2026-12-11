@@ -5,8 +5,8 @@ name: X3DH
 kind: composite
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-11T11:08:19.923Z
-  reviewer: Codex independent review of Muse C against primary sources
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
 identifiers: []
 facts:
   - id: x3dh-definition
@@ -40,6 +40,23 @@ facts:
       - proos-zalka-ecdlp
       - rfc7748-x448-dh
     kind: quantum-attack
+  - id: x3dh-mutual-auth-crqc
+    scope:
+      entity: x3dh
+      protocol: X3DH Revision 1
+      use: mutual-authentication
+      property: peer-authentication
+      conditions:
+        - An active adversary has the target identity public key and can participate in the handshake with
+          the peer.
+      threat: CRQC running Shor’s algorithm
+    kind: quantum-attack
+    statement: Revision 1 uses classical curve identity keys for mutual authentication. Solving the identity
+      public key discrete logarithm permits impersonation in a new exchange.
+    evidence:
+      - signal-x3dh-rev1
+      - rfc7748-risk-review
+      - proos-zalka-ecdlp
 decisions:
   - id: x3dh-classical-dh-decision
     scope:
@@ -49,6 +66,14 @@ decisions:
       - M-QV-001
     reason: All three or four DH inputs that protect the initial shared secret can be reconstructed under the
       stated public-input and CRQC assumptions.
+  - id: x3dh-mutual-auth-crqc-decision
+    scope:
+      from: x3dh-mutual-auth-crqc
+    status: quantum-vulnerable
+    criteria:
+      - M-QV-001
+    reason: Revision 1 uses classical curve identity keys for mutual authentication. Solving the identity public
+      key discrete logarithm permits impersonation in a new exchange.
 synonyms:
   - Extended Triple Diffie-Hellman
 notes:

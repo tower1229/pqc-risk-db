@@ -5,7 +5,8 @@ name: ECDSA (FIPS 186 scope)
 kind: scheme
 review_status: reviewed
 review:
-  reviewed_at: 2026-12-08T05:00:51Z
+  reviewed_at: 2026-12-11T13:55:12Z
+  reviewer: Codex primary-source review of Muse collection
   imported_from: c16ee07
 specification_status: final
 identifiers: []
@@ -196,3 +197,5 @@ institutional_stances:
     original_status: Phase 4 (Signature Migration – 2031)
     facts:
       - ecdsa-signature-priority-plan-phase
+synonyms:
+  - ECDSA

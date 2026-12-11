@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: openssh-104-kex-names
+publisher: OpenSSH
+title: OpenSSH Portable kex-names.c
+url: https://github.com/openssh/openssh-portable/blob/V_10_4_P1/kex-names.c
+document_id: OpenSSH Portable kex-names.c
+document_version: OpenSSH 10.4p1
+locator: kexalgs[] PQ methods.
+accessed_at: 2026-12-11T13:55:12.382Z
+reviewed_at: 2026-12-11T13:55:12.382Z
+review_status: reviewed
+specification_status: not_applicable
+license_note: Project-authored factual summary with a locator to the original publication.

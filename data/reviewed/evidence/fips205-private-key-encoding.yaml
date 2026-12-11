@@ -1,0 +1,14 @@
+schema_version: 0.6.0
+record_type: evidence
+id: fips205-private-key-encoding
+publisher: NIST
+title: FIPS 205
+url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf
+document_id: FIPS 205
+document_version: August 2024 Final
+locator: Section 9.1, Figure 15, private key components, and section 11 Table 2, n for each parameter set.
+accessed_at: 2026-12-11T13:52:43.554Z
+reviewed_at: 2026-12-11T13:52:43.554Z
+review_status: reviewed
+specification_status: final
+license_note: Project-authored factual summary with a locator to the original publication.
